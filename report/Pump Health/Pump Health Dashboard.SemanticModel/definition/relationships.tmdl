@@ -1,0 +1,23 @@
+relationship 11111111-1111-4111-8111-111111111101
+	fromColumn: FactSensorReadings.asset_id
+	toColumn: DimAsset.asset_id
+
+relationship 11111111-1111-4111-8111-111111111102
+	fromColumn: FactSensorReadings.site_id
+	toColumn: DimSite.site_id
+
+relationship 11111111-1111-4111-8111-111111111103
+	fromColumn: FactSensorReadings.reading_date
+	toColumn: DimDate.date
+
+relationship 11111111-1111-4111-8111-111111111104
+	fromColumn: FactWorkOrders.asset_id
+	toColumn: DimAsset.asset_id
+
+relationship 11111111-1111-4111-8111-111111111105
+	fromColumn: FactWorkOrders.site_id
+	toColumn: DimSite.site_id
+
+relationship 11111111-1111-4111-8111-111111111106
+	fromColumn: FactWorkOrders.created_date
+	toColumn: DimDate.date

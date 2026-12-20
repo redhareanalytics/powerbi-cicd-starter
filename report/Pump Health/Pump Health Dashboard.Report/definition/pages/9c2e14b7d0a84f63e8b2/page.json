@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "9c2e14b7d0a84f63e8b2",
+  "displayName": "Pump Diagnostics",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

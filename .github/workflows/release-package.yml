@@ -1,0 +1,36 @@
+name: Release Package
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'report/**'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Build and publish report packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build release packages
+        env:
+          RELEASE_PARAM_DATA_BASE_URL: ${{ vars.RELEASE_PARAM_DATA_BASE_URL }}
+        run: python3 scripts/build_release.py --output dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="report-$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+          gh release create "$tag" dist/*.zip dist/CHANGELOG.md \
+            --title "Report package ${tag}" \
+            --notes-file dist/CHANGELOG.md

@@ -1,0 +1,162 @@
+[
+  {
+    "ID": "ERROR_BINARY_FROMTEXT_PARTITION",
+    "Name": "Do not embed Binary.FromText in partitions",
+    "Category": "Error Prevention",
+    "Description": "Binary.FromText embeds source data inside the model definition. Keep data in external files or sources so Git history stays reviewable and client extracts never land in TMDL.",
+    "Severity": 3,
+    "Scope": "Partition",
+    "Expression": "not string.IsNullOrEmpty(Expression) and Expression.IndexOf(\"Binary.FromText\", StringComparison.OrdinalIgnoreCase) >= 0",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "ERROR_BINARY_FROMTEXT_EXPRESSION",
+    "Name": "Do not embed Binary.FromText in shared expressions",
+    "Category": "Error Prevention",
+    "Description": "Shared Power Query expressions must not contain Binary.FromText. Load sample or production data from a parameterized source instead.",
+    "Severity": 3,
+    "Scope": "NamedExpression",
+    "Expression": "not string.IsNullOrEmpty(Expression) and Expression.IndexOf(\"Binary.FromText\", StringComparison.OrdinalIgnoreCase) >= 0",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "ERROR_TABLE_WITHOUT_PARTITION",
+    "Name": "Tables must have a partition",
+    "Category": "Error Prevention",
+    "Description": "Every table needs at least one partition so the model can refresh.",
+    "Severity": 3,
+    "Scope": "Table",
+    "Expression": "Partitions.Count = 0",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "ERROR_RELATIONSHIP_DATATYPE_MISMATCH",
+    "Name": "Relationship columns must share a data type",
+    "Category": "Error Prevention",
+    "Description": "Many-to-one relationships fail or behave unpredictably when the from and to columns use different data types.",
+    "Severity": 3,
+    "Scope": "Relationship",
+    "Expression": "FromColumn.DataType <> ToColumn.DataType",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "ERROR_MEASURE_WITHOUT_EXPRESSION",
+    "Name": "Measures must have an expression",
+    "Category": "Error Prevention",
+    "Description": "A measure without DAX cannot be evaluated.",
+    "Severity": 3,
+    "Scope": "Measure",
+    "Expression": "string.IsNullOrWhiteSpace(Expression)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "ERROR_MODEL_NEEDS_DATE_TABLE",
+    "Name": "Mark a date table",
+    "Category": "Error Prevention",
+    "Description": "Models that analyze facts over time should include a table marked with Data Category = Time.",
+    "Severity": 3,
+    "Scope": "Model",
+    "Expression": "not Tables.Any(DataCategory = \"Time\")",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "DAX_DIVISION_COLUMNS",
+    "Name": "Avoid division (use DIVIDE function instead)",
+    "Category": "DAX Expressions",
+    "Description": "Use DIVIDE(<numerator>, <denominator>) instead of the division operator unless the denominator is a constant.",
+    "Severity": 3,
+    "Scope": "Measure, CalculatedColumn, CalculatedTable",
+    "Expression": "Tokenize().Any(\n Type = DIV and\n Next.Type <> INTEGER_LITERAL and\n Next.Type <> REAL_LITERAL\n)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "META_AVOID_FLOAT",
+    "Name": "Do not use floating point data types",
+    "Category": "Metadata",
+    "Description": "Use Decimal / Currency instead of Double for sensor readings and money amounts.",
+    "Severity": 3,
+    "Scope": "DataColumn, CalculatedColumn, CalculatedTableColumn",
+    "Expression": "DataType = \"Double\"",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "APPLY_FORMAT_STRING_MEASURES",
+    "Name": "Provide format string for visible measures",
+    "Category": "Formatting",
+    "Description": "Visible measures should have a format string.",
+    "Severity": 2,
+    "Scope": "Measure",
+    "Expression": "IsVisible and string.IsNullOrWhitespace(FormatString)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "APPLY_FORMAT_STRING_COLUMNS",
+    "Name": "Provide format string for visible numeric columns",
+    "Category": "Formatting",
+    "Description": "Visible numeric and date columns should have a format string.",
+    "Severity": 2,
+    "Scope": "DataColumn, CalculatedColumn, CalculatedTableColumn",
+    "Expression": "IsVisible\nand string.IsNullOrWhitespace(FormatString)\nand (DataType = \"Int64\" or DataType = \"DateTime\" or DataType = \"Double\" or DataType = \"Decimal\")",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "META_SUMMARIZE_NONE",
+    "Name": "Don't summarize numeric columns",
+    "Category": "Metadata",
+    "Description": "Set SummarizeBy to None on numeric columns and create explicit measures instead.",
+    "Severity": 2,
+    "Scope": "DataColumn, CalculatedColumn, CalculatedTableColumn",
+    "Expression": "IsVisible\nand SummarizeBy <> \"None\"\nand (DataType = \"Double\" or DataType = \"Decimal\" or DataType = \"Int64\")",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "LAYOUT_HIDE_FK_COLUMNS",
+    "Name": "Hide foreign key columns",
+    "Category": "Model Layout",
+    "Description": "Columns on the many side of a relationship should be hidden.",
+    "Severity": 2,
+    "Scope": "DataColumn, CalculatedColumn, CalculatedTableColumn",
+    "Expression": "IsVisible and Model.Relationships.Any(FromColumn = outerIt)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "PARTITION_NAMES_SHOULD_MATCH_TABLE_NAMES",
+    "Name": "Partition names should match table names",
+    "Category": "Naming Conventions",
+    "Description": "A table with a single partition should use the table name as the partition name.",
+    "Severity": 2,
+    "Scope": "Partition",
+    "Expression": "(Table.Partitions.Count = 1 and Name <> Table.Name and Table.ObjectType <> ObjectType.CalculationGroupTable) or \n(Table.Partitions.Count > 1 and not Name.StartsWith(Table.Name) and Table.ObjectType <> ObjectType.CalculationGroupTable)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "LAYOUT_MEASURES_DF",
+    "Name": "Organize measures in display folders",
+    "Category": "Model Layout",
+    "Description": "Visible measures should be organized in display folders.",
+    "Severity": 1,
+    "Scope": "Measure",
+    "Expression": "IsVisible and string.IsNullOrEmpty(DisplayFolder)",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "DAX_TODO",
+    "Name": "Revisit TODO expressions",
+    "Category": "DAX Expressions",
+    "Description": "Expressions containing TODO should be revisited before release.",
+    "Severity": 1,
+    "Scope": "Measure, Partition, CalculatedColumn, CalculatedTable, NamedExpression",
+    "Expression": "not string.IsNullOrEmpty(Expression) and Expression.IndexOf(\"TODO\", StringComparison.OrdinalIgnoreCase) >= 0",
+    "CompatibilityLevel": 1200
+  },
+  {
+    "ID": "DAX_COLUMNS_FULLY_QUALIFIED",
+    "Name": "Column references should be fully qualified",
+    "Category": "DAX Expressions",
+    "Description": "Fully qualify column references so they are easy to distinguish from measures.",
+    "Severity": 1,
+    "Scope": "Measure, CalculatedColumn, CalculatedTable",
+    "Expression": "DependsOn.Any(Key.ObjectType = \"Column\" and Value.Any(not FullyQualified))",
+    "CompatibilityLevel": 1200
+  }
+]

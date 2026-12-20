@@ -1,0 +1,56 @@
+#!/bin/sh
+# Block client extracts, Power BI caches, and embedded Binary.FromText payloads.
+
+set -eu
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+
+if [ -z "$staged" ]; then
+  exit 0
+fi
+
+status=0
+
+while IFS= read -r file; do
+  [ -n "$file" ] || continue
+  lower=$(printf '%s' "$file" | tr '[:upper:]' '[:lower:]')
+
+  case "$lower" in
+    *.pbix|*.xlsx|*.xls)
+      printf 'Blocked file type in commit: %s\n' "$file" >&2
+      status=1
+      ;;
+  esac
+
+  case "$lower" in
+    *.csv)
+      case "$file" in
+        data/sample/*) ;;
+        *)
+          printf 'CSV files may only be committed under data/sample/: %s\n' "$file" >&2
+          status=1
+          ;;
+      esac
+      ;;
+  esac
+
+  case "$file" in
+    *.pbi/*|*/.pbi/*)
+      printf 'Power BI cache files must not be committed: %s\n' "$file" >&2
+      status=1
+      ;;
+  esac
+
+  case "$lower" in
+    *.tmdl)
+      if git show ":$file" | grep -F -q 'Binary.FromText'; then
+        printf 'Binary.FromText is not allowed in staged TMDL: %s\n' "$file" >&2
+        status=1
+      fi
+      ;;
+  esac
+done <<EOF
+$staged
+EOF
+
+exit "$status"

@@ -1,0 +1,92 @@
+/// Dedicated measure table for maintenance, reliability, and sensor-health KPIs.
+table _Measures
+	lineageTag: a1000000-0000-0000-0000-000000000006
+
+	/// Count of CMMS work orders in the current filter context.
+	measure 'Total Work Orders' = COUNTROWS ( FactWorkOrders )
+		formatString: "#,##0"
+		displayFolder: Maintenance
+		lineageTag: a1600000-0000-0000-0000-000000000001
+
+	/// Work orders that are still Open or In Progress.
+	measure 'Open Work Orders' =
+			CALCULATE (
+			    [Total Work Orders],
+			    FactWorkOrders[status] IN { "Open", "In Progress" }
+			)
+		formatString: "#,##0"
+		displayFolder: Maintenance
+		lineageTag: a1600000-0000-0000-0000-000000000002
+
+	/// Work orders classified as Emergency.
+	measure 'Emergency Work Orders' =
+			CALCULATE (
+			    [Total Work Orders],
+			    FactWorkOrders[order_type] = "Emergency"
+			)
+		formatString: "#,##0"
+		displayFolder: Maintenance
+		lineageTag: a1600000-0000-0000-0000-000000000003
+
+	/// Share of work orders that are Emergency.
+	measure 'Emergency WO %' = DIVIDE ( [Emergency Work Orders], [Total Work Orders] )
+		formatString: "0.0%"
+		displayFolder: Reliability
+		lineageTag: a1600000-0000-0000-0000-000000000004
+
+	/// Combined labor and parts cost for work orders in context.
+	measure 'Total Maintenance Cost' =
+			SUM ( FactWorkOrders[labor_cost] ) + SUM ( FactWorkOrders[parts_cost] )
+		formatString: "$#,##0.00"
+		displayFolder: Maintenance
+		lineageTag: a1600000-0000-0000-0000-000000000005
+
+	/// Total recorded downtime hours from work orders.
+	measure 'Total Downtime Hours' = SUM ( FactWorkOrders[downtime_hours] )
+		formatString: "#,##0.0"
+		displayFolder: Reliability
+		lineageTag: a1600000-0000-0000-0000-000000000006
+
+	/// Average daily vibration RMS across sensor readings in context.
+	measure 'Avg Vibration RMS' = AVERAGE ( FactSensorReadings[vibration_rms] )
+		formatString: 0.000
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-000000000007
+
+	/// Maximum daily vibration RMS across sensor readings in context.
+	measure 'Max Vibration RMS' = MAX ( FactSensorReadings[vibration_rms] )
+		formatString: 0.000
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-000000000008
+
+	/// Count of pumps whose maximum vibration RMS exceeds the asset threshold.
+	measure 'Pumps Above Threshold' =
+			VAR AssetStatus =
+			    ADDCOLUMNS (
+			        VALUES ( DimAsset[asset_id] ),
+			        "@MaxVibration", [Max Vibration RMS],
+			        "@Threshold", CALCULATE ( MAX ( DimAsset[vibration_threshold_rms] ) )
+			    )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            AssetStatus,
+			            NOT ISBLANK ( [@MaxVibration] )
+			                && [@MaxVibration] > [@Threshold]
+			        )
+			    )
+		formatString: "#,##0"
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-000000000009
+
+	column Value
+		dataType: int64
+		isHidden
+		isNameInferred
+		sourceColumn: [Value]
+		lineageTag: a1600000-0000-0000-0000-0000000000aa
+		summarizeBy: none
+
+	partition _Measures = calculated
+		mode: import
+		source = {1}
