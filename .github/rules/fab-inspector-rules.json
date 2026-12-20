@@ -1,0 +1,249 @@
+{
+  "rules": [
+    {
+      "id": "STARTER_REPORT_HAS_PAGES",
+      "name": "Report must contain at least one page",
+      "description": "A publishable PBIR report needs at least one page definition.",
+      "logType": "error",
+      "itemType": "Report",
+      "disabled": false,
+      "test": [
+        {
+          ">=": [
+            {
+              "count": [
+                {
+                  "part": "Pages"
+                }
+              ]
+            },
+            1
+          ]
+        },
+        {},
+        true
+      ]
+    },
+    {
+      "id": "STARTER_PAGE_HAS_DISPLAY_NAME",
+      "name": "Each page must have a display name",
+      "description": "Pages without displayName are hard to review in source control and in the Power BI service.",
+      "logType": "error",
+      "itemType": "Report",
+      "disabled": false,
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Pages"
+                },
+                {
+                  "or": [
+                    {
+                      "!": [
+                        {
+                          "var": "displayName"
+                        }
+                      ]
+                    },
+                    {
+                      "==": [
+                        {
+                          "var": "displayName"
+                        },
+                        ""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "name"
+            }
+          ]
+        },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "STARTER_PAGE_HEIGHT_MAX_720",
+      "name": "Visible pages should fit a 720px canvas",
+      "description": "Starter reports use a 1280x720 canvas so pages do not scroll vertically in view mode.",
+      "logType": "error",
+      "itemType": "Report",
+      "disabled": false,
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Pages"
+                },
+                {
+                  "and": [
+                    {
+                      ">": [
+                        {
+                          "var": "height"
+                        },
+                        720
+                      ]
+                    },
+                    {
+                      "!=": [
+                        {
+                          "var": "visibility"
+                        },
+                        "HiddenInViewMode"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "displayName"
+            }
+          ]
+        },
+        {},
+        []
+      ]
+    },
+    {
+      "id": "STARTER_REDUCE_PAGES",
+      "name": "Keep starter reports to a small page count",
+      "description": "Fail if a report exceeds 10 pages. Template clones can raise this limit later.",
+      "logType": "warning",
+      "itemType": "Report",
+      "disabled": false,
+      "test": [
+        {
+          "<=": [
+            {
+              "count": [
+                {
+                  "part": "Pages"
+                }
+              ]
+            },
+            10
+          ]
+        },
+        {},
+        true
+      ]
+    },
+    {
+      "id": "STARTER_REDUCE_VISUALS_ON_PAGE",
+      "name": "Keep visible visuals per page within a reviewable limit",
+      "description": "Warn when a page has more than 20 visible visuals, excluding slicers, shapes, buttons, and text boxes.",
+      "logType": "warning",
+      "itemType": "Report",
+      "part": "Pages",
+      "disabled": false,
+      "test": [
+        {
+          "<=": [
+            {
+              "count": [
+                {
+                  "filter": [
+                    {
+                      "part": "Visuals"
+                    },
+                    {
+                      "and": [
+                        {
+                          "!": [
+                            {
+                              "var": "isHidden"
+                            }
+                          ]
+                        },
+                        {
+                          "!": [
+                            {
+                              "in": [
+                                {
+                                  "var": "visual.visualType"
+                                },
+                                [
+                                  "shape",
+                                  "slicer",
+                                  "actionButton",
+                                  "textbox"
+                                ]
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            20
+          ]
+        },
+        {},
+        true
+      ]
+    },
+    {
+      "id": "STARTER_HIDE_TOOLTIP_DRILLTHROUGH_PAGES",
+      "name": "Tooltip and drillthrough pages should be hidden",
+      "description": "Tooltip and drillthrough pages should not appear in the page navigator.",
+      "logType": "warning",
+      "itemType": "Report",
+      "disabled": false,
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Pages"
+                },
+                {
+                  "and": [
+                    {
+                      "in": [
+                        {
+                          "var": "pageBinding.type"
+                        },
+                        [
+                          "Tooltip",
+                          "Drillthrough"
+                        ]
+                      ]
+                    },
+                    {
+                      "!=": [
+                        {
+                          "var": "visibility"
+                        },
+                        "HiddenInViewMode"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "displayName"
+            }
+          ]
+        },
+        {},
+        []
+      ]
+    }
+  ]
+}

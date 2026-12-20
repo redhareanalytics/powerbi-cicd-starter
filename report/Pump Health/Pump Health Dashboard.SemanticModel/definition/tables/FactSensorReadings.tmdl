@@ -1,0 +1,66 @@
+/// Daily pump sensor summaries for calendar year 2026.
+table FactSensorReadings
+	lineageTag: a1000000-0000-0000-0000-000000000004
+
+	column reading_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: a1400000-0000-0000-0000-000000000001
+		summarizeBy: none
+		sourceColumn: reading_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column asset_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a1400000-0000-0000-0000-000000000002
+		summarizeBy: none
+		sourceColumn: asset_id
+
+	column site_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a1400000-0000-0000-0000-000000000003
+		summarizeBy: none
+		sourceColumn: site_id
+
+	column vibration_rms
+		dataType: decimal
+		formatString: 0.000
+		lineageTag: a1400000-0000-0000-0000-000000000004
+		summarizeBy: none
+		sourceColumn: vibration_rms
+
+	column temperature_c
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: a1400000-0000-0000-0000-000000000005
+		summarizeBy: none
+		sourceColumn: temperature_c
+
+	column pressure_psi
+		dataType: decimal
+		formatString: 0.00
+		lineageTag: a1400000-0000-0000-0000-000000000006
+		summarizeBy: none
+		sourceColumn: pressure_psi
+
+	column elapsed_hours
+		dataType: decimal
+		formatString: "#,##0.0"
+		lineageTag: a1400000-0000-0000-0000-000000000007
+		summarizeBy: none
+		sourceColumn: elapsed_hours
+	partition FactSensorReadings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataBaseUrl & "/FactSensorReadings.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"reading_date", type date}, {"asset_id", Int64.Type}, {"site_id", Int64.Type}, {"vibration_rms", Currency.Type}, {"temperature_c", Currency.Type}, {"pressure_psi", Currency.Type}, {"elapsed_hours", Currency.Type}}, "en-US")
+				in
+				    #"Changed Type"

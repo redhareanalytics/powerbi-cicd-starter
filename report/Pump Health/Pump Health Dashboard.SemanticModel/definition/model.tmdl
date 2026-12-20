@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["DataBaseUrl","DimSite","DimAsset","DimDate","FactSensorReadings","FactWorkOrders"]
+
+ref table DimSite
+ref table DimAsset
+ref table DimDate
+ref table FactSensorReadings
+ref table FactWorkOrders
+ref table _Measures
+
+ref cultureInfo en-US

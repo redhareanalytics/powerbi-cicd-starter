@@ -1,0 +1,13 @@
+asset_id,site_id,asset_name,pump_type,manufacturer,install_date,rated_pressure_psi,vibration_threshold_rms
+1,1,Pump-01,Centrifugal,Grundfos,2023-03-04,90,4.5
+2,1,Pump-02,Vertical Turbine,Flowserve,2019-01-31,110,5.0
+3,1,Pump-03,Split Case,Xylem,2017-07-25,180,4.5
+4,1,Pump-04,End Suction,Sulzer,2023-08-03,180,4.5
+5,2,Pump-05,Centrifugal,Grundfos,2022-08-15,140,4.5
+6,2,Pump-06,Vertical Turbine,Flowserve,2016-05-02,90,5.0
+7,2,Pump-07,Split Case,Xylem,2018-08-10,160,4.5
+8,2,Pump-08,End Suction,Sulzer,2022-04-17,110,7.1
+9,3,Pump-09,Centrifugal,Grundfos,2018-06-21,140,6.3
+10,3,Pump-10,Vertical Turbine,Flowserve,2016-01-27,110,7.1
+11,3,Pump-11,Split Case,Xylem,2019-10-25,125,5.0
+12,3,Pump-12,End Suction,Sulzer,2018-05-31,125,4.5

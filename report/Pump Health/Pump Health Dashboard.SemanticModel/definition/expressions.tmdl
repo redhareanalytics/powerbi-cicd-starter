@@ -1,0 +1,5 @@
+/// Public GitHub raw URL for the synthetic sample CSVs. Power BI Service can refresh this model without an on-premises gateway.
+expression DataBaseUrl = "https://raw.githubusercontent.com/redhareanalytics/powerbi-cicd-starter/main/data/sample" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b0000000-0000-0000-0000-0000000000d0
+
+	annotation PBI_ResultType = Text

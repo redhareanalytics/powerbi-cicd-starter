@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Pump Health Dashboard",
+    "description": "Synthetic pump SCADA and CMMS semantic model for the Red Hare Analytics CI/CD starter."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c0a1b2c3-d4e5-4678-9abc-def012345601"
+  }
+}
