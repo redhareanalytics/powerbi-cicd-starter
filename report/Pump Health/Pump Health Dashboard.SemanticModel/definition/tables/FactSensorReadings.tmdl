@@ -2,56 +2,70 @@
 table FactSensorReadings
 	lineageTag: a1000000-0000-0000-0000-000000000004
 
+	/// Reading date. Hidden because DimDate carries the calendar relationship.
 	column reading_date
 		dataType: dateTime
 		isHidden
 		formatString: yyyy-mm-dd
+		displayFolder: Keys
 		lineageTag: a1400000-0000-0000-0000-000000000001
 		summarizeBy: none
 		sourceColumn: reading_date
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Pump key. Hidden because DimAsset carries the asset attributes.
 	column asset_id
 		dataType: int64
 		isHidden
 		formatString: 0
+		displayFolder: Keys
 		lineageTag: a1400000-0000-0000-0000-000000000002
 		summarizeBy: none
 		sourceColumn: asset_id
 
+	/// Site key. Hidden because DimSite carries the site attributes.
 	column site_id
 		dataType: int64
 		isHidden
 		formatString: 0
+		displayFolder: Keys
 		lineageTag: a1400000-0000-0000-0000-000000000003
 		summarizeBy: none
 		sourceColumn: site_id
 
+	/// Daily vibration RMS for the pump.
 	column vibration_rms
 		dataType: decimal
 		formatString: 0.000
+		displayFolder: Readings
 		lineageTag: a1400000-0000-0000-0000-000000000004
 		summarizeBy: none
 		sourceColumn: vibration_rms
 
+	/// Daily average bearing or casing temperature in Celsius.
 	column temperature_c
 		dataType: decimal
 		formatString: 0.00
+		displayFolder: Readings
 		lineageTag: a1400000-0000-0000-0000-000000000005
 		summarizeBy: none
 		sourceColumn: temperature_c
 
+	/// Daily average discharge pressure in psi.
 	column pressure_psi
 		dataType: decimal
 		formatString: 0.00
+		displayFolder: Readings
 		lineageTag: a1400000-0000-0000-0000-000000000006
 		summarizeBy: none
 		sourceColumn: pressure_psi
 
+	/// Cumulative runtime hours recorded for the pump on the reading date.
 	column elapsed_hours
 		dataType: decimal
 		formatString: "#,##0.0"
+		displayFolder: Readings
 		lineageTag: a1400000-0000-0000-0000-000000000007
 		summarizeBy: none
 		sourceColumn: elapsed_hours

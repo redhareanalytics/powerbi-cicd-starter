@@ -2,58 +2,74 @@
 table DimAsset
 	lineageTag: a1000000-0000-0000-0000-000000000002
 
+	/// Surrogate key for the pump asset.
 	column asset_id
 		dataType: int64
 		isKey
 		formatString: 0
+		displayFolder: Keys
 		lineageTag: a1200000-0000-0000-0000-000000000001
 		summarizeBy: none
 		sourceColumn: asset_id
 
+	/// Site that owns the pump. Used for reference; fact tables carry the site relationship.
 	column site_id
 		dataType: int64
 		formatString: 0
+		displayFolder: Keys
 		lineageTag: a1200000-0000-0000-0000-000000000002
 		summarizeBy: none
 		sourceColumn: site_id
 
+	/// Pump display name, Pump-01 through Pump-12 in the sample.
 	column asset_name
 		dataType: string
+		displayFolder: Asset
 		lineageTag: a1200000-0000-0000-0000-000000000003
 		summarizeBy: none
 		sourceColumn: asset_name
 
+	/// Pump construction type, such as Centrifugal or Vertical Turbine.
 	column pump_type
 		dataType: string
+		displayFolder: Asset
 		lineageTag: a1200000-0000-0000-0000-000000000004
 		summarizeBy: none
 		sourceColumn: pump_type
 
+	/// Manufacturer of the pump.
 	column manufacturer
 		dataType: string
+		displayFolder: Asset
 		lineageTag: a1200000-0000-0000-0000-000000000005
 		summarizeBy: none
 		sourceColumn: manufacturer
 
+	/// Date the pump was installed.
 	column install_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		displayFolder: Asset
 		lineageTag: a1200000-0000-0000-0000-000000000006
 		summarizeBy: none
 		sourceColumn: install_date
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Rated discharge pressure in psi.
 	column rated_pressure_psi
 		dataType: int64
 		formatString: "#,##0"
+		displayFolder: Ratings
 		lineageTag: a1200000-0000-0000-0000-000000000007
 		summarizeBy: none
 		sourceColumn: rated_pressure_psi
 
+	/// Vibration RMS threshold that flags the pump as above limit.
 	column vibration_threshold_rms
 		dataType: decimal
 		formatString: 0.0
+		displayFolder: Ratings
 		lineageTag: a1200000-0000-0000-0000-000000000008
 		summarizeBy: none
 		sourceColumn: vibration_threshold_rms

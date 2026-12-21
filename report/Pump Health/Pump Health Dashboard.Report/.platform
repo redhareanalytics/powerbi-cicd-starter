@@ -3,7 +3,7 @@
   "metadata": {
     "type": "Report",
     "displayName": "Pump Health Dashboard",
-    "description": "Overview and pump diagnostics pages for the synthetic industrial sample."
+    "description": "Overview and pump diagnostics pages for the synthetic industrial pump sample."
   },
   "config": {
     "version": "2.0",

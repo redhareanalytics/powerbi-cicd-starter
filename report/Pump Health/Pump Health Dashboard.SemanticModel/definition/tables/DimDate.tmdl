@@ -3,53 +3,67 @@ table DimDate
 	lineageTag: a1000000-0000-0000-0000-000000000003
 	dataCategory: Time
 
+	/// Calendar date and key for the date table.
 	column date
 		dataType: dateTime
 		isKey
 		formatString: yyyy-mm-dd
+		displayFolder: Calendar
 		lineageTag: a1300000-0000-0000-0000-000000000001
 		summarizeBy: none
 		sourceColumn: date
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Calendar year.
 	column year
 		dataType: int64
 		formatString: 0
+		displayFolder: Calendar
 		lineageTag: a1300000-0000-0000-0000-000000000002
 		summarizeBy: none
 		sourceColumn: year
 
+	/// Calendar quarter, 1 through 4.
 	column quarter
 		dataType: int64
 		formatString: 0
+		displayFolder: Calendar
 		lineageTag: a1300000-0000-0000-0000-000000000003
 		summarizeBy: none
 		sourceColumn: quarter
 
+	/// Month number, 1 through 12. Sorts month_name.
 	column month_num
 		dataType: int64
 		formatString: 0
+		displayFolder: Calendar
 		lineageTag: a1300000-0000-0000-0000-000000000004
 		summarizeBy: none
 		sourceColumn: month_num
 
+	/// Month name, sorted by month_num.
 	column month_name
 		dataType: string
+		displayFolder: Calendar
 		lineageTag: a1300000-0000-0000-0000-000000000005
 		summarizeBy: none
 		sourceColumn: month_name
 		sortByColumn: month_num
 
+	/// Year and month label used by the Overview month slicer, formatted YYYY-MM.
 	column year_month
 		dataType: string
+		displayFolder: Calendar
 		lineageTag: a1300000-0000-0000-0000-000000000006
 		summarizeBy: none
 		sourceColumn: year_month
 
+	/// ISO-style week number of the year.
 	column week_of_year
 		dataType: int64
 		formatString: 0
+		displayFolder: Calendar
 		lineageTag: a1300000-0000-0000-0000-000000000007
 		summarizeBy: none
 		sourceColumn: week_of_year
