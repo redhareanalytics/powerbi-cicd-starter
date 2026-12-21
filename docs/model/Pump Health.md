@@ -171,6 +171,28 @@ Dedicated measure table for maintenance, reliability, and sensor-health KPIs.
 | Unplanned Downtime Hours | _Measures | Reliability | #,##0.0 | Downtime hours from unplanned work orders (Corrective and Emergency). |
 | Vibration Status Color | _Measures | Formatting |  | Report formatting helper: text color for vibration status (crimson at or above the limit, amber at 80% or more). |
 | Priority Color | _Measures | Formatting |  | Report formatting helper: text color for work order priority (crimson for Critical, amber for High). |
+| Calendar Hours | _Measures | Reliability | #,##0 | Pump-hours in context: one daily sensor summary equals 24 calendar hours for that pump. |
+| Availability % | _Measures | Reliability | 0.0% | Share of calendar hours that pumps were not down for maintenance (performance indicator). |
+| Unplanned Failures | _Measures | Reliability | #,##0 | Unplanned work orders (Corrective and Emergency), counted as functional failures. |
+| MTBF Hours | _Measures | Reliability | #,##0 | Mean time between failures: up hours divided by unplanned failures. |
+| MTTR Hours | _Measures | Reliability | #,##0.0 | Mean time to repair: unplanned downtime hours per unplanned failure. |
+| Unplanned Maintenance Cost | _Measures | Asset Management | $#,##0 | Labor and parts cost of unplanned (Corrective and Emergency) work orders. |
+| Reactive Cost % | _Measures | Asset Management | 0.0% | Share of maintenance spend that went to unplanned work. |
+| Preventive Work Orders | _Measures | Work Execution | #,##0 | Preventive (planned) work orders. |
+| Planned Work % | _Measures | Work Execution | 0.0% | Share of work orders that were planned preventive work rather than reactive. |
+| Expected PMs | _Measures | Work Execution | #,##0 | PMs due under the sample plan of one preventive work order per pump per month with readings. |
+| PM Compliance % | _Measures | Work Execution | 0.0% | Completed preventive work orders as a share of PMs due under the monthly plan. |
+| Avg Days to Complete | _Measures | Work Execution | 0.0 | Average days from work order creation to completion, for completed work orders. |
+| Asset Age Years | _Measures | Asset Management | 0.0 | Average pump age in years at the last reading date in context. |
+| Consequence Score | _Measures | Asset Management | 0 | Demo scoring, 1 to 5: consequence of a pump failure by site role (Water Treatment 5, Lift Station 4, Intake 3). Highest in context. |
+| Likelihood Score | _Measures | Asset Management | 0 | Demo scoring, 1 to 5: likelihood of failure from pump age (under 4 years 1, 4+ years 2, 6+ years 3, 8+ years 4), plus 1 if vibration reached the limit. Highest in context. |
+| Risk Score | _Measures | Asset Management | 0 | Consequence Score times Likelihood Score (1 to 25) per pump. Highest in context. |
+| High Risk Pumps | _Measures | Asset Management | #,##0 | Pumps with a Risk Score of 15 or more. Returns 0 when readings exist but no pump qualifies. |
+| Alert Lead Time Days | _Measures | Asset Condition | 0 | For one unplanned work order (a failure): days between the pump's first vibration alert in the 60 days before the order and the order's creation date. Blank when there was no alert. |
+| Failures With Warning | _Measures | Asset Condition | #,##0 | Unplanned failures that condition monitoring flagged with a vibration alert beforehand. |
+| Failures With Warning % | _Measures | Asset Condition | 0% | Share of unplanned failures that had a vibration alert beforehand. |
+| Avg Alert Lead Time Days | _Measures | Asset Condition | 0.0 | Average days of warning before unplanned failures that had a vibration alert. |
+| Risk Color | _Measures | Formatting |  | Report formatting helper: crimson for Risk Score 15 or more, amber for 10 or more, steel blue otherwise. |
 
 ## Measure expressions
 
@@ -374,5 +396,256 @@ SWITCH (
 			    "High", "#B45309",
 			    "#334155"
 			)
+		isHidden
+```
+
+### Calendar Hours
+
+Pump-hours in context: one daily sensor summary equals 24 calendar hours for that pump.
+
+```dax
+COUNTROWS ( FactSensorReadings ) * 24
+```
+
+### Availability %
+
+Share of calendar hours that pumps were not down for maintenance (performance indicator).
+
+```dax
+DIVIDE ( [Calendar Hours] - [Total Downtime Hours], [Calendar Hours] )
+```
+
+### Unplanned Failures
+
+Unplanned work orders (Corrective and Emergency), counted as functional failures.
+
+```dax
+CALCULATE (
+			    [Total Work Orders],
+			    FactWorkOrders[order_type] IN { "Corrective", "Emergency" }
+			)
+```
+
+### MTBF Hours
+
+Mean time between failures: up hours divided by unplanned failures.
+
+```dax
+DIVIDE ( [Calendar Hours] - [Total Downtime Hours], [Unplanned Failures] )
+```
+
+### MTTR Hours
+
+Mean time to repair: unplanned downtime hours per unplanned failure.
+
+```dax
+DIVIDE ( [Unplanned Downtime Hours], [Unplanned Failures] )
+```
+
+### Unplanned Maintenance Cost
+
+Labor and parts cost of unplanned (Corrective and Emergency) work orders.
+
+```dax
+CALCULATE (
+			    [Total Maintenance Cost],
+			    FactWorkOrders[order_type] IN { "Corrective", "Emergency" }
+			)
+```
+
+### Reactive Cost %
+
+Share of maintenance spend that went to unplanned work.
+
+```dax
+DIVIDE ( [Unplanned Maintenance Cost], [Total Maintenance Cost] )
+```
+
+### Preventive Work Orders
+
+Preventive (planned) work orders.
+
+```dax
+CALCULATE ( [Total Work Orders], FactWorkOrders[order_type] = "Preventive" )
+```
+
+### Planned Work %
+
+Share of work orders that were planned preventive work rather than reactive.
+
+```dax
+DIVIDE ( [Preventive Work Orders], [Total Work Orders] )
+```
+
+### Expected PMs
+
+PMs due under the sample plan of one preventive work order per pump per month with readings.
+
+```dax
+COUNTROWS ( SUMMARIZE ( FactSensorReadings, FactSensorReadings[asset_id], DimDate[year_month] ) )
+```
+
+### PM Compliance %
+
+Completed preventive work orders as a share of PMs due under the monthly plan.
+
+```dax
+DIVIDE (
+			    CALCULATE ( [Preventive Work Orders], FactWorkOrders[status] = "Completed" ),
+			    [Expected PMs]
+			)
+```
+
+### Avg Days to Complete
+
+Average days from work order creation to completion, for completed work orders.
+
+```dax
+AVERAGEX (
+			    FILTER ( FactWorkOrders, NOT ISBLANK ( FactWorkOrders[completed_date] ) ),
+			    DATEDIFF ( FactWorkOrders[created_date], FactWorkOrders[completed_date], DAY )
+			)
+```
+
+### Asset Age Years
+
+Average pump age in years at the last reading date in context.
+
+```dax
+VAR AsOf = MAX ( FactSensorReadings[reading_date] )
+			RETURN
+			    AVERAGEX (
+			        SUMMARIZE ( FactSensorReadings, DimAsset[asset_id], DimAsset[install_date] ),
+			        YEARFRAC ( DimAsset[install_date], AsOf )
+			    )
+```
+
+### Consequence Score
+
+Demo scoring, 1 to 5: consequence of a pump failure by site role (Water Treatment 5, Lift Station 4, Intake 3). Highest in context.
+
+```dax
+MAXX (
+			    SUMMARIZE ( FactSensorReadings, DimSite[site_type] ),
+			    SWITCH (
+			        DimSite[site_type],
+			        "Water Treatment", 5,
+			        "Lift Station", 4,
+			        "Intake", 3,
+			        2
+			    )
+			)
+```
+
+### Likelihood Score
+
+Demo scoring, 1 to 5: likelihood of failure from pump age (under 4 years 1, 4+ years 2, 6+ years 3, 8+ years 4), plus 1 if vibration reached the limit. Highest in context.
+
+```dax
+MAXX (
+			    SUMMARIZE ( FactSensorReadings, DimAsset[asset_id] ),
+			    VAR AgeYears = [Asset Age Years]
+			    VAR PctOfLimit = [Peak % of Vibration Limit]
+			    VAR AgeBand =
+			        SWITCH ( TRUE (), AgeYears >= 8, 4, AgeYears >= 6, 3, AgeYears >= 4, 2, 1 )
+			    RETURN
+			        MIN ( 5, AgeBand + IF ( PctOfLimit >= 1, 1, 0 ) )
+			)
+```
+
+### Risk Score
+
+Consequence Score times Likelihood Score (1 to 25) per pump. Highest in context.
+
+```dax
+MAXX (
+			    SUMMARIZE ( FactSensorReadings, DimAsset[asset_id] ),
+			    [Consequence Score] * [Likelihood Score]
+			)
+```
+
+### High Risk Pumps
+
+Pumps with a Risk Score of 15 or more. Returns 0 when readings exist but no pump qualifies.
+
+```dax
+VAR HighRisk =
+			    COUNTROWS (
+			        FILTER ( SUMMARIZE ( FactSensorReadings, DimAsset[asset_id] ), [Risk Score] >= 15 )
+			    )
+			RETURN
+			    IF ( ISEMPTY ( FactSensorReadings ), BLANK (), COALESCE ( HighRisk, 0 ) )
+```
+
+### Alert Lead Time Days
+
+For one unplanned work order (a failure): days between the pump's first vibration alert in the 60 days before the order and the order's creation date. Blank when there was no alert.
+
+```dax
+VAR WoDate = SELECTEDVALUE ( FactWorkOrders[created_date] )
+			VAR AssetId = SELECTEDVALUE ( FactWorkOrders[asset_id] )
+			VAR IsFailure = SELECTEDVALUE ( FactWorkOrders[order_type] ) IN { "Corrective", "Emergency" }
+			VAR ReadingWindow =
+			    CALCULATETABLE (
+			        FactSensorReadings,
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( DimAsset ),
+			        REMOVEFILTERS ( DimSite ),
+			        FactSensorReadings[asset_id] = AssetId,
+			        FactSensorReadings[reading_date] >= WoDate - 60,
+			        FactSensorReadings[reading_date] <= WoDate
+			    )
+			VAR FirstAlert =
+			    MINX (
+			        FILTER (
+			            ReadingWindow,
+			            FactSensorReadings[vibration_rms] > RELATED ( DimAsset[vibration_threshold_rms] )
+			        ),
+			        FactSensorReadings[reading_date]
+			    )
+			RETURN
+			    IF ( IsFailure && NOT ISBLANK ( FirstAlert ), DATEDIFF ( FirstAlert, WoDate, DAY ) )
+```
+
+### Failures With Warning
+
+Unplanned failures that condition monitoring flagged with a vibration alert beforehand.
+
+```dax
+COUNTROWS (
+			    FILTER (
+			        CALCULATETABLE ( FactWorkOrders, FactWorkOrders[order_type] IN { "Corrective", "Emergency" } ),
+			        NOT ISBLANK ( [Alert Lead Time Days] )
+			    )
+			)
+```
+
+### Failures With Warning %
+
+Share of unplanned failures that had a vibration alert beforehand.
+
+```dax
+DIVIDE ( [Failures With Warning], [Unplanned Failures] )
+```
+
+### Avg Alert Lead Time Days
+
+Average days of warning before unplanned failures that had a vibration alert.
+
+```dax
+AVERAGEX (
+			    CALCULATETABLE ( FactWorkOrders, FactWorkOrders[order_type] IN { "Corrective", "Emergency" } ),
+			    [Alert Lead Time Days]
+			)
+```
+
+### Risk Color
+
+Report formatting helper: crimson for Risk Score 15 or more, amber for 10 or more, steel blue otherwise.
+
+```dax
+VAR Risk = [Risk Score]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), Risk >= 15, "#B91C1C", Risk >= 10, "#B45309", "#3B6E8F" )
 		isHidden
 ```

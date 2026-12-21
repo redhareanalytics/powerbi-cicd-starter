@@ -40,7 +40,7 @@ flowchart LR
 - `data/generate_data.py` and committed CSVs under `data/sample/`
 - Sample PBIP project: [`report/Pump Health/`](report/Pump%20Health/)
 - Star-schema semantic model with a public `DataBaseUrl` parameter so Power BI Service can refresh from GitHub without a gateway
-- Two PBIR pages: **Overview** and **Pump Diagnostics**
+- Five PBIR pages modeled on the Uptime® Elements™ reliability framework (Reliabilityweb.com): **AM · Fleet Scorecard**, **REM · Bad Actors & Failures**, **ACM · Condition Monitoring**, **WEM · Work Execution**, and a **Pump Drill-down**
 - PR validation: client-data guardrail, Tabular Editor 2.29.0 BPA, Fab Inspector v4.2.0
 - Auto-generated data dictionary: [`docs/model/Pump Health.md`](docs/model/Pump%20Health.md)
 - Staging deploy script using `fabric-cicd` and Azure OIDC

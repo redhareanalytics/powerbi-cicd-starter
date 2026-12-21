@@ -175,6 +175,225 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: a1600000-0000-0000-0000-000000000013
 
+	/// Pump-hours in context: one daily sensor summary equals 24 calendar hours for that pump.
+	measure 'Calendar Hours' = COUNTROWS ( FactSensorReadings ) * 24
+		formatString: "#,##0"
+		displayFolder: Reliability
+		lineageTag: a1600000-0000-0000-0000-000000000014
+
+	/// Share of calendar hours that pumps were not down for maintenance (performance indicator).
+	measure 'Availability %' = DIVIDE ( [Calendar Hours] - [Total Downtime Hours], [Calendar Hours] )
+		formatString: "0.0%"
+		displayFolder: Reliability
+		lineageTag: a1600000-0000-0000-0000-000000000015
+
+	/// Unplanned work orders (Corrective and Emergency), counted as functional failures.
+	measure 'Unplanned Failures' =
+			CALCULATE (
+			    [Total Work Orders],
+			    FactWorkOrders[order_type] IN { "Corrective", "Emergency" }
+			)
+		formatString: "#,##0"
+		displayFolder: Reliability
+		lineageTag: a1600000-0000-0000-0000-000000000016
+
+	/// Mean time between failures: up hours divided by unplanned failures.
+	measure 'MTBF Hours' = DIVIDE ( [Calendar Hours] - [Total Downtime Hours], [Unplanned Failures] )
+		formatString: "#,##0"
+		displayFolder: Reliability
+		lineageTag: a1600000-0000-0000-0000-000000000017
+
+	/// Mean time to repair: unplanned downtime hours per unplanned failure.
+	measure 'MTTR Hours' = DIVIDE ( [Unplanned Downtime Hours], [Unplanned Failures] )
+		formatString: "#,##0.0"
+		displayFolder: Reliability
+		lineageTag: a1600000-0000-0000-0000-000000000018
+
+	/// Labor and parts cost of unplanned (Corrective and Emergency) work orders.
+	measure 'Unplanned Maintenance Cost' =
+			CALCULATE (
+			    [Total Maintenance Cost],
+			    FactWorkOrders[order_type] IN { "Corrective", "Emergency" }
+			)
+		formatString: "$#,##0"
+		displayFolder: Asset Management
+		lineageTag: a1600000-0000-0000-0000-000000000019
+
+	/// Share of maintenance spend that went to unplanned work.
+	measure 'Reactive Cost %' = DIVIDE ( [Unplanned Maintenance Cost], [Total Maintenance Cost] )
+		formatString: "0.0%"
+		displayFolder: Asset Management
+		lineageTag: a1600000-0000-0000-0000-00000000001a
+
+	/// Preventive (planned) work orders.
+	measure 'Preventive Work Orders' = CALCULATE ( [Total Work Orders], FactWorkOrders[order_type] = "Preventive" )
+		formatString: "#,##0"
+		displayFolder: Work Execution
+		lineageTag: a1600000-0000-0000-0000-00000000001b
+
+	/// Share of work orders that were planned preventive work rather than reactive.
+	measure 'Planned Work %' = DIVIDE ( [Preventive Work Orders], [Total Work Orders] )
+		formatString: "0.0%"
+		displayFolder: Work Execution
+		lineageTag: a1600000-0000-0000-0000-00000000001c
+
+	/// PMs due under the sample plan of one preventive work order per pump per month with readings.
+	measure 'Expected PMs' = COUNTROWS ( SUMMARIZE ( FactSensorReadings, FactSensorReadings[asset_id], DimDate[year_month] ) )
+		formatString: "#,##0"
+		displayFolder: Work Execution
+		lineageTag: a1600000-0000-0000-0000-00000000001d
+
+	/// Completed preventive work orders as a share of PMs due under the monthly plan.
+	measure 'PM Compliance %' =
+			DIVIDE (
+			    CALCULATE ( [Preventive Work Orders], FactWorkOrders[status] = "Completed" ),
+			    [Expected PMs]
+			)
+		formatString: "0.0%"
+		displayFolder: Work Execution
+		lineageTag: a1600000-0000-0000-0000-00000000001e
+
+	/// Average days from work order creation to completion, for completed work orders.
+	measure 'Avg Days to Complete' =
+			AVERAGEX (
+			    FILTER ( FactWorkOrders, NOT ISBLANK ( FactWorkOrders[completed_date] ) ),
+			    DATEDIFF ( FactWorkOrders[created_date], FactWorkOrders[completed_date], DAY )
+			)
+		formatString: "0.0"
+		displayFolder: Work Execution
+		lineageTag: a1600000-0000-0000-0000-00000000001f
+
+	/// Average pump age in years at the last reading date in context.
+	measure 'Asset Age Years' =
+			VAR AsOf = MAX ( FactSensorReadings[reading_date] )
+			RETURN
+			    AVERAGEX (
+			        SUMMARIZE ( FactSensorReadings, DimAsset[asset_id], DimAsset[install_date] ),
+			        YEARFRAC ( DimAsset[install_date], AsOf )
+			    )
+		formatString: "0.0"
+		displayFolder: Asset Management
+		lineageTag: a1600000-0000-0000-0000-000000000020
+
+	/// Demo scoring, 1 to 5: consequence of a pump failure by site role (Water Treatment 5, Lift Station 4, Intake 3). Highest in context.
+	measure 'Consequence Score' =
+			MAXX (
+			    SUMMARIZE ( FactSensorReadings, DimSite[site_type] ),
+			    SWITCH (
+			        DimSite[site_type],
+			        "Water Treatment", 5,
+			        "Lift Station", 4,
+			        "Intake", 3,
+			        2
+			    )
+			)
+		formatString: "0"
+		displayFolder: Asset Management
+		lineageTag: a1600000-0000-0000-0000-000000000021
+
+	/// Demo scoring, 1 to 5: likelihood of failure from pump age (under 4 years 1, 4+ years 2, 6+ years 3, 8+ years 4), plus 1 if vibration reached the limit. Highest in context.
+	measure 'Likelihood Score' =
+			MAXX (
+			    SUMMARIZE ( FactSensorReadings, DimAsset[asset_id] ),
+			    VAR AgeYears = [Asset Age Years]
+			    VAR PctOfLimit = [Peak % of Vibration Limit]
+			    VAR AgeBand =
+			        SWITCH ( TRUE (), AgeYears >= 8, 4, AgeYears >= 6, 3, AgeYears >= 4, 2, 1 )
+			    RETURN
+			        MIN ( 5, AgeBand + IF ( PctOfLimit >= 1, 1, 0 ) )
+			)
+		formatString: "0"
+		displayFolder: Asset Management
+		lineageTag: a1600000-0000-0000-0000-000000000022
+
+	/// Consequence Score times Likelihood Score (1 to 25) per pump. Highest in context.
+	measure 'Risk Score' =
+			MAXX (
+			    SUMMARIZE ( FactSensorReadings, DimAsset[asset_id] ),
+			    [Consequence Score] * [Likelihood Score]
+			)
+		formatString: "0"
+		displayFolder: Asset Management
+		lineageTag: a1600000-0000-0000-0000-000000000023
+
+	/// Pumps with a Risk Score of 15 or more. Returns 0 when readings exist but no pump qualifies.
+	measure 'High Risk Pumps' =
+			VAR HighRisk =
+			    COUNTROWS (
+			        FILTER ( SUMMARIZE ( FactSensorReadings, DimAsset[asset_id] ), [Risk Score] >= 15 )
+			    )
+			RETURN
+			    IF ( ISEMPTY ( FactSensorReadings ), BLANK (), COALESCE ( HighRisk, 0 ) )
+		formatString: "#,##0"
+		displayFolder: Asset Management
+		lineageTag: a1600000-0000-0000-0000-000000000024
+
+	/// For one unplanned work order (a failure): days between the pump's first vibration alert in the 60 days before the order and the order's creation date. Blank when there was no alert.
+	measure 'Alert Lead Time Days' =
+			VAR WoDate = SELECTEDVALUE ( FactWorkOrders[created_date] )
+			VAR AssetId = SELECTEDVALUE ( FactWorkOrders[asset_id] )
+			VAR IsFailure = SELECTEDVALUE ( FactWorkOrders[order_type] ) IN { "Corrective", "Emergency" }
+			VAR ReadingWindow =
+			    CALCULATETABLE (
+			        FactSensorReadings,
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( DimAsset ),
+			        REMOVEFILTERS ( DimSite ),
+			        FactSensorReadings[asset_id] = AssetId,
+			        FactSensorReadings[reading_date] >= WoDate - 60,
+			        FactSensorReadings[reading_date] <= WoDate
+			    )
+			VAR FirstAlert =
+			    MINX (
+			        FILTER (
+			            ReadingWindow,
+			            FactSensorReadings[vibration_rms] > RELATED ( DimAsset[vibration_threshold_rms] )
+			        ),
+			        FactSensorReadings[reading_date]
+			    )
+			RETURN
+			    IF ( IsFailure && NOT ISBLANK ( FirstAlert ), DATEDIFF ( FirstAlert, WoDate, DAY ) )
+		formatString: "0"
+		displayFolder: Asset Condition
+		lineageTag: a1600000-0000-0000-0000-000000000025
+
+	/// Unplanned failures that condition monitoring flagged with a vibration alert beforehand.
+	measure 'Failures With Warning' =
+			COUNTROWS (
+			    FILTER (
+			        CALCULATETABLE ( FactWorkOrders, FactWorkOrders[order_type] IN { "Corrective", "Emergency" } ),
+			        NOT ISBLANK ( [Alert Lead Time Days] )
+			    )
+			)
+		formatString: "#,##0"
+		displayFolder: Asset Condition
+		lineageTag: a1600000-0000-0000-0000-000000000026
+
+	/// Share of unplanned failures that had a vibration alert beforehand.
+	measure 'Failures With Warning %' = DIVIDE ( [Failures With Warning], [Unplanned Failures] )
+		formatString: "0%"
+		displayFolder: Asset Condition
+		lineageTag: a1600000-0000-0000-0000-000000000027
+
+	/// Average days of warning before unplanned failures that had a vibration alert.
+	measure 'Avg Alert Lead Time Days' =
+			AVERAGEX (
+			    CALCULATETABLE ( FactWorkOrders, FactWorkOrders[order_type] IN { "Corrective", "Emergency" } ),
+			    [Alert Lead Time Days]
+			)
+		formatString: "0.0"
+		displayFolder: Asset Condition
+		lineageTag: a1600000-0000-0000-0000-000000000028
+
+	/// Report formatting helper: crimson for Risk Score 15 or more, amber for 10 or more, steel blue otherwise.
+	measure 'Risk Color' =
+			VAR Risk = [Risk Score]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), Risk >= 15, "#B91C1C", Risk >= 10, "#B45309", "#3B6E8F" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: a1600000-0000-0000-0000-000000000029
+
 	column Value
 		dataType: int64
 		isHidden
