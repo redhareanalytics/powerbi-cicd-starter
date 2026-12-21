@@ -79,6 +79,102 @@ table _Measures
 		displayFolder: Sensor Health
 		lineageTag: a1600000-0000-0000-0000-000000000009
 
+	/// Pumps that reported at least one daily sensor reading in the current filter context.
+	measure 'Active Pumps' = DISTINCTCOUNT ( FactSensorReadings[asset_id] )
+		formatString: "#,##0"
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-00000000000a
+
+	/// Daily pump readings whose vibration RMS exceeded that pump's vibration limit. Returns 0 when readings exist but none exceed the limit.
+	measure 'Alerts Above Vibration Limit' =
+			VAR AlertCount =
+			    COUNTROWS (
+			        FILTER (
+			            FactSensorReadings,
+			            FactSensorReadings[vibration_rms] > RELATED ( DimAsset[vibration_threshold_rms] )
+			        )
+			    )
+			RETURN
+			    IF ( ISEMPTY ( FactSensorReadings ), BLANK (), COALESCE ( AlertCount, 0 ) )
+		formatString: "#,##0"
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-00000000000b
+
+	/// Lowest vibration limit among pumps with readings in context. For a single pump this is that pump's limit.
+	measure 'Vibration Limit RMS' =
+			MINX (
+			    SUMMARIZE ( FactSensorReadings, DimAsset[vibration_threshold_rms] ),
+			    DimAsset[vibration_threshold_rms]
+			)
+		formatString: 0.0
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-00000000000c
+
+	/// Highest vibration RMS reached by any pump in context, as a share of that pump's own limit. 100% or more means an alert.
+	measure 'Peak % of Vibration Limit' =
+			MAXX (
+			    SUMMARIZE ( FactSensorReadings, DimAsset[asset_id], DimAsset[vibration_threshold_rms] ),
+			    DIVIDE ( [Max Vibration RMS], DimAsset[vibration_threshold_rms] )
+			)
+		formatString: "0%"
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-00000000000d
+
+	/// Constant 100% reference line for charts of Peak % of Vibration Limit. Blank where there are no readings.
+	measure 'Vibration Limit Reference' = IF ( ISEMPTY ( FactSensorReadings ), BLANK (), 1 )
+		formatString: "0%"
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-00000000000e
+
+	/// Average daily bearing temperature in degrees Celsius.
+	measure 'Avg Temperature C' = AVERAGE ( FactSensorReadings[temperature_c] )
+		formatString: 0.0
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-00000000000f
+
+	/// Average daily discharge pressure in PSI.
+	measure 'Avg Pressure PSI' = AVERAGE ( FactSensorReadings[pressure_psi] )
+		formatString: 0.0
+		displayFolder: Sensor Health
+		lineageTag: a1600000-0000-0000-0000-000000000010
+
+	/// Downtime hours from unplanned work orders (Corrective and Emergency).
+	measure 'Unplanned Downtime Hours' =
+			CALCULATE (
+			    [Total Downtime Hours],
+			    FactWorkOrders[order_type] IN { "Corrective", "Emergency" }
+			)
+		formatString: "#,##0.0"
+		displayFolder: Reliability
+		lineageTag: a1600000-0000-0000-0000-000000000011
+
+	/// Report formatting helper: text color for vibration status (crimson at or above the limit, amber at 80% or more).
+	measure 'Vibration Status Color' =
+			VAR PctOfLimit = [Peak % of Vibration Limit]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( PctOfLimit ), BLANK (),
+			        PctOfLimit >= 1, "#B91C1C",
+			        PctOfLimit >= 0.8, "#B45309",
+			        "#334155"
+			    )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: a1600000-0000-0000-0000-000000000012
+
+	/// Report formatting helper: text color for work order priority (crimson for Critical, amber for High).
+	measure 'Priority Color' =
+			SWITCH (
+			    SELECTEDVALUE ( FactWorkOrders[priority] ),
+			    "Critical", "#B91C1C",
+			    "High", "#B45309",
+			    "#334155"
+			)
+		isHidden
+		displayFolder: Formatting
+		lineageTag: a1600000-0000-0000-0000-000000000013
+
 	column Value
 		dataType: int64
 		isHidden

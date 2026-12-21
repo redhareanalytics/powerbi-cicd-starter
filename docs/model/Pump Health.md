@@ -161,6 +161,16 @@ Dedicated measure table for maintenance, reliability, and sensor-health KPIs.
 | Avg Vibration RMS | _Measures | Sensor Health | 0.000 | Average daily vibration RMS across sensor readings in context. |
 | Max Vibration RMS | _Measures | Sensor Health | 0.000 | Maximum daily vibration RMS across sensor readings in context. |
 | Pumps Above Threshold | _Measures | Sensor Health | #,##0 | Count of pumps whose maximum vibration RMS exceeds the asset threshold. |
+| Active Pumps | _Measures | Sensor Health | #,##0 | Pumps that reported at least one daily sensor reading in the current filter context. |
+| Alerts Above Vibration Limit | _Measures | Sensor Health | #,##0 | Daily pump readings whose vibration RMS exceeded that pump's vibration limit. Returns 0 when readings exist but none exceed the limit. |
+| Vibration Limit RMS | _Measures | Sensor Health | 0.0 | Lowest vibration limit among pumps with readings in context. For a single pump this is that pump's limit. |
+| Peak % of Vibration Limit | _Measures | Sensor Health | 0% | Highest vibration RMS reached by any pump in context, as a share of that pump's own limit. 100% or more means an alert. |
+| Vibration Limit Reference | _Measures | Sensor Health | 0% | Constant 100% reference line for charts of Peak % of Vibration Limit. Blank where there are no readings. |
+| Avg Temperature C | _Measures | Sensor Health | 0.0 | Average daily bearing temperature in degrees Celsius. |
+| Avg Pressure PSI | _Measures | Sensor Health | 0.0 | Average daily discharge pressure in PSI. |
+| Unplanned Downtime Hours | _Measures | Reliability | #,##0.0 | Downtime hours from unplanned work orders (Corrective and Emergency). |
+| Vibration Status Color | _Measures | Formatting |  | Report formatting helper: text color for vibration status (crimson at or above the limit, amber at 80% or more). |
+| Priority Color | _Measures | Formatting |  | Report formatting helper: text color for work order priority (crimson for Critical, amber for High). |
 
 ## Measure expressions
 
@@ -253,4 +263,116 @@ VAR AssetStatus =
 			                && [@MaxVibration] > [@Threshold]
 			        )
 			    )
+```
+
+### Active Pumps
+
+Pumps that reported at least one daily sensor reading in the current filter context.
+
+```dax
+DISTINCTCOUNT ( FactSensorReadings[asset_id] )
+```
+
+### Alerts Above Vibration Limit
+
+Daily pump readings whose vibration RMS exceeded that pump's vibration limit. Returns 0 when readings exist but none exceed the limit.
+
+```dax
+VAR AlertCount =
+			    COUNTROWS (
+			        FILTER (
+			            FactSensorReadings,
+			            FactSensorReadings[vibration_rms] > RELATED ( DimAsset[vibration_threshold_rms] )
+			        )
+			    )
+			RETURN
+			    IF ( ISEMPTY ( FactSensorReadings ), BLANK (), COALESCE ( AlertCount, 0 ) )
+```
+
+### Vibration Limit RMS
+
+Lowest vibration limit among pumps with readings in context. For a single pump this is that pump's limit.
+
+```dax
+MINX (
+			    SUMMARIZE ( FactSensorReadings, DimAsset[vibration_threshold_rms] ),
+			    DimAsset[vibration_threshold_rms]
+			)
+```
+
+### Peak % of Vibration Limit
+
+Highest vibration RMS reached by any pump in context, as a share of that pump's own limit. 100% or more means an alert.
+
+```dax
+MAXX (
+			    SUMMARIZE ( FactSensorReadings, DimAsset[asset_id], DimAsset[vibration_threshold_rms] ),
+			    DIVIDE ( [Max Vibration RMS], DimAsset[vibration_threshold_rms] )
+			)
+```
+
+### Vibration Limit Reference
+
+Constant 100% reference line for charts of Peak % of Vibration Limit. Blank where there are no readings.
+
+```dax
+IF ( ISEMPTY ( FactSensorReadings ), BLANK (), 1 )
+```
+
+### Avg Temperature C
+
+Average daily bearing temperature in degrees Celsius.
+
+```dax
+AVERAGE ( FactSensorReadings[temperature_c] )
+```
+
+### Avg Pressure PSI
+
+Average daily discharge pressure in PSI.
+
+```dax
+AVERAGE ( FactSensorReadings[pressure_psi] )
+```
+
+### Unplanned Downtime Hours
+
+Downtime hours from unplanned work orders (Corrective and Emergency).
+
+```dax
+CALCULATE (
+			    [Total Downtime Hours],
+			    FactWorkOrders[order_type] IN { "Corrective", "Emergency" }
+			)
+```
+
+### Vibration Status Color
+
+Report formatting helper: text color for vibration status (crimson at or above the limit, amber at 80% or more).
+
+```dax
+VAR PctOfLimit = [Peak % of Vibration Limit]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( PctOfLimit ), BLANK (),
+			        PctOfLimit >= 1, "#B91C1C",
+			        PctOfLimit >= 0.8, "#B45309",
+			        "#334155"
+			    )
+		isHidden
+```
+
+### Priority Color
+
+Report formatting helper: text color for work order priority (crimson for Critical, amber for High).
+
+```dax
+SWITCH (
+			    SELECTEDVALUE ( FactWorkOrders[priority] ),
+			    "Critical", "#B91C1C",
+			    "High", "#B45309",
+			    "#334155"
+			)
+		isHidden
 ```
