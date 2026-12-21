@@ -2,28 +2,36 @@
 table DimSite
 	lineageTag: a1000000-0000-0000-0000-000000000001
 
+	/// Surrogate key for the operating site.
 	column site_id
 		dataType: int64
 		isKey
 		formatString: 0
+		displayFolder: Keys
 		lineageTag: a1100000-0000-0000-0000-000000000001
 		summarizeBy: none
 		sourceColumn: site_id
 
+	/// Display name of the site, used by slicers and site comparisons.
 	column site_name
 		dataType: string
+		displayFolder: Site
 		lineageTag: a1100000-0000-0000-0000-000000000002
 		summarizeBy: none
 		sourceColumn: site_name
 
+	/// Operating region for the site.
 	column region
 		dataType: string
+		displayFolder: Site
 		lineageTag: a1100000-0000-0000-0000-000000000003
 		summarizeBy: none
 		sourceColumn: region
 
+	/// Site classification such as Water Treatment, Lift Station, or Intake.
 	column site_type
 		dataType: string
+		displayFolder: Site
 		lineageTag: a1100000-0000-0000-0000-000000000004
 		summarizeBy: none
 		sourceColumn: site_type

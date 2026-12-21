@@ -60,7 +60,7 @@ git config core.hooksPath .githooks
 
 3. Open `report/Pump Health/Pump Health Dashboard.pbip` in Power BI Desktop. Refresh uses the public sample CSVs on `main`.
 4. Create a feature branch, change the model or report, and open a pull request into `main`.
-5. Watch `PR Validate`. The first pull request succeeds even before Azure is configured: the staging job logs a skip notice and exits cleanly.
+5. Watch `PR Validate`. Until Azure is configured, the staging job logs a skip notice and exits cleanly. After OIDC and the staging workspace are wired up, the same job deploys `report/Pump Health` and writes the live result into the pull request comment.
 
 ### Optional Azure OIDC setup
 
@@ -68,10 +68,10 @@ When you are ready to deploy to a Fabric staging workspace:
 
 1. Create an Entra app registration and federated credential for this repository's GitHub Actions OIDC subject.
 2. Grant that identity Contributor access on the staging workspace.
-3. Add repository secrets `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID`.
-4. Add repository variable `STAGING_WORKSPACE_ID`.
+3. Add repository secrets `AZURE_CLIENT_ID` and `AZURE_TENANT_ID`.
+4. Add repository variables `STAGING_WORKSPACE_ID` and `STAGING_WORKSPACE_NAME`.
 
-The `deploy-staging` job signs in with `azure/login@v2` (`allow-no-subscriptions: true`) and runs `scripts/deploy_staging.py`.
+The `deploy-staging` job signs in with `azure/login@v2` (`allow-no-subscriptions: true`) and runs `scripts/deploy_staging.py` with `fabric-cicd==1.6.0`. A Power BI Pro workspace is enough for SemanticModel and Report items; Fabric capacity is not required. After a successful deploy, reviewers can open `https://app.fabric.microsoft.com/groups/<STAGING_WORKSPACE_ID>/list`.
 
 ## Sample data
 

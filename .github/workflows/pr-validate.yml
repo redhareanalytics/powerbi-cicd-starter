@@ -241,6 +241,7 @@ jobs:
               `| Tabular Editor 2.29.0 BPA | exit code ${bpa} |`,
               `| Fab Inspector v4.2.0 | exit code ${fab} |`,
               `| Job status | ${status} |`,
+              `| Staging Deploy | pending |`,
               '',
               `Updated from workflow run ${context.runId}.`
             ].join('\n');
@@ -298,7 +299,7 @@ jobs:
   deploy-staging:
     name: Deploy staging
     needs: [changes, validate]
-    if: needs.changes.outputs.any_changed == 'true'
+    if: always() && needs.changes.outputs.any_changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -309,16 +310,25 @@ jobs:
         shell: bash
         env:
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           STAGING_WORKSPACE_ID: ${{ vars.STAGING_WORKSPACE_ID }}
+          STAGING_WORKSPACE_NAME: ${{ vars.STAGING_WORKSPACE_NAME }}
+          VALIDATE_RESULT: ${{ needs.validate.result }}
         run: |
           set -euo pipefail
-          if [[ -z "${AZURE_CLIENT_ID}" || -z "${STAGING_WORKSPACE_ID}" ]]; then
+          if [[ "${VALIDATE_RESULT}" != "success" ]]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "Staging deploy skipped: secrets.AZURE_CLIENT_ID and vars.STAGING_WORKSPACE_ID are not both configured yet."
+            echo "validated=false" >> "$GITHUB_OUTPUT"
+            echo "Staging deploy skipped: report validation did not succeed."
+          elif [[ -z "${AZURE_CLIENT_ID}" || -z "${AZURE_TENANT_ID}" || -z "${STAGING_WORKSPACE_ID}" ]]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "validated=true" >> "$GITHUB_OUTPUT"
+            echo "Staging deploy skipped: secrets.AZURE_CLIENT_ID, secrets.AZURE_TENANT_ID, and vars.STAGING_WORKSPACE_ID are not all configured yet."
             echo "Template clones can merge this starter before Azure OIDC and the Fabric staging workspace are wired up."
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
-            echo "Staging deploy is configured."
+            echo "validated=true" >> "$GITHUB_OUTPUT"
+            echo "Staging deploy is configured for workspace ${STAGING_WORKSPACE_NAME:-$STAGING_WORKSPACE_ID}."
           fi
 
       - name: Azure login (OIDC)
@@ -327,14 +337,114 @@ jobs:
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           allow-no-subscriptions: true
 
+      - name: Set up Python
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Deploy to staging workspace
+        id: deploy
         if: steps.config.outputs.configured == 'true'
         env:
           STAGING_WORKSPACE_ID: ${{ vars.STAGING_WORKSPACE_ID }}
+          STAGING_WORKSPACE_NAME: ${{ vars.STAGING_WORKSPACE_NAME }}
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install "fabric-cicd>=1.6.0" azure-identity
-          python3 scripts/deploy_staging.py
+          python3 -m pip install "fabric-cicd==1.6.0"
+          python3 -u scripts/deploy_staging.py
+
+      - name: Write staging deploy summary
+        if: always()
+        shell: bash
+        env:
+          CONFIGURED: ${{ steps.config.outputs.configured }}
+          VALIDATED: ${{ steps.config.outputs.validated }}
+          DEPLOY_OUTCOME: ${{ steps.deploy.outcome }}
+          STAGING_WORKSPACE_ID: ${{ vars.STAGING_WORKSPACE_ID }}
+          STAGING_WORKSPACE_NAME: ${{ vars.STAGING_WORKSPACE_NAME }}
+        run: |
+          set -euo pipefail
+          workspace_name="${STAGING_WORKSPACE_NAME:-staging workspace}"
+          if [[ "${VALIDATED}" != "true" ]]; then
+            result="Skipped — report validation did not succeed"
+          elif [[ "${CONFIGURED}" != "true" ]]; then
+            result="Skipped — Azure OIDC or STAGING_WORKSPACE_ID is not configured"
+          elif [[ "${DEPLOY_OUTCOME}" == "success" ]]; then
+            result="Succeeded — [${workspace_name}](https://app.fabric.microsoft.com/groups/${STAGING_WORKSPACE_ID}/list)"
+          elif [[ "${DEPLOY_OUTCOME}" == "skipped" ]]; then
+            result="Skipped"
+          else
+            result="Failed — see the Deploy staging job log"
+            if [[ -n "${STAGING_WORKSPACE_ID}" ]]; then
+              result="${result}. Workspace: [${workspace_name}](https://app.fabric.microsoft.com/groups/${STAGING_WORKSPACE_ID}/list)"
+            fi
+          fi
+          {
+            echo "## Staging deploy"
+            echo
+            echo "| Check | Result |"
+            echo "| --- | --- |"
+            echo "| Staging Deploy | ${result} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "STAGING_RESULT=${result}" >> "$GITHUB_ENV"
+
+      - name: Update PR comment with staging deploy
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          REPORTS_JSON: ${{ needs.changes.outputs.reports }}
+          STAGING_RESULT: ${{ env.STAGING_RESULT }}
+        with:
+          script: |
+            const reports = JSON.parse(process.env.REPORTS_JSON || '[]');
+            const staging = process.env.STAGING_RESULT || 'not run';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100
+            });
+
+            for (const report of reports) {
+              const marker = `<!-- pr-validate-summary:${report} -->`;
+              const existing = comments.find(comment => comment.body && comment.body.includes(marker));
+              const stagingRow = `| Staging Deploy | ${staging} |`;
+              let body;
+              if (existing) {
+                if (existing.body.includes('| Staging Deploy |')) {
+                  body = existing.body.replace(/\| Staging Deploy \|.*\|/, stagingRow);
+                } else {
+                  body = existing.body.replace(
+                    /\| Job status \|.*\|/,
+                    match => `${match}\n${stagingRow}`
+                  );
+                }
+                body = body.replace(/Updated from workflow run \d+\./, `Updated from workflow run ${context.runId}.`);
+                await github.rest.issues.updateComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: existing.id,
+                  body
+                });
+              } else {
+                body = [
+                  marker,
+                  `### Validation summary: ${report}`,
+                  '',
+                  `| Check | Result |`,
+                  `| --- | --- |`,
+                  stagingRow,
+                  '',
+                  `Updated from workflow run ${context.runId}.`
+                ].join('\n');
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: context.issue.number,
+                  body
+                });
+              }
+            }

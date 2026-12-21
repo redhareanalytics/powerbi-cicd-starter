@@ -2,82 +2,104 @@
 table FactWorkOrders
 	lineageTag: a1000000-0000-0000-0000-000000000005
 
+	/// Work order identifier from the CMMS extract.
 	column work_order_id
 		dataType: string
+		displayFolder: Work Order
 		lineageTag: a1500000-0000-0000-0000-000000000001
 		summarizeBy: none
 		sourceColumn: work_order_id
 
+	/// Pump key. Hidden because DimAsset carries the asset attributes.
 	column asset_id
 		dataType: int64
 		isHidden
 		formatString: 0
+		displayFolder: Keys
 		lineageTag: a1500000-0000-0000-0000-000000000002
 		summarizeBy: none
 		sourceColumn: asset_id
 
+	/// Site key. Hidden because DimSite carries the site attributes.
 	column site_id
 		dataType: int64
 		isHidden
 		formatString: 0
+		displayFolder: Keys
 		lineageTag: a1500000-0000-0000-0000-000000000003
 		summarizeBy: none
 		sourceColumn: site_id
 
+	/// Date the work order was created. Hidden because DimDate carries the calendar relationship.
 	column created_date
 		dataType: dateTime
 		isHidden
 		formatString: yyyy-mm-dd
+		displayFolder: Keys
 		lineageTag: a1500000-0000-0000-0000-000000000004
 		summarizeBy: none
 		sourceColumn: created_date
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Date the work order was completed, blank while the order is still open.
 	column completed_date
 		dataType: dateTime
 		formatString: yyyy-mm-dd
+		displayFolder: Work Order
 		lineageTag: a1500000-0000-0000-0000-000000000005
 		summarizeBy: none
 		sourceColumn: completed_date
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Work order type: Preventive, Corrective, or Emergency.
 	column order_type
 		dataType: string
+		displayFolder: Work Order
 		lineageTag: a1500000-0000-0000-0000-000000000006
 		summarizeBy: none
 		sourceColumn: order_type
 
+	/// Work order priority.
 	column priority
 		dataType: string
+		displayFolder: Work Order
 		lineageTag: a1500000-0000-0000-0000-000000000007
 		summarizeBy: none
 		sourceColumn: priority
 
+	/// Work order status, including Open, In Progress, and Completed.
 	column status
 		dataType: string
+		displayFolder: Work Order
 		lineageTag: a1500000-0000-0000-0000-000000000008
 		summarizeBy: none
 		sourceColumn: status
 
+	/// Downtime hours recorded against the work order.
 	column downtime_hours
 		dataType: decimal
 		formatString: "#,##0.0"
+		displayFolder: Cost and Downtime
 		lineageTag: a1500000-0000-0000-0000-000000000009
 		summarizeBy: none
 		sourceColumn: downtime_hours
 
+	/// Labor cost recorded against the work order.
 	column labor_cost
 		dataType: decimal
 		formatString: "$#,##0.00"
+		displayFolder: Cost and Downtime
 		lineageTag: a1500000-0000-0000-0000-00000000000a
 		summarizeBy: none
 		sourceColumn: labor_cost
 
+	/// Parts cost recorded against the work order.
 	column parts_cost
 		dataType: decimal
 		formatString: "$#,##0.00"
+		displayFolder: Cost and Downtime
 		lineageTag: a1500000-0000-0000-0000-00000000000b
 		summarizeBy: none
 		sourceColumn: parts_cost

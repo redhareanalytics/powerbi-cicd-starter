@@ -3,7 +3,7 @@
   "metadata": {
     "type": "SemanticModel",
     "displayName": "Pump Health Dashboard",
-    "description": "Synthetic pump SCADA and CMMS semantic model for the Red Hare Analytics CI/CD starter."
+    "description": "Synthetic pump SCADA and CMMS semantic model with maintenance, reliability, and sensor-health measures."
   },
   "config": {
     "version": "2.0",

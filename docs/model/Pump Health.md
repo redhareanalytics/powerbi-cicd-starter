@@ -72,14 +72,14 @@ Industrial pumps monitored by daily SCADA summaries.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| asset_id | int64 | 0 |  | yes |  |
-| site_id | int64 | 0 |  |  |  |
-| asset_name | string |  |  |  |  |
-| pump_type | string |  |  |  |  |
-| manufacturer | string |  |  |  |  |
-| install_date | dateTime | yyyy-mm-dd |  |  |  |
-| rated_pressure_psi | int64 | #,##0 |  |  |  |
-| vibration_threshold_rms | decimal | 0.0 |  |  |  |
+| asset_id | int64 | 0 |  | yes | Surrogate key for the pump asset. |
+| site_id | int64 | 0 |  |  | Site that owns the pump. Used for reference; fact tables carry the site relationship. |
+| asset_name | string |  |  |  | Pump display name, Pump-01 through Pump-12 in the sample. |
+| pump_type | string |  |  |  | Pump construction type, such as Centrifugal or Vertical Turbine. |
+| manufacturer | string |  |  |  | Manufacturer of the pump. |
+| install_date | dateTime | yyyy-mm-dd |  |  | Date the pump was installed. |
+| rated_pressure_psi | int64 | #,##0 |  |  | Rated discharge pressure in psi. |
+| vibration_threshold_rms | decimal | 0.0 |  |  | Vibration RMS threshold that flags the pump as above limit. |
 
 ### DimDate
 
@@ -89,13 +89,13 @@ Data category: `Time`
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| date | dateTime | yyyy-mm-dd |  | yes |  |
-| year | int64 | 0 |  |  |  |
-| quarter | int64 | 0 |  |  |  |
-| month_num | int64 | 0 |  |  |  |
-| month_name | string |  |  |  |  |
-| year_month | string |  |  |  |  |
-| week_of_year | int64 | 0 |  |  |  |
+| date | dateTime | yyyy-mm-dd |  | yes | Calendar date and key for the date table. |
+| year | int64 | 0 |  |  | Calendar year. |
+| quarter | int64 | 0 |  |  | Calendar quarter, 1 through 4. |
+| month_num | int64 | 0 |  |  | Month number, 1 through 12. Sorts month_name. |
+| month_name | string |  |  |  | Month name, sorted by month_num. |
+| year_month | string |  |  |  | Year and month label used by the Overview month slicer, formatted YYYY-MM. |
+| week_of_year | int64 | 0 |  |  | ISO-style week number of the year. |
 
 ### DimSite
 
@@ -103,10 +103,10 @@ Water and industrial operating sites in the synthetic sample.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| site_id | int64 | 0 |  | yes |  |
-| site_name | string |  |  |  |  |
-| region | string |  |  |  |  |
-| site_type | string |  |  |  |  |
+| site_id | int64 | 0 |  | yes | Surrogate key for the operating site. |
+| site_name | string |  |  |  | Display name of the site, used by slicers and site comparisons. |
+| region | string |  |  |  | Operating region for the site. |
+| site_type | string |  |  |  | Site classification such as Water Treatment, Lift Station, or Intake. |
 
 ### FactSensorReadings
 
@@ -114,13 +114,13 @@ Daily pump sensor summaries for calendar year 2026.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| reading_date | dateTime | yyyy-mm-dd | yes |  |  |
-| asset_id | int64 | 0 | yes |  |  |
-| site_id | int64 | 0 | yes |  |  |
-| vibration_rms | decimal | 0.000 |  |  |  |
-| temperature_c | decimal | 0.00 |  |  |  |
-| pressure_psi | decimal | 0.00 |  |  |  |
-| elapsed_hours | decimal | #,##0.0 |  |  |  |
+| reading_date | dateTime | yyyy-mm-dd | yes |  | Reading date. Hidden because DimDate carries the calendar relationship. |
+| asset_id | int64 | 0 | yes |  | Pump key. Hidden because DimAsset carries the asset attributes. |
+| site_id | int64 | 0 | yes |  | Site key. Hidden because DimSite carries the site attributes. |
+| vibration_rms | decimal | 0.000 |  |  | Daily vibration RMS for the pump. |
+| temperature_c | decimal | 0.00 |  |  | Daily average bearing or casing temperature in Celsius. |
+| pressure_psi | decimal | 0.00 |  |  | Daily average discharge pressure in psi. |
+| elapsed_hours | decimal | #,##0.0 |  |  | Cumulative runtime hours recorded for the pump on the reading date. |
 
 ### FactWorkOrders
 
@@ -128,17 +128,17 @@ CMMS work orders for preventive, corrective, and emergency pump maintenance.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| work_order_id | string |  |  |  |  |
-| asset_id | int64 | 0 | yes |  |  |
-| site_id | int64 | 0 | yes |  |  |
-| created_date | dateTime | yyyy-mm-dd | yes |  |  |
-| completed_date | dateTime | yyyy-mm-dd |  |  |  |
-| order_type | string |  |  |  |  |
-| priority | string |  |  |  |  |
-| status | string |  |  |  |  |
-| downtime_hours | decimal | #,##0.0 |  |  |  |
-| labor_cost | decimal | $#,##0.00 |  |  |  |
-| parts_cost | decimal | $#,##0.00 |  |  |  |
+| work_order_id | string |  |  |  | Work order identifier from the CMMS extract. |
+| asset_id | int64 | 0 | yes |  | Pump key. Hidden because DimAsset carries the asset attributes. |
+| site_id | int64 | 0 | yes |  | Site key. Hidden because DimSite carries the site attributes. |
+| created_date | dateTime | yyyy-mm-dd | yes |  | Date the work order was created. Hidden because DimDate carries the calendar relationship. |
+| completed_date | dateTime | yyyy-mm-dd |  |  | Date the work order was completed, blank while the order is still open. |
+| order_type | string |  |  |  | Work order type: Preventive, Corrective, or Emergency. |
+| priority | string |  |  |  | Work order priority. |
+| status | string |  |  |  | Work order status, including Open, In Progress, and Completed. |
+| downtime_hours | decimal | #,##0.0 |  |  | Downtime hours recorded against the work order. |
+| labor_cost | decimal | $#,##0.00 |  |  | Labor cost recorded against the work order. |
+| parts_cost | decimal | $#,##0.00 |  |  | Parts cost recorded against the work order. |
 
 ### _Measures
 
