@@ -1,0 +1,51 @@
+relationship b15398d7-055d-5de1-98d8-582bcb703bd7
+	fromColumn: DimPump.site_key
+	toColumn: DimSite.site_key
+
+relationship a71a29d7-a739-5c41-92f4-059d7f0ae75a
+	fromColumn: FactPumpHour.pump_key
+	toColumn: DimPump.pump_key
+
+relationship da984aff-dc92-532e-a92a-78d8b1c59cf7
+	fromColumn: FactPumpHour.date
+	toColumn: DimDate.date
+
+relationship 2ab2abfe-146e-515d-9975-7324efdf1f3c
+	fromColumn: FactAlert.pump_key
+	toColumn: DimPump.pump_key
+
+relationship 43b938d8-9710-5de8-abad-ff83e412c85a
+	fromColumn: FactAlert.start_date
+	toColumn: DimDate.date
+
+relationship 0c84e3cf-affb-54aa-84a2-2d0719e8d6ea
+	fromColumn: FactAlert.alert_type_key
+	toColumn: DimAlertType.alert_type_key
+
+relationship 386ed464-5afa-527b-a3d4-e1375f46fb49
+	fromColumn: FactWorkOrder.pump_key
+	toColumn: DimPump.pump_key
+
+relationship fddb004f-0d5f-57bb-9b5c-860faf40a3b5
+	fromColumn: FactWorkOrder.created_date
+	toColumn: DimDate.date
+
+relationship f1037d90-ca5e-5705-b862-411d7258fa9c
+	fromColumn: FactWorkOrder.work_type_key
+	toColumn: DimWorkType.work_type_key
+
+relationship b9a4bb12-abfe-5479-8f90-15208f092806
+	fromColumn: FactWorkOrder.failure_mode_key
+	toColumn: DimFailureMode.failure_mode_key
+
+relationship 8d3ff423-39a1-5c89-8584-cfd56fc2f0f2
+	fromColumn: FactDowntime.pump_key
+	toColumn: DimPump.pump_key
+
+relationship d609fa8e-ef0c-5e03-b802-59a12768740c
+	fromColumn: FactDowntime.start_date
+	toColumn: DimDate.date
+
+relationship 5a4e1ae7-37a6-55a4-8a3b-31e9075d60b2
+	fromColumn: FactDowntime.failure_mode_key
+	toColumn: DimFailureMode.failure_mode_key

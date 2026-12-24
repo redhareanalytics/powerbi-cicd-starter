@@ -1,0 +1,1158 @@
+# Pump Reliability model
+
+Auto-generated from `report/Pump Reliability/Pump Reliability.SemanticModel`.
+
+## Entity relationship diagram
+
+```mermaid
+erDiagram
+    DimSite ||--o{ DimPump : "site_key"
+    DimPump ||--o{ FactPumpHour : "pump_key"
+    DimDate ||--o{ FactPumpHour : "date"
+    DimPump ||--o{ FactAlert : "pump_key"
+    DimDate ||--o{ FactAlert : "start_date"
+    DimAlertType ||--o{ FactAlert : "alert_type_key"
+    DimPump ||--o{ FactWorkOrder : "pump_key"
+    DimDate ||--o{ FactWorkOrder : "created_date"
+    DimWorkType ||--o{ FactWorkOrder : "work_type_key"
+    DimFailureMode ||--o{ FactWorkOrder : "failure_mode_key"
+    DimPump ||--o{ FactDowntime : "pump_key"
+    DimDate ||--o{ FactDowntime : "start_date"
+    DimFailureMode ||--o{ FactDowntime : "failure_mode_key"
+    DimAlertType {
+        int64 alert_type_key "PK, hidden"
+        string alert_type
+    }
+    DimDate {
+        dateTime date "PK"
+        int64 year
+        int64 quarter
+        int64 month "hidden"
+        string month_name
+        dateTime week_start
+        string day_name
+        dateTime month_start
+    }
+    DimFailureMode {
+        int64 failure_mode_key "PK, hidden"
+        string failure_mode
+        string root_cause
+        boolean is_failure
+    }
+    DimPump {
+        int64 pump_key "PK, hidden"
+        string pump_code
+        string pump_name
+        int64 site_key "hidden"
+        string pump_type
+        string standby_role
+        int64 criticality
+        string manufacturer
+        string model
+        dateTime in_service_date
+        int64 design_life_years
+        decimal purchase_cost
+        decimal replacement_cost
+        decimal vibration_limit
+        decimal normal_pressure_psi
+        decimal pressure_drop_limit_pct
+        boolean is_current
+        dateTime valid_from "hidden"
+        dateTime valid_to "hidden"
+    }
+    DimSite {
+        int64 site_key "PK, hidden"
+        string site_name
+    }
+    DimWorkType {
+        int64 work_type_key "PK, hidden"
+        string work_type
+        string priority_name
+    }
+    FactAlert {
+        int64 alert_key "PK, hidden"
+        int64 pump_key "hidden"
+        int64 alert_type_key "hidden"
+        dateTime start_date "hidden"
+        dateTime last_date
+        boolean is_open
+        int64 days_in_alert
+        decimal limit_value
+        decimal worst_value
+        int64 work_order_id
+        int64 days_to_work_order
+        int64 days_of_warning
+        string outcome
+    }
+    FactDowntime {
+        int64 downtime_id "PK, hidden"
+        int64 pump_key "hidden"
+        int64 failure_mode_key "hidden"
+        int64 work_order_id
+        dateTime start_date "hidden"
+        decimal downtime_hours
+        boolean is_planned
+    }
+    FactPumpHour {
+        int64 pump_key "hidden"
+        dateTime date "hidden"
+        decimal vibration_avg
+        decimal vibration_max
+        decimal temperature_avg_c
+        decimal pressure_avg_psi
+        int64 run_minutes
+        boolean is_good_quality
+    }
+    FactWorkOrder {
+        int64 work_order_id "PK"
+        string title
+        string status_name
+        int64 pump_key "hidden"
+        int64 work_type_key "hidden"
+        int64 failure_mode_key "hidden"
+        dateTime created_date "hidden"
+        dateTime due_date
+        dateTime completed_date
+        boolean is_planned
+        boolean is_complete
+        int64 days_late
+        decimal labor_hours
+        decimal labor_cost
+        decimal parts_cost
+        decimal other_cost
+        decimal total_cost
+    }
+    _Measures {
+        int64 Value "hidden"
+    }
+```
+
+## Tables and columns
+
+### DimAlertType
+
+Kinds of condition alert.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| alert_type_key | int64 | 0 | yes | yes | Alert type key. |
+| alert_type | string |  |  |  | Vibration or Pressure. |
+
+### DimDate
+
+Calendar from the warehouse, one row per day.
+
+Data category: `Time`
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| date | dateTime | yyyy-mm-dd |  | yes | Calendar date and key for the date table. |
+| year | int64 | 0 |  |  | Calendar year. |
+| quarter | int64 | 0 |  |  | Calendar quarter, 1 to 4. |
+| month | int64 | 0 | yes |  | Month number. Sorts month_name. |
+| month_name | string |  |  |  | Month name. |
+| week_start | dateTime | yyyy-mm-dd |  |  | Monday that starts the week. |
+| day_name | string |  |  |  | Day of the week. |
+| month_start | dateTime | mmm yyyy |  |  | First day of the month, for monthly charts. |
+
+### DimFailureMode
+
+How a pump failed and why.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| failure_mode_key | int64 | 0 | yes | yes | Failure mode key. |
+| failure_mode | string |  |  |  | Failure mode, such as Bearing wear. |
+| root_cause | string |  |  |  | Root cause recorded on the work order. |
+| is_failure | boolean |  |  |  | False for preventive and general work. |
+
+### DimPump
+
+Pumps, one row per version. A changed limit starts a new version.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| pump_key | int64 | 0 | yes | yes | Surrogate key for one version of a pump. |
+| pump_code | string |  |  |  | Pump code, such as HS-03. Use it to pick a pump across versions. |
+| pump_name | string |  |  |  | Pump name. Names repeat across sites, so pick pumps by code. |
+| site_key | int64 | 0 | yes |  | Site of the pump. |
+| pump_type | string |  |  |  | Pump construction type. |
+| standby_role | string |  |  |  | Duty or Standby. |
+| criticality | int64 | 0 |  |  | Consequence of failure, 1 to 5. |
+| manufacturer | string |  |  |  | Manufacturer. |
+| model | string |  |  |  | Model number. |
+| in_service_date | dateTime | yyyy-mm-dd |  |  | Date the pump went into service. |
+| design_life_years | int64 | 0 |  |  | Design life in years. |
+| purchase_cost | decimal | $#,##0 |  |  | Original purchase cost. |
+| replacement_cost | decimal | $#,##0 |  |  | Cost to replace the pump today. |
+| vibration_limit | decimal | 0.0 |  |  | Daily average vibration RMS that starts an alert. |
+| normal_pressure_psi | decimal | 0.0 |  |  | Normal discharge pressure in PSI. |
+| pressure_drop_limit_pct | decimal | 0.0 |  |  | Percent below normal pressure that starts an alert. |
+| is_current | boolean |  |  |  | True for the pump's current version. |
+| valid_from | dateTime | yyyy-mm-dd | yes |  | Start of this version. |
+| valid_to | dateTime | yyyy-mm-dd | yes |  | End of this version. |
+
+### DimSite
+
+Sites of the made-up Thistledown Water District.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| site_key | int64 | 0 | yes | yes | Site key, the CMMS location id. |
+| site_name | string |  |  |  | Site name. |
+
+### DimWorkType
+
+Work order type and priority.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| work_type_key | int64 | 0 | yes | yes | Work type key. |
+| work_type | string |  |  |  | Preventive, Corrective or Emergency. |
+| priority_name | string |  |  |  | Priority. |
+
+### FactAlert
+
+Condition alerts and what came of them.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| alert_key | int64 | 0 | yes | yes | Alert key. |
+| pump_key | int64 | 0 | yes |  | Pump version. |
+| alert_type_key | int64 | 0 | yes |  | Alert type. |
+| start_date | dateTime | yyyy-mm-dd | yes |  | First day in alert. |
+| last_date | dateTime | yyyy-mm-dd |  |  | Last day in alert. |
+| is_open | boolean |  |  |  | True while the alert is still open. |
+| days_in_alert | int64 | 0 |  |  | Days the pump stayed in alert. |
+| limit_value | decimal | 0.0 |  |  | The limit it was judged by. |
+| worst_value | decimal | 0.000 |  |  | Worst daily value during the alert. |
+| work_order_id | int64 | 0 |  |  | Work order that answered the alert. |
+| days_to_work_order | int64 | 0 |  |  | Days from the alert to its work order. |
+| days_of_warning | int64 | 0 |  |  | Days from the alert to the pump stopping. |
+| outcome | string |  |  |  | Ran to failure, Repaired before failure, Repair planned or No work order yet. |
+
+### FactDowntime
+
+Pump downtime events.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| downtime_id | int64 | 0 | yes | yes | Downtime id. |
+| pump_key | int64 | 0 | yes |  | Pump version. |
+| failure_mode_key | int64 | 0 | yes |  | Failure mode. |
+| work_order_id | int64 | 0 |  |  | Work order that explains the downtime. |
+| start_date | dateTime | yyyy-mm-dd | yes |  | Date the downtime started. |
+| downtime_hours | decimal | #,##0.0 |  |  | Hours down. |
+| is_planned | boolean |  |  |  | True when planned work explains it. |
+
+### FactPumpHour
+
+Hourly sensor summary per pump.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| pump_key | int64 | 0 | yes |  | Pump version. |
+| date | dateTime | yyyy-mm-dd | yes |  | Date of the hour. |
+| vibration_avg | decimal | 0.000 |  |  | Average vibration RMS in the hour. |
+| vibration_max | decimal | 0.000 |  |  | Highest vibration RMS in the hour. |
+| temperature_avg_c | decimal | 0.0 |  |  | Average bearing temperature, °C. |
+| pressure_avg_psi | decimal | 0.0 |  |  | Average discharge pressure, PSI. |
+| run_minutes | int64 | 0 |  |  | Minutes the pump ran in the hour. |
+| is_good_quality | boolean |  |  |  | False when the sensor reported bad data. |
+
+### FactWorkOrder
+
+CMMS work orders with labor, parts and other cost.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| work_order_id | int64 | 0 |  | yes | Work order id from the CMMS. |
+| title | string |  |  |  | Work order title. |
+| status_name | string |  |  |  | Open, In progress, On hold or Complete. |
+| pump_key | int64 | 0 | yes |  | Pump version. |
+| work_type_key | int64 | 0 | yes |  | Work type and priority. |
+| failure_mode_key | int64 | 0 | yes |  | Failure mode. |
+| created_date | dateTime | yyyy-mm-dd | yes |  | Date created. |
+| due_date | dateTime | yyyy-mm-dd |  |  | Due date. |
+| completed_date | dateTime | yyyy-mm-dd |  |  | Date completed. |
+| is_planned | boolean |  |  |  | True for planned work, false for unplanned failures. |
+| is_complete | boolean |  |  |  | True once complete. |
+| days_late | int64 | 0 |  |  | Days past due when finished. 0 when on time, blank while open. |
+| labor_hours | decimal | #,##0.0 |  |  | Labor hours. |
+| labor_cost | decimal | $#,##0 |  |  | Labor cost. |
+| parts_cost | decimal | $#,##0 |  |  | Parts cost. |
+| other_cost | decimal | $#,##0 |  |  | Other cost. |
+| total_cost | decimal | $#,##0 |  |  | Labor, parts and other cost. |
+
+### _Measures
+
+Measures for the pump reliability report, grouped by Uptime Elements domain.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| Value | int64 |  | yes |  |  |
+
+## Measures
+
+| Measure | Table | Folder | Format | Description |
+| --- | --- | --- | --- | --- |
+| As Of Date | _Measures | Dates | yyyy-mm-dd | Last day with sensor data in the model, whatever the filters. Ages and windows count from it. |
+| Pump Hours | _Measures | Reliability | #,##0 | Hourly sensor rows in context. One row is one pump-hour. |
+| Run Hours | _Measures | Reliability | #,##0 | Hours the pumps actually ran. |
+| Downtime Hours | _Measures | Reliability | #,##0.0 | All downtime hours, planned and unplanned. |
+| Unplanned Downtime Hours | _Measures | Reliability | #,##0.0 | Downtime hours with no planned work behind them. |
+| Unplanned Failures | _Measures | Reliability | #,##0 | Unplanned corrective and emergency work orders, counted as failures. |
+| MTBF Hours | _Measures | Reliability | #,##0 | Mean time between failures: run hours per unplanned failure. |
+| MTTR Hours | _Measures | Reliability | #,##0.0 | Mean time to repair: unplanned downtime hours per unplanned failure. |
+| Availability % | _Measures | Reliability | 0.0% | Share of pump-hours not lost to downtime. |
+| Maintenance Cost | _Measures | Cost | $#,##0 | Labor, parts and other cost of work orders created in context. |
+| Unplanned Cost | _Measures | Cost | $#,##0 | Cost of unplanned work orders. |
+| Planned Cost | _Measures | Cost | $#,##0 | Cost of planned work orders. |
+| Reactive Cost % | _Measures | Cost | 0.0% | Share of maintenance spend that went to unplanned work. |
+| Replacement Value | _Measures | Cost | $#,##0 | What it would cost to replace the pumps in context today. |
+| Cost % of Replacement Value | _Measures | Cost | 0.0% | Maintenance cost in context as a share of replacement value. |
+| Alerts | _Measures | Condition | #,##0 | Condition alerts that started in context. |
+| Alerts Ran To Failure | _Measures | Condition | #,##0 | Alerts whose pump failed before it was repaired. |
+| Alerts Repaired Early | _Measures | Condition | #,##0 | Alerts answered by a repair before the pump failed. |
+| Open Alerts | _Measures | Condition | #,##0 | Alerts still open. |
+| Early Repair % | _Measures | Condition | 0% | Share of closed alerts that were repaired before the pump failed. |
+| Avg Days of Warning | _Measures | Condition | 0 | Average days from an alert to the pump stopping. |
+| Min Days of Warning | _Measures | Condition | 0 | Fewest days of warning an alert gave. |
+| Max Days of Warning | _Measures | Condition | 0 | Most days of warning an alert gave. |
+| Alert Work Order Cost | _Measures | Condition | $#,##0 | Cost of the work orders that answered the alerts in context, whenever they were created. |
+| Alert Downtime Hours | _Measures | Condition | #,##0.0 | Downtime explained by the work orders that answered the alerts in context. |
+| Cost per Run-to-Failure | _Measures | Condition | $#,##0 | Average work order cost when an alerted pump ran to failure. |
+| Cost per Early Repair | _Measures | Condition | $#,##0 | Average work order cost when an alert was repaired before failure. |
+| Downtime per Run-to-Failure | _Measures | Condition | #,##0.0 | Average downtime hours when an alerted pump ran to failure. |
+| Downtime per Early Repair | _Measures | Condition | #,##0.0 | Average downtime hours when an alert was repaired before failure. |
+| Daily Vibration | _Measures | Condition | 0.00 | Average vibration RMS over hours the pump ran with good sensor data. |
+| Vibration Limit | _Measures | Condition | 0.0 | Vibration limit of the pump version that took each reading. |
+| Daily Pressure PSI | _Measures | Condition | 0.0 | Average discharge pressure over hours the pump ran with good sensor data. |
+| Pressure Alarm PSI | _Measures | Condition | 0.0 | Pressure below which an alert starts: normal pressure less the allowed drop. |
+| Daily Temperature C | _Measures | Condition | 0.0 | Average bearing temperature over hours the pump ran with good sensor data. |
+| Work Orders | _Measures | Work Execution | #,##0 | Work orders created in context. |
+| Planned Work % | _Measures | Work Execution | 0.0% | Share of work orders that were planned. |
+| Planned Labor % | _Measures | Work Execution | 0.0% | Share of labor hours spent on planned work. |
+| PMs Completed | _Measures | Work Execution | #,##0 | Completed preventive work orders. |
+| PM On-Time % | _Measures | Work Execution | 0.0% | Share of completed preventive work finished by its due date. |
+| Avg PM Days Late | _Measures | Work Execution | 0.0 | Average days past due for completed preventive work. |
+| Open Work Orders | _Measures | Work Execution | #,##0 | Work orders not yet complete. |
+| Overdue Work Orders | _Measures | Work Execution | #,##0 | Open work orders past their due date on the as-of date. Returns 0 when work orders exist but none are overdue. |
+| Days Open | _Measures | Work Execution | 0 | For one open work order: days from creation to the as-of date. |
+| Days Overdue | _Measures | Work Execution | 0 | For one open work order: days past its due date on the as-of date. Blank when not overdue. |
+| Pump Count | _Measures | Asset Management | #,##0 | Pumps in context, counting each pump once across its versions. |
+| Pump Age Years | _Measures | Asset Management | 0.0 | Average pump age in years on the as-of date. |
+| Design Life Used % | _Measures | Asset Management | 0% | Average share of design life used on the as-of date. |
+| Remaining Life Years | _Measures | Asset Management | 0.0 | Average years of design life left on the as-of date. |
+| Pumps Near End of Life | _Measures | Asset Management | #,##0 | Pumps that have used 90% or more of their design life. Returns 0 when none have. |
+| Criticality | _Measures | Asset Management | 0 | Highest consequence-of-failure score in context, 1 to 5. |
+| Likelihood Score | _Measures | Asset Management | 0 | Demo scoring, 1 to 5, highest in context: design life used (under 50% scores 1, 50% 2, 75% 3, 90% 4), plus 1 for 2 or more unplanned failures in context, plus 1 for an open alert. |
+| Risk Score | _Measures | Asset Management | 0 | Criticality times likelihood, 1 to 25, highest pump in context. 20 or more is high risk. |
+| High Risk Pumps | _Measures | Asset Management | #,##0 | Pumps with a Risk Score of 20 or more. Returns 0 when none qualify. |
+| Last 12 Months Downtime | _Measures | Story | #,##0.0 | Unplanned Downtime Hours in the 12 months up to the as-of date. |
+| Prior 12 Months Downtime | _Measures | Story | #,##0.0 | Unplanned Downtime Hours in the 12 months before that. |
+| Last 12 Months Unplanned Cost | _Measures | Story | $#,##0 | Unplanned Cost in the 12 months up to the as-of date. |
+| Prior 12 Months Unplanned Cost | _Measures | Story | $#,##0 | Unplanned Cost in the 12 months before that. |
+| Last 12 Months Failures | _Measures | Story | #,##0.0 | Unplanned Failures in the 12 months up to the as-of date. |
+| Prior 12 Months Failures | _Measures | Story | #,##0.0 | Unplanned Failures in the 12 months before that. |
+| Last 12 Months PM On-Time | _Measures | Story | 0.0% | PM On-Time % in the 12 months up to the as-of date. |
+| Prior 12 Months PM On-Time | _Measures | Story | 0.0% | PM On-Time % in the 12 months before that. |
+| Last 12 Months Early Repair | _Measures | Story | 0.0% | Early Repair % in the 12 months up to the as-of date. |
+| Prior 12 Months Early Repair | _Measures | Story | 0.0% | Early Repair % in the 12 months before that. |
+| Unplanned Downtime Change % | _Measures | Story | +0%;-0%;0% | Change in unplanned downtime, last 12 months against the 12 before. |
+| Unplanned Cost Change % | _Measures | Story | +0%;-0%;0% | Change in unplanned cost, last 12 months against the 12 before. |
+| Story Risk | _Measures | Story |  | Report text: what's at risk. |
+| Story Why | _Measures | Story |  | Report text: why pumps fail. |
+| Story Trend | _Measures | Story |  | Report text: what changed in the last 12 months. |
+| Story Next | _Measures | Story |  | Report text: what to do next. |
+| Next Step | _Measures | Story |  | Report text, one pump: the suggested next step, from open alerts, design life, failures and overdue work. Blank when nothing stands out. |
+| Action Priority | _Measures | Story |  | Risk score for pumps that have a next step, blank otherwise, so the action list shows only those pumps. |
+| Risk Color | _Measures | Formatting |  | Report formatting helper: red for risk 20 or more, amber for 12 or more, blue otherwise. |
+| Outcome Color | _Measures | Formatting |  | Report formatting helper: color for an alert outcome. |
+| Priority Color | _Measures | Formatting |  | Report formatting helper: color for a work order priority. |
+| Overdue Color | _Measures | Formatting |  | Report formatting helper: red when a work order is overdue. |
+
+## Measure expressions
+
+### As Of Date
+
+Last day with sensor data in the model, whatever the filters. Ages and windows count from it.
+
+```dax
+CALCULATE ( MAX ( FactPumpHour[date] ), REMOVEFILTERS () )
+```
+
+### Pump Hours
+
+Hourly sensor rows in context. One row is one pump-hour.
+
+```dax
+COUNTROWS ( FactPumpHour )
+```
+
+### Run Hours
+
+Hours the pumps actually ran.
+
+```dax
+DIVIDE ( SUM ( FactPumpHour[run_minutes] ), 60 )
+```
+
+### Downtime Hours
+
+All downtime hours, planned and unplanned.
+
+```dax
+SUM ( FactDowntime[downtime_hours] )
+```
+
+### Unplanned Downtime Hours
+
+Downtime hours with no planned work behind them.
+
+```dax
+CALCULATE ( [Downtime Hours], FactDowntime[is_planned] = FALSE () )
+```
+
+### Unplanned Failures
+
+Unplanned corrective and emergency work orders, counted as failures.
+
+```dax
+CALCULATE ( COUNTROWS ( FactWorkOrder ), FactWorkOrder[is_planned] = FALSE () )
+```
+
+### MTBF Hours
+
+Mean time between failures: run hours per unplanned failure.
+
+```dax
+DIVIDE ( [Run Hours], [Unplanned Failures] )
+```
+
+### MTTR Hours
+
+Mean time to repair: unplanned downtime hours per unplanned failure.
+
+```dax
+DIVIDE ( [Unplanned Downtime Hours], [Unplanned Failures] )
+```
+
+### Availability %
+
+Share of pump-hours not lost to downtime.
+
+```dax
+DIVIDE ( [Pump Hours] - [Downtime Hours], [Pump Hours] )
+```
+
+### Maintenance Cost
+
+Labor, parts and other cost of work orders created in context.
+
+```dax
+SUM ( FactWorkOrder[total_cost] )
+```
+
+### Unplanned Cost
+
+Cost of unplanned work orders.
+
+```dax
+CALCULATE ( [Maintenance Cost], FactWorkOrder[is_planned] = FALSE () )
+```
+
+### Planned Cost
+
+Cost of planned work orders.
+
+```dax
+CALCULATE ( [Maintenance Cost], FactWorkOrder[is_planned] = TRUE () )
+```
+
+### Reactive Cost %
+
+Share of maintenance spend that went to unplanned work.
+
+```dax
+DIVIDE ( [Unplanned Cost], [Maintenance Cost] )
+```
+
+### Replacement Value
+
+What it would cost to replace the pumps in context today.
+
+```dax
+SUMX ( VALUES ( DimPump[pump_code] ), CALCULATE ( MAX ( DimPump[replacement_cost] ) ) )
+```
+
+### Cost % of Replacement Value
+
+Maintenance cost in context as a share of replacement value.
+
+```dax
+DIVIDE ( [Maintenance Cost], [Replacement Value] )
+```
+
+### Alerts
+
+Condition alerts that started in context.
+
+```dax
+COUNTROWS ( FactAlert )
+```
+
+### Alerts Ran To Failure
+
+Alerts whose pump failed before it was repaired.
+
+```dax
+CALCULATE ( [Alerts], FactAlert[outcome] = "Ran to failure" )
+```
+
+### Alerts Repaired Early
+
+Alerts answered by a repair before the pump failed.
+
+```dax
+CALCULATE ( [Alerts], FactAlert[outcome] = "Repaired before failure" )
+```
+
+### Open Alerts
+
+Alerts still open.
+
+```dax
+CALCULATE ( [Alerts], FactAlert[is_open] = TRUE () )
+```
+
+### Early Repair %
+
+Share of closed alerts that were repaired before the pump failed.
+
+```dax
+DIVIDE ( [Alerts Repaired Early], [Alerts Repaired Early] + [Alerts Ran To Failure] )
+```
+
+### Avg Days of Warning
+
+Average days from an alert to the pump stopping.
+
+```dax
+AVERAGE ( FactAlert[days_of_warning] )
+```
+
+### Min Days of Warning
+
+Fewest days of warning an alert gave.
+
+```dax
+MIN ( FactAlert[days_of_warning] )
+```
+
+### Max Days of Warning
+
+Most days of warning an alert gave.
+
+```dax
+MAX ( FactAlert[days_of_warning] )
+```
+
+### Alert Work Order Cost
+
+Cost of the work orders that answered the alerts in context, whenever they were created.
+
+```dax
+CALCULATE (
+			    [Maintenance Cost],
+			    TREATAS ( VALUES ( FactAlert[work_order_id] ), FactWorkOrder[work_order_id] ),
+			    REMOVEFILTERS ( DimDate )
+			)
+```
+
+### Alert Downtime Hours
+
+Downtime explained by the work orders that answered the alerts in context.
+
+```dax
+CALCULATE (
+			    [Downtime Hours],
+			    TREATAS ( VALUES ( FactAlert[work_order_id] ), FactDowntime[work_order_id] ),
+			    REMOVEFILTERS ( DimDate )
+			)
+```
+
+### Cost per Run-to-Failure
+
+Average work order cost when an alerted pump ran to failure.
+
+```dax
+DIVIDE ( CALCULATE ( [Alert Work Order Cost], FactAlert[outcome] = "Ran to failure" ), [Alerts Ran To Failure] )
+```
+
+### Cost per Early Repair
+
+Average work order cost when an alert was repaired before failure.
+
+```dax
+DIVIDE ( CALCULATE ( [Alert Work Order Cost], FactAlert[outcome] = "Repaired before failure" ), [Alerts Repaired Early] )
+```
+
+### Downtime per Run-to-Failure
+
+Average downtime hours when an alerted pump ran to failure.
+
+```dax
+DIVIDE ( CALCULATE ( [Alert Downtime Hours], FactAlert[outcome] = "Ran to failure" ), [Alerts Ran To Failure] )
+```
+
+### Downtime per Early Repair
+
+Average downtime hours when an alert was repaired before failure.
+
+```dax
+DIVIDE ( CALCULATE ( [Alert Downtime Hours], FactAlert[outcome] = "Repaired before failure" ), [Alerts Repaired Early] )
+```
+
+### Daily Vibration
+
+Average vibration RMS over hours the pump ran with good sensor data.
+
+```dax
+CALCULATE (
+			    AVERAGE ( FactPumpHour[vibration_avg] ),
+			    FactPumpHour[is_good_quality] = TRUE (),
+			    FactPumpHour[run_minutes] > 0
+			)
+```
+
+### Vibration Limit
+
+Vibration limit of the pump version that took each reading.
+
+```dax
+CALCULATE (
+			    AVERAGEX ( FactPumpHour, RELATED ( DimPump[vibration_limit] ) ),
+			    FactPumpHour[is_good_quality] = TRUE (),
+			    FactPumpHour[run_minutes] > 0
+			)
+```
+
+### Daily Pressure PSI
+
+Average discharge pressure over hours the pump ran with good sensor data.
+
+```dax
+CALCULATE (
+			    AVERAGE ( FactPumpHour[pressure_avg_psi] ),
+			    FactPumpHour[is_good_quality] = TRUE (),
+			    FactPumpHour[run_minutes] > 0
+			)
+```
+
+### Pressure Alarm PSI
+
+Pressure below which an alert starts: normal pressure less the allowed drop.
+
+```dax
+CALCULATE (
+			    AVERAGEX (
+			        FactPumpHour,
+			        RELATED ( DimPump[normal_pressure_psi] ) * ( 1 - RELATED ( DimPump[pressure_drop_limit_pct] ) / 100 )
+			    ),
+			    FactPumpHour[is_good_quality] = TRUE (),
+			    FactPumpHour[run_minutes] > 0
+			)
+```
+
+### Daily Temperature C
+
+Average bearing temperature over hours the pump ran with good sensor data.
+
+```dax
+CALCULATE (
+			    AVERAGE ( FactPumpHour[temperature_avg_c] ),
+			    FactPumpHour[is_good_quality] = TRUE (),
+			    FactPumpHour[run_minutes] > 0
+			)
+```
+
+### Work Orders
+
+Work orders created in context.
+
+```dax
+COUNTROWS ( FactWorkOrder )
+```
+
+### Planned Work %
+
+Share of work orders that were planned.
+
+```dax
+DIVIDE ( CALCULATE ( [Work Orders], FactWorkOrder[is_planned] = TRUE () ), [Work Orders] )
+```
+
+### Planned Labor %
+
+Share of labor hours spent on planned work.
+
+```dax
+DIVIDE (
+			    CALCULATE ( SUM ( FactWorkOrder[labor_hours] ), FactWorkOrder[is_planned] = TRUE () ),
+			    SUM ( FactWorkOrder[labor_hours] )
+			)
+```
+
+### PMs Completed
+
+Completed preventive work orders.
+
+```dax
+CALCULATE ( [Work Orders], DimWorkType[work_type] = "Preventive", FactWorkOrder[is_complete] = TRUE () )
+```
+
+### PM On-Time %
+
+Share of completed preventive work finished by its due date.
+
+```dax
+DIVIDE ( CALCULATE ( [PMs Completed], FactWorkOrder[days_late] = 0 ), [PMs Completed] )
+```
+
+### Avg PM Days Late
+
+Average days past due for completed preventive work.
+
+```dax
+CALCULATE (
+			    AVERAGE ( FactWorkOrder[days_late] ),
+			    DimWorkType[work_type] = "Preventive",
+			    FactWorkOrder[is_complete] = TRUE ()
+			)
+```
+
+### Open Work Orders
+
+Work orders not yet complete.
+
+```dax
+CALCULATE ( [Work Orders], FactWorkOrder[is_complete] = FALSE () )
+```
+
+### Overdue Work Orders
+
+Open work orders past their due date on the as-of date. Returns 0 when work orders exist but none are overdue.
+
+```dax
+VAR AsOf = [As Of Date]
+			VAR Overdue =
+			    CALCULATE (
+			        [Work Orders],
+			        FactWorkOrder[is_complete] = FALSE (),
+			        FactWorkOrder[due_date] < AsOf
+			    )
+			RETURN
+			    IF ( ISEMPTY ( FactWorkOrder ), BLANK (), COALESCE ( Overdue, 0 ) )
+```
+
+### Days Open
+
+For one open work order: days from creation to the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    IF (
+			        HASONEVALUE ( FactWorkOrder[work_order_id] )
+			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] ),
+			        DATEDIFF ( SELECTEDVALUE ( FactWorkOrder[created_date] ), AsOf, DAY )
+			    )
+```
+
+### Days Overdue
+
+For one open work order: days past its due date on the as-of date. Blank when not overdue.
+
+```dax
+VAR AsOf = [As Of Date]
+			VAR Due = SELECTEDVALUE ( FactWorkOrder[due_date] )
+			RETURN
+			    IF (
+			        HASONEVALUE ( FactWorkOrder[work_order_id] )
+			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] )
+			            && NOT ISBLANK ( Due )
+			            && Due < AsOf,
+			        DATEDIFF ( Due, AsOf, DAY )
+			    )
+```
+
+### Pump Count
+
+Pumps in context, counting each pump once across its versions.
+
+```dax
+DISTINCTCOUNT ( DimPump[pump_code] )
+```
+
+### Pump Age Years
+
+Average pump age in years on the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    AVERAGEX (
+			        VALUES ( DimPump[pump_code] ),
+			        YEARFRAC ( CALCULATE ( MAX ( DimPump[in_service_date] ) ), AsOf )
+			    )
+```
+
+### Design Life Used %
+
+Average share of design life used on the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    AVERAGEX (
+			        VALUES ( DimPump[pump_code] ),
+			        DIVIDE (
+			            YEARFRAC ( CALCULATE ( MAX ( DimPump[in_service_date] ) ), AsOf ),
+			            CALCULATE ( MAX ( DimPump[design_life_years] ) )
+			        )
+			    )
+```
+
+### Remaining Life Years
+
+Average years of design life left on the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    AVERAGEX (
+			        VALUES ( DimPump[pump_code] ),
+			        MAX (
+			            0,
+			            CALCULATE ( MAX ( DimPump[design_life_years] ) )
+			                - YEARFRAC ( CALCULATE ( MAX ( DimPump[in_service_date] ) ), AsOf )
+			        )
+			    )
+```
+
+### Pumps Near End of Life
+
+Pumps that have used 90% or more of their design life. Returns 0 when none have.
+
+```dax
+VAR Near =
+			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Design Life Used %] >= 0.9 ) )
+			RETURN
+			    COALESCE ( Near, 0 )
+```
+
+### Criticality
+
+Highest consequence-of-failure score in context, 1 to 5.
+
+```dax
+MAX ( DimPump[criticality] )
+```
+
+### Likelihood Score
+
+Demo scoring, 1 to 5, highest in context: design life used (under 50% scores 1, 50% 2, 75% 3, 90% 4), plus 1 for 2 or more unplanned failures in context, plus 1 for an open alert.
+
+```dax
+MAXX (
+			    VALUES ( DimPump[pump_code] ),
+			    VAR LifeUsed = [Design Life Used %]
+			    VAR LifeBand =
+			        SWITCH ( TRUE (), LifeUsed >= 0.9, 4, LifeUsed >= 0.75, 3, LifeUsed >= 0.5, 2, 1 )
+			    VAR FailureBump = IF ( [Unplanned Failures] >= 2, 1, 0 )
+			    VAR AlertBump = IF ( [Open Alerts] > 0, 1, 0 )
+			    RETURN
+			        MIN ( 5, LifeBand + FailureBump + AlertBump )
+			)
+```
+
+### Risk Score
+
+Criticality times likelihood, 1 to 25, highest pump in context. 20 or more is high risk.
+
+```dax
+MAXX ( VALUES ( DimPump[pump_code] ), [Criticality] * [Likelihood Score] )
+```
+
+### High Risk Pumps
+
+Pumps with a Risk Score of 20 or more. Returns 0 when none qualify.
+
+```dax
+VAR HighRisk =
+			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Risk Score] >= 20 ) )
+			RETURN
+			    COALESCE ( HighRisk, 0 )
+```
+
+### Last 12 Months Downtime
+
+Unplanned Downtime Hours in the 12 months up to the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Downtime Hours], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+```
+
+### Prior 12 Months Downtime
+
+Unplanned Downtime Hours in the 12 months before that.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Downtime Hours], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+```
+
+### Last 12 Months Unplanned Cost
+
+Unplanned Cost in the 12 months up to the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Cost], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+```
+
+### Prior 12 Months Unplanned Cost
+
+Unplanned Cost in the 12 months before that.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Cost], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+```
+
+### Last 12 Months Failures
+
+Unplanned Failures in the 12 months up to the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+```
+
+### Prior 12 Months Failures
+
+Unplanned Failures in the 12 months before that.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+```
+
+### Last 12 Months PM On-Time
+
+PM On-Time % in the 12 months up to the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [PM On-Time %], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+```
+
+### Prior 12 Months PM On-Time
+
+PM On-Time % in the 12 months before that.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [PM On-Time %], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+```
+
+### Last 12 Months Early Repair
+
+Early Repair % in the 12 months up to the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Early Repair %], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+```
+
+### Prior 12 Months Early Repair
+
+Early Repair % in the 12 months before that.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Early Repair %], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+```
+
+### Unplanned Downtime Change %
+
+Change in unplanned downtime, last 12 months against the 12 before.
+
+```dax
+DIVIDE ( [Last 12 Months Downtime] - [Prior 12 Months Downtime], [Prior 12 Months Downtime] )
+```
+
+### Unplanned Cost Change %
+
+Change in unplanned cost, last 12 months against the 12 before.
+
+```dax
+DIVIDE ( [Last 12 Months Unplanned Cost] - [Prior 12 Months Unplanned Cost], [Prior 12 Months Unplanned Cost] )
+```
+
+### Story Risk
+
+Report text: what's at risk.
+
+```dax
+VAR High = [High Risk Pumps]
+			VAR NearEnd = [Pumps Near End of Life]
+			VAR OpenA = COALESCE ( [Open Alerts], 0 )
+			RETURN
+			    FORMAT ( High, "0" ) & IF ( High = 1, " pump scores", " pumps score" ) & " 20 or more for risk. "
+			        & FORMAT ( NearEnd, "0" ) & IF ( NearEnd = 1, " has", " have" ) & " used 90% of design life, and "
+			        & FORMAT ( OpenA, "0" ) & IF ( OpenA = 1, " alert is", " alerts are" ) & " still open."
+		isHidden
+```
+
+### Story Why
+
+Report text: why pumps fail.
+
+```dax
+VAR RanToFailure = COALESCE ( [Alerts Ran To Failure], 0 )
+			VAR Closed = RanToFailure + COALESCE ( [Alerts Repaired Early], 0 )
+			RETURN
+			    IF (
+			        Closed = 0,
+			        "No closed alerts in this selection.",
+			        "Alerts gave " & FORMAT ( [Min Days of Warning], "0" ) & " to " & FORMAT ( [Max Days of Warning], "0" )
+			            & " days of warning, yet " & FORMAT ( RanToFailure, "0" ) & " of " & FORMAT ( Closed, "0" )
+			            & " ran to failure. Each failure cost " & FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and "
+			            & FORMAT ( [Downtime per Run-to-Failure], "0" ) & " hours down, against "
+			            & FORMAT ( [Cost per Early Repair], "$#,##0" ) & " and " & FORMAT ( [Downtime per Early Repair], "0" )
+			            & " hours when repaired early."
+			    )
+		isHidden
+```
+
+### Story Trend
+
+Report text: what changed in the last 12 months.
+
+```dax
+VAR Chg = [Unplanned Downtime Change %]
+			RETURN
+			    IF (
+			        ISBLANK ( Chg ),
+			        "Not enough history for a 12-month comparison.",
+			        "Unplanned downtime is " & IF ( Chg <= 0, "down ", "up " ) & FORMAT ( ABS ( Chg ), "0%" )
+			            & " on the 12 months before (" & FORMAT ( [Last 12 Months Downtime], "#,##0" ) & " h against "
+			            & FORMAT ( [Prior 12 Months Downtime], "#,##0" ) & " h). Alerts repaired early: "
+			            & FORMAT ( [Last 12 Months Early Repair], "0%" ) & " against " & FORMAT ( [Prior 12 Months Early Repair], "0%" ) & " the 12 months before."
+			    )
+		isHidden
+```
+
+### Story Next
+
+Report text: what to do next.
+
+```dax
+VAR OnTimeNow = [Last 12 Months PM On-Time]
+			VAR OnTimeBefore = [Prior 12 Months PM On-Time]
+			VAR Overdue = COALESCE ( [Overdue Work Orders], 0 )
+			RETURN
+			    "PMs finished on time " & IF ( OnTimeNow < OnTimeBefore, "slipped to ", "rose to " ) & FORMAT ( OnTimeNow, "0%" ) & " from " & FORMAT ( OnTimeBefore, "0%" )
+			        & ". Plan work at the first alert, clear the " & FORMAT ( Overdue, "0" )
+			        & IF ( Overdue = 1, " overdue order", " overdue orders" ) & ", and plan replacements for pumps near end of life."
+		isHidden
+```
+
+### Next Step
+
+Report text, one pump: the suggested next step, from open alerts, design life, failures and overdue work. Blank when nothing stands out.
+
+```dax
+IF (
+			    HASONEVALUE ( DimPump[pump_code] ),
+			    VAR LifeUsed = [Design Life Used %]
+			    VAR Failures = COALESCE ( [Unplanned Failures], 0 )
+			    VAR Overdue = COALESCE ( [Overdue Work Orders], 0 )
+			    RETURN
+			        SWITCH (
+			            TRUE (),
+			            [Open Alerts] > 0, "Plan the repair now: a condition alert is open",
+			            LifeUsed >= 0.9, "Plan replacement: " & FORMAT ( LifeUsed, "0%" ) & " of design life used",
+			            Failures >= 2, "Root cause analysis: " & FORMAT ( Failures, "0" ) & " unplanned failures",
+			            Overdue > 0, "Clear " & FORMAT ( Overdue, "0" ) & IF ( Overdue = 1, " overdue work order", " overdue work orders" ),
+			            BLANK ()
+			        )
+			)
+		isHidden
+```
+
+### Action Priority
+
+Risk score for pumps that have a next step, blank otherwise, so the action list shows only those pumps.
+
+```dax
+IF ( NOT ISBLANK ( [Next Step] ), [Risk Score] )
+		isHidden
+```
+
+### Risk Color
+
+Report formatting helper: red for risk 20 or more, amber for 12 or more, blue otherwise.
+
+```dax
+VAR Risk = [Risk Score]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), Risk >= 20, "#F87171", Risk >= 12, "#FBBF24", "#60A5FA" )
+		isHidden
+```
+
+### Outcome Color
+
+Report formatting helper: color for an alert outcome.
+
+```dax
+SWITCH (
+			    SELECTEDVALUE ( FactAlert[outcome] ),
+			    "Ran to failure", "#F87171",
+			    "Repaired before failure", "#60A5FA",
+			    "Repair planned", "#FBBF24",
+			    "#CBD5E1"
+			)
+		isHidden
+```
+
+### Priority Color
+
+Report formatting helper: color for a work order priority.
+
+```dax
+SWITCH ( SELECTEDVALUE ( DimWorkType[priority_name] ), "High", "#F87171", "Medium", "#FBBF24", "#CBD5E1" )
+		isHidden
+```
+
+### Overdue Color
+
+Report formatting helper: red when a work order is overdue.
+
+```dax
+IF ( NOT ISBLANK ( [Days Overdue] ), "#F87171", "#CBD5E1" )
+		isHidden
+```

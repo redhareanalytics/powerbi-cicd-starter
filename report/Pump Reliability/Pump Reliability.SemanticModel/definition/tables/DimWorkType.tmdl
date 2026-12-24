@@ -1,0 +1,41 @@
+/// Work order type and priority.
+table DimWorkType
+	lineageTag: 674b768d-022d-5f2e-97a9-06267d5736ce
+
+	/// Work type key.
+	column work_type_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 24f9df3f-e3a0-527f-be0a-fae0e638f2ea
+		summarizeBy: none
+		sourceColumn: work_type_key
+
+	/// Preventive, Corrective or Emergency.
+	column work_type
+		dataType: string
+		displayFolder: Work
+		lineageTag: 75a6d48c-cc8b-57ec-b996-299c2e1ca22f
+		summarizeBy: none
+		sourceColumn: work_type
+
+	/// Priority.
+	column priority_name
+		dataType: string
+		displayFolder: Work
+		lineageTag: 6136b286-b097-59f4-8092-65ef0b6ea353
+		summarizeBy: none
+		sourceColumn: priority_name
+
+	partition DimWorkType = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_work_type"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"work_type_key", "work_type", "priority_name"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"work_type_key", Int64.Type}, {"work_type", type text}, {"priority_name", type text}}, "en-US")
+				in
+				    Typed

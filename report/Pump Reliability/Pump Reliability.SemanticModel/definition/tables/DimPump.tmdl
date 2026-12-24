@@ -1,0 +1,189 @@
+/// Pumps, one row per version. A changed limit starts a new version.
+table DimPump
+	lineageTag: ea1d176e-3249-5f36-9ccd-04480ec235cd
+
+	/// Surrogate key for one version of a pump.
+	column pump_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 59b06a31-bb7d-5bae-bcb3-8e5b5d4331a0
+		summarizeBy: none
+		sourceColumn: pump_key
+
+	/// Pump code, such as HS-03. Use it to pick a pump across versions.
+	column pump_code
+		dataType: string
+		displayFolder: Pump
+		lineageTag: f0819866-d25a-5143-8841-c7a604801778
+		summarizeBy: none
+		sourceColumn: pump_code
+
+	/// Pump name. Names repeat across sites, so pick pumps by code.
+	column pump_name
+		dataType: string
+		displayFolder: Pump
+		lineageTag: b4be21aa-76b5-5fa6-878c-3f9e2eb6ed31
+		summarizeBy: none
+		sourceColumn: pump_name
+
+	/// Site of the pump.
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: d05c8423-2078-506e-98fa-35420ecfd8ac
+		summarizeBy: none
+		sourceColumn: site_key
+
+	/// Pump construction type.
+	column pump_type
+		dataType: string
+		displayFolder: Pump
+		lineageTag: aee38723-41c5-59ee-b67c-b1b55edc46a2
+		summarizeBy: none
+		sourceColumn: pump_type
+
+	/// Duty or Standby.
+	column standby_role
+		dataType: string
+		displayFolder: Pump
+		lineageTag: 994e20bc-3f59-50c0-8b75-b4bdb88ca579
+		summarizeBy: none
+		sourceColumn: standby_role
+
+	/// Consequence of failure, 1 to 5.
+	column criticality
+		dataType: int64
+		formatString: 0
+		displayFolder: Risk
+		lineageTag: 04460e3c-d5d4-58af-b0e6-9e615417df99
+		summarizeBy: none
+		sourceColumn: criticality
+
+	/// Manufacturer.
+	column manufacturer
+		dataType: string
+		displayFolder: Pump
+		lineageTag: 7fa0ffa2-29c2-5a32-ba5b-abc3f5dc915a
+		summarizeBy: none
+		sourceColumn: manufacturer
+
+	/// Model number.
+	column model
+		dataType: string
+		displayFolder: Pump
+		lineageTag: 95ef1058-4631-5577-a4f9-3ae0d440b112
+		summarizeBy: none
+		sourceColumn: model
+
+	/// Date the pump went into service.
+	column in_service_date
+		dataType: dateTime
+		formatString: "yyyy-mm-dd"
+		displayFolder: Lifecycle
+		lineageTag: 97e73c5d-a343-5f1d-9ceb-92fd6059b3e4
+		summarizeBy: none
+		sourceColumn: in_service_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Design life in years.
+	column design_life_years
+		dataType: int64
+		formatString: 0
+		displayFolder: Lifecycle
+		lineageTag: 1f4dc60b-02d0-5f9e-b808-239deba2c544
+		summarizeBy: none
+		sourceColumn: design_life_years
+
+	/// Original purchase cost.
+	column purchase_cost
+		dataType: decimal
+		formatString: "$#,##0"
+		displayFolder: Lifecycle
+		lineageTag: 7fd43e7a-dc16-5a5c-a122-855664da38cd
+		summarizeBy: none
+		sourceColumn: purchase_cost
+
+	/// Cost to replace the pump today.
+	column replacement_cost
+		dataType: decimal
+		formatString: "$#,##0"
+		displayFolder: Lifecycle
+		lineageTag: 7c05b2fe-cb01-596b-837d-f59b3c416039
+		summarizeBy: none
+		sourceColumn: replacement_cost
+
+	/// Daily average vibration RMS that starts an alert.
+	column vibration_limit
+		dataType: decimal
+		formatString: 0.0
+		displayFolder: Limits
+		lineageTag: 2c66f3a9-a5a4-552e-b49d-2cd73525e381
+		summarizeBy: none
+		sourceColumn: vibration_limit
+
+	/// Normal discharge pressure in PSI.
+	column normal_pressure_psi
+		dataType: decimal
+		formatString: 0.0
+		displayFolder: Limits
+		lineageTag: dd41239a-537a-5754-bebf-7723f74bed03
+		summarizeBy: none
+		sourceColumn: normal_pressure_psi
+
+	/// Percent below normal pressure that starts an alert.
+	column pressure_drop_limit_pct
+		dataType: decimal
+		formatString: 0.0
+		displayFolder: Limits
+		lineageTag: a85e499d-6455-5a24-be87-a208264971d3
+		summarizeBy: none
+		sourceColumn: pressure_drop_limit_pct
+
+	/// True for the pump's current version.
+	column is_current
+		dataType: boolean
+		displayFolder: Version
+		lineageTag: 4532d4a1-fd5e-529f-ac82-527f4516e1eb
+		summarizeBy: none
+		sourceColumn: is_current
+
+	/// Start of this version.
+	column valid_from
+		dataType: dateTime
+		isHidden
+		formatString: "yyyy-mm-dd"
+		displayFolder: Version
+		lineageTag: 3dcd8bf0-b973-5c8c-930d-3f3445f4bb62
+		summarizeBy: none
+		sourceColumn: valid_from
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// End of this version.
+	column valid_to
+		dataType: dateTime
+		isHidden
+		formatString: "yyyy-mm-dd"
+		displayFolder: Version
+		lineageTag: 61e2bdc7-b75c-536a-aa03-3cf0240e8300
+		summarizeBy: none
+		sourceColumn: valid_to
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimPump = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_pump"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"pump_key", "pump_code", "pump_name", "site_key", "pump_type", "standby_role", "criticality", "manufacturer", "model", "in_service_date", "design_life_years", "purchase_cost", "replacement_cost", "vibration_limit", "normal_pressure_psi", "pressure_drop_limit_pct", "is_current", "valid_from", "valid_to"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"pump_key", Int64.Type}, {"pump_code", type text}, {"pump_name", type text}, {"site_key", Int64.Type}, {"pump_type", type text}, {"standby_role", type text}, {"criticality", Int64.Type}, {"manufacturer", type text}, {"model", type text}, {"in_service_date", type date}, {"design_life_years", Int64.Type}, {"purchase_cost", Currency.Type}, {"replacement_cost", Currency.Type}, {"vibration_limit", Currency.Type}, {"normal_pressure_psi", Currency.Type}, {"pressure_drop_limit_pct", Currency.Type}, {"is_current", type logical}, {"valid_from", type date}, {"valid_to", type date}}, "en-US")
+				in
+				    Typed

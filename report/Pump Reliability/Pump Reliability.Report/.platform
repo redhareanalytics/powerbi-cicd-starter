@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Pump Reliability",
+    "description": "Dark reliability report for the made-up Thistledown Water District, built on the Fabric plant warehouse."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "180132af-a6f7-4b8d-91ea-70421f560c66"
+  }
+}
