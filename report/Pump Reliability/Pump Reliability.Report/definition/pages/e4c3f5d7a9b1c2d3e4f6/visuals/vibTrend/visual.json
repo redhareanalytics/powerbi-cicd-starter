@@ -3,11 +3,11 @@
   "name": "vibTrend",
   "position": {
     "x": 112,
-    "y": 216,
-    "z": 19000,
+    "y": 296,
+    "z": 22000,
     "width": 1152,
-    "height": 236,
-    "tabOrder": 19000
+    "height": 200,
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "lineChart",

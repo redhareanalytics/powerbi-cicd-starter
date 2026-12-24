@@ -3,11 +3,11 @@
   "name": "pressTrend",
   "position": {
     "x": 112,
-    "y": 468,
-    "z": 20000,
+    "y": 512,
+    "z": 23000,
     "width": 568,
-    "height": 236,
-    "tabOrder": 20000
+    "height": 192,
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "lineChart",

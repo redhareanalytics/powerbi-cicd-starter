@@ -3,11 +3,11 @@
   "name": "woHistory",
   "position": {
     "x": 112,
-    "y": 360,
-    "z": 14000,
+    "y": 416,
+    "z": 17000,
     "width": 1152,
-    "height": 344,
-    "tabOrder": 14000
+    "height": 288,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "tableEx",

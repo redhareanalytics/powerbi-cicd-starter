@@ -53,21 +53,6 @@
                       "Entity": "DimPump"
                     }
                   },
-                  "Property": "pump_type"
-                }
-              },
-              "queryRef": "DimPump.pump_type",
-              "nativeQueryRef": "pump_type",
-              "displayName": "Type"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimPump"
-                    }
-                  },
                   "Property": "standby_role"
                 }
               },
@@ -173,12 +158,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Replacement Value"
+                  "Property": "Suggested Action"
                 }
               },
-              "queryRef": "_Measures.Replacement Value",
-              "nativeQueryRef": "Replacement Value",
-              "displayName": "Replacement value"
+              "queryRef": "_Measures.Suggested Action",
+              "nativeQueryRef": "Suggested Action",
+              "displayName": "Suggested action"
             }
           ]
         }
@@ -429,7 +414,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "74D"
+                  "Value": "61D"
                 }
               }
             }
@@ -443,7 +428,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "160D"
+                  "Value": "147D"
                 }
               }
             }
@@ -457,21 +442,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "135D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "DimPump.pump_type"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "86D"
+                  "Value": "61D"
                 }
               }
             }
@@ -485,7 +456,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "86D"
+                  "Value": "74D"
                 }
               }
             }
@@ -499,7 +470,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "86D"
+                  "Value": "74D"
                 }
               }
             }
@@ -513,7 +484,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "86D"
+                  "Value": "74D"
                 }
               }
             }
@@ -527,7 +498,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "86D"
+                  "Value": "74D"
                 }
               }
             }
@@ -555,7 +526,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "123D"
+                  "Value": "111D"
                 }
               }
             }
@@ -569,13 +540,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "123D"
+                  "Value": "369D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Replacement Value"
+            "metadata": "_Measures.Suggested Action"
           }
         }
       ],
@@ -779,7 +750,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Risk = criticality × likelihood (demo scoring: design life used, repeat failures, open alerts)'"
+                  "Value": "'Worst first. Risk = criticality × likelihood (life used, repeat failures, open alerts). 20 or more is high risk.'"
                 }
               }
             },

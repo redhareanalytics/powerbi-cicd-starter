@@ -3,11 +3,11 @@
   "name": "kpi2",
   "position": {
     "x": 307,
-    "y": 112,
-    "z": 14000,
+    "y": 200,
+    "z": 17000,
     "width": 179,
-    "height": 88,
-    "tabOrder": 14000
+    "height": 80,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "card",

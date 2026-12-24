@@ -369,7 +369,8 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Story Why | _Measures | Story |  | Report text: why pumps fail. |
 | Story Trend | _Measures | Story |  | Report text: what changed in the last 12 months. |
 | Story Next | _Measures | Story |  | Report text: what to do next. |
-| Next Step | _Measures | Story |  | Report text, one pump: the suggested next step, from open alerts, design life, failures and overdue work. Blank when nothing stands out. |
+| Suggested Action | _Measures | Story |  | Report text, one pump: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch. |
+| Next Step | _Measures | Story |  | Report text, one pump: the suggested action when it calls for work now. Blank for pumps to watch. |
 | Action Priority | _Measures | Story |  | Risk score for pumps that have a next step, blank otherwise, so the action list shows only those pumps. |
 | Risk Color | _Measures | Formatting |  | Report formatting helper: red for risk 20 or more, amber for 12 or more, blue otherwise. |
 | Outcome Color | _Measures | Formatting |  | Report formatting helper: color for an alert outcome. |
@@ -1127,26 +1128,42 @@ VAR OnTimeNow = [Last 12 Months PM On-Time]
 		isHidden
 ```
 
-### Next Step
+### Suggested Action
 
-Report text, one pump: the suggested next step, from open alerts, design life, failures and overdue work. Blank when nothing stands out.
+Report text, one pump: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch.
 
 ```dax
 IF (
-			    HASONEVALUE ( DimPump[pump_code] ),
+			    HASONEVALUE ( DimPump[pump_code] ) && NOT ISEMPTY ( DimPump ),
 			    VAR LifeUsed = [Design Life Used %]
+			    VAR LifeText = FORMAT ( LifeUsed, "0%" ) & " of design life used"
 			    VAR Failures = COALESCE ( [Unplanned Failures], 0 )
 			    VAR Overdue = COALESCE ( [Overdue Work Orders], 0 )
+			    VAR OpenA = COALESCE ( [Open Alerts], 0 )
 			    RETURN
 			        SWITCH (
 			            TRUE (),
-			            [Open Alerts] > 0, "Plan the repair now: a condition alert is open",
-			            LifeUsed >= 0.9, "Plan replacement: " & FORMAT ( LifeUsed, "0%" ) & " of design life used",
-			            Failures >= 2, "Root cause analysis: " & FORMAT ( Failures, "0" ) & " unplanned failures",
+			            OpenA > 0 && LifeUsed >= 0.9, "Repair now (alert open), then budget a replacement: " & LifeText,
+			            OpenA > 0, "Repair now: a condition alert is open",
+			            LifeUsed >= 0.9, "Budget a replacement: " & LifeText,
+			            Failures >= 2 && LifeUsed >= 0.75, "Budget a replacement: " & FORMAT ( Failures, "0" ) & " failures and " & LifeText,
+			            Failures >= 2, "Find and fix the cause: " & FORMAT ( Failures, "0" ) & " unplanned failures",
 			            Overdue > 0, "Clear " & FORMAT ( Overdue, "0" ) & IF ( Overdue = 1, " overdue work order", " overdue work orders" ),
-			            BLANK ()
+			            LifeUsed >= 0.75, "Watch: " & LifeText & ", plan its replacement",
+			            "Watch: keep PMs on schedule"
 			        )
 			)
+		isHidden
+```
+
+### Next Step
+
+Report text, one pump: the suggested action when it calls for work now. Blank for pumps to watch.
+
+```dax
+VAR Action = [Suggested Action]
+			RETURN
+			    IF ( NOT ISBLANK ( Action ) && LEFT ( Action, 6 ) <> "Watch:", Action )
 		isHidden
 ```
 

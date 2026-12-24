@@ -45,7 +45,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "One pump: every alert and work order",
+                    "value": "One pump: every alert and work order. Opens for the pump you picked.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#CBD5E1",
