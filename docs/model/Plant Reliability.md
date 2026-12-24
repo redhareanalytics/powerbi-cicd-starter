@@ -588,11 +588,11 @@ DIVIDE ( [Equipment Hours] - [Downtime Hours], [Equipment Hours] )
 Calendar hours times pieces of equipment, over the days that have readings.
 
 ```dax
-VAR AsOf = [As Of Date]
-			VAR FirstDay = CALCULATE ( MIN ( FactReadingDay[date] ), REMOVEFILTERS () )
-			VAR DayCount = COUNTROWS ( FILTER ( VALUES ( DimDate[date] ), DimDate[date] >= FirstDay && DimDate[date] <= AsOf ) )
+VAR __AsOf = [As Of Date]
+			VAR __FirstDay = CALCULATE ( MIN ( FactReadingDay[date] ), REMOVEFILTERS () )
+			VAR __DayCount = COUNTROWS ( FILTER ( VALUES ( DimDate[date] ), DimDate[date] >= __FirstDay && DimDate[date] <= __AsOf ) )
 			RETURN
-			    DayCount * 24 * [Equipment Count]
+			    __DayCount * 24 * [Equipment Count]
 ```
 
 ### Maintenance Cost
@@ -656,9 +656,9 @@ SUMX ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Downtime Hours] * [Do
 Unplanned Downtime Cost in the 12 months up to the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Unplanned Downtime Cost], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+			    CALCULATE ( [Unplanned Downtime Cost], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
 ```
 
 ### Alerts
@@ -820,13 +820,13 @@ How far a reading has moved from normal toward its limit, worst in context: 0% i
 ```dax
 MAXX (
 			    SUMMARIZE ( EquipmentMeasure, DimEquipment[equipment_code], DimMeasure[measure_key], DimMeasure[bad_side] ),
-			    VAR Actual = [Reading]
-			    VAR Normal = [Normal Reading]
-			    VAR LimitNow = [Reading Limit Now]
-			    VAR PastLimit = IF ( DimMeasure[bad_side] = "Low", Actual < LimitNow, Actual > LimitNow )
-			    VAR Drift = MAX ( 0, DIVIDE ( Actual - Normal, LimitNow - Normal ) )
+			    VAR __Actual = [Reading]
+			    VAR __Normal = [Normal Reading]
+			    VAR __LimitNow = [Reading Limit Now]
+			    VAR __PastLimit = IF ( DimMeasure[bad_side] = "Low", __Actual < __LimitNow, __Actual > __LimitNow )
+			    VAR __Drift = MAX ( 0, DIVIDE ( __Actual - __Normal, __LimitNow - __Normal ) )
 			    RETURN
-			        IF ( NOT ISBLANK ( Actual ) && NOT ISBLANK ( LimitNow ), IF ( PastLimit, MAX ( 1.01, Drift ), MIN ( 1, Drift ) ) )
+			        IF ( NOT ISBLANK ( __Actual ) && NOT ISBLANK ( __LimitNow ), IF ( __PastLimit, MAX ( 1.01, __Drift ), MIN ( 1, __Drift ) ) )
 			)
 ```
 
@@ -835,9 +835,9 @@ MAXX (
 Average reading over the last 7 days of data, for one kind of reading at a time.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Reading], DATESINPERIOD ( DimDate[date], AsOf, -7, DAY ) )
+			    CALCULATE ( [Reading], DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ) )
 ```
 
 ### Last 7 Days Drift %
@@ -845,9 +845,9 @@ VAR AsOf = [As Of Date]
 Drift to Limit % over the last 7 days of data, worst in context.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Drift to Limit %], DATESINPERIOD ( DimDate[date], AsOf, -7, DAY ) )
+			    CALCULATE ( [Drift to Limit %], DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ) )
 ```
 
 ### Closest to Limit %
@@ -863,10 +863,10 @@ CALCULATE ( [Last 7 Days Drift %], REMOVEFILTERS ( DimMeasure ) )
 Equipment with at least one reading past its limit over the last 7 days of data. Returns 0 when none are.
 
 ```dax
-VAR Past =
+VAR __Past =
 			    COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Closest to Limit %] > 1 ) )
 			RETURN
-			    COALESCE ( Past, 0 )
+			    COALESCE ( __Past, 0 )
 ```
 
 ### Work Orders
@@ -937,15 +937,15 @@ CALCULATE ( [Work Orders], FactWorkOrder[is_complete] = FALSE () )
 Open work orders past their due date on the as-of date. Returns 0 when work orders exist but none are overdue.
 
 ```dax
-VAR AsOf = [As Of Date]
-			VAR Overdue =
+VAR __AsOf = [As Of Date]
+			VAR __Overdue =
 			    CALCULATE (
 			        [Work Orders],
 			        FactWorkOrder[is_complete] = FALSE (),
-			        FactWorkOrder[due_date] < AsOf
+			        FactWorkOrder[due_date] < __AsOf
 			    )
 			RETURN
-			    IF ( ISEMPTY ( FactWorkOrder ), BLANK (), COALESCE ( Overdue, 0 ) )
+			    IF ( ISEMPTY ( FactWorkOrder ), BLANK (), COALESCE ( __Overdue, 0 ) )
 ```
 
 ### Days Open
@@ -953,13 +953,13 @@ VAR AsOf = [As Of Date]
 For one open work order: days from creation to the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
 			    IF (
 			        NOT ISEMPTY ( FactWorkOrder )
 			            && HASONEVALUE ( FactWorkOrder[work_order_id] )
 			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] ),
-			        DATEDIFF ( SELECTEDVALUE ( FactWorkOrder[created_date] ), AsOf, DAY )
+			        DATEDIFF ( SELECTEDVALUE ( FactWorkOrder[created_date] ), __AsOf, DAY )
 			    )
 ```
 
@@ -968,16 +968,16 @@ VAR AsOf = [As Of Date]
 For one open work order: days past its due date on the as-of date. Blank when not overdue.
 
 ```dax
-VAR AsOf = [As Of Date]
-			VAR Due = SELECTEDVALUE ( FactWorkOrder[due_date] )
+VAR __AsOf = [As Of Date]
+			VAR __Due = SELECTEDVALUE ( FactWorkOrder[due_date] )
 			RETURN
 			    IF (
 			        NOT ISEMPTY ( FactWorkOrder )
 			            && HASONEVALUE ( FactWorkOrder[work_order_id] )
 			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] )
-			            && NOT ISBLANK ( Due )
-			            && Due < AsOf,
-			        DATEDIFF ( Due, AsOf, DAY )
+			            && NOT ISBLANK ( __Due )
+			            && __Due < __AsOf,
+			        DATEDIFF ( __Due, __AsOf, DAY )
 			    )
 ```
 
@@ -1018,11 +1018,11 @@ DISTINCTCOUNT ( DimEquipment[equipment_code] )
 Average equipment age in years on the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
 			    AVERAGEX (
 			        VALUES ( DimEquipment[equipment_code] ),
-			        YEARFRAC ( CALCULATE ( MAX ( DimEquipment[in_service_date] ) ), AsOf )
+			        YEARFRAC ( CALCULATE ( MAX ( DimEquipment[in_service_date] ) ), __AsOf )
 			    )
 ```
 
@@ -1031,12 +1031,12 @@ VAR AsOf = [As Of Date]
 Average share of design life used on the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
 			    AVERAGEX (
 			        VALUES ( DimEquipment[equipment_code] ),
 			        DIVIDE (
-			            YEARFRAC ( CALCULATE ( MAX ( DimEquipment[in_service_date] ) ), AsOf ),
+			            YEARFRAC ( CALCULATE ( MAX ( DimEquipment[in_service_date] ) ), __AsOf ),
 			            CALCULATE ( MAX ( DimEquipment[design_life_years] ) )
 			        )
 			    )
@@ -1047,14 +1047,14 @@ VAR AsOf = [As Of Date]
 Average years of design life left on the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
 			    AVERAGEX (
 			        VALUES ( DimEquipment[equipment_code] ),
 			        MAX (
 			            0,
 			            CALCULATE ( MAX ( DimEquipment[design_life_years] ) )
-			                - YEARFRAC ( CALCULATE ( MAX ( DimEquipment[in_service_date] ) ), AsOf )
+			                - YEARFRAC ( CALCULATE ( MAX ( DimEquipment[in_service_date] ) ), __AsOf )
 			        )
 			    )
 ```
@@ -1064,10 +1064,10 @@ VAR AsOf = [As Of Date]
 Equipment at or past the replacement life setting. Returns 0 when none are.
 
 ```dax
-VAR Near =
+VAR __Near =
 			    COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Design Life Used %] >= [Setting Replace Life %] ) )
 			RETURN
-			    COALESCE ( Near, 0 )
+			    COALESCE ( __Near, 0 )
 ```
 
 ### Criticality
@@ -1075,10 +1075,10 @@ VAR Near =
 Highest consequence-of-failure score in context, 1 to 5. Saved on the Settings page, or from the equipment list when nothing is saved.
 
 ```dax
-VAR Setting =
+VAR __Setting =
 			    CALCULATE ( MAX ( EquipmentSetting[criticality] ), TREATAS ( VALUES ( DimEquipment[equipment_code] ), EquipmentSetting[equipment_code] ) )
 			RETURN
-			    COALESCE ( Setting, MAX ( DimEquipment[criticality] ) )
+			    COALESCE ( __Setting, MAX ( DimEquipment[criticality] ) )
 ```
 
 ### Likelihood Score
@@ -1086,20 +1086,20 @@ VAR Setting =
 Demo scoring, 1 to 5, highest in context: 1 to 4 for design life used, plus 1 for repeat failures in context, plus 1 for an open alert. The life bands and the repeat count are plant settings.
 
 ```dax
-VAR MidLife = [Setting Mid Life %]
-			VAR WornAt = [Setting Worn Life %]
-			VAR ReplaceAt = [Setting Replace Life %]
-			VAR RepeatCount = [Setting Repeat Failures]
+VAR __MidLife = [Setting Mid Life %]
+			VAR __WornAt = [Setting Worn Life %]
+			VAR __ReplaceAt = [Setting Replace Life %]
+			VAR __RepeatCount = [Setting Repeat Failures]
 			RETURN
 			    MAXX (
 			        VALUES ( DimEquipment[equipment_code] ),
-			        VAR LifeUsed = [Design Life Used %]
-			        VAR LifeBand =
-			            SWITCH ( TRUE (), LifeUsed >= ReplaceAt, 4, LifeUsed >= WornAt, 3, LifeUsed >= MidLife, 2, 1 )
-			        VAR FailureBump = IF ( [Unplanned Failures] >= RepeatCount, 1, 0 )
-			        VAR AlertBump = IF ( [Open Alerts] > 0, 1, 0 )
+			        VAR __LifeUsed = [Design Life Used %]
+			        VAR __LifeBand =
+			            SWITCH ( TRUE (), __LifeUsed >= __ReplaceAt, 4, __LifeUsed >= __WornAt, 3, __LifeUsed >= __MidLife, 2, 1 )
+			        VAR __FailureBump = IF ( [Unplanned Failures] >= __RepeatCount, 1, 0 )
+			        VAR __AlertBump = IF ( [Open Alerts] > 0, 1, 0 )
 			        RETURN
-			            MIN ( 5, LifeBand + FailureBump + AlertBump )
+			            MIN ( 5, __LifeBand + __FailureBump + __AlertBump )
 			    )
 ```
 
@@ -1116,10 +1116,10 @@ MAXX ( VALUES ( DimEquipment[equipment_code] ), [Criticality] * [Likelihood Scor
 Equipment whose Risk Score is at or over its own high-risk score setting. Returns 0 when none are.
 
 ```dax
-VAR HighRisk =
+VAR __HighRisk =
 			    COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), NOT ISBLANK ( [Setting High Risk Score] ) && [Risk Score] >= [Setting High Risk Score] ) )
 			RETURN
-			    COALESCE ( HighRisk, 0 )
+			    COALESCE ( __HighRisk, 0 )
 ```
 
 ### Setting High Risk Score
@@ -1183,10 +1183,10 @@ CALCULATE ( MAX ( EquipmentSetting[downtime_cost_per_hour] ), TREATAS ( VALUES (
 Sent to the save function: the one piece in context, ALL when nothing is picked, or SEVERAL, which the function refuses.
 
 ```dax
-VAR InView = DISTINCTCOUNT ( DimEquipment[equipment_code] )
-			VAR Everything = CALCULATE ( DISTINCTCOUNT ( DimEquipment[equipment_code] ), REMOVEFILTERS () )
+VAR __InView = DISTINCTCOUNT ( DimEquipment[equipment_code] )
+			VAR __Everything = CALCULATE ( DISTINCTCOUNT ( DimEquipment[equipment_code] ), REMOVEFILTERS () )
 			RETURN
-			    SWITCH ( InView, 1, MAX ( DimEquipment[equipment_code] ), Everything, "ALL", "SEVERAL" )
+			    SWITCH ( __InView, 1, MAX ( DimEquipment[equipment_code] ), __Everything, "ALL", "SEVERAL" )
 		isHidden
 ```
 
@@ -1195,15 +1195,15 @@ VAR InView = DISTINCTCOUNT ( DimEquipment[equipment_code] )
 Report text: what a save will change.
 
 ```dax
-VAR Target = [Setting Target]
-			VAR PickedReading = IF ( HASONEFILTER ( DimMeasure[measure_name] ), SELECTEDVALUE ( DimMeasure[measure_name] ) )
+VAR __Target = [Setting Target]
+			VAR __PickedReading = IF ( HASONEFILTER ( DimMeasure[measure_name] ), SELECTEDVALUE ( DimMeasure[measure_name] ) )
 			RETURN
 			    SWITCH (
-			        Target,
+			        __Target,
 			        "ALL", "Changing the whole plant. Click a row to change just that piece.",
 			        "SEVERAL", "Pick one piece of equipment, or clear the selection.",
-			        "Changing " & Target & " only. "
-			            & IF ( ISBLANK ( PickedReading ), "Pick a reading to change its limit.", "Alert limit: " & PickedReading & "." )
+			        "Changing " & __Target & " only. "
+			            & IF ( ISBLANK ( __PickedReading ), "Pick a reading to change its limit.", "Alert limit: " & __PickedReading & "." )
 			    )
 		isHidden
 ```
@@ -1237,9 +1237,9 @@ IF ( HASONEFILTER ( DimMeasure[measure_name] ), SELECTEDVALUE ( DimMeasure[measu
 Unplanned Downtime Hours in the 12 months up to the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Unplanned Downtime Hours], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+			    CALCULATE ( [Unplanned Downtime Hours], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
 ```
 
 ### Prior 12 Months Downtime
@@ -1247,9 +1247,9 @@ VAR AsOf = [As Of Date]
 Unplanned Downtime Hours in the 12 months before that.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Unplanned Downtime Hours], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+			    CALCULATE ( [Unplanned Downtime Hours], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
 ```
 
 ### Last 12 Months Unplanned Cost
@@ -1257,9 +1257,9 @@ VAR AsOf = [As Of Date]
 Unplanned Cost in the 12 months up to the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Unplanned Cost], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+			    CALCULATE ( [Unplanned Cost], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
 ```
 
 ### Prior 12 Months Unplanned Cost
@@ -1267,9 +1267,9 @@ VAR AsOf = [As Of Date]
 Unplanned Cost in the 12 months before that.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Unplanned Cost], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+			    CALCULATE ( [Unplanned Cost], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
 ```
 
 ### Last 12 Months Failures
@@ -1277,9 +1277,9 @@ VAR AsOf = [As Of Date]
 Unplanned Failures in the 12 months up to the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+			    CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
 ```
 
 ### Prior 12 Months Failures
@@ -1287,9 +1287,9 @@ VAR AsOf = [As Of Date]
 Unplanned Failures in the 12 months before that.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+			    CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
 ```
 
 ### Last 12 Months PM On-Time
@@ -1297,9 +1297,9 @@ VAR AsOf = [As Of Date]
 PM On-Time % in the 12 months up to the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [PM On-Time %], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+			    CALCULATE ( [PM On-Time %], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
 ```
 
 ### Prior 12 Months PM On-Time
@@ -1307,9 +1307,9 @@ VAR AsOf = [As Of Date]
 PM On-Time % in the 12 months before that.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [PM On-Time %], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+			    CALCULATE ( [PM On-Time %], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
 ```
 
 ### Last 12 Months Early Repair
@@ -1317,9 +1317,9 @@ VAR AsOf = [As Of Date]
 Early Repair % in the 12 months up to the as-of date.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Early Repair %], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+			    CALCULATE ( [Early Repair %], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
 ```
 
 ### Prior 12 Months Early Repair
@@ -1327,9 +1327,9 @@ VAR AsOf = [As Of Date]
 Early Repair % in the 12 months before that.
 
 ```dax
-VAR AsOf = [As Of Date]
+VAR __AsOf = [As Of Date]
 			RETURN
-			    CALCULATE ( [Early Repair %], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+			    CALCULATE ( [Early Repair %], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
 ```
 
 ### Unplanned Downtime Change %
@@ -1353,13 +1353,13 @@ DIVIDE ( [Last 12 Months Unplanned Cost] - [Prior 12 Months Unplanned Cost], [Pr
 Report text: what's at risk.
 
 ```dax
-VAR High = [High Risk Equipment]
-			VAR NearEnd = [Equipment Near End of Life]
-			VAR OpenA = COALESCE ( [Open Alerts], 0 )
+VAR __High = [High Risk Equipment]
+			VAR __NearEnd = [Equipment Near End of Life]
+			VAR __OpenA = COALESCE ( [Open Alerts], 0 )
 			RETURN
-			    FORMAT ( High, "0" ) & IF ( High = 1, " piece of equipment is", " pieces of equipment are" ) & " at or over the risk limit. "
-			        & FORMAT ( NearEnd, "0" ) & IF ( NearEnd = 1, " has", " have" ) & " used " & FORMAT ( [Setting Replace Life %], "0%" ) & " of design life, and "
-			        & FORMAT ( OpenA, "0" ) & IF ( OpenA = 1, " alert is", " alerts are" ) & " still open."
+			    FORMAT ( __High, "0" ) & IF ( __High = 1, " piece of equipment is", " pieces of equipment are" ) & " at or over the risk limit. "
+			        & FORMAT ( __NearEnd, "0" ) & IF ( __NearEnd = 1, " has", " have" ) & " used " & FORMAT ( [Setting Replace Life %], "0%" ) & " of design life, and "
+			        & FORMAT ( __OpenA, "0" ) & IF ( __OpenA = 1, " alert is", " alerts are" ) & " still open."
 		isHidden
 ```
 
@@ -1368,14 +1368,14 @@ VAR High = [High Risk Equipment]
 Report text: why equipment fails.
 
 ```dax
-VAR RanToFailure = COALESCE ( [Alerts Ran To Failure], 0 )
-			VAR Closed = RanToFailure + COALESCE ( [Alerts Repaired Early], 0 )
+VAR __RanToFailure = COALESCE ( [Alerts Ran To Failure], 0 )
+			VAR __Closed = __RanToFailure + COALESCE ( [Alerts Repaired Early], 0 )
 			RETURN
 			    IF (
-			        Closed = 0,
+			        __Closed = 0,
 			        "No closed alerts in this selection.",
 			        "Alerts gave " & FORMAT ( [Min Days of Warning], "0" ) & " to " & FORMAT ( [Max Days of Warning], "0" )
-			            & " days of warning, yet " & FORMAT ( RanToFailure, "0" ) & " of " & FORMAT ( Closed, "0" )
+			            & " days of warning, yet " & FORMAT ( __RanToFailure, "0" ) & " of " & FORMAT ( __Closed, "0" )
 			            & " closed alerts ended in failure. Each failure cost " & FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and "
 			            & FORMAT ( [Downtime per Run-to-Failure], "0" ) & " hours down, against "
 			            & FORMAT ( [Cost per Early Repair], "$#,##0" ) & " and " & FORMAT ( [Downtime per Early Repair], "0" )
@@ -1389,12 +1389,12 @@ VAR RanToFailure = COALESCE ( [Alerts Ran To Failure], 0 )
 Report text: what changed in the last 12 months.
 
 ```dax
-VAR Chg = [Unplanned Downtime Change %]
+VAR __Chg = [Unplanned Downtime Change %]
 			RETURN
 			    IF (
-			        ISBLANK ( Chg ),
+			        ISBLANK ( __Chg ),
 			        "Not enough history for a 12-month comparison.",
-			        "Unplanned downtime is " & IF ( Chg <= 0, "down ", "up " ) & FORMAT ( ABS ( Chg ), "0%" )
+			        "Unplanned downtime is " & IF ( __Chg <= 0, "down ", "up " ) & FORMAT ( ABS ( __Chg ), "0%" )
 			            & " on the 12 months before (" & FORMAT ( [Last 12 Months Downtime], "#,##0" ) & " h against "
 			            & FORMAT ( [Prior 12 Months Downtime], "#,##0" ) & " h). Alerts repaired early: "
 			            & FORMAT ( [Last 12 Months Early Repair], "0%" ) & " against " & FORMAT ( [Prior 12 Months Early Repair], "0%" ) & " the 12 months before."
@@ -1407,13 +1407,13 @@ VAR Chg = [Unplanned Downtime Change %]
 Report text: what to do next.
 
 ```dax
-VAR OnTimeNow = [Last 12 Months PM On-Time]
-			VAR OnTimeBefore = [Prior 12 Months PM On-Time]
-			VAR Overdue = COALESCE ( [Overdue Work Orders], 0 )
+VAR __OnTimeNow = [Last 12 Months PM On-Time]
+			VAR __OnTimeBefore = [Prior 12 Months PM On-Time]
+			VAR __Overdue = COALESCE ( [Overdue Work Orders], 0 )
 			RETURN
-			    "PMs finished on time " & IF ( FORMAT ( OnTimeNow, "0%" ) = FORMAT ( OnTimeBefore, "0%" ), "held at " & FORMAT ( OnTimeNow, "0%" ), IF ( OnTimeNow < OnTimeBefore, "slipped to ", "rose to " ) & FORMAT ( OnTimeNow, "0%" ) & " from " & FORMAT ( OnTimeBefore, "0%" ) )
-			        & ". Plan work at the first alert, clear the " & FORMAT ( Overdue, "0" )
-			        & IF ( Overdue = 1, " overdue order", " overdue orders" ) & ", and plan replacements for equipment near end of life."
+			    "PMs finished on time " & IF ( FORMAT ( __OnTimeNow, "0%" ) = FORMAT ( __OnTimeBefore, "0%" ), "held at " & FORMAT ( __OnTimeNow, "0%" ), IF ( __OnTimeNow < __OnTimeBefore, "slipped to ", "rose to " ) & FORMAT ( __OnTimeNow, "0%" ) & " from " & FORMAT ( __OnTimeBefore, "0%" ) )
+			        & ". Plan work at the first alert, clear the " & FORMAT ( __Overdue, "0" )
+			        & IF ( __Overdue = 1, " overdue order", " overdue orders" ) & ", and plan replacements for equipment near end of life."
 		isHidden
 ```
 
@@ -1438,27 +1438,27 @@ Report text, one piece of equipment: what to do with it. Open alert: repair now.
 ```dax
 IF (
 			    HASONEVALUE ( DimEquipment[equipment_code] ) && NOT ISEMPTY ( DimEquipment ),
-			    VAR LifeUsed = [Design Life Used %]
-			    VAR LifeText = FORMAT ( LifeUsed, "0%" ) & " of life used"
-			    VAR Failures = COALESCE ( [Unplanned Failures], 0 )
-			    VAR Overdue = COALESCE ( [Overdue Work Orders], 0 )
-			    VAR OpenA = COALESCE ( [Open Alerts], 0 )
-			    VAR ReplaceAt = [Setting Replace Life %]
-			    VAR WornAt = [Setting Worn Life %]
-			    VAR Repeat = [Setting Repeat Failures]
-			    VAR Risk = [Risk Score]
-			    VAR RiskLimit = [Setting High Risk Score]
+			    VAR __LifeUsed = [Design Life Used %]
+			    VAR __LifeText = FORMAT ( __LifeUsed, "0%" ) & " of life used"
+			    VAR __Failures = COALESCE ( [Unplanned Failures], 0 )
+			    VAR __Overdue = COALESCE ( [Overdue Work Orders], 0 )
+			    VAR __OpenA = COALESCE ( [Open Alerts], 0 )
+			    VAR __ReplaceAt = [Setting Replace Life %]
+			    VAR __WornAt = [Setting Worn Life %]
+			    VAR __Repeat = [Setting Repeat Failures]
+			    VAR __Risk = [Risk Score]
+			    VAR __RiskLimit = [Setting High Risk Score]
 			    RETURN
 			        SWITCH (
 			            TRUE (),
-			            OpenA > 0 && LifeUsed >= ReplaceAt, "Repair now, then budget a replacement: " & LifeText,
-			            OpenA > 0, "Repair now: a condition alert is open",
-			            LifeUsed >= ReplaceAt, "Budget a replacement: " & LifeText,
-			            Failures >= Repeat && LifeUsed >= WornAt, "Budget a replacement: " & FORMAT ( Failures, "0" ) & " failures and " & LifeText,
-			            Failures >= Repeat, "Find and fix the cause: " & FORMAT ( Failures, "0" ) & " unplanned failures",
-			            Overdue > 0, "Clear " & FORMAT ( Overdue, "0" ) & IF ( Overdue = 1, " overdue work order", " overdue work orders" ),
-			            NOT ISBLANK ( RiskLimit ) && Risk >= RiskLimit, "Plan work to lower its risk: score " & FORMAT ( Risk, "0" ) & ", limit " & FORMAT ( RiskLimit, "0" ),
-			            LifeUsed >= WornAt, "Watch: " & LifeText & ", plan its replacement",
+			            __OpenA > 0 && __LifeUsed >= __ReplaceAt, "Repair now, then budget a replacement: " & __LifeText,
+			            __OpenA > 0, "Repair now: a condition alert is open",
+			            __LifeUsed >= __ReplaceAt, "Budget a replacement: " & __LifeText,
+			            __Failures >= __Repeat && __LifeUsed >= __WornAt, "Budget a replacement: " & FORMAT ( __Failures, "0" ) & " failures and " & __LifeText,
+			            __Failures >= __Repeat, "Find and fix the cause: " & FORMAT ( __Failures, "0" ) & " unplanned failures",
+			            __Overdue > 0, "Clear " & FORMAT ( __Overdue, "0" ) & IF ( __Overdue = 1, " overdue work order", " overdue work orders" ),
+			            NOT ISBLANK ( __RiskLimit ) && __Risk >= __RiskLimit, "Plan work to lower its risk: score " & FORMAT ( __Risk, "0" ) & ", limit " & FORMAT ( __RiskLimit, "0" ),
+			            __LifeUsed >= __WornAt, "Watch: " & __LifeText & ", plan its replacement",
 			            "Watch: keep PMs on schedule"
 			        )
 			)
@@ -1470,9 +1470,9 @@ IF (
 Report text, one piece of equipment: the suggested action when it calls for work now. Blank for equipment to watch.
 
 ```dax
-VAR Action = [Suggested Action]
+VAR __Action = [Suggested Action]
 			RETURN
-			    IF ( NOT ISBLANK ( Action ) && LEFT ( Action, 6 ) <> "Watch:", Action )
+			    IF ( NOT ISBLANK ( __Action ) && LEFT ( __Action, 6 ) <> "Watch:", __Action )
 		isHidden
 ```
 
@@ -1492,16 +1492,16 @@ Report text, one piece of equipment: the reading that is closest to its limit.
 ```dax
 IF (
 			    HASONEVALUE ( DimEquipment[equipment_code] ),
-			    VAR Scored =
+			    VAR __Scored =
 			        CALCULATETABLE (
 			            ADDCOLUMNS (
 			                SUMMARIZE ( EquipmentMeasure, DimMeasure[measure_key], DimMeasure[measure_name] ),
-			                "@Drift", [Last 7 Days Drift %]
+			                "@Score", [Last 7 Days Drift %]
 			            ),
 			            REMOVEFILTERS ( DimMeasure )
 			        )
 			    RETURN
-			        MAXX ( TOPN ( 1, Scored, [@Drift], DESC, DimMeasure[measure_key], ASC ), DimMeasure[measure_name] )
+			        MAXX ( TOPN ( 1, __Scored, [@Score], DESC, DimMeasure[measure_key], ASC ), DimMeasure[measure_name] )
 			)
 		isHidden
 ```
@@ -1520,9 +1520,9 @@ SELECTEDVALUE ( DimEquipment[equipment_name] )
 Report formatting helper: red at or over its risk limit, amber from the watch score, blue otherwise.
 
 ```dax
-VAR Risk = [Risk Score]
+VAR __Risk = [Risk Score]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), [High Risk Equipment] > 0, "#F87171", Risk >= [Setting Watch Score], "#FBBF24", "#60A5FA" )
+			    SWITCH ( TRUE (), ISBLANK ( __Risk ), BLANK (), [High Risk Equipment] > 0, "#F87171", __Risk >= [Setting Watch Score], "#FBBF24", "#60A5FA" )
 		isHidden
 ```
 
@@ -1565,9 +1565,9 @@ IF ( NOT ISBLANK ( [Days Overdue] ), "#F87171", "#CBD5E1" )
 Report formatting helper: red past the limit, amber from halfway to it.
 
 ```dax
-VAR Drift = [Last 7 Days Drift %]
+VAR __Drift = [Last 7 Days Drift %]
 			RETURN
-			    SWITCH ( TRUE (), Drift > 1, "#F87171", Drift >= 0.5, "#FBBF24", "#CBD5E1" )
+			    SWITCH ( TRUE (), __Drift > 1, "#F87171", __Drift >= 0.5, "#FBBF24", "#CBD5E1" )
 		isHidden
 ```
 
@@ -1576,9 +1576,9 @@ VAR Drift = [Last 7 Days Drift %]
 Report formatting helper: red when a reading is past its limit, amber from halfway to it.
 
 ```dax
-VAR Drift = [Closest to Limit %]
+VAR __Drift = [Closest to Limit %]
 			RETURN
-			    SWITCH ( TRUE (), Drift > 1, "#F87171", Drift >= 0.5, "#FBBF24", "#CBD5E1" )
+			    SWITCH ( TRUE (), __Drift > 1, "#F87171", __Drift >= 0.5, "#FBBF24", "#CBD5E1" )
 		isHidden
 ```
 

@@ -16,7 +16,7 @@ Before you commit, confirm all of the following:
 - CSV files exist only under `data/sample/`.
 - No `.pbi/` cache files are staged.
 - No `Binary.FromText` appears in staged TMDL files.
-- `python3 scripts/check_dax_variables.py` passes. Power BI rejects variables named after DAX functions, such as `VAR Value`.
+- `python3 scripts/check_dax_variables.py` passes. DAX variables start with two underscores, such as `__AsOf`, so Power BI can't confuse them with a function.
 
 Enable the repository hook once per clone:
 

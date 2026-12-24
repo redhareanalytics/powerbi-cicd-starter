@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Fail when a DAX variable has a name the engine rejects.
+"""Fail when a DAX variable isn't named with two leading underscores, such as __AsOf.
 
-A variable named after a DAX function or keyword, such as VAR Value, passes
-Tabular Editor and publishes fine, but every visual that uses the measure then
-shows "Error fetching data for this visual". Variables also can't share a name
-with a table. Rules: https://learn.microsoft.com/dax/var-dax
+Power BI rejects a variable whose name clashes with a DAX function, a keyword
+or a table. Nothing catches it before publishing: Tabular Editor passes, the
+deploy succeeds, and then every visual that uses the measure shows "Error
+fetching data for this visual" (Failed to resolve name 'SYNTAXERROR'). There is
+no complete public list of the names, but none of them starts with __, a prefix
+Microsoft allows: https://learn.microsoft.com/dax/var-dax
 
 Usage: python3 scripts/check_dax_variables.py ["<report name>" ...]   (default: every report)
 """
@@ -17,39 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# DAX keywords and functions whose names could also be a variable name (no dots).
-RESERVED = set(
-    """
-    AND ASC AT BOTH BY COLUMN CREATE DEFINE DESC EVALUATE FALSE FUNCTION IN MEASURE NONE NOT OR ORDER RETURN START TABLE TRUE VAR
-    ABS ACCRINT ACCRINTM ACOS ACOSH ACOT ACOTH ADDCOLUMNS ADDMISSINGITEMS ALL ALLCROSSFILTERED ALLEXCEPT ALLNOBLANKROW ALLSELECTED
-    AMORDEGRC AMORLINC APPROXIMATEDISTINCTCOUNT ASIN ASINH ATAN ATANH AVERAGE AVERAGEA AVERAGEX BITAND BITLSHIFT BITOR BITRSHIFT
-    BITXOR BLANK CALCULATE CALCULATETABLE CALENDAR CALENDARAUTO CEILING CHILDREN CLOSINGBALANCEMONTH CLOSINGBALANCEQUARTER
-    CLOSINGBALANCEWEEK CLOSINGBALANCEYEAR COALESCE COLLAPSE COLLAPSEALL COLUMNSTATISTICS COMBIN COMBINA COMBINEVALUES CONCATENATE
-    CONCATENATEX CONTAINS CONTAINSROW CONTAINSSTRING CONTAINSSTRINGEXACT CONVERT COS COSH COT COTH COUNT COUNTA COUNTAX COUNTBLANK
-    COUNTROWS COUNTX COUPDAYBS COUPDAYS COUPDAYSNC COUPNCD COUPNUM COUPPCD CROSSFILTER CROSSJOIN CUMIPMT CUMPRINC CURRENCY
-    CURRENTGROUP CUSTOMDATA DATATABLE DATE DATEADD DATEDIFF DATESBETWEEN DATESINPERIOD DATESMTD DATESQTD DATESWTD DATESYTD DATEVALUE
-    DAY DB DDB DEGREES DETAILROWS DISC DISTINCT DISTINCTCOUNT DISTINCTCOUNTNOBLANK DIVIDE DOLLARDE DOLLARFR DURATION EARLIER EARLIEST
-    EDATE EFFECT ENDOFMONTH ENDOFQUARTER ENDOFWEEK ENDOFYEAR EOMONTH ERROR EVALUATEANDLOG EVEN EXACT EXCEPT EXP EXPAND EXPANDALL
-    EXTERNALMEASURE FACT FILTER FILTERS FIND FIRST FIRSTDATE FIRSTNONBLANK FIRSTNONBLANKVALUE FIXED FLOOR FORMAT FV GCD GENERATE
-    GENERATEALL GENERATESERIES GEOMEAN GEOMEANX GROUPBY HASH HASONEFILTER HASONEVALUE HOUR IF IFERROR IGNORE INDEX INFO INT INTERSECT
-    INTRATE IPMT ISAFTER ISATLEVEL ISBLANK ISBOOLEAN ISCROSSFILTERED ISCURRENCY ISDATETIME ISDECIMAL ISDOUBLE ISEMPTY ISERROR ISEVEN
-    ISFILTERED ISINSCOPE ISINT64 ISINTEGER ISLOGICAL ISNONTEXT ISNUMBER ISNUMERIC ISODD ISONORAFTER ISPMT ISSELECTEDMEASURE ISSTRING
-    ISSUBTOTAL ISTEXT KEEPFILTERS KEYWORDMATCH LAST LASTDATE LASTNONBLANK LASTNONBLANKVALUE LCM LEFT LEN LINEST LINESTX LN LOG LOG10
-    LOOKUP LOOKUPVALUE LOWER MATCHBY MAX MAXA MAXX MDURATION MEDIAN MEDIANX MID MIN MINA MINUTE MINX MOD MONTH MOVINGAVERAGE MROUND
-    NA NAMEOF NATURALINNERJOIN NATURALLEFTOUTERJOIN NETWORKDAYS NEXT NEXTDAY NEXTMONTH NEXTQUARTER NEXTWEEK NEXTYEAR NOMINAL
-    NONVISUAL NOW NPER ODD ODDFPRICE ODDFYIELD ODDLPRICE ODDLYIELD OFFSET OPENINGBALANCEMONTH OPENINGBALANCEQUARTER OPENINGBALANCEWEEK
-    OPENINGBALANCEYEAR ORDERBY PARALLELPERIOD PARENT PARTITIONBY PATH PATHCONTAINS PATHITEM PATHITEMREVERSE PATHLENGTH PDURATION
-    PERMUT PI PMT POWER PPMT PREVIOUS PREVIOUSDAY PREVIOUSMONTH PREVIOUSQUARTER PREVIOUSWEEK PREVIOUSYEAR PRICE PRICEDISC PRICEMAT
-    PRODUCT PRODUCTX PV QUARTER QUOTIENT RADIANS RAND RANDBETWEEN RANGE RANK RANKX RATE RECEIVED RELATED RELATEDTABLE REMOVEFILTERS
-    REPLACE REPT RIGHT ROLLUP ROLLUPADDISSUBTOTAL ROLLUPGROUP ROLLUPISSUBTOTAL ROUND ROUNDDOWN ROUNDUP ROW ROWNUMBER RRI RUNNINGSUM
-    SAMEPERIODLASTYEAR SAMPLE SEARCH SECOND SELECTCOLUMNS SELECTEDMEASURE SELECTEDMEASUREFORMATSTRING SELECTEDMEASURENAME
-    SELECTEDVALUE SIGN SIN SINH SLN SQRT SQRTPI STARTOFMONTH STARTOFQUARTER STARTOFWEEK STARTOFYEAR SUBSTITUTE SUBSTITUTEWITHINDEX
-    SUM SUMMARIZE SUMMARIZECOLUMNS SUMX SWITCH SYD TAN TANH TBILLEQ TBILLPRICE TBILLYIELD TIME TIMEVALUE TOCSV TODAY TOJSON TOPN
-    TOPNPERLEVEL TOPNSKIP TOTALMTD TOTALQTD TOTALWTD TOTALYTD TREATAS TRIM TRUNC UNICHAR UNICODE UNION UPPER USERCULTURE USERELATIONSHIP
-    USERNAME USEROBJECTID USERPRINCIPALNAME UTCNOW UTCTODAY VALUE VALUES VDB WEEKDAY WEEKNUM WINDOW XIRR XNPV YEAR YEARFRAC YIELD
-    YIELDDISC YIELDMAT
-    """.split()
-)
+# Older names that already work in a published report.
+PROVEN = {("Pump Health", "AssetStatus")}
 STRING_OR_COMMENT = re.compile(r'"(?:[^"]|"")*"|//[^\n]*|--[^\n]*|/\*.*?\*/', re.S)
 VARIABLE = re.compile(r"\bVAR\s+(\S+?)\s*=", re.I)
 OWNER = re.compile(r"^\t(?:measure|column|partition|calculationItem)\s+('[^']+'|[^\s=]+)")
@@ -57,7 +28,6 @@ OWNER = re.compile(r"^\t(?:measure|column|partition|calculationItem)\s+('[^']+'|
 
 def problems(report: Path) -> list[str]:
     files = sorted(report.glob("*.SemanticModel/definition/tables/*.tmdl"))
-    tables = {f.stem.upper() for f in files}
     found = []
     for file in files:
         owner = file.stem
@@ -66,15 +36,9 @@ def problems(report: Path) -> list[str]:
             if match := OWNER.match(line):
                 owner = match[1]
             for name in VARIABLE.findall(line):
-                if name.upper() in RESERVED:
-                    why = "is a DAX function or keyword"
-                elif name.upper() in tables:
-                    why = "is also a table"
-                elif not re.fullmatch(r"_{0,2}[A-Za-z][A-Za-z0-9_]*", name):
-                    why = "has characters a variable can't have"
-                else:
+                if re.fullmatch(r"__[A-Za-z][A-Za-z0-9]*", name) or (report.name, name) in PROVEN:
                     continue
-                found.append(f"{file.relative_to(ROOT).as_posix()}:{number}  {owner}: VAR {name} {why}")
+                found.append(f"{file.relative_to(ROOT).as_posix()}:{number}  {owner}: VAR {name}")
     return found
 
 
@@ -88,7 +52,7 @@ def main() -> None:
         found += problems(folder)
     if found:
         print("\n".join(found))
-        raise SystemExit(f"{len(found)} DAX variable name(s) Power BI will reject. Rename them.")
+        raise SystemExit(f"{len(found)} DAX variable(s) without the __ prefix. Rename them, such as __AsOf.")
     print(f"DAX variable names: fine in {', '.join(names)}.")
 
 
