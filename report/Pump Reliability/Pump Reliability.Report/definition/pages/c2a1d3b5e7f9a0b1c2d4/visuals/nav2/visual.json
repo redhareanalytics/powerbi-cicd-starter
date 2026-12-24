@@ -3,9 +3,9 @@
   "name": "nav2",
   "position": {
     "x": 8,
-    "y": 132,
+    "y": 120,
     "z": 3000,
-    "width": 56,
+    "width": 80,
     "height": 48,
     "tabOrder": 3000
   },
@@ -15,16 +15,13 @@
       "icon": [
         {
           "properties": {
-            "shapeType": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'blank'"
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
@@ -37,11 +34,15 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Why'"
+                  "Value": "'Risk'"
                 }
               }
             },
@@ -50,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#94A3B8'"
                     }
                   }
                 }
@@ -59,14 +60,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -85,13 +86,17 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "fillColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E2A40'"
+                      "Value": "'#070D18'"
                     }
                   }
                 }
@@ -117,6 +122,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
                 }
               }
             }
@@ -148,7 +166,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'c2a1d3b5e7f9a0b1c2d4'"
+                  "Value": "'a7c1e3b5d9f2a4c6e8b0'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Risk register'"
                 }
               }
             }

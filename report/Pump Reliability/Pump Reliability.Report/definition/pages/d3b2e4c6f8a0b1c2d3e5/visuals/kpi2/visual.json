@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "kpi2",
   "position": {
-    "x": 284,
-    "y": 164,
-    "z": 11000,
-    "width": 184,
-    "height": 80,
-    "tabOrder": 11000
+    "x": 984,
+    "y": 112,
+    "z": 15000,
+    "width": 280,
+    "height": 120,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg PM Days Late"
+                  "Property": "Overdue Work Orders"
                 }
               },
-              "queryRef": "_Measures.Avg PM Days Late",
-              "nativeQueryRef": "Avg PM Days Late",
-              "displayName": "Avg PM days late"
+              "queryRef": "_Measures.Overdue Work Orders",
+              "nativeQueryRef": "Overdue Work Orders",
+              "displayName": "Overdue work orders"
             }
           ]
         }
@@ -43,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#F87171'"
                     }
                   }
                 }

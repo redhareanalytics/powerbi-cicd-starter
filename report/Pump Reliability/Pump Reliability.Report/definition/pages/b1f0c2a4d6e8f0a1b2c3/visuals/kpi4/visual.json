@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "kpi4",
   "position": {
-    "x": 676,
-    "y": 204,
-    "z": 15000,
-    "width": 184,
-    "height": 80,
-    "tabOrder": 15000
+    "x": 988,
+    "y": 264,
+    "z": 19000,
+    "width": 276,
+    "height": 88,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Maintenance Cost"
+                  "Property": "High Risk Pumps"
                 }
               },
-              "queryRef": "_Measures.Maintenance Cost",
-              "nativeQueryRef": "Maintenance Cost",
-              "displayName": "Maintenance cost"
+              "queryRef": "_Measures.High Risk Pumps",
+              "nativeQueryRef": "High Risk Pumps",
+              "displayName": "High-risk pumps (20+)"
             }
           ]
         }
@@ -43,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#F87171'"
                     }
                   }
                 }

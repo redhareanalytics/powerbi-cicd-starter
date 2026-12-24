@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "vibTrend",
   "position": {
-    "x": 88,
-    "y": 180,
-    "z": 15000,
-    "width": 576,
-    "height": 240,
-    "tabOrder": 15000
+    "x": 112,
+    "y": 216,
+    "z": 19000,
+    "width": 1152,
+    "height": 236,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "lineChart",

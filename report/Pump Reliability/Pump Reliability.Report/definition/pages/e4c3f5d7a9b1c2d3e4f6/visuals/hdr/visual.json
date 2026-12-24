@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "hdr",
   "position": {
-    "x": 88,
-    "y": 10,
-    "z": 6000,
+    "x": 112,
+    "y": 8,
+    "z": 10000,
     "width": 720,
-    "height": 68,
-    "tabOrder": 6000
+    "height": 96,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "textbox",
@@ -32,9 +32,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "Pump drill-down",
+                    "value": "Pump condition",
                     "textStyle": {
-                      "fontSize": "18pt",
+                      "fontSize": "20pt",
                       "color": "#F1F5F9",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
@@ -45,9 +45,9 @@
               {
                 "textRuns": [
                   {
-                    "value": "One pump across the domains: risk, condition trends and work history",
+                    "value": "One pump: risk, life left and condition trends",
                     "textStyle": {
-                      "fontSize": "9.5pt",
+                      "fontSize": "10pt",
                       "color": "#CBD5E1",
                       "fontFamily": "Segoe UI"
                     }

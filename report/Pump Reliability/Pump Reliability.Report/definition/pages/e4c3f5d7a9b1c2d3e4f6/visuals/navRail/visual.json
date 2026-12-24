@@ -5,7 +5,7 @@
     "x": 0,
     "y": 0,
     "z": 1000,
-    "width": 72,
+    "width": 96,
     "height": 720,
     "tabOrder": 1000
   },
@@ -21,7 +21,7 @@
                   {
                     "value": "RH",
                     "textStyle": {
-                      "fontSize": "12pt",
+                      "fontSize": "14pt",
                       "color": "#F87171",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"

@@ -1,0 +1,212 @@
+name: Deploy Pump Reliability
+
+# Publishes report/Pump Reliability (and only that folder) to its own workspace.
+# It never uses STAGING_WORKSPACE_ID, so the staging workspace and the public
+# demo embed are not touched. If a setting is missing, the deploy is skipped.
+
+on:
+  push:
+    branches:
+      - main
+      - claude/pump-reliability-report
+    paths:
+      - 'report/Pump Reliability/**'
+      - '.github/workflows/deploy-pump-reliability.yml'
+      - 'scripts/deploy_report.py'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-pump-reliability
+  cancel-in-progress: false
+
+env:
+  REPORT: Pump Reliability
+
+jobs:
+  validate:
+    name: Validate Pump Reliability
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Client-data guardrail
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tracked = git ls-files
+          $blocked = @()
+          foreach ($file in $tracked) {
+            $ext = [System.IO.Path]::GetExtension($file).ToLowerInvariant()
+            if ($ext -in @('.pbix', '.xlsx', '.xls')) {
+              $blocked += $file
+            }
+            if ($ext -eq '.csv' -and ($file -notlike 'data/sample/*')) {
+              $blocked += $file
+            }
+          }
+          $binaryHits = @()
+          Get-ChildItem -Path 'report' -Recurse -Filter '*.tmdl' | ForEach-Object {
+            if (Select-String -Path $_.FullName -Pattern 'Binary\.FromText' -Quiet) {
+              $binaryHits += $_.FullName
+            }
+          }
+          if ($blocked.Count -gt 0 -or $binaryHits.Count -gt 0) {
+            if ($blocked.Count -gt 0) {
+              Write-Host "Blocked tracked files:"
+              $blocked | ForEach-Object { Write-Host " - $_" }
+            }
+            if ($binaryHits.Count -gt 0) {
+              Write-Host "Binary.FromText found in:"
+              $binaryHits | ForEach-Object { Write-Host " - $_" }
+            }
+            throw 'Client-data guardrail failed.'
+          }
+          Write-Host 'Client-data guardrail passed.'
+
+      - name: Download Tabular Editor 2.29.0
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'TabularEditor.Portable.zip'
+          Invoke-WebRequest -Uri 'https://github.com/TabularEditor/TabularEditor/releases/download/2.29.0/TabularEditor.Portable.zip' -OutFile $zip
+          $dest = Join-Path $env:RUNNER_TEMP 'TabularEditor'
+          Expand-Archive -Path $zip -DestinationPath $dest -Force
+          if (-not (Test-Path (Join-Path $dest 'TabularEditor.exe'))) {
+            throw 'TabularEditor.exe was not found after extracting TabularEditor.Portable.zip'
+          }
+
+      - name: Run Tabular Editor BPA
+        id: bpa
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $report = '${{ env.REPORT }}'
+          $model = Get-ChildItem -Path (Join-Path 'report' $report) -Directory -Filter '*.SemanticModel' | Select-Object -First 1
+          if (-not $model) { throw "No SemanticModel folder found for report '$report'." }
+          $definition = Join-Path $model.FullName 'definition'
+          $te = Join-Path $env:RUNNER_TEMP 'TabularEditor\TabularEditor.exe'
+          $rules = Join-Path (Get-Location) '.github\rules\bpa-rules.json'
+          $log = Join-Path $env:RUNNER_TEMP "bpa-$($report -replace '[^A-Za-z0-9]+','-').txt"
+          $args = @("`"$definition`"", '-A', "`"$rules`"", '-G')
+          $proc = Start-Process -FilePath $te -ArgumentList $args -Wait -NoNewWindow -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+          Get-Content $log | Write-Host
+          if (Test-Path "$log.err") { Get-Content "$log.err" | Write-Host }
+          "exit_code=$($proc.ExitCode)" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "log_path=$log" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          if ($proc.ExitCode -ne 0) {
+            throw "Tabular Editor BPA failed with exit code $($proc.ExitCode)."
+          }
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Download Fab Inspector v4.2.0
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'win-x64-FabInspCLI.zip'
+          Invoke-WebRequest -Uri 'https://github.com/NatVanG/fab-inspector/releases/download/v4.2.0/win-x64-FabInspCLI.zip' -OutFile $zip
+          $dest = Join-Path $env:RUNNER_TEMP 'FabInspector'
+          Expand-Archive -Path $zip -DestinationPath $dest -Force
+          $exe = Join-Path $dest 'win-x64\FabInspCLI\fab-inspector.exe'
+          if (-not (Test-Path $exe)) {
+            $found = Get-ChildItem -Path $dest -Recurse -Filter 'fab-inspector.exe' | Select-Object -First 1
+            if (-not $found) {
+              throw "fab-inspector.exe was not found under $dest"
+            }
+            $exe = $found.FullName
+          }
+          $exe | Out-File -FilePath (Join-Path $env:RUNNER_TEMP 'fab-inspector-path.txt') -Encoding utf8
+
+      - name: Run Fab Inspector
+        id: fab
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $report = '${{ env.REPORT }}'
+          $reportDir = Get-ChildItem -Path (Join-Path 'report' $report) -Directory -Filter '*.Report' | Select-Object -First 1
+          if (-not $reportDir) { throw "No Report folder found for report '$report'." }
+          $exe = (Get-Content (Join-Path $env:RUNNER_TEMP 'fab-inspector-path.txt') | Select-Object -First 1).Trim()
+          if (-not (Test-Path $exe)) {
+            $exe = Join-Path $env:RUNNER_TEMP 'FabInspector\win-x64\FabInspCLI\fab-inspector.exe'
+          }
+          $rules = Join-Path (Get-Location) '.github\rules\fab-inspector-rules.json'
+          $out = Join-Path $env:RUNNER_TEMP "fab-$($report -replace '[^A-Za-z0-9]+','-')"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $log = Join-Path $out 'console.txt'
+          & $exe -fabricitem $reportDir.FullName -rules $rules -output $out -formats Console,JSON -overwriteoutput true *>&1 | Tee-Object -FilePath $log
+          $code = $LASTEXITCODE
+          "exit_code=$code" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "output_dir=$out" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          if ($code -ne 0) {
+            throw "Fab Inspector failed with exit code $code."
+          }
+
+  deploy:
+    name: Deploy to the Pump Reliability workspace
+    needs: validate
+    runs-on: ubuntu-latest
+    environment: pump-reliability
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check deploy settings
+        id: config
+        shell: bash
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          TARGET_WORKSPACE_ID: ${{ vars.PUMP_RELIABILITY_WORKSPACE_ID }}
+          STAGING_WORKSPACE_ID: ${{ vars.STAGING_WORKSPACE_ID }}
+          WAREHOUSE_SERVER: ${{ secrets.PLANT_WAREHOUSE_SERVER }}
+        run: |
+          set -euo pipefail
+          missing=()
+          [[ -n "${AZURE_CLIENT_ID}" ]] || missing+=("secret AZURE_CLIENT_ID")
+          [[ -n "${AZURE_TENANT_ID}" ]] || missing+=("secret AZURE_TENANT_ID")
+          [[ -n "${TARGET_WORKSPACE_ID}" ]] || missing+=("variable PUMP_RELIABILITY_WORKSPACE_ID")
+          [[ -n "${WAREHOUSE_SERVER}" ]] || missing+=("secret PLANT_WAREHOUSE_SERVER")
+          if ((${#missing[@]})); then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Deploy skipped. Missing: ${missing[*]}"
+            exit 0
+          fi
+          if [[ "${TARGET_WORKSPACE_ID,,}" == "${STAGING_WORKSPACE_ID,,}" ]]; then
+            echo "PUMP_RELIABILITY_WORKSPACE_ID points at the staging workspace. Refusing to deploy."
+            exit 1
+          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+          python3 scripts/deploy_report.py "${REPORT}" --dry-run
+
+      - name: Azure login (OIDC)
+        if: steps.config.outputs.configured == 'true'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Set up Python
+        if: steps.config.outputs.configured == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Deploy
+        if: steps.config.outputs.configured == 'true'
+        env:
+          TARGET_WORKSPACE_ID: ${{ vars.PUMP_RELIABILITY_WORKSPACE_ID }}
+          STAGING_WORKSPACE_ID: ${{ vars.STAGING_WORKSPACE_ID }}
+          WAREHOUSE_SERVER: ${{ secrets.PLANT_WAREHOUSE_SERVER }}
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install "fabric-cicd==1.6.0"
+          python3 -u scripts/deploy_report.py "${REPORT}"

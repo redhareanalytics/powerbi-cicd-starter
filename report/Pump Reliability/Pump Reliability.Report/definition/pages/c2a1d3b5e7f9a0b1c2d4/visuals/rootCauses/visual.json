@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "rootCauses",
   "position": {
-    "x": 476,
-    "y": 268,
-    "z": 18000,
-    "width": 392,
-    "height": 228,
-    "tabOrder": 18000
+    "x": 696,
+    "y": 352,
+    "z": 20000,
+    "width": 568,
+    "height": 352,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -105,6 +105,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "45D"
                 }
               }
             }

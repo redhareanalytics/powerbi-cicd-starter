@@ -3,9 +3,9 @@
   "name": "nav4",
   "position": {
     "x": 8,
-    "y": 252,
+    "y": 232,
     "z": 5000,
-    "width": 56,
+    "width": 80,
     "height": 48,
     "tabOrder": 5000
   },
@@ -15,16 +15,13 @@
       "icon": [
         {
           "properties": {
-            "shapeType": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'blank'"
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
@@ -37,11 +34,15 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pump'"
+                  "Value": "'Alerts'"
                 }
               }
             },
@@ -59,7 +60,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -85,7 +86,11 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "fillColor": {
               "solid": {
                 "color": {
@@ -120,6 +125,19 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
           },
           "selector": {
             "id": "default"
@@ -148,7 +166,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'e4c3f5d7a9b1c2d3e4f6'"
+                  "Value": "'b8d2f4a6c0e3b5d7f9a1'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alert log'"
                 }
               }
             }

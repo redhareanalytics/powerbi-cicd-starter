@@ -85,7 +85,7 @@ table FactAlert
 	/// Worst daily value during the alert.
 	column worst_value
 		dataType: decimal
-		formatString: 0.000
+		formatString: 0.0
 		displayFolder: Alert
 		lineageTag: c5ab20ad-f3d7-5078-98a6-f8bd4fd741b4
 		summarizeBy: none

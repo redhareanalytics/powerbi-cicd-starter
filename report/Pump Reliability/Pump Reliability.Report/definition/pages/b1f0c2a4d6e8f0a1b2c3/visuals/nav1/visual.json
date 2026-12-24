@@ -3,9 +3,9 @@
   "name": "nav1",
   "position": {
     "x": 8,
-    "y": 72,
+    "y": 64,
     "z": 2000,
-    "width": 56,
+    "width": 80,
     "height": 48,
     "tabOrder": 2000
   },
@@ -15,16 +15,13 @@
       "icon": [
         {
           "properties": {
-            "shapeType": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'blank'"
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
@@ -37,11 +34,15 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Risk'"
+                  "Value": "'Briefing'"
                 }
               }
             },
@@ -59,7 +60,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -85,7 +86,11 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "fillColor": {
               "solid": {
                 "color": {
@@ -120,6 +125,19 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
           },
           "selector": {
             "id": "default"
@@ -149,6 +167,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'b1f0c2a4d6e8f0a1b2c3'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fleet briefing'"
                 }
               }
             }

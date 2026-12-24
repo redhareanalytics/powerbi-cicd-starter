@@ -225,7 +225,7 @@ Condition alerts and what came of them.
 | is_open | boolean |  |  |  | True while the alert is still open. |
 | days_in_alert | int64 | 0 |  |  | Days the pump stayed in alert. |
 | limit_value | decimal | 0.0 |  |  | The limit it was judged by. |
-| worst_value | decimal | 0.000 |  |  | Worst daily value during the alert. |
+| worst_value | decimal | 0.0 |  |  | Worst daily value during the alert. |
 | work_order_id | int64 | 0 |  |  | Work order that answered the alert. |
 | days_to_work_order | int64 | 0 |  |  | Days from the alert to its work order. |
 | days_of_warning | int64 | 0 |  |  | Days from the alert to the pump stopping. |
@@ -340,6 +340,10 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Overdue Work Orders | _Measures | Work Execution | #,##0 | Open work orders past their due date on the as-of date. Returns 0 when work orders exist but none are overdue. |
 | Days Open | _Measures | Work Execution | 0 | For one open work order: days from creation to the as-of date. |
 | Days Overdue | _Measures | Work Execution | 0 | For one open work order: days past its due date on the as-of date. Blank when not overdue. |
+| WO Cost | _Measures | Work Execution | $#,##0 | For work order tables: cost of the work orders in context, 0 when none is recorded yet. Blank when no work order is in context, so a table row only shows for a real work order. |
+| WO Unplanned Downtime Hours | _Measures | Work Execution | #,##0.0 | For work order tables: unplanned downtime booked against the work orders in context. Blank when no work order is in context. |
+| Alert Repair Cost | _Measures | Condition | $#,##0 | For alert tables: cost of the work orders that answered the alerts in context, 0 when none is recorded yet. Blank when no alert is in context. |
+| Alert Repair Downtime Hours | _Measures | Condition | #,##0.0 | For alert tables: downtime booked against the work orders that answered the alerts in context. Blank when no alert is in context. |
 | Pump Count | _Measures | Asset Management | #,##0 | Pumps in context, counting each pump once across its versions. |
 | Pump Age Years | _Measures | Asset Management | 0.0 | Average pump age in years on the as-of date. |
 | Design Life Used % | _Measures | Asset Management | 0% | Average share of design life used on the as-of date. |
@@ -764,7 +768,8 @@ For one open work order: days from creation to the as-of date.
 VAR AsOf = [As Of Date]
 			RETURN
 			    IF (
-			        HASONEVALUE ( FactWorkOrder[work_order_id] )
+			        NOT ISEMPTY ( FactWorkOrder )
+			            && HASONEVALUE ( FactWorkOrder[work_order_id] )
 			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] ),
 			        DATEDIFF ( SELECTEDVALUE ( FactWorkOrder[created_date] ), AsOf, DAY )
 			    )
@@ -779,12 +784,53 @@ VAR AsOf = [As Of Date]
 			VAR Due = SELECTEDVALUE ( FactWorkOrder[due_date] )
 			RETURN
 			    IF (
-			        HASONEVALUE ( FactWorkOrder[work_order_id] )
+			        NOT ISEMPTY ( FactWorkOrder )
+			            && HASONEVALUE ( FactWorkOrder[work_order_id] )
 			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] )
 			            && NOT ISBLANK ( Due )
 			            && Due < AsOf,
 			        DATEDIFF ( Due, AsOf, DAY )
 			    )
+```
+
+### WO Cost
+
+For work order tables: cost of the work orders in context, 0 when none is recorded yet. Blank when no work order is in context, so a table row only shows for a real work order.
+
+```dax
+IF ( ISEMPTY ( FactWorkOrder ), BLANK (), COALESCE ( [Maintenance Cost], 0 ) )
+```
+
+### WO Unplanned Downtime Hours
+
+For work order tables: unplanned downtime booked against the work orders in context. Blank when no work order is in context.
+
+```dax
+IF (
+			    ISEMPTY ( FactWorkOrder ),
+			    BLANK (),
+			    CALCULATE (
+			        [Unplanned Downtime Hours],
+			        TREATAS ( VALUES ( FactWorkOrder[work_order_id] ), FactDowntime[work_order_id] ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+			)
+```
+
+### Alert Repair Cost
+
+For alert tables: cost of the work orders that answered the alerts in context, 0 when none is recorded yet. Blank when no alert is in context.
+
+```dax
+IF ( ISEMPTY ( FactAlert ), BLANK (), COALESCE ( [Alert Work Order Cost], 0 ) )
+```
+
+### Alert Repair Downtime Hours
+
+For alert tables: downtime booked against the work orders that answered the alerts in context. Blank when no alert is in context.
+
+```dax
+IF ( ISEMPTY ( FactAlert ), BLANK (), [Alert Downtime Hours] )
 ```
 
 ### Pump Count
@@ -1040,7 +1086,7 @@ VAR RanToFailure = COALESCE ( [Alerts Ran To Failure], 0 )
 			        "No closed alerts in this selection.",
 			        "Alerts gave " & FORMAT ( [Min Days of Warning], "0" ) & " to " & FORMAT ( [Max Days of Warning], "0" )
 			            & " days of warning, yet " & FORMAT ( RanToFailure, "0" ) & " of " & FORMAT ( Closed, "0" )
-			            & " ran to failure. Each failure cost " & FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and "
+			            & " closed alerts ended in failure. Each failure cost " & FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and "
 			            & FORMAT ( [Downtime per Run-to-Failure], "0" ) & " hours down, against "
 			            & FORMAT ( [Cost per Early Repair], "$#,##0" ) & " and " & FORMAT ( [Downtime per Early Repair], "0" )
 			            & " hours when repaired early."

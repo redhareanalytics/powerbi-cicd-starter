@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "kpi4",
   "position": {
-    "x": 676,
-    "y": 176,
-    "z": 14000,
-    "width": 184,
-    "height": 80,
-    "tabOrder": 14000
+    "x": 988,
+    "y": 248,
+    "z": 18000,
+    "width": 276,
+    "height": 88,
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Cost per Run-to-Failure"
+                  "Property": "Cost per Early Repair"
                 }
               },
-              "queryRef": "_Measures.Cost per Run-to-Failure",
-              "nativeQueryRef": "Cost per Run-to-Failure",
-              "displayName": "Cost per run-to-failure"
+              "queryRef": "_Measures.Cost per Early Repair",
+              "nativeQueryRef": "Cost per Early Repair",
+              "displayName": "Cost per early repair"
             }
           ]
         }
@@ -43,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F87171'"
+                      "Value": "'#F1F5F9'"
                     }
                   }
                 }

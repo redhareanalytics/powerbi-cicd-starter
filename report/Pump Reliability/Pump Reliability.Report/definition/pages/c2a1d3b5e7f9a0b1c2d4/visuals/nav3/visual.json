@@ -3,9 +3,9 @@
   "name": "nav3",
   "position": {
     "x": 8,
-    "y": 192,
+    "y": 176,
     "z": 4000,
-    "width": 56,
+    "width": 80,
     "height": 48,
     "tabOrder": 4000
   },
@@ -15,16 +15,13 @@
       "icon": [
         {
           "properties": {
-            "shapeType": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'blank'"
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
@@ -37,11 +34,15 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Next'"
+                  "Value": "'Why'"
                 }
               }
             },
@@ -50,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#F1F5F9'"
                     }
                   }
                 }
@@ -59,14 +60,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -85,13 +86,17 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "fillColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#070D18'"
+                      "Value": "'#1E2A40'"
                     }
                   }
                 }
@@ -117,6 +122,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
                 }
               }
             }
@@ -148,7 +166,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'d3b2e4c6f8a0b1c2d3e5'"
+                  "Value": "'c2a1d3b5e7f9a0b1c2d4'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Why pumps fail'"
                 }
               }
             }

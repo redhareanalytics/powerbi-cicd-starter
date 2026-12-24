@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "storyTrend",
   "position": {
-    "x": 88,
-    "y": 88,
-    "z": 9000,
-    "width": 576,
-    "height": 76,
-    "tabOrder": 9000
+    "x": 112,
+    "y": 112,
+    "z": 13000,
+    "width": 568,
+    "height": 120,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "card",
@@ -52,14 +52,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "10D"
                 }
               }
             }
@@ -73,6 +66,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "wordWrap": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

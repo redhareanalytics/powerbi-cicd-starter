@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "pmOnTime",
   "position": {
-    "x": 864,
-    "y": 256,
+    "x": 848,
+    "y": 248,
     "z": 17000,
-    "width": 392,
-    "height": 240,
+    "width": 416,
+    "height": 456,
     "tabOrder": 17000
   },
   "visual": {
@@ -442,7 +442,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Completed preventive work done by its due date'"
+                  "Value": "'Preventive work done by its due date'"
                 }
               }
             },

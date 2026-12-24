@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "riskMap",
   "position": {
-    "x": 88,
-    "y": 296,
-    "z": 18000,
-    "width": 380,
-    "height": 216,
-    "tabOrder": 18000
+    "x": 112,
+    "y": 368,
+    "z": 20000,
+    "width": 568,
+    "height": 336,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -61,12 +61,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Criticality"
+                  "Property": "Unplanned Downtime Hours"
                 }
               },
-              "queryRef": "_Measures.Criticality",
-              "nativeQueryRef": "Criticality",
-              "displayName": "Criticality (1-5)"
+              "queryRef": "_Measures.Unplanned Downtime Hours",
+              "nativeQueryRef": "Unplanned Downtime Hours",
+              "displayName": "Unplanned downtime (h)"
             }
           ]
         },
@@ -241,13 +241,6 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
-                }
-              }
-            },
-            "end": {
-              "expr": {
-                "Literal": {
-                  "Value": "6D"
                 }
               }
             }
@@ -516,7 +509,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Criticality vs. design life used. Bubble is maintenance cost; red is risk 20+.'"
+                  "Value": "'Design life used vs. hours lost to failures. Red is risk 20+.'"
                 }
               }
             },

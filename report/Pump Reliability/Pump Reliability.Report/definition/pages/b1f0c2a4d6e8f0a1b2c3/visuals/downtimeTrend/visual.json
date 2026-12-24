@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "downtimeTrend",
   "position": {
-    "x": 876,
-    "y": 296,
-    "z": 20000,
-    "width": 380,
-    "height": 216,
-    "tabOrder": 20000
+    "x": 696,
+    "y": 368,
+    "z": 21000,
+    "width": 568,
+    "height": 336,
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "lineChart",

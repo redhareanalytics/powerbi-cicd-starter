@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "alertOutcomes",
   "position": {
-    "x": 88,
-    "y": 268,
-    "z": 17000,
-    "width": 372,
-    "height": 228,
-    "tabOrder": 17000
+    "x": 112,
+    "y": 352,
+    "z": 19000,
+    "width": 568,
+    "height": 352,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "columnChart",

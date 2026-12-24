@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "pressTrend",
   "position": {
-    "x": 680,
-    "y": 180,
-    "z": 16000,
-    "width": 288,
-    "height": 240,
-    "tabOrder": 16000
+    "x": 112,
+    "y": 468,
+    "z": 20000,
+    "width": 568,
+    "height": 236,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "lineChart",
@@ -188,6 +188,38 @@
         {
           "properties": {
             "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CBD5E1'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "showTitle": {
               "expr": {
                 "Literal": {
                   "Value": "false"

@@ -3,9 +3,9 @@
   "name": "nav3",
   "position": {
     "x": 8,
-    "y": 192,
+    "y": 176,
     "z": 4000,
-    "width": 56,
+    "width": 80,
     "height": 48,
     "tabOrder": 4000
   },
@@ -15,16 +15,13 @@
       "icon": [
         {
           "properties": {
-            "shapeType": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'blank'"
+                  "Value": "false"
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
           }
         }
       ],
@@ -37,11 +34,15 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Next'"
+                  "Value": "'Why'"
                 }
               }
             },
@@ -59,7 +60,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -85,7 +86,11 @@
                   "Value": "true"
                 }
               }
-            },
+            }
+          }
+        },
+        {
+          "properties": {
             "fillColor": {
               "solid": {
                 "color": {
@@ -120,6 +125,19 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "shape": [
+        {
+          "properties": {
+            "roundEdge": {
+              "expr": {
+                "Literal": {
+                  "Value": "8L"
+                }
+              }
+            }
           },
           "selector": {
             "id": "default"
@@ -148,7 +166,14 @@
             "navigationSection": {
               "expr": {
                 "Literal": {
-                  "Value": "'d3b2e4c6f8a0b1c2d3e5'"
+                  "Value": "'c2a1d3b5e7f9a0b1c2d4'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Why pumps fail'"
                 }
               }
             }

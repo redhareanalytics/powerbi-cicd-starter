@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "kpi2",
   "position": {
-    "x": 284,
-    "y": 176,
-    "z": 12000,
-    "width": 184,
-    "height": 80,
-    "tabOrder": 12000
+    "x": 404,
+    "y": 248,
+    "z": 16000,
+    "width": 276,
+    "height": 88,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "card",
@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Early Repair %",
               "nativeQueryRef": "Early Repair %",
-              "displayName": "Alerts repaired early"
+              "displayName": "Closed alerts repaired early"
             }
           ]
         }

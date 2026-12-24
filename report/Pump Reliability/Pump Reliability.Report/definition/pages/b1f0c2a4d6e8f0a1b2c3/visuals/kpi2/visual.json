@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "kpi2",
   "position": {
-    "x": 284,
-    "y": 204,
-    "z": 13000,
-    "width": 184,
-    "height": 80,
-    "tabOrder": 13000
+    "x": 404,
+    "y": 264,
+    "z": 17000,
+    "width": 276,
+    "height": 88,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "MTBF Hours"
+                  "Property": "Unplanned Downtime Hours"
                 }
               },
-              "queryRef": "_Measures.MTBF Hours",
-              "nativeQueryRef": "MTBF Hours",
-              "displayName": "MTBF (run hours)"
+              "queryRef": "_Measures.Unplanned Downtime Hours",
+              "nativeQueryRef": "Unplanned Downtime Hours",
+              "displayName": "Unplanned downtime (h)"
             }
           ]
         }

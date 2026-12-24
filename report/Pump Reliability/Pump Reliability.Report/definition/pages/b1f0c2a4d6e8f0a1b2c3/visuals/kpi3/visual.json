@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "kpi3",
   "position": {
-    "x": 480,
-    "y": 204,
-    "z": 14000,
-    "width": 184,
-    "height": 80,
-    "tabOrder": 14000
+    "x": 696,
+    "y": 264,
+    "z": 18000,
+    "width": 276,
+    "height": 88,
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Unplanned Downtime Hours"
+                  "Property": "Maintenance Cost"
                 }
               },
-              "queryRef": "_Measures.Unplanned Downtime Hours",
-              "nativeQueryRef": "Unplanned Downtime Hours",
-              "displayName": "Unplanned downtime (h)"
+              "queryRef": "_Measures.Maintenance Cost",
+              "nativeQueryRef": "Maintenance Cost",
+              "displayName": "Maintenance cost"
             }
           ]
         }

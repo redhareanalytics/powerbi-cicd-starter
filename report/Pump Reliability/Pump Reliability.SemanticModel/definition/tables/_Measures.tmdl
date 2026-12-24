@@ -315,7 +315,8 @@ table _Measures
 			VAR AsOf = [As Of Date]
 			RETURN
 			    IF (
-			        HASONEVALUE ( FactWorkOrder[work_order_id] )
+			        NOT ISEMPTY ( FactWorkOrder )
+			            && HASONEVALUE ( FactWorkOrder[work_order_id] )
 			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] ),
 			        DATEDIFF ( SELECTEDVALUE ( FactWorkOrder[created_date] ), AsOf, DAY )
 			    )
@@ -329,7 +330,8 @@ table _Measures
 			VAR Due = SELECTEDVALUE ( FactWorkOrder[due_date] )
 			RETURN
 			    IF (
-			        HASONEVALUE ( FactWorkOrder[work_order_id] )
+			        NOT ISEMPTY ( FactWorkOrder )
+			            && HASONEVALUE ( FactWorkOrder[work_order_id] )
 			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] )
 			            && NOT ISBLANK ( Due )
 			            && Due < AsOf,
@@ -338,6 +340,39 @@ table _Measures
 		formatString: "0"
 		displayFolder: Work Execution
 		lineageTag: ec8b5482-2e4d-5c2e-8412-a57e560572f5
+
+	/// For work order tables: cost of the work orders in context, 0 when none is recorded yet. Blank when no work order is in context, so a table row only shows for a real work order.
+	measure 'WO Cost' = IF ( ISEMPTY ( FactWorkOrder ), BLANK (), COALESCE ( [Maintenance Cost], 0 ) )
+		formatString: "$#,##0"
+		displayFolder: Work Execution
+		lineageTag: 27b67d7e-6c73-5866-80ac-abc9661bef8d
+
+	/// For work order tables: unplanned downtime booked against the work orders in context. Blank when no work order is in context.
+	measure 'WO Unplanned Downtime Hours' =
+			IF (
+			    ISEMPTY ( FactWorkOrder ),
+			    BLANK (),
+			    CALCULATE (
+			        [Unplanned Downtime Hours],
+			        TREATAS ( VALUES ( FactWorkOrder[work_order_id] ), FactDowntime[work_order_id] ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+			)
+		formatString: "#,##0.0"
+		displayFolder: Work Execution
+		lineageTag: bd9a49fe-36b9-54dc-a995-b0ff2378b6df
+
+	/// For alert tables: cost of the work orders that answered the alerts in context, 0 when none is recorded yet. Blank when no alert is in context.
+	measure 'Alert Repair Cost' = IF ( ISEMPTY ( FactAlert ), BLANK (), COALESCE ( [Alert Work Order Cost], 0 ) )
+		formatString: "$#,##0"
+		displayFolder: Condition
+		lineageTag: 6abdc457-6b2e-533f-90be-4f2649a8f82a
+
+	/// For alert tables: downtime booked against the work orders that answered the alerts in context. Blank when no alert is in context.
+	measure 'Alert Repair Downtime Hours' = IF ( ISEMPTY ( FactAlert ), BLANK (), [Alert Downtime Hours] )
+		formatString: "#,##0.0"
+		displayFolder: Condition
+		lineageTag: 9b1ddbd9-fd8d-5c06-85e1-ea4f30b442ea
 
 	/// Pumps in context, counting each pump once across its versions.
 	measure 'Pump Count' = DISTINCTCOUNT ( DimPump[pump_code] )
@@ -561,7 +596,7 @@ table _Measures
 			        "No closed alerts in this selection.",
 			        "Alerts gave " & FORMAT ( [Min Days of Warning], "0" ) & " to " & FORMAT ( [Max Days of Warning], "0" )
 			            & " days of warning, yet " & FORMAT ( RanToFailure, "0" ) & " of " & FORMAT ( Closed, "0" )
-			            & " ran to failure. Each failure cost " & FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and "
+			            & " closed alerts ended in failure. Each failure cost " & FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and "
 			            & FORMAT ( [Downtime per Run-to-Failure], "0" ) & " hours down, against "
 			            & FORMAT ( [Cost per Early Repair], "$#,##0" ) & " and " & FORMAT ( [Downtime per Early Repair], "0" )
 			            & " hours when repaired early."

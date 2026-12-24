@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "kpi3",
   "position": {
-    "x": 480,
-    "y": 176,
-    "z": 13000,
-    "width": 184,
-    "height": 80,
-    "tabOrder": 13000
+    "x": 696,
+    "y": 248,
+    "z": 17000,
+    "width": 276,
+    "height": 88,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Days of Warning"
+                  "Property": "Cost per Run-to-Failure"
                 }
               },
-              "queryRef": "_Measures.Avg Days of Warning",
-              "nativeQueryRef": "Avg Days of Warning",
-              "displayName": "Avg days of warning"
+              "queryRef": "_Measures.Cost per Run-to-Failure",
+              "nativeQueryRef": "Cost per Run-to-Failure",
+              "displayName": "Cost per run-to-failure"
             }
           ]
         }
@@ -43,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#F87171'"
                     }
                   }
                 }
