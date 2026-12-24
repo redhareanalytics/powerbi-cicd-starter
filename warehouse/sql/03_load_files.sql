@@ -86,6 +86,8 @@ EXEC stg.load_batch;
 -- Uses settings saved from the report, once 09_create_settings.sql has been run.
 IF EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'cfg') EXEC cfg.apply_saved_settings;
 EXEC dw.load_warehouse;
+-- Keeps the newest day at yesterday, once 10_move_the_dates.sql has been run.
+IF OBJECT_ID('plant.update_dates', 'P') IS NOT NULL EXEC plant.update_dates;
 
 /* The newest line shows what the warehouse holds now. */
 SELECT * FROM dw.load_log ORDER BY loaded_at_utc DESC;

@@ -72,6 +72,18 @@ FROM (
         (SELECT COUNT(*) FROM dw.fact_work_order)
       - (SELECT COUNT(*) FROM plant.fact_work_order AS o
          INNER JOIN plant.dim_equipment AS e ON e.equipment_key = o.equipment_key WHERE e.equipment_class = 'Pump'))
+    UNION ALL
+    SELECT 14, 'Dates in the future', COUNT(*)
+    FROM (
+        SELECT date AS happened FROM plant.fact_reading_day UNION ALL
+        SELECT date FROM dw.fact_pump_hour UNION ALL
+        SELECT last_date FROM plant.fact_alert UNION ALL
+        SELECT start_date FROM plant.fact_downtime UNION ALL
+        SELECT created_date FROM plant.fact_work_order UNION ALL
+        SELECT started_date FROM plant.fact_work_order UNION ALL
+        SELECT completed_date FROM plant.fact_work_order
+    ) AS d
+    WHERE d.happened > CAST(SYSUTCDATETIME() AS date)
 ) AS c
 ORDER BY c.n;
 

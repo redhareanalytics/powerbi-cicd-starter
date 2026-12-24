@@ -17,7 +17,7 @@ This adds 45 pieces of equipment to the made-up water plant that already holds 2
 5. Press Ctrl+H and replace every `FOLDER_URL` with this address, using the two ids:
    `https://onelake.dfs.fabric.microsoft.com/<workspace id>/<lakehouse id>/Files/whole_plant`
 6. Run the whole script.
-7. Compare the last two results with the table below. Every one of the 14 checks should say OK. If the first one says LOOK, the load didn't finish.
+7. Compare the last two results with the table below. Every one of the 15 checks should say OK. If the first one says LOOK, the load didn't finish.
 
 | Equipment | Daily readings | Alerts | Work orders | Downtimes |
 | ---: | ---: | ---: | ---: | ---: |
@@ -36,6 +36,7 @@ This adds 45 pieces of equipment to the made-up water plant that already holds 2
 - **New schema `plant`:** one set of tables for all 65 pieces, pumps included.
 - **Pump tables in `dw`:** the same rows as before, so the current pump report keeps working. The load procedure is replaced with one that leaves the new equipment out of the pump tables.
 - **Old check script:** `04_check_the_load.sql` from the first kit would now say LOOK for 45 assets that aren't pumps. That line is expected. The copy in the repository is corrected.
+- **Dates:** the load ends by moving every made-up date so the newest day is yesterday. To bring them up to date later, run `EXEC plant.update_dates;` and refresh the reports.
 
 ## How the tables fit every kind of equipment
 

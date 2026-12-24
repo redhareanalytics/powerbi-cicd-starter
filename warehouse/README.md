@@ -66,6 +66,18 @@ The `next_day` batch also finishes one work order, deletes one, adds a "Live dem
 - **Pump history:** a changed limit starts a new row in `dw.dim_pump`, so old alerts keep the limit they were judged by.
 - **Live demo:** a work order whose title starts with "Live demo" shows that day and drops out at the next day's load.
 
+## Keep the dates current
+
+The dates in the files are fixed, and some are later than today. `sql/10_move_the_dates.sql` moves every date by the same number of days so the newest day is yesterday. Run it once after `09`, then again whenever the data should look current, such as before a demo. After the first run, `EXEC plant.update_dates;` does the same.
+
+- **Refresh the reports afterwards.** They read a copy of the data.
+- **Safe to run again:** a second run on the same day changes nothing. `stg.date_move` keeps every move, and each load adds the total to the dates in the files.
+- **What stays put:** the day each piece went into service, and the times people saved settings.
+- **What can still be ahead:** planned start and due dates of open work.
+- **Already loaded?** `build_whole_plant_kit.py` also writes `dist/move_the_dates.sql`, one script that adds all of this to a warehouse loaded earlier.
+
+It is for made-up data only. Don't use it once real work orders or readings are in the warehouse.
+
 ## Settings a plant manager can change
 
 Run `sql/09_create_settings.sql` once, after the whole plant is loaded. It adds the `cfg` schema:

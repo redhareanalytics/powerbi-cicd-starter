@@ -147,20 +147,23 @@ CREATE OR ALTER PROCEDURE cfg.apply_saved_settings
 AS
 BEGIN
     DECLARE @last_day datetime2(0);
+    DECLARE @moved int;
+
+    SELECT @moved = COALESCE(SUM(days), 0) FROM stg.date_move;
 
     SELECT @last_day = CAST(CAST(MAX(hour_utc) AS date) AS datetime2(0)) FROM stg.sensor_hour;
 
     UPDATE inbox.pump_detail
     SET criticality = CAST(COALESCE(s.criticality, inbox.pump_detail.criticality) AS smallint),
         vibration_limit = CAST(COALESCE(s.vibration_limit, inbox.pump_detail.vibration_limit) AS decimal(9,3)),
-        valid_from = s.starts_on
+        valid_from = DATEADD(day, -@moved, s.starts_on)   -- the inbox holds dates as they are in the files
     FROM inbox.pump_detail
     INNER JOIN (
         SELECT c.equipment_code,
                MAX(CASE WHEN c.setting = 'criticality' THEN n.value END) AS criticality,
                MAX(CASE WHEN c.setting = 'alert_limit' THEN n.value END) AS vibration_limit,
                CASE WHEN MAX(c.changed_at_utc) > @last_day THEN @last_day
-                    ELSE CAST(MAX(c.changed_at_utc) AS datetime2(0)) END AS starts_on
+                    ELSE CAST(CAST(MAX(c.changed_at_utc) AS date) AS datetime2(0)) END AS starts_on
         FROM cfg.setting_change AS c
         LEFT JOIN cfg.v_setting_now AS n
                ON n.equipment_code = c.equipment_code AND n.setting = c.setting AND n.reading = c.reading

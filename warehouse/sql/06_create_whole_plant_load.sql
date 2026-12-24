@@ -11,6 +11,9 @@ AS
 BEGIN
     DECLARE @now datetime2(0) = SYSUTCDATETIME();
     DECLARE @data_up_to date;
+    DECLARE @moved int;
+
+    SELECT @moved = COALESCE(SUM(days), 0) FROM stg.date_move;
 
     IF NOT EXISTS (SELECT 1 FROM inbox.equipment)
        OR NOT EXISTS (SELECT 1 FROM inbox.measure)
@@ -31,10 +34,10 @@ BEGIN
         WHERE EXISTS (SELECT 1 FROM inbox.reading_day AS i
                       WHERE i.equipment_code = stg.reading_day.equipment_code
                         AND i.measure_code = stg.reading_day.measure_code
-                        AND i.date = stg.reading_day.date);
+                        AND DATEADD(day, @moved, i.date) = stg.reading_day.date);
 
         INSERT INTO stg.reading_day (equipment_code, measure_code, date, avg_value, worst_value, run_minutes, quality, loaded_at_utc)
-        SELECT r.equipment_code, r.measure_code, r.date, r.avg_value, r.worst_value, r.run_minutes, r.quality, @now
+        SELECT r.equipment_code, r.measure_code, DATEADD(day, @moved, r.date), r.avg_value, r.worst_value, r.run_minutes, r.quality, @now
         FROM (
             SELECT i.*, ROW_NUMBER() OVER (PARTITION BY i.equipment_code, i.measure_code, i.date ORDER BY i.quality DESC, i.avg_value DESC) AS copy_no
             FROM inbox.reading_day AS i

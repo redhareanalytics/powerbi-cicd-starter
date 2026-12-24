@@ -27,7 +27,10 @@ FROM (
     UNION ALL
     SELECT 7, 'Sensor hours missing from the warehouse', COUNT(*)
     FROM stg.sensor_hour AS s
-    INNER JOIN inbox.tag_map AS m ON m.tag = s.asset_id AND s.hour_utc >= m.valid_from AND s.hour_utc < m.valid_to
+    CROSS JOIN (SELECT COALESCE(SUM(days), 0) AS days FROM stg.date_move) AS v
+    INNER JOIN inbox.tag_map AS m ON m.tag = s.asset_id
+                                 AND DATEADD(day, -v.days, s.hour_utc) >= m.valid_from
+                                 AND DATEADD(day, -v.days, s.hour_utc) < m.valid_to
     INNER JOIN dw.dim_pump AS p ON p.pump_code = m.pump_code AND s.hour_utc >= p.valid_from AND s.hour_utc < p.valid_to
     LEFT JOIN dw.fact_pump_hour AS f ON f.pump_key = p.pump_key AND f.hour_utc = s.hour_utc
     WHERE f.pump_key IS NULL

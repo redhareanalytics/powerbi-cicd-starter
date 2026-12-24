@@ -111,6 +111,8 @@ BEGIN TRY
     IF EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'cfg') EXEC cfg.apply_saved_settings;
     EXEC dw.load_warehouse;
     EXEC plant.load_plant;
+    -- Keeps the newest day at yesterday, once 10_move_the_dates.sql has been run.
+    IF OBJECT_ID('plant.update_dates', 'P') IS NOT NULL EXEC plant.update_dates;
 END TRY
 BEGIN CATCH
     THROW;

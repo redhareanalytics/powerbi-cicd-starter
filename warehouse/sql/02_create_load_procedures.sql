@@ -5,12 +5,23 @@
   dw.load_warehouse   builds the star schema from stg.
 
   Both are safe to run again. Each one runs in a transaction, so a failed load leaves the old data in place.
+  The inbox keeps the dates exactly as they are in the files. Everything after it uses the moved dates.
 */
+
+/* How far the made-up dates have been moved from the ones in the files. Script 10 adds a row each time it moves them,
+   and every load adds the total, so files with the old dates land in the right place. */
+IF NOT EXISTS (SELECT 1 FROM sys.tables AS t INNER JOIN sys.schemas AS s ON s.schema_id = t.schema_id
+               WHERE s.name = 'stg' AND t.name = 'date_move')
+    EXEC('CREATE TABLE stg.date_move (days int NOT NULL, newest_day date NOT NULL, moved_at_utc datetime2(0) NOT NULL)');
+GO
 
 CREATE OR ALTER PROCEDURE stg.load_batch
 AS
 BEGIN
     DECLARE @now datetime2(0) = SYSUTCDATETIME();
+    DECLARE @moved int;
+
+    SELECT @moved = COALESCE(SUM(days), 0) FROM stg.date_move;
 
     /* These six files are always full lists. An empty one means its copy failed, so stop before anything is lost. */
     IF NOT EXISTS (SELECT 1 FROM inbox.work_order_id_list)
@@ -28,12 +39,12 @@ BEGIN
         DELETE FROM stg.sensor_hour
         WHERE EXISTS (
             SELECT 1 FROM inbox.sensor_hour AS i
-            WHERE i.asset_id = stg.sensor_hour.asset_id AND i.hour_utc = stg.sensor_hour.hour_utc
+            WHERE i.asset_id = stg.sensor_hour.asset_id AND DATEADD(day, @moved, i.hour_utc) = stg.sensor_hour.hour_utc
         );
 
         INSERT INTO stg.sensor_hour (asset_id, site, hour_utc, vibration_avg, vibration_max, temperature_avg_c,
                                      pressure_avg_psi, run_minutes, reading_count, quality, loaded_at_utc)
-        SELECT r.asset_id, r.site, r.hour_utc, r.vibration_avg, r.vibration_max, r.temperature_avg_c,
+        SELECT r.asset_id, r.site, DATEADD(day, @moved, r.hour_utc), r.vibration_avg, r.vibration_max, r.temperature_avg_c,
                r.pressure_avg_psi, r.run_minutes, r.reading_count, r.quality, @now
         FROM (
             SELECT i.*, ROW_NUMBER() OVER (PARTITION BY i.asset_id, i.hour_utc ORDER BY i.reading_count DESC) AS copy_no
@@ -46,7 +57,7 @@ BEGIN
         WHERE EXISTS (SELECT 1 FROM inbox.work_order AS i WHERE i.id = stg.labor.work_order_id);
 
         INSERT INTO stg.labor (id, work_order_id, hourly_rate, duration, started_at, loaded_at_utc)
-        SELECT id, work_order_id, hourly_rate, duration, started_at, @now FROM inbox.labor;
+        SELECT id, work_order_id, hourly_rate, duration, DATEADD(day, @moved, started_at), @now FROM inbox.labor;
 
         DELETE FROM stg.additional_cost
         WHERE EXISTS (SELECT 1 FROM inbox.work_order AS i WHERE i.id = stg.additional_cost.work_order_id);
@@ -73,9 +84,9 @@ BEGIN
         INSERT INTO stg.work_order (id, created_at, updated_at, title, status, priority, asset_id, location_id,
                                     category_id, parent_preventive_maintenance_id, estimated_start_date, due_date,
                                     completed_on, archived, is_deleted, loaded_at_utc)
-        SELECT id, created_at, updated_at, title, status, priority, asset_id, location_id,
-               category_id, parent_preventive_maintenance_id, estimated_start_date, due_date,
-               completed_on, archived, 0, @now
+        SELECT id, DATEADD(day, @moved, created_at), DATEADD(day, @moved, updated_at), title, status, priority, asset_id,
+               location_id, category_id, parent_preventive_maintenance_id, DATEADD(day, @moved, estimated_start_date),
+               DATEADD(day, @moved, due_date), DATEADD(day, @moved, completed_on), archived, 0, @now
         FROM inbox.work_order;
 
         /* The id list holds every work order that still exists, so anything missing was deleted in Atlas. */
@@ -88,13 +99,13 @@ BEGIN
                       WHERE i.rev = stg.work_order_status.rev AND i.work_order_id = stg.work_order_status.work_order_id);
 
         INSERT INTO stg.work_order_status (rev, work_order_id, status, changed_at, loaded_at_utc)
-        SELECT rev, work_order_id, status, changed_at, @now FROM inbox.work_order_status;
+        SELECT rev, work_order_id, status, DATEADD(day, @moved, changed_at), @now FROM inbox.work_order_status;
 
         DELETE FROM stg.asset_downtime
         WHERE EXISTS (SELECT 1 FROM inbox.asset_downtime AS i WHERE i.id = stg.asset_downtime.id);
 
         INSERT INTO stg.asset_downtime (id, asset_id, starts_on, duration, updated_at, loaded_at_utc)
-        SELECT id, asset_id, starts_on, duration, updated_at, @now FROM inbox.asset_downtime;
+        SELECT id, asset_id, DATEADD(day, @moved, starts_on), duration, DATEADD(day, @moved, updated_at), @now FROM inbox.asset_downtime;
 
         COMMIT TRANSACTION;
     END TRY
@@ -114,6 +125,9 @@ CREATE OR ALTER PROCEDURE dw.load_warehouse
 AS
 BEGIN
     DECLARE @end_of_time datetime2(0) = '9999-12-31';
+    DECLARE @moved int;
+
+    SELECT @moved = COALESCE(SUM(days), 0) FROM stg.date_move;
 
     IF @data_up_to IS NULL
         SELECT @data_up_to = MAX(hour_utc) FROM stg.sensor_hour;
@@ -144,7 +158,7 @@ BEGIN
         SELECT a.bar_code, a.name, a.location_id, d.pump_type, d.standby_role, d.criticality, a.manufacturer,
                a.model, CAST(a.in_service_date AS date), d.design_life_years, a.acquisition_cost, d.replacement_cost,
                d.vibration_limit, d.normal_pressure_psi, d.pressure_drop_limit_pct, COALESCE(a.archived, 0),
-               d.valid_from,
+               DATEADD(day, @moved, d.valid_from),
                CONCAT(a.name, '|', a.location_id, '|', d.pump_type, '|', d.standby_role, '|', d.criticality, '|',
                       a.manufacturer, '|', a.model, '|', a.in_service_date, '|', d.design_life_years, '|',
                       a.acquisition_cost, '|', d.replacement_cost, '|', d.vibration_limit, '|',
@@ -217,7 +231,7 @@ BEGIN
             FROM inbox.sensor_hour AS i
             INNER JOIN inbox.tag_map AS m ON m.tag = i.asset_id AND i.hour_utc >= m.valid_from AND i.hour_utc < m.valid_to
             INNER JOIN dw.dim_pump AS p ON p.pump_code = m.pump_code
-            WHERE p.pump_key = dw.fact_pump_hour.pump_key AND i.hour_utc = dw.fact_pump_hour.hour_utc
+            WHERE p.pump_key = dw.fact_pump_hour.pump_key AND DATEADD(day, @moved, i.hour_utc) = dw.fact_pump_hour.hour_utc
         );
 
         /* A pump change dated in the past moves its hours to the new version. */
@@ -235,7 +249,8 @@ BEGIN
                s.run_minutes, s.reading_count,
                CASE WHEN s.quality = 'Good' THEN 1 ELSE 0 END
         FROM stg.sensor_hour AS s
-        INNER JOIN inbox.tag_map AS m ON m.tag = s.asset_id AND s.hour_utc >= m.valid_from AND s.hour_utc < m.valid_to
+        INNER JOIN inbox.tag_map AS m ON m.tag = s.asset_id
+               AND DATEADD(day, -@moved, s.hour_utc) >= m.valid_from AND DATEADD(day, -@moved, s.hour_utc) < m.valid_to
         INNER JOIN dw.dim_pump AS p ON p.pump_code = m.pump_code AND s.hour_utc >= p.valid_from AND s.hour_utc < p.valid_to
         WHERE NOT EXISTS (SELECT 1 FROM dw.fact_pump_hour AS f
                           WHERE f.pump_key = p.pump_key AND f.hour_utc = s.hour_utc);
@@ -248,7 +263,8 @@ BEGIN
         WHERE NOT EXISTS (
             SELECT 1 FROM inbox.tag_map AS m
             INNER JOIN dw.dim_pump AS p ON p.pump_code = m.pump_code
-            WHERE m.tag = s.asset_id AND s.hour_utc >= m.valid_from AND s.hour_utc < m.valid_to)
+            WHERE m.tag = s.asset_id
+               AND DATEADD(day, -@moved, s.hour_utc) >= m.valid_from AND DATEADD(day, -@moved, s.hour_utc) < m.valid_to)
         GROUP BY s.asset_id;
 
         /* ---------- Work orders: rebuilt in full, since there are only hundreds ---------- */
