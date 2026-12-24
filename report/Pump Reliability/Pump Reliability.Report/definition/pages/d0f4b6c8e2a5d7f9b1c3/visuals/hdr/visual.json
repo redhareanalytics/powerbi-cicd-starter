@@ -5,7 +5,7 @@
     "x": 112,
     "y": 8,
     "z": 10000,
-    "width": 720,
+    "width": 560,
     "height": 96,
     "tabOrder": 10000
   },
@@ -45,7 +45,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "One pump: every alert and work order. Opens for the pump you picked.",
+                    "value": "One pump: every alert and work order. Pick the pump at the top.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#CBD5E1",

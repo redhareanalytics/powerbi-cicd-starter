@@ -373,6 +373,7 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Setting Replace Life % | _Measures | Settings | 0% | Share of design life used at which a pump should be budgeted for replacement. |
 | Setting Worn Life % | _Measures | Settings | 0% | Share of design life used from which repeat failures point to replacement rather than repair. |
 | Setting Repeat Failures | _Measures | Settings | 0 | Unplanned failures in context that count as repeat failures. |
+| Pump Summary | _Measures | Story |  | Report text: the pump in context with its site, type, role and criticality. Asks for a pick when more than one pump is in context. |
 | Suggested Action | _Measures | Story |  | Report text, one pump: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch. |
 | Next Step | _Measures | Story |  | Report text, one pump: the suggested action when it calls for work now. Blank for pumps to watch. |
 | Action Priority | _Measures | Story |  | Risk score for pumps that have a next step, blank otherwise, so the action list shows only those pumps. |
@@ -1162,6 +1163,20 @@ Unplanned failures in context that count as repeat failures.
 
 ```dax
 2
+```
+
+### Pump Summary
+
+Report text: the pump in context with its site, type, role and criticality. Asks for a pick when more than one pump is in context.
+
+```dax
+IF (
+			    HASONEVALUE ( DimPump[pump_code] ),
+			    VALUES ( DimPump[pump_code] ) & "   ·   " & MAX ( DimSite[site_name] ) & "   ·   " & MAX ( DimPump[pump_type] )
+			        & "   ·   " & MAX ( DimPump[standby_role] ) & "   ·   Criticality " & FORMAT ( [Criticality], "0" ),
+			    "Pick a pump"
+			)
+		isHidden
 ```
 
 ### Suggested Action

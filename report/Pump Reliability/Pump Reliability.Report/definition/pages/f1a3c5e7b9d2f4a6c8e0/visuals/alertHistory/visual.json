@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "pumpIdentity",
+  "name": "alertHistory",
   "position": {
     "x": 112,
-    "y": 112,
-    "z": 13000,
-    "width": 848,
-    "height": 72,
-    "tabOrder": 13000
+    "y": 492,
+    "z": 19000,
+    "width": 568,
+    "height": 212,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,60 +20,60 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimPump"
+                      "Entity": "DimAlertType"
                     }
                   },
-                  "Property": "pump_code"
+                  "Property": "alert_type"
                 }
               },
-              "queryRef": "DimPump.pump_code",
-              "nativeQueryRef": "pump_code",
-              "displayName": "Pump"
+              "queryRef": "DimAlertType.alert_type",
+              "nativeQueryRef": "alert_type",
+              "displayName": "Alert"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimSite"
+                      "Entity": "FactAlert"
                     }
                   },
-                  "Property": "site_name"
+                  "Property": "start_date"
                 }
               },
-              "queryRef": "DimSite.site_name",
-              "nativeQueryRef": "site_name",
-              "displayName": "Site"
+              "queryRef": "FactAlert.start_date",
+              "nativeQueryRef": "start_date",
+              "displayName": "Started"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimPump"
+                      "Entity": "FactAlert"
                     }
                   },
-                  "Property": "pump_type"
+                  "Property": "days_of_warning"
                 }
               },
-              "queryRef": "DimPump.pump_type",
-              "nativeQueryRef": "pump_type",
-              "displayName": "Type"
+              "queryRef": "FactAlert.days_of_warning",
+              "nativeQueryRef": "days_of_warning",
+              "displayName": "Warning"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimPump"
+                      "Entity": "FactAlert"
                     }
                   },
-                  "Property": "standby_role"
+                  "Property": "outcome"
                 }
               },
-              "queryRef": "DimPump.standby_role",
-              "nativeQueryRef": "standby_role",
-              "displayName": "Role"
+              "queryRef": "FactAlert.outcome",
+              "nativeQueryRef": "outcome",
+              "displayName": "Outcome"
             },
             {
               "field": {
@@ -83,30 +83,33 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Criticality"
+                  "Property": "Alert Repair Cost"
                 }
               },
-              "queryRef": "_Measures.Criticality",
-              "nativeQueryRef": "Criticality",
-              "displayName": "Criticality"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Design Life Used %"
-                }
-              },
-              "queryRef": "_Measures.Design Life Used %",
-              "nativeQueryRef": "Design Life Used %",
-              "displayName": "Life used"
+              "queryRef": "_Measures.Alert Repair Cost",
+              "nativeQueryRef": "Alert Repair Cost",
+              "displayName": "Repair cost"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactAlert"
+                  }
+                },
+                "Property": "start_date"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -298,6 +301,36 @@
               }
             }
           }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Outcome Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "FactAlert.outcome"
+          }
         }
       ],
       "columnWidth": [
@@ -306,13 +339,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "96D"
+                  "Value": "89D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "DimPump.pump_code"
+            "metadata": "DimAlertType.alert_type"
           }
         },
         {
@@ -320,13 +353,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "192D"
+                  "Value": "100D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "DimSite.site_name"
+            "metadata": "FactAlert.start_date"
           }
         },
         {
@@ -334,13 +367,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "176D"
+                  "Value": "78D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "DimPump.pump_type"
+            "metadata": "FactAlert.days_of_warning"
           }
         },
         {
@@ -348,13 +381,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "112D"
+                  "Value": "167D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "DimPump.standby_role"
+            "metadata": "FactAlert.outcome"
           }
         },
         {
@@ -362,27 +395,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "112D"
+                  "Value": "89D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Criticality"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "112D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Design Life Used %"
+            "metadata": "_Measures.Alert Repair Cost"
           }
         }
       ],
@@ -523,7 +542,213 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Alert history'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#131D2E'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Newest first'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#94A3B8'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#131D2E'"
+                    }
+                  }
+                }
+              }
+            },
+            "border": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#22304A'"
+                    }
+                  }
+                }
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#94A3B8'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#18243A'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#94A3B8'"
+                    }
+                  }
+                }
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            },
+            "themedTitleFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#94A3B8'"
+                    }
+                  }
+                }
+              }
+            },
+            "themedValueFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F1F5F9'"
+                    }
+                  }
+                }
+              }
+            },
+            "actionFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#60A5FA'"
+                    }
+                  }
                 }
               }
             }

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "backBtn",
+  "name": "seePump",
   "position": {
-    "x": 976,
-    "y": 132,
-    "z": 14000,
-    "width": 136,
-    "height": 32,
-    "tabOrder": 14000
+    "x": 680,
+    "y": 36,
+    "z": 18000,
+    "width": 152,
+    "height": 36,
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "actionButton",
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Back'"
+                  "Value": "'See this pump'"
                 }
               }
             },
@@ -51,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#0B1220'"
                     }
                   }
                 }
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Back'"
+                  "Value": "'See this pump'"
                 }
               }
             },
@@ -135,7 +135,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E2A40'"
+                      "Value": "'#60A5FA'"
                     }
                   }
                 }
@@ -216,7 +216,14 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'Back'"
+                  "Value": "'Drillthrough'"
+                }
+              }
+            },
+            "drillthroughSection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'f1a3c5e7b9d2f4a6c8e0'"
                 }
               }
             },
@@ -230,7 +237,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Back to the page you came from'"
+                  "Value": "'Click a pump in the action list, then open its detail'"
                 }
               }
             }

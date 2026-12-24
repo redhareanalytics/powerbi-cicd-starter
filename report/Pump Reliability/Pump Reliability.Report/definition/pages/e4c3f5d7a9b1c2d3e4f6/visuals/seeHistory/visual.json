@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "seeHistory",
   "position": {
-    "x": 1128,
-    "y": 132,
-    "z": 15000,
-    "width": 136,
-    "height": 32,
-    "tabOrder": 15000
+    "x": 1112,
+    "y": 122,
+    "z": 14000,
+    "width": 152,
+    "height": 36,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "actionButton",
@@ -216,11 +216,11 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'Drillthrough'"
+                  "Value": "'PageNavigation'"
                 }
               }
             },
-            "drillthroughSection": {
+            "navigationSection": {
               "expr": {
                 "Literal": {
                   "Value": "'d0f4b6c8e2a5d7f9b1c3'"
@@ -237,7 +237,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Click the pump row, then open its alerts and work orders'"
+                  "Value": "'Same pump: alerts and work orders'"
                 }
               }
             }

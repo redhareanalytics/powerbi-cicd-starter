@@ -662,6 +662,18 @@ table _Measures
 		displayFolder: Settings
 		lineageTag: 3d24d48c-b76f-58fc-bc9e-59922d52099b
 
+	/// Report text: the pump in context with its site, type, role and criticality. Asks for a pick when more than one pump is in context.
+	measure 'Pump Summary' =
+			IF (
+			    HASONEVALUE ( DimPump[pump_code] ),
+			    VALUES ( DimPump[pump_code] ) & "   ·   " & MAX ( DimSite[site_name] ) & "   ·   " & MAX ( DimPump[pump_type] )
+			        & "   ·   " & MAX ( DimPump[standby_role] ) & "   ·   Criticality " & FORMAT ( [Criticality], "0" ),
+			    "Pick a pump"
+			)
+		isHidden
+		displayFolder: Story
+		lineageTag: 2982be11-4f1e-5454-b046-672a86b95088
+
 	/// Report text, one pump: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch.
 	measure 'Suggested Action' =
 			IF (

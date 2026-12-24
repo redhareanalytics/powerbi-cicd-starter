@@ -54,45 +54,5 @@
         }
       }
     ]
-  },
-  "pageBinding": {
-    "name": "d4e5f6a7b8c9d0e1f2a3",
-    "type": "Drillthrough",
-    "parameters": [
-      {
-        "name": "e5f6a7b8c9d0e1f2a3b4",
-        "boundFilter": "f6a7b8c9d0e1f2a3b4c5",
-        "fieldExpr": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimPump"
-              }
-            },
-            "Property": "pump_code"
-          }
-        }
-      }
-    ]
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "f6a7b8c9d0e1f2a3b4c5",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimPump"
-              }
-            },
-            "Property": "pump_code"
-          }
-        },
-        "type": "Categorical",
-        "howCreated": "Drillthrough"
-      }
-    ]
-  },
-  "visibility": "HiddenInViewMode"
+  }
 }
