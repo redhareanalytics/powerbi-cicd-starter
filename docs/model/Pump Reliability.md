@@ -1408,9 +1408,7 @@ IF ( NOT ISBLANK ( [Days Overdue] ), "#F87171", "#CBD5E1" )
 KPI card display of [Alerts]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Alerts]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+IF ( ISBLANK ( [Alerts] ), "–", FORMAT ( [Alerts], "#,##0" ) )
 		isHidden
 ```
 
@@ -1419,9 +1417,7 @@ VAR Value = [Alerts]
 KPI card display of [Availability %]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Availability %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+IF ( ISBLANK ( [Availability %] ), "–", FORMAT ( [Availability %], "0.0%" ) )
 		isHidden
 ```
 
@@ -1430,9 +1426,7 @@ VAR Value = [Availability %]
 KPI card display of [Avg Days of Warning]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Avg Days of Warning]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+IF ( ISBLANK ( [Avg Days of Warning] ), "–", FORMAT ( [Avg Days of Warning], "0" ) )
 		isHidden
 ```
 
@@ -1441,9 +1435,7 @@ VAR Value = [Avg Days of Warning]
 KPI card display of [Avg PM Days Late]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Avg PM Days Late]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+IF ( ISBLANK ( [Avg PM Days Late] ), "–", FORMAT ( [Avg PM Days Late], "0.0" ) )
 		isHidden
 ```
 
@@ -1452,9 +1444,7 @@ VAR Value = [Avg PM Days Late]
 KPI card display of [Cost per Early Repair]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Cost per Early Repair]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+IF ( ISBLANK ( [Cost per Early Repair] ), "–", FORMAT ( [Cost per Early Repair], "$#,##0" ) )
 		isHidden
 ```
 
@@ -1463,9 +1453,7 @@ VAR Value = [Cost per Early Repair]
 KPI card display of [Cost per Run-to-Failure]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Cost per Run-to-Failure]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+IF ( ISBLANK ( [Cost per Run-to-Failure] ), "–", FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) )
 		isHidden
 ```
 
@@ -1474,9 +1462,7 @@ VAR Value = [Cost per Run-to-Failure]
 KPI card display of [Design Life Used %]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Design Life Used %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+IF ( ISBLANK ( [Design Life Used %] ), "–", FORMAT ( [Design Life Used %], "0%" ) )
 		isHidden
 ```
 
@@ -1485,9 +1471,7 @@ VAR Value = [Design Life Used %]
 KPI card display of [Early Repair %]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Early Repair %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+IF ( ISBLANK ( [Early Repair %] ), "–", FORMAT ( [Early Repair %], "0%" ) )
 		isHidden
 ```
 
@@ -1496,9 +1480,7 @@ VAR Value = [Early Repair %]
 KPI card display of [High Risk Pumps]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [High Risk Pumps]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+IF ( ISBLANK ( [High Risk Pumps] ), "–", FORMAT ( [High Risk Pumps], "#,##0" ) )
 		isHidden
 ```
 
@@ -1507,9 +1489,7 @@ VAR Value = [High Risk Pumps]
 KPI card display of [MTBF Hours]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [MTBF Hours]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+IF ( ISBLANK ( [MTBF Hours] ), "–", FORMAT ( [MTBF Hours], "#,##0" ) )
 		isHidden
 ```
 
@@ -1518,9 +1498,7 @@ VAR Value = [MTBF Hours]
 KPI card display of [MTTR Hours]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [MTTR Hours]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+IF ( ISBLANK ( [MTTR Hours] ), "–", FORMAT ( [MTTR Hours], "#,##0.0" ) )
 		isHidden
 ```
 
@@ -1529,9 +1507,7 @@ VAR Value = [MTTR Hours]
 KPI card display of [Maintenance Cost]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Maintenance Cost]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+IF ( ISBLANK ( [Maintenance Cost] ), "–", FORMAT ( [Maintenance Cost], "$#,##0" ) )
 		isHidden
 ```
 
@@ -1540,9 +1516,7 @@ VAR Value = [Maintenance Cost]
 KPI card display of [Open Alerts]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Open Alerts]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+IF ( ISBLANK ( [Open Alerts] ), "–", FORMAT ( [Open Alerts], "#,##0" ) )
 		isHidden
 ```
 
@@ -1551,9 +1525,7 @@ VAR Value = [Open Alerts]
 KPI card display of [Open Work Orders]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Open Work Orders]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+IF ( ISBLANK ( [Open Work Orders] ), "–", FORMAT ( [Open Work Orders], "#,##0" ) )
 		isHidden
 ```
 
@@ -1562,9 +1534,7 @@ VAR Value = [Open Work Orders]
 KPI card display of [Overdue Work Orders]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Overdue Work Orders]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+IF ( ISBLANK ( [Overdue Work Orders] ), "–", FORMAT ( [Overdue Work Orders], "#,##0" ) )
 		isHidden
 ```
 
@@ -1573,9 +1543,7 @@ VAR Value = [Overdue Work Orders]
 KPI card display of [PM On-Time %]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [PM On-Time %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+IF ( ISBLANK ( [PM On-Time %] ), "–", FORMAT ( [PM On-Time %], "0.0%" ) )
 		isHidden
 ```
 
@@ -1584,9 +1552,7 @@ VAR Value = [PM On-Time %]
 KPI card display of [Planned Labor %]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Planned Labor %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+IF ( ISBLANK ( [Planned Labor %] ), "–", FORMAT ( [Planned Labor %], "0.0%" ) )
 		isHidden
 ```
 
@@ -1595,9 +1561,7 @@ VAR Value = [Planned Labor %]
 KPI card display of [Planned Work %]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Planned Work %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+IF ( ISBLANK ( [Planned Work %] ), "–", FORMAT ( [Planned Work %], "0.0%" ) )
 		isHidden
 ```
 
@@ -1606,9 +1570,7 @@ VAR Value = [Planned Work %]
 KPI card display of [Pumps Near End of Life]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Pumps Near End of Life]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+IF ( ISBLANK ( [Pumps Near End of Life] ), "–", FORMAT ( [Pumps Near End of Life], "#,##0" ) )
 		isHidden
 ```
 
@@ -1617,9 +1579,7 @@ VAR Value = [Pumps Near End of Life]
 KPI card display of [Reactive Cost %]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Reactive Cost %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+IF ( ISBLANK ( [Reactive Cost %] ), "–", FORMAT ( [Reactive Cost %], "0.0%" ) )
 		isHidden
 ```
 
@@ -1628,9 +1588,7 @@ VAR Value = [Reactive Cost %]
 KPI card display of [Remaining Life Years]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Remaining Life Years]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+IF ( ISBLANK ( [Remaining Life Years] ), "–", FORMAT ( [Remaining Life Years], "0.0" ) )
 		isHidden
 ```
 
@@ -1639,9 +1597,7 @@ VAR Value = [Remaining Life Years]
 KPI card display of [Replacement Value]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Replacement Value]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+IF ( ISBLANK ( [Replacement Value] ), "–", FORMAT ( [Replacement Value], "$#,##0" ) )
 		isHidden
 ```
 
@@ -1650,9 +1606,7 @@ VAR Value = [Replacement Value]
 KPI card display of [Risk Score]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Risk Score]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+IF ( ISBLANK ( [Risk Score] ), "–", FORMAT ( [Risk Score], "0" ) )
 		isHidden
 ```
 
@@ -1661,9 +1615,7 @@ VAR Value = [Risk Score]
 KPI card display of [Unplanned Downtime Hours]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Unplanned Downtime Hours]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+IF ( ISBLANK ( [Unplanned Downtime Hours] ), "–", FORMAT ( [Unplanned Downtime Hours], "#,##0.0" ) )
 		isHidden
 ```
 
@@ -1672,9 +1624,7 @@ VAR Value = [Unplanned Downtime Hours]
 KPI card display of [Unplanned Failures]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Unplanned Failures]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+IF ( ISBLANK ( [Unplanned Failures] ), "–", FORMAT ( [Unplanned Failures], "#,##0" ) )
 		isHidden
 ```
 
@@ -1809,9 +1759,7 @@ Sent to the save function: which alert limit this report changes. Pumps are judg
 KPI card display of [Pumps Over Vibration Limit]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Pumps Over Vibration Limit]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+IF ( ISBLANK ( [Pumps Over Vibration Limit] ), "–", FORMAT ( [Pumps Over Vibration Limit], "#,##0" ) )
 		isHidden
 ```
 
@@ -1820,9 +1768,7 @@ VAR Value = [Pumps Over Vibration Limit]
 KPI card display of [Last 12 Months Downtime Cost]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Last 12 Months Downtime Cost]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+IF ( ISBLANK ( [Last 12 Months Downtime Cost] ), "–", FORMAT ( [Last 12 Months Downtime Cost], "$#,##0" ) )
 		isHidden
 ```
 
@@ -1831,8 +1777,6 @@ VAR Value = [Last 12 Months Downtime Cost]
 KPI card display of [Downtime Cost per Hour]: the value as text, or a dash when it is blank.
 
 ```dax
-VAR Value = [Downtime Cost per Hour]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+IF ( ISBLANK ( [Downtime Cost per Hour] ), "–", FORMAT ( [Downtime Cost per Hour], "$#,##0" ) )
 		isHidden
 ```

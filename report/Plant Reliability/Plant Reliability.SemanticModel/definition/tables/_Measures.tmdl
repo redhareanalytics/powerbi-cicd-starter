@@ -891,262 +891,175 @@ table _Measures
 		lineageTag: 929090cc-af64-5a45-a23c-15b4e22b29a4
 
 	/// KPI card display of [Alerts]: the value as text, or a dash when it is blank.
-	measure 'Card Alerts' =
-			VAR Value = [Alerts]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+	measure 'Card Alerts' = IF ( ISBLANK ( [Alerts] ), "–", FORMAT ( [Alerts], "#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: be2935d4-f1e4-539b-a5e2-46006b7b5fde
 
 	/// KPI card display of [Availability %]: the value as text, or a dash when it is blank.
-	measure 'Card Availability %' =
-			VAR Value = [Availability %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+	measure 'Card Availability %' = IF ( ISBLANK ( [Availability %] ), "–", FORMAT ( [Availability %], "0.0%" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 877fc3db-98f7-5ce2-ba48-2ec1c9016919
 
 	/// KPI card display of [Avg Days of Warning]: the value as text, or a dash when it is blank.
-	measure 'Card Avg Days of Warning' =
-			VAR Value = [Avg Days of Warning]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+	measure 'Card Avg Days of Warning' = IF ( ISBLANK ( [Avg Days of Warning] ), "–", FORMAT ( [Avg Days of Warning], "0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 3e800ed3-161c-5b14-b4c1-fc2fca5ea0bd
 
 	/// KPI card display of [Avg PM Days Late]: the value as text, or a dash when it is blank.
-	measure 'Card Avg PM Days Late' =
-			VAR Value = [Avg PM Days Late]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+	measure 'Card Avg PM Days Late' = IF ( ISBLANK ( [Avg PM Days Late] ), "–", FORMAT ( [Avg PM Days Late], "0.0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: e5200d30-e59e-5e24-bbcb-2cd69c0a6ef9
 
 	/// KPI card display of [Closest to Limit %]: the value as text, or a dash when it is blank.
-	measure 'Card Closest to Limit %' =
-			VAR Value = [Closest to Limit %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+	measure 'Card Closest to Limit %' = IF ( ISBLANK ( [Closest to Limit %] ), "–", FORMAT ( [Closest to Limit %], "0%" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 202bc560-0094-59fa-9415-1eb1e9d5be07
 
 	/// KPI card display of [Cost per Early Repair]: the value as text, or a dash when it is blank.
-	measure 'Card Cost per Early Repair' =
-			VAR Value = [Cost per Early Repair]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+	measure 'Card Cost per Early Repair' = IF ( ISBLANK ( [Cost per Early Repair] ), "–", FORMAT ( [Cost per Early Repair], "$#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 0b876211-143f-50d6-957a-683a7dab6813
 
 	/// KPI card display of [Cost per Run-to-Failure]: the value as text, or a dash when it is blank.
-	measure 'Card Cost per Run-to-Failure' =
-			VAR Value = [Cost per Run-to-Failure]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+	measure 'Card Cost per Run-to-Failure' = IF ( ISBLANK ( [Cost per Run-to-Failure] ), "–", FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 5bb4d601-b587-50cf-b809-976a49fdba46
 
 	/// KPI card display of [Design Life Used %]: the value as text, or a dash when it is blank.
-	measure 'Card Design Life Used %' =
-			VAR Value = [Design Life Used %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+	measure 'Card Design Life Used %' = IF ( ISBLANK ( [Design Life Used %] ), "–", FORMAT ( [Design Life Used %], "0%" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: f262ca69-75aa-5706-aeda-be0d3142b8a8
 
 	/// KPI card display of [Downtime Cost per Hour]: the value as text, or a dash when it is blank.
-	measure 'Card Downtime Cost per Hour' =
-			VAR Value = [Downtime Cost per Hour]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+	measure 'Card Downtime Cost per Hour' = IF ( ISBLANK ( [Downtime Cost per Hour] ), "–", FORMAT ( [Downtime Cost per Hour], "$#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: aa81da09-1e1e-554e-a7f2-e2335752f636
 
 	/// KPI card display of [Early Repair %]: the value as text, or a dash when it is blank.
-	measure 'Card Early Repair %' =
-			VAR Value = [Early Repair %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+	measure 'Card Early Repair %' = IF ( ISBLANK ( [Early Repair %] ), "–", FORMAT ( [Early Repair %], "0%" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: a8333b43-83e3-56bb-b9e1-e55bbd4a2a8d
 
 	/// KPI card display of [Equipment Near End of Life]: the value as text, or a dash when it is blank.
-	measure 'Card Equipment Near End of Life' =
-			VAR Value = [Equipment Near End of Life]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+	measure 'Card Equipment Near End of Life' = IF ( ISBLANK ( [Equipment Near End of Life] ), "–", FORMAT ( [Equipment Near End of Life], "#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 649d76f4-290f-577a-bf53-ceb04409ab79
 
 	/// KPI card display of [Equipment Past a Limit]: the value as text, or a dash when it is blank.
-	measure 'Card Equipment Past a Limit' =
-			VAR Value = [Equipment Past a Limit]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+	measure 'Card Equipment Past a Limit' = IF ( ISBLANK ( [Equipment Past a Limit] ), "–", FORMAT ( [Equipment Past a Limit], "#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: dfca7612-af55-5dea-8032-bc0c56edbb13
 
 	/// KPI card display of [High Risk Equipment]: the value as text, or a dash when it is blank.
-	measure 'Card High Risk Equipment' =
-			VAR Value = [High Risk Equipment]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+	measure 'Card High Risk Equipment' = IF ( ISBLANK ( [High Risk Equipment] ), "–", FORMAT ( [High Risk Equipment], "#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: b96d013e-87b5-53e7-bd55-305e238a6ca2
 
 	/// KPI card display of [Last 12 Months Downtime Cost]: the value as text, or a dash when it is blank.
-	measure 'Card Last 12 Months Downtime Cost' =
-			VAR Value = [Last 12 Months Downtime Cost]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+	measure 'Card Last 12 Months Downtime Cost' = IF ( ISBLANK ( [Last 12 Months Downtime Cost] ), "–", FORMAT ( [Last 12 Months Downtime Cost], "$#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 16af05cf-8a08-5880-b3d1-7f5fa4b3f320
 
 	/// KPI card display of [MTBF Hours]: the value as text, or a dash when it is blank.
-	measure 'Card MTBF Hours' =
-			VAR Value = [MTBF Hours]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+	measure 'Card MTBF Hours' = IF ( ISBLANK ( [MTBF Hours] ), "–", FORMAT ( [MTBF Hours], "#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 6796cc46-7790-5073-a2f4-bc872125d55c
 
 	/// KPI card display of [MTTR Hours]: the value as text, or a dash when it is blank.
-	measure 'Card MTTR Hours' =
-			VAR Value = [MTTR Hours]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+	measure 'Card MTTR Hours' = IF ( ISBLANK ( [MTTR Hours] ), "–", FORMAT ( [MTTR Hours], "#,##0.0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 16666b9a-be6c-52b3-b747-7b68b4463758
 
 	/// KPI card display of [Maintenance Cost]: the value as text, or a dash when it is blank.
-	measure 'Card Maintenance Cost' =
-			VAR Value = [Maintenance Cost]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+	measure 'Card Maintenance Cost' = IF ( ISBLANK ( [Maintenance Cost] ), "–", FORMAT ( [Maintenance Cost], "$#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: ce0887d3-41a9-5123-8324-96abc00de189
 
 	/// KPI card display of [Open Alerts]: the value as text, or a dash when it is blank.
-	measure 'Card Open Alerts' =
-			VAR Value = [Open Alerts]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+	measure 'Card Open Alerts' = IF ( ISBLANK ( [Open Alerts] ), "–", FORMAT ( [Open Alerts], "#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: a37d14cc-c2b4-5bd1-b4ee-59ddf2b0dbe4
 
 	/// KPI card display of [Open Work Orders]: the value as text, or a dash when it is blank.
-	measure 'Card Open Work Orders' =
-			VAR Value = [Open Work Orders]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+	measure 'Card Open Work Orders' = IF ( ISBLANK ( [Open Work Orders] ), "–", FORMAT ( [Open Work Orders], "#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 402e04bd-c351-56bb-99e5-a1092ef812f8
 
 	/// KPI card display of [Overdue Work Orders]: the value as text, or a dash when it is blank.
-	measure 'Card Overdue Work Orders' =
-			VAR Value = [Overdue Work Orders]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+	measure 'Card Overdue Work Orders' = IF ( ISBLANK ( [Overdue Work Orders] ), "–", FORMAT ( [Overdue Work Orders], "#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: ad3c30f6-f9af-54c8-852e-77247e2b2aec
 
 	/// KPI card display of [PM On-Time %]: the value as text, or a dash when it is blank.
-	measure 'Card PM On-Time %' =
-			VAR Value = [PM On-Time %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+	measure 'Card PM On-Time %' = IF ( ISBLANK ( [PM On-Time %] ), "–", FORMAT ( [PM On-Time %], "0.0%" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: eed433c5-d2d0-540f-b51b-3c9f4be3e029
 
 	/// KPI card display of [Planned Labor %]: the value as text, or a dash when it is blank.
-	measure 'Card Planned Labor %' =
-			VAR Value = [Planned Labor %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+	measure 'Card Planned Labor %' = IF ( ISBLANK ( [Planned Labor %] ), "–", FORMAT ( [Planned Labor %], "0.0%" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 3f4b112e-2d60-5cc7-bac6-7a2abe5a3978
 
 	/// KPI card display of [Planned Work %]: the value as text, or a dash when it is blank.
-	measure 'Card Planned Work %' =
-			VAR Value = [Planned Work %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+	measure 'Card Planned Work %' = IF ( ISBLANK ( [Planned Work %] ), "–", FORMAT ( [Planned Work %], "0.0%" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 23c483fb-9fa4-57c6-8b07-0177ceea540d
 
 	/// KPI card display of [Reactive Cost %]: the value as text, or a dash when it is blank.
-	measure 'Card Reactive Cost %' =
-			VAR Value = [Reactive Cost %]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+	measure 'Card Reactive Cost %' = IF ( ISBLANK ( [Reactive Cost %] ), "–", FORMAT ( [Reactive Cost %], "0.0%" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: fe148bfc-e6f7-5c53-8f02-8b593f0956e4
 
 	/// KPI card display of [Remaining Life Years]: the value as text, or a dash when it is blank.
-	measure 'Card Remaining Life Years' =
-			VAR Value = [Remaining Life Years]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+	measure 'Card Remaining Life Years' = IF ( ISBLANK ( [Remaining Life Years] ), "–", FORMAT ( [Remaining Life Years], "0.0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 213d57fd-6fb8-5961-a34c-93558cf02510
 
 	/// KPI card display of [Replacement Value]: the value as text, or a dash when it is blank.
-	measure 'Card Replacement Value' =
-			VAR Value = [Replacement Value]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+	measure 'Card Replacement Value' = IF ( ISBLANK ( [Replacement Value] ), "–", FORMAT ( [Replacement Value], "$#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 167478fe-fc7e-5570-aff5-54ec56fdedbf
 
 	/// KPI card display of [Risk Score]: the value as text, or a dash when it is blank.
-	measure 'Card Risk Score' =
-			VAR Value = [Risk Score]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+	measure 'Card Risk Score' = IF ( ISBLANK ( [Risk Score] ), "–", FORMAT ( [Risk Score], "0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: 78609e91-e66b-5164-9c94-2d0bf71d959b
 
 	/// KPI card display of [Unplanned Downtime Hours]: the value as text, or a dash when it is blank.
-	measure 'Card Unplanned Downtime Hours' =
-			VAR Value = [Unplanned Downtime Hours]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+	measure 'Card Unplanned Downtime Hours' = IF ( ISBLANK ( [Unplanned Downtime Hours] ), "–", FORMAT ( [Unplanned Downtime Hours], "#,##0.0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: e63c6150-3dcc-5a32-a21c-9d8a83cc2001
 
 	/// KPI card display of [Unplanned Failures]: the value as text, or a dash when it is blank.
-	measure 'Card Unplanned Failures' =
-			VAR Value = [Unplanned Failures]
-			RETURN
-			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+	measure 'Card Unplanned Failures' = IF ( ISBLANK ( [Unplanned Failures] ), "–", FORMAT ( [Unplanned Failures], "#,##0" ) )
 		isHidden
 		displayFolder: Cards
 		lineageTag: da9258a1-fed7-5aee-9126-1e7854fe62ed

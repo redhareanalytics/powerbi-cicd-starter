@@ -72,6 +72,10 @@ jobs:
           }
           Write-Host 'Client-data guardrail passed.'
 
+      - name: Check DAX variable names
+        shell: bash
+        run: python scripts/check_dax_variables.py "${REPORT}"
+
       - name: Download Tabular Editor 2.29.0
         shell: pwsh
         run: |
