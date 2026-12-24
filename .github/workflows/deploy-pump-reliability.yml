@@ -3,6 +3,10 @@ name: Deploy Pump Reliability
 # Publishes report/Pump Reliability (and only that folder) to its own workspace.
 # It never uses STAGING_WORKSPACE_ID, so the staging workspace and the public
 # demo embed are not touched. If a setting is missing, the deploy is skipped.
+#
+# This log is public. GitHub hides secrets in it but not variables, so keep the
+# workspace id in the secret PUMP_RELIABILITY_WORKSPACE_ID. The variable of the
+# same name still works, but its value shows in the log.
 
 on:
   push:
@@ -164,8 +168,8 @@ jobs:
         env:
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          TARGET_WORKSPACE_ID: ${{ vars.PUMP_RELIABILITY_WORKSPACE_ID }}
-          STAGING_WORKSPACE_ID: ${{ vars.STAGING_WORKSPACE_ID }}
+          TARGET_WORKSPACE_ID: ${{ secrets.PUMP_RELIABILITY_WORKSPACE_ID || vars.PUMP_RELIABILITY_WORKSPACE_ID }}
+          TARGET_IS_STAGING: ${{ (secrets.PUMP_RELIABILITY_WORKSPACE_ID || vars.PUMP_RELIABILITY_WORKSPACE_ID) == vars.STAGING_WORKSPACE_ID }}
           WAREHOUSE_SERVER: ${{ secrets.PLANT_WAREHOUSE_SERVER }}
           SETTINGS_WORKSPACE_ID: ${{ secrets.SETTINGS_WORKSPACE_ID }}
           SETTINGS_FUNCTION_ID: ${{ secrets.SETTINGS_FUNCTION_ID }}
@@ -181,7 +185,7 @@ jobs:
             echo "Deploy skipped. Missing: ${missing[*]}"
             exit 0
           fi
-          if [[ "${TARGET_WORKSPACE_ID,,}" == "${STAGING_WORKSPACE_ID,,}" ]]; then
+          if [[ "${TARGET_IS_STAGING}" == "true" ]]; then
             echo "PUMP_RELIABILITY_WORKSPACE_ID points at the staging workspace. Refusing to deploy."
             exit 1
           fi
@@ -205,8 +209,8 @@ jobs:
       - name: Deploy
         if: steps.config.outputs.configured == 'true'
         env:
-          TARGET_WORKSPACE_ID: ${{ vars.PUMP_RELIABILITY_WORKSPACE_ID }}
-          STAGING_WORKSPACE_ID: ${{ vars.STAGING_WORKSPACE_ID }}
+          TARGET_WORKSPACE_ID: ${{ secrets.PUMP_RELIABILITY_WORKSPACE_ID || vars.PUMP_RELIABILITY_WORKSPACE_ID }}
+          TARGET_IS_STAGING: ${{ (secrets.PUMP_RELIABILITY_WORKSPACE_ID || vars.PUMP_RELIABILITY_WORKSPACE_ID) == vars.STAGING_WORKSPACE_ID }}
           WAREHOUSE_SERVER: ${{ secrets.PLANT_WAREHOUSE_SERVER }}
           SETTINGS_WORKSPACE_ID: ${{ secrets.SETTINGS_WORKSPACE_ID }}
           SETTINGS_FUNCTION_ID: ${{ secrets.SETTINGS_FUNCTION_ID }}

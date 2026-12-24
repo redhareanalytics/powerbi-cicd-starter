@@ -60,7 +60,7 @@ Settings it needs:
 
 | Setting | Kind | Value |
 | --- | --- | --- |
-| `PUMP_RELIABILITY_WORKSPACE_ID` | Actions variable | The id in the workspace URL (`/groups/<id>/`) |
+| `PUMP_RELIABILITY_WORKSPACE_ID` | Actions secret | The id in the workspace URL (`/groups/<id>/`). A variable of the same name still works, but its value shows in the public log |
 | `PLANT_WAREHOUSE_SERVER` | Actions secret | The warehouse SQL connection string from its settings in Fabric |
 | `SETTINGS_WORKSPACE_ID`, `SETTINGS_FUNCTION_ID` | Actions secrets | Optional. The ids of the workspace and the `plant_settings` function. Without them the Settings page is read-only and there is no Live copy |
 | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` | Actions secrets | Already set for the staging deploy |

@@ -7,7 +7,9 @@ the public demo embed.
 
 Environment:
   TARGET_WORKSPACE_ID   workspace to publish to (required)
-  STAGING_WORKSPACE_ID  optional; only used to refuse a deploy to staging
+  TARGET_IS_STAGING     optional; "true" refuses the deploy. The workflow compares
+                        the ids itself, so the staging id stays out of the log
+  STAGING_WORKSPACE_ID  optional; the same check by id, for runs by hand
   WAREHOUSE_SERVER      SQL endpoint of the warehouse (required unless --dry-run).
                         It replaces the placeholder in the model's
                         expressions.tmdl inside a temporary copy, so the real
@@ -70,12 +72,17 @@ def expressions_files(folder: Path) -> list[Path]:
     return sorted(folder.glob("*.SemanticModel/definition/expressions.tmdl"))
 
 
+def is_staging(target: str) -> bool:
+    """True when the target is the staging workspace, by the workflow's own comparison or by id."""
+    staging = os.environ.get("STAGING_WORKSPACE_ID", "").strip()
+    return os.environ.get("TARGET_IS_STAGING", "") == "true" or bool(staging and target.lower() == staging.lower())
+
+
 def target_workspace() -> str:
     target = os.environ.get("TARGET_WORKSPACE_ID", "").strip()
     if not target:
         fail("TARGET_WORKSPACE_ID is not set")
-    staging = os.environ.get("STAGING_WORKSPACE_ID", "").strip()
-    if staging and target.lower() == staging.lower():
+    if is_staging(target):
         fail("TARGET_WORKSPACE_ID is the staging workspace; this report deploys to its own workspace only")
     return target
 
@@ -207,13 +214,12 @@ def main() -> None:
         fail("expressions.tmdl in the repository no longer holds the placeholder; keep the real address out of the repo")
 
     if args.dry_run:
-        target = os.environ.get("TARGET_WORKSPACE_ID", "").strip() or "(TARGET_WORKSPACE_ID not set)"
-        staging = os.environ.get("STAGING_WORKSPACE_ID", "").strip()
-        if staging and target.lower() == staging.lower():
+        target = os.environ.get("TARGET_WORKSPACE_ID", "").strip()
+        if is_staging(target):
             fail("TARGET_WORKSPACE_ID is the staging workspace")
         ids = settings_ids()
         print("Settings function set: " + ("yes, so a Live copy would be published too." if ids else "no, so the Settings page would be read-only."))
-        print(f"Dry run: would publish {', '.join(ITEM_TYPES)} items above to workspace {target}.")
+        print(f"Dry run: would publish {', '.join(ITEM_TYPES)} items above. Target workspace set: {'yes' if target else 'no'}.")
         return
 
     target = target_workspace()
@@ -243,7 +249,7 @@ def main() -> None:
         publish_all_items(workspace)
     finally:
         shutil.rmtree(copy.parent, ignore_errors=True)
-    print(f"Published report/{folder.name} to https://app.fabric.microsoft.com/groups/{target}/list")
+    print(f"Published report/{folder.name} to its workspace.")  # no id: this log is public
 
 
 if __name__ == "__main__":
