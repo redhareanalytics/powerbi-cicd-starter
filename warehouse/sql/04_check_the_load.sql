@@ -38,9 +38,9 @@ FROM (
     UNION ALL
     SELECT 10, 'Downtimes with no work order', COUNT(*) FROM dw.fact_downtime WHERE work_order_id IS NULL
     UNION ALL
-    SELECT 11, 'Assets with no row in pump_detail', COUNT(*)
-    FROM inbox.asset AS a LEFT JOIN inbox.pump_detail AS d ON d.pump_code = a.bar_code
-    WHERE d.pump_code IS NULL
+    SELECT 11, 'Pumps in pump_detail with no Atlas asset', COUNT(*)
+    FROM inbox.pump_detail AS d
+    WHERE NOT EXISTS (SELECT 1 FROM inbox.asset AS a WHERE a.bar_code = d.pump_code)
 ) AS c
 ORDER BY c.n;
 
