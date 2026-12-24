@@ -10,8 +10,6 @@ Everything here is invented, including the utility, the pumps, the failures and 
 | --- | --- |
 | `generate_plant_data.py` | Makes the fake data. Python 3 only, nothing to install |
 | `sql/01_create_tables.sql` | Creates the schemas, tables and lookup rows. Run once |
-| `sql/01b_create_settings.sql` | Creates the settings a plant manager can change from the report. Run once, before `02` |
-| `functions/function_app.py` | The Fabric function that saves those settings |
 | `sql/02_create_load_procedures.sql` | Creates the two load procedures |
 | `sql/03_load_files.sql` | Loads one folder of files |
 | `sql/04_check_the_load.sql` | Checks the result. Changes nothing |
@@ -38,7 +36,7 @@ You need a Fabric trial or a paid capacity.
 
 Open `plant_warehouse` and select **New SQL query** for each script, or connect with SSMS using the **SQL connection string** in the warehouse settings.
 
-1. Run `01_create_tables.sql`, then `01b_create_settings.sql`.
+1. Run `01_create_tables.sql`.
 2. Run `02_create_load_procedures.sql`.
 3. Paste in `03_load_files.sql`. Press Ctrl+H and replace `FOLDER_URL` with this address, using your two ids:
    `https://onelake.dfs.fabric.microsoft.com/<workspace id>/<lakehouse id>/Files/history`
@@ -62,7 +60,6 @@ The `next_day` batch also finishes one work order, deletes one, adds a "Live dem
 - **Safe to run again:** loading the same folder twice gives the same result.
 - **Alerts** start when a pump's daily average vibration passes its limit, or its pressure falls more than 12% below normal. Hours when the pump was off or the sensor was bad don't count.
 - **Pump history:** a changed limit starts a new row in `dw.dim_pump`, so old alerts keep the limit they were judged by.
-- **Settings:** a criticality or vibration limit saved from the report replaces the one in `pump_detail` at the next load, from the moment it was saved. Every save is kept in `cfg.setting_change`, keyed by `equipment_code` (`ALL` for the whole plant), `setting` and `reading`. To add other equipment, extend `cfg.v_equipment` and `cfg.v_equipment_limit`.
 - **Live demo:** a work order whose title starts with "Live demo" shows that day and drops out at the next day's load.
 
 ## Before you load real work orders
