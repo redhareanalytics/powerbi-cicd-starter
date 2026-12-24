@@ -495,6 +495,7 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Setting Target | _Measures | Settings |  | Sent to the save function: the one pump in context, ALL when nothing is picked, or SEVERAL, which the function refuses. |
 | Setting Target Label | _Measures | Settings |  | Report text: what a save will change. |
 | Vibration Now Color | _Measures | Formatting |  | Report formatting helper: red when recent vibration is above today's limit. |
+| Setting Reading | _Measures | Settings |  | Sent to the save function: which alert limit this report changes. Pumps are judged by vibration. |
 | Card Pumps Over Vibration Limit | _Measures | Cards |  | KPI card display of [Pumps Over Vibration Limit]: the value as text, or a dash when it is blank. |
 | Card Last 12 Months Downtime Cost | _Measures | Cards |  | KPI card display of [Last 12 Months Downtime Cost]: the value as text, or a dash when it is blank. |
 | Card Downtime Cost per Hour | _Measures | Cards |  | KPI card display of [Downtime Cost per Hour]: the value as text, or a dash when it is blank. |
@@ -1791,6 +1792,15 @@ Report formatting helper: red when recent vibration is above today's limit.
 
 ```dax
 IF ( [Pumps Over Vibration Limit] > 0, "#F87171", "#CBD5E1" )
+		isHidden
+```
+
+### Setting Reading
+
+Sent to the save function: which alert limit this report changes. Pumps are judged by vibration.
+
+```dax
+"vibration"
 		isHidden
 ```
 

@@ -1,9 +1,10 @@
 /*
-  01b  Create the settings a plant manager can change from the report. Run once, after 01 and before 02.
+  09  Create the settings a plant manager can change from the report. Run once, after the whole plant is loaded (05 to 08).
 
   cfg.setting            what can be changed, its starting value and its allowed range
   cfg.setting_change     every change ever saved: who, when, what. Rows are only added, never edited
-  cfg.v_...              the values in force now. The report and the daily load read these
+  cfg.v_...              the values in force now. The report reads these
+  cfg.apply_saved_settings   puts saved criticality and vibration limits into the daily load
 
   Which value wins: one saved for that piece of equipment, then one saved for the whole plant,
   then the equipment list (criticality and alert limits), then the starting value in cfg.setting.
@@ -50,20 +51,21 @@ SELECT 'end_of_life',     'Share of design life that scores 4',       0, 0.9,  0
 SELECT 'repeat_failures', 'Failures that count as repeat failures',   0, 2,    1,     100,     1, 9;
 GO
 
-/* ---------- what equipment there is. Add other equipment to these two views with UNION ALL ---------- */
+/* ---------- what equipment there is, from the plant's own lists ---------- */
 
 CREATE VIEW cfg.v_equipment AS
-SELECT pump_code AS equipment_code, criticality
-FROM inbox.pump_detail;
+SELECT equipment_code, criticality
+FROM inbox.equipment;
 GO
 
+/* reading is the plant's measure_code: vibration, turbidity, motor_load and so on. */
 CREATE VIEW cfg.v_equipment_limit AS
-SELECT pump_code AS equipment_code,
-       CAST('vibration' AS varchar(40)) AS reading,
-       CAST('RMS' AS varchar(20)) AS unit,
-       CAST('above' AS varchar(10)) AS alert_when,
-       vibration_limit AS limit_value
-FROM inbox.pump_detail;
+SELECT l.equipment_code, l.measure_code AS reading, m.unit,
+       CASE WHEN m.bad_side = 'Low' THEN 'below' ELSE 'above' END AS alert_when,
+       l.limit_value
+FROM inbox.equipment_measure AS l
+INNER JOIN inbox.measure AS m ON m.measure_code = l.measure_code
+WHERE l.limit_value IS NOT NULL;
 GO
 
 /* ---------- the values in force now ---------- */
@@ -131,4 +133,39 @@ SELECT c.change_id, c.changed_at_utc, c.changed_by,
        c.value AS to_value
 FROM cfg.setting_change AS c
 INNER JOIN cfg.setting AS s ON s.setting = c.setting;
+GO
+
+/* ---------- the daily load ---------- */
+
+/*
+  Run it right after the files are copied and stg.load_batch has run, and before dw.load_warehouse.
+  It writes saved criticality and vibration limits over the pump list that was just loaded, so a change starts
+  a new version of the pump and old alerts keep the limit they were judged by. A change counts from the
+  day it was saved, or from the last day of data when it was saved later than that.
+*/
+CREATE OR ALTER PROCEDURE cfg.apply_saved_settings
+AS
+BEGIN
+    DECLARE @last_day datetime2(0);
+
+    SELECT @last_day = CAST(CAST(MAX(hour_utc) AS date) AS datetime2(0)) FROM stg.sensor_hour;
+
+    UPDATE inbox.pump_detail
+    SET criticality = CAST(COALESCE(s.criticality, inbox.pump_detail.criticality) AS smallint),
+        vibration_limit = CAST(COALESCE(s.vibration_limit, inbox.pump_detail.vibration_limit) AS decimal(9,3)),
+        valid_from = s.starts_on
+    FROM inbox.pump_detail
+    INNER JOIN (
+        SELECT c.equipment_code,
+               MAX(CASE WHEN c.setting = 'criticality' THEN n.value END) AS criticality,
+               MAX(CASE WHEN c.setting = 'alert_limit' THEN n.value END) AS vibration_limit,
+               CASE WHEN MAX(c.changed_at_utc) > @last_day THEN @last_day
+                    ELSE CAST(MAX(c.changed_at_utc) AS datetime2(0)) END AS starts_on
+        FROM cfg.setting_change AS c
+        LEFT JOIN cfg.v_setting_now AS n
+               ON n.equipment_code = c.equipment_code AND n.setting = c.setting AND n.reading = c.reading
+        WHERE c.setting = 'criticality' OR (c.setting = 'alert_limit' AND c.reading = 'vibration')
+        GROUP BY c.equipment_code
+    ) AS s ON s.equipment_code = inbox.pump_detail.pump_code;
+END;
 GO

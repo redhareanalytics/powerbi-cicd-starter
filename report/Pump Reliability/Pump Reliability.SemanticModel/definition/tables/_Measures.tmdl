@@ -1087,6 +1087,12 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: 71187216-5bbf-5261-bd14-d94c3a2de465
 
+	/// Sent to the save function: which alert limit this report changes. Pumps are judged by vibration.
+	measure 'Setting Reading' = "vibration"
+		isHidden
+		displayFolder: Settings
+		lineageTag: 6a1f7c58-2a50-5c0e-9f52-4b1d7d6b0c21
+
 	/// KPI card display of [Pumps Over Vibration Limit]: the value as text, or a dash when it is blank.
 	measure 'Card Pumps Over Vibration Limit' =
 			VAR Value = [Pumps Over Vibration Limit]

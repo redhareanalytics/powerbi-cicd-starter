@@ -25,7 +25,7 @@ All data is invented. Risk scoring is demo scoring: criticality (1 to 5) times l
 
 The connection string is kept out of source control: the repository holds a placeholder only.
 
-The model imports these warehouse tables: `dw.dim_date`, `dw.dim_site`, `dw.dim_pump`, `dw.dim_alert_type`, `dw.dim_work_type`, `dw.dim_failure_mode`, `dw.fact_pump_hour`, `dw.fact_alert`, `dw.fact_work_order` and `dw.fact_downtime`, plus the settings views `cfg.v_equipment_setting`, `cfg.v_alert_limit`, `cfg.v_plant_setting` and `cfg.v_setting_history`. Run `warehouse/sql/01b_create_settings.sql` before you refresh, or the refresh fails.
+The model imports these warehouse tables: `dw.dim_date`, `dw.dim_site`, `dw.dim_pump`, `dw.dim_alert_type`, `dw.dim_work_type`, `dw.dim_failure_mode`, `dw.fact_pump_hour`, `dw.fact_alert`, `dw.fact_work_order` and `dw.fact_downtime`, plus the settings views `cfg.v_equipment_setting`, `cfg.v_alert_limit`, `cfg.v_plant_setting` and `cfg.v_setting_history`. Run `warehouse/sql/09_create_settings.sql` before you refresh, or the refresh fails.
 
 ## Change settings from the report
 
@@ -38,11 +38,11 @@ The **Settings** page has input boxes and a **Save** button that calls a Fabric 
 
 Both come from this folder. The deploy makes the Live copy, and only once the function's ids are set. Saving works while Fabric is on.
 
-A new risk limit, criticality or downtime cost changes the report's numbers. A new vibration limit also shows on the Settings page, and the next warehouse load uses it to raise alerts. Alerts already raised keep the limit they were judged by.
+A new risk limit, criticality or downtime cost changes the report's numbers. A new vibration limit also shows on the Settings page, and the next warehouse load uses it to raise pump alerts. Alerts already raised keep the limit they were judged by.
 
 ### Set it up once
 
-1. Run `01b_create_settings.sql`, then `02_create_load_procedures.sql` again, in the warehouse.
+1. Load the whole plant (`warehouse/WHOLE_PLANT.md`), then run `warehouse/sql/09_create_settings.sql` in the warehouse.
 2. In the warehouse's workspace, select **New item**, then **User data functions**. Name it `plant_settings`.
 3. Select **Manage connections**, then **Add data connection**, and pick the warehouse. Edit its alias to `PlantWarehouse`.
 4. Replace the sample code with `warehouse/functions/function_app.py` and select **Publish**.

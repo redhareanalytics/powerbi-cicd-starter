@@ -270,6 +270,25 @@
                       }
                     },
                     {
+                      "name": "reading",
+                      "dataType": "string",
+                      "isOptional": true,
+                      "defaultValue": "",
+                      "type": "ValueParameter",
+                      "value": {
+                        "expr": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "_Measures"
+                              }
+                            },
+                            "Property": "Setting Reading"
+                          }
+                        }
+                      }
+                    },
+                    {
                       "name": "riskLimit",
                       "dataType": "string",
                       "isOptional": true,
