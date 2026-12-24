@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "PM On-Time %"
+                  "Property": "Card PM On-Time %"
                 }
               },
-              "queryRef": "_Measures.PM On-Time %",
-              "nativeQueryRef": "PM On-Time %",
+              "queryRef": "_Measures.Card PM On-Time %",
+              "nativeQueryRef": "Card PM On-Time %",
               "displayName": "PMs finished on time"
             }
           ]

@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Unplanned Failures"
+                  "Property": "Card Unplanned Failures"
                 }
               },
-              "queryRef": "_Measures.Unplanned Failures",
-              "nativeQueryRef": "Unplanned Failures",
+              "queryRef": "_Measures.Card Unplanned Failures",
+              "nativeQueryRef": "Card Unplanned Failures",
               "displayName": "Unplanned failures"
             }
           ]

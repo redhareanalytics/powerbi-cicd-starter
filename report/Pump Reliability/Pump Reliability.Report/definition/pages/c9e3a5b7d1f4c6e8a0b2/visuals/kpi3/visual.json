@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg PM Days Late"
+                  "Property": "Card Avg PM Days Late"
                 }
               },
-              "queryRef": "_Measures.Avg PM Days Late",
-              "nativeQueryRef": "Avg PM Days Late",
+              "queryRef": "_Measures.Card Avg PM Days Late",
+              "nativeQueryRef": "Card Avg PM Days Late",
               "displayName": "Avg PM days late"
             }
           ]

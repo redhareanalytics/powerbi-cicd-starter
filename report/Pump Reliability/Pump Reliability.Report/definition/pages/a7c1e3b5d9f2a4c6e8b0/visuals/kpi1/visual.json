@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Reactive Cost %"
+                  "Property": "Card Reactive Cost %"
                 }
               },
-              "queryRef": "_Measures.Reactive Cost %",
-              "nativeQueryRef": "Reactive Cost %",
+              "queryRef": "_Measures.Card Reactive Cost %",
+              "nativeQueryRef": "Card Reactive Cost %",
               "displayName": "Spend on unplanned work"
             }
           ]

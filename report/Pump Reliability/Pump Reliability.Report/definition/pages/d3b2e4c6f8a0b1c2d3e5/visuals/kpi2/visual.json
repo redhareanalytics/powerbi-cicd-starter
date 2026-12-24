@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Overdue Work Orders"
+                  "Property": "Card Overdue Work Orders"
                 }
               },
-              "queryRef": "_Measures.Overdue Work Orders",
-              "nativeQueryRef": "Overdue Work Orders",
+              "queryRef": "_Measures.Card Overdue Work Orders",
+              "nativeQueryRef": "Card Overdue Work Orders",
               "displayName": "Overdue work orders"
             }
           ]

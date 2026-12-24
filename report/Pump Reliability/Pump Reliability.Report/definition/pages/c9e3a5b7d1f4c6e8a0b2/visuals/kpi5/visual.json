@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Planned Labor %"
+                  "Property": "Card Planned Labor %"
                 }
               },
-              "queryRef": "_Measures.Planned Labor %",
-              "nativeQueryRef": "Planned Labor %",
+              "queryRef": "_Measures.Card Planned Labor %",
+              "nativeQueryRef": "Card Planned Labor %",
               "displayName": "Planned labor hours"
             }
           ]

@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Design Life Used %"
+                  "Property": "Card Design Life Used %"
                 }
               },
-              "queryRef": "_Measures.Design Life Used %",
-              "nativeQueryRef": "Design Life Used %",
+              "queryRef": "_Measures.Card Design Life Used %",
+              "nativeQueryRef": "Card Design Life Used %",
               "displayName": "Design life used"
             }
           ]

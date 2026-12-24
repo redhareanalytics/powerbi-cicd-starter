@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Work Orders"
+                  "Property": "Card Open Work Orders"
                 }
               },
-              "queryRef": "_Measures.Open Work Orders",
-              "nativeQueryRef": "Open Work Orders",
+              "queryRef": "_Measures.Card Open Work Orders",
+              "nativeQueryRef": "Card Open Work Orders",
               "displayName": "Open work orders"
             }
           ]

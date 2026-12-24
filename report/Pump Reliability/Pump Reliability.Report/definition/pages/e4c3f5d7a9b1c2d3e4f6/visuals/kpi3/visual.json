@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Remaining Life Years"
+                  "Property": "Card Remaining Life Years"
                 }
               },
-              "queryRef": "_Measures.Remaining Life Years",
-              "nativeQueryRef": "Remaining Life Years",
+              "queryRef": "_Measures.Card Remaining Life Years",
+              "nativeQueryRef": "Card Remaining Life Years",
               "displayName": "Years of life left"
             }
           ]

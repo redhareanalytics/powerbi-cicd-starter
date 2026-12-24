@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "MTBF Hours"
+                  "Property": "Card MTBF Hours"
                 }
               },
-              "queryRef": "_Measures.MTBF Hours",
-              "nativeQueryRef": "MTBF Hours",
+              "queryRef": "_Measures.Card MTBF Hours",
+              "nativeQueryRef": "Card MTBF Hours",
               "displayName": "MTBF (run hours)"
             }
           ]

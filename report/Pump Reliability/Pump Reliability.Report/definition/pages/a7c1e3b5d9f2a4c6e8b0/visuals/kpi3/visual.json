@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Pumps Near End of Life"
+                  "Property": "Card Pumps Near End of Life"
                 }
               },
-              "queryRef": "_Measures.Pumps Near End of Life",
-              "nativeQueryRef": "Pumps Near End of Life",
+              "queryRef": "_Measures.Card Pumps Near End of Life",
+              "nativeQueryRef": "Card Pumps Near End of Life",
               "displayName": "Pumps past 90% of design life"
             }
           ]

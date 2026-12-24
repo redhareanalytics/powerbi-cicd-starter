@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Days of Warning"
+                  "Property": "Card Avg Days of Warning"
                 }
               },
-              "queryRef": "_Measures.Avg Days of Warning",
-              "nativeQueryRef": "Avg Days of Warning",
+              "queryRef": "_Measures.Card Avg Days of Warning",
+              "nativeQueryRef": "Card Avg Days of Warning",
               "displayName": "Avg days of warning"
             }
           ]

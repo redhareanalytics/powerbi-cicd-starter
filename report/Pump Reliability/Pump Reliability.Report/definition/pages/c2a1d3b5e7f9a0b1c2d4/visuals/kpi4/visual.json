@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Cost per Early Repair"
+                  "Property": "Card Cost per Early Repair"
                 }
               },
-              "queryRef": "_Measures.Cost per Early Repair",
-              "nativeQueryRef": "Cost per Early Repair",
+              "queryRef": "_Measures.Card Cost per Early Repair",
+              "nativeQueryRef": "Card Cost per Early Repair",
               "displayName": "Cost per early repair"
             }
           ]

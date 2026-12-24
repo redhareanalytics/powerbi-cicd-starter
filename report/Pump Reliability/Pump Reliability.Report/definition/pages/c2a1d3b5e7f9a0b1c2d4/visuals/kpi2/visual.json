@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Early Repair %"
+                  "Property": "Card Early Repair %"
                 }
               },
-              "queryRef": "_Measures.Early Repair %",
-              "nativeQueryRef": "Early Repair %",
+              "queryRef": "_Measures.Card Early Repair %",
+              "nativeQueryRef": "Card Early Repair %",
               "displayName": "Closed alerts repaired early"
             }
           ]

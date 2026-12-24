@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Planned Work %"
+                  "Property": "Card Planned Work %"
                 }
               },
-              "queryRef": "_Measures.Planned Work %",
-              "nativeQueryRef": "Planned Work %",
+              "queryRef": "_Measures.Card Planned Work %",
+              "nativeQueryRef": "Card Planned Work %",
               "displayName": "Planned work orders"
             }
           ]

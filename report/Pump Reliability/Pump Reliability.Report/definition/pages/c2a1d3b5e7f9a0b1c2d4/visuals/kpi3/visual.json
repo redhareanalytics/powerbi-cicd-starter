@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Cost per Run-to-Failure"
+                  "Property": "Card Cost per Run-to-Failure"
                 }
               },
-              "queryRef": "_Measures.Cost per Run-to-Failure",
-              "nativeQueryRef": "Cost per Run-to-Failure",
+              "queryRef": "_Measures.Card Cost per Run-to-Failure",
+              "nativeQueryRef": "Card Cost per Run-to-Failure",
               "displayName": "Cost per run-to-failure"
             }
           ]

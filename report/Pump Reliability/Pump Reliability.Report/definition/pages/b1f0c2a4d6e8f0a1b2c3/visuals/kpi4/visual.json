@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "High Risk Pumps"
+                  "Property": "Card High Risk Pumps"
                 }
               },
-              "queryRef": "_Measures.High Risk Pumps",
-              "nativeQueryRef": "High Risk Pumps",
+              "queryRef": "_Measures.Card High Risk Pumps",
+              "nativeQueryRef": "Card High Risk Pumps",
               "displayName": "High-risk pumps (20+)"
             }
           ]

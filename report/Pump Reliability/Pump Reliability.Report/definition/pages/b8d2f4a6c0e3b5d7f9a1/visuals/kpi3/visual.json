@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "MTTR Hours"
+                  "Property": "Card MTTR Hours"
                 }
               },
-              "queryRef": "_Measures.MTTR Hours",
-              "nativeQueryRef": "MTTR Hours",
+              "queryRef": "_Measures.Card MTTR Hours",
+              "nativeQueryRef": "Card MTTR Hours",
               "displayName": "MTTR (hours)"
             }
           ]

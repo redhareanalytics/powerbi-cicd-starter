@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Maintenance Cost"
+                  "Property": "Card Maintenance Cost"
                 }
               },
-              "queryRef": "_Measures.Maintenance Cost",
-              "nativeQueryRef": "Maintenance Cost",
+              "queryRef": "_Measures.Card Maintenance Cost",
+              "nativeQueryRef": "Card Maintenance Cost",
               "displayName": "Maintenance cost"
             }
           ]

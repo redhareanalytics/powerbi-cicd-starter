@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Alerts"
+                  "Property": "Card Alerts"
                 }
               },
-              "queryRef": "_Measures.Alerts",
-              "nativeQueryRef": "Alerts",
+              "queryRef": "_Measures.Card Alerts",
+              "nativeQueryRef": "Card Alerts",
               "displayName": "Condition alerts"
             }
           ]

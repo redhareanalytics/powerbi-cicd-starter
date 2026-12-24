@@ -381,6 +381,31 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Outcome Color | _Measures | Formatting |  | Report formatting helper: color for an alert outcome. |
 | Priority Color | _Measures | Formatting |  | Report formatting helper: color for a work order priority. |
 | Overdue Color | _Measures | Formatting |  | Report formatting helper: red when a work order is overdue. |
+| Card Alerts | _Measures | Cards |  | KPI card display of [Alerts]: the value as text, or a dash when it is blank. |
+| Card Availability % | _Measures | Cards |  | KPI card display of [Availability %]: the value as text, or a dash when it is blank. |
+| Card Avg Days of Warning | _Measures | Cards |  | KPI card display of [Avg Days of Warning]: the value as text, or a dash when it is blank. |
+| Card Avg PM Days Late | _Measures | Cards |  | KPI card display of [Avg PM Days Late]: the value as text, or a dash when it is blank. |
+| Card Cost per Early Repair | _Measures | Cards |  | KPI card display of [Cost per Early Repair]: the value as text, or a dash when it is blank. |
+| Card Cost per Run-to-Failure | _Measures | Cards |  | KPI card display of [Cost per Run-to-Failure]: the value as text, or a dash when it is blank. |
+| Card Design Life Used % | _Measures | Cards |  | KPI card display of [Design Life Used %]: the value as text, or a dash when it is blank. |
+| Card Early Repair % | _Measures | Cards |  | KPI card display of [Early Repair %]: the value as text, or a dash when it is blank. |
+| Card High Risk Pumps | _Measures | Cards |  | KPI card display of [High Risk Pumps]: the value as text, or a dash when it is blank. |
+| Card MTBF Hours | _Measures | Cards |  | KPI card display of [MTBF Hours]: the value as text, or a dash when it is blank. |
+| Card MTTR Hours | _Measures | Cards |  | KPI card display of [MTTR Hours]: the value as text, or a dash when it is blank. |
+| Card Maintenance Cost | _Measures | Cards |  | KPI card display of [Maintenance Cost]: the value as text, or a dash when it is blank. |
+| Card Open Alerts | _Measures | Cards |  | KPI card display of [Open Alerts]: the value as text, or a dash when it is blank. |
+| Card Open Work Orders | _Measures | Cards |  | KPI card display of [Open Work Orders]: the value as text, or a dash when it is blank. |
+| Card Overdue Work Orders | _Measures | Cards |  | KPI card display of [Overdue Work Orders]: the value as text, or a dash when it is blank. |
+| Card PM On-Time % | _Measures | Cards |  | KPI card display of [PM On-Time %]: the value as text, or a dash when it is blank. |
+| Card Planned Labor % | _Measures | Cards |  | KPI card display of [Planned Labor %]: the value as text, or a dash when it is blank. |
+| Card Planned Work % | _Measures | Cards |  | KPI card display of [Planned Work %]: the value as text, or a dash when it is blank. |
+| Card Pumps Near End of Life | _Measures | Cards |  | KPI card display of [Pumps Near End of Life]: the value as text, or a dash when it is blank. |
+| Card Reactive Cost % | _Measures | Cards |  | KPI card display of [Reactive Cost %]: the value as text, or a dash when it is blank. |
+| Card Remaining Life Years | _Measures | Cards |  | KPI card display of [Remaining Life Years]: the value as text, or a dash when it is blank. |
+| Card Replacement Value | _Measures | Cards |  | KPI card display of [Replacement Value]: the value as text, or a dash when it is blank. |
+| Card Risk Score | _Measures | Cards |  | KPI card display of [Risk Score]: the value as text, or a dash when it is blank. |
+| Card Unplanned Downtime Hours | _Measures | Cards |  | KPI card display of [Unplanned Downtime Hours]: the value as text, or a dash when it is blank. |
+| Card Unplanned Failures | _Measures | Cards |  | KPI card display of [Unplanned Failures]: the value as text, or a dash when it is blank. |
 
 ## Measure expressions
 
@@ -1271,5 +1296,280 @@ Report formatting helper: red when a work order is overdue.
 
 ```dax
 IF ( NOT ISBLANK ( [Days Overdue] ), "#F87171", "#CBD5E1" )
+		isHidden
+```
+
+### Card Alerts
+
+KPI card display of [Alerts]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Alerts]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+```
+
+### Card Availability %
+
+KPI card display of [Availability %]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Availability %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+```
+
+### Card Avg Days of Warning
+
+KPI card display of [Avg Days of Warning]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Avg Days of Warning]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+		isHidden
+```
+
+### Card Avg PM Days Late
+
+KPI card display of [Avg PM Days Late]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Avg PM Days Late]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+		isHidden
+```
+
+### Card Cost per Early Repair
+
+KPI card display of [Cost per Early Repair]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Cost per Early Repair]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+```
+
+### Card Cost per Run-to-Failure
+
+KPI card display of [Cost per Run-to-Failure]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Cost per Run-to-Failure]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+```
+
+### Card Design Life Used %
+
+KPI card display of [Design Life Used %]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Design Life Used %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+		isHidden
+```
+
+### Card Early Repair %
+
+KPI card display of [Early Repair %]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Early Repair %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+		isHidden
+```
+
+### Card High Risk Pumps
+
+KPI card display of [High Risk Pumps]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [High Risk Pumps]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+```
+
+### Card MTBF Hours
+
+KPI card display of [MTBF Hours]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [MTBF Hours]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+```
+
+### Card MTTR Hours
+
+KPI card display of [MTTR Hours]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [MTTR Hours]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+		isHidden
+```
+
+### Card Maintenance Cost
+
+KPI card display of [Maintenance Cost]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Maintenance Cost]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+```
+
+### Card Open Alerts
+
+KPI card display of [Open Alerts]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Open Alerts]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+```
+
+### Card Open Work Orders
+
+KPI card display of [Open Work Orders]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Open Work Orders]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+```
+
+### Card Overdue Work Orders
+
+KPI card display of [Overdue Work Orders]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Overdue Work Orders]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+```
+
+### Card PM On-Time %
+
+KPI card display of [PM On-Time %]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [PM On-Time %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+```
+
+### Card Planned Labor %
+
+KPI card display of [Planned Labor %]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Planned Labor %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+```
+
+### Card Planned Work %
+
+KPI card display of [Planned Work %]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Planned Work %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+```
+
+### Card Pumps Near End of Life
+
+KPI card display of [Pumps Near End of Life]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Pumps Near End of Life]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+```
+
+### Card Reactive Cost %
+
+KPI card display of [Reactive Cost %]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Reactive Cost %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+```
+
+### Card Remaining Life Years
+
+KPI card display of [Remaining Life Years]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Remaining Life Years]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+		isHidden
+```
+
+### Card Replacement Value
+
+KPI card display of [Replacement Value]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Replacement Value]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+```
+
+### Card Risk Score
+
+KPI card display of [Risk Score]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Risk Score]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+		isHidden
+```
+
+### Card Unplanned Downtime Hours
+
+KPI card display of [Unplanned Downtime Hours]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Unplanned Downtime Hours]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+		isHidden
+```
+
+### Card Unplanned Failures
+
+KPI card display of [Unplanned Failures]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Unplanned Failures]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
 		isHidden
 ```

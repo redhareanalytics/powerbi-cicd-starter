@@ -752,6 +752,231 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: 48a697bd-313a-51f5-af7b-174fa1f84d0f
 
+	/// KPI card display of [Alerts]: the value as text, or a dash when it is blank.
+	measure 'Card Alerts' =
+			VAR Value = [Alerts]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 05588a05-01c4-584f-8d04-b6dbb9096d02
+
+	/// KPI card display of [Availability %]: the value as text, or a dash when it is blank.
+	measure 'Card Availability %' =
+			VAR Value = [Availability %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 25782549-5299-5037-bdf2-d20a5c148404
+
+	/// KPI card display of [Avg Days of Warning]: the value as text, or a dash when it is blank.
+	measure 'Card Avg Days of Warning' =
+			VAR Value = [Avg Days of Warning]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: befa85b6-f325-5531-9b42-d705b1c34a07
+
+	/// KPI card display of [Avg PM Days Late]: the value as text, or a dash when it is blank.
+	measure 'Card Avg PM Days Late' =
+			VAR Value = [Avg PM Days Late]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: aea3e8a8-dc3d-5905-84d1-cf3b31a54bfd
+
+	/// KPI card display of [Cost per Early Repair]: the value as text, or a dash when it is blank.
+	measure 'Card Cost per Early Repair' =
+			VAR Value = [Cost per Early Repair]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: b4464d21-5c70-528a-839f-2084c8c32736
+
+	/// KPI card display of [Cost per Run-to-Failure]: the value as text, or a dash when it is blank.
+	measure 'Card Cost per Run-to-Failure' =
+			VAR Value = [Cost per Run-to-Failure]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 9e1ffbdd-e65a-5c09-881d-c9fd2034ddbc
+
+	/// KPI card display of [Design Life Used %]: the value as text, or a dash when it is blank.
+	measure 'Card Design Life Used %' =
+			VAR Value = [Design Life Used %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 5dcc59ff-90e3-5c5b-b3ca-1f14518f5fc6
+
+	/// KPI card display of [Early Repair %]: the value as text, or a dash when it is blank.
+	measure 'Card Early Repair %' =
+			VAR Value = [Early Repair %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: cffd427e-b626-527d-ba2b-ea1d7f4a6f3d
+
+	/// KPI card display of [High Risk Pumps]: the value as text, or a dash when it is blank.
+	measure 'Card High Risk Pumps' =
+			VAR Value = [High Risk Pumps]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: eeb64860-e0ca-55ca-9e08-01e86bd3d260
+
+	/// KPI card display of [MTBF Hours]: the value as text, or a dash when it is blank.
+	measure 'Card MTBF Hours' =
+			VAR Value = [MTBF Hours]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: b61c314a-6b9e-5b76-8418-d71739203808
+
+	/// KPI card display of [MTTR Hours]: the value as text, or a dash when it is blank.
+	measure 'Card MTTR Hours' =
+			VAR Value = [MTTR Hours]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 84092aa2-5ed3-5ef3-83b9-bfe9e5a8d932
+
+	/// KPI card display of [Maintenance Cost]: the value as text, or a dash when it is blank.
+	measure 'Card Maintenance Cost' =
+			VAR Value = [Maintenance Cost]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: d8aa6dc1-119a-548b-8113-58f3a3aca9c4
+
+	/// KPI card display of [Open Alerts]: the value as text, or a dash when it is blank.
+	measure 'Card Open Alerts' =
+			VAR Value = [Open Alerts]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 854e3b53-b70a-56b9-8a72-f078356399c5
+
+	/// KPI card display of [Open Work Orders]: the value as text, or a dash when it is blank.
+	measure 'Card Open Work Orders' =
+			VAR Value = [Open Work Orders]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 43a84993-2b4d-5a9a-ae95-5ba779f8549b
+
+	/// KPI card display of [Overdue Work Orders]: the value as text, or a dash when it is blank.
+	measure 'Card Overdue Work Orders' =
+			VAR Value = [Overdue Work Orders]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 1f265f94-35dc-58e2-bfea-7a23a8da9dbe
+
+	/// KPI card display of [PM On-Time %]: the value as text, or a dash when it is blank.
+	measure 'Card PM On-Time %' =
+			VAR Value = [PM On-Time %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: c93837f9-03d7-5639-bfd7-9db7379f796a
+
+	/// KPI card display of [Planned Labor %]: the value as text, or a dash when it is blank.
+	measure 'Card Planned Labor %' =
+			VAR Value = [Planned Labor %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 5931249b-f15e-57fa-a904-0f57a69d8ca2
+
+	/// KPI card display of [Planned Work %]: the value as text, or a dash when it is blank.
+	measure 'Card Planned Work %' =
+			VAR Value = [Planned Work %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 210b9974-b2ff-5d27-8baf-b786a3a5f9fc
+
+	/// KPI card display of [Pumps Near End of Life]: the value as text, or a dash when it is blank.
+	measure 'Card Pumps Near End of Life' =
+			VAR Value = [Pumps Near End of Life]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 8baf2d64-aa16-50c0-92c9-7b6c017f6992
+
+	/// KPI card display of [Reactive Cost %]: the value as text, or a dash when it is blank.
+	measure 'Card Reactive Cost %' =
+			VAR Value = [Reactive Cost %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 01c234e4-2043-5130-a31a-ec2f0cccebae
+
+	/// KPI card display of [Remaining Life Years]: the value as text, or a dash when it is blank.
+	measure 'Card Remaining Life Years' =
+			VAR Value = [Remaining Life Years]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 1006c726-82d9-58cc-abc2-31c1a021f0d1
+
+	/// KPI card display of [Replacement Value]: the value as text, or a dash when it is blank.
+	measure 'Card Replacement Value' =
+			VAR Value = [Replacement Value]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: e798bed4-580e-5a9a-b946-b406f518b7bb
+
+	/// KPI card display of [Risk Score]: the value as text, or a dash when it is blank.
+	measure 'Card Risk Score' =
+			VAR Value = [Risk Score]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 04302c33-bf1b-55a7-a31e-a7b73a83a856
+
+	/// KPI card display of [Unplanned Downtime Hours]: the value as text, or a dash when it is blank.
+	measure 'Card Unplanned Downtime Hours' =
+			VAR Value = [Unplanned Downtime Hours]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 45382985-4d96-5bb3-86ea-6c2fc7baeba0
+
+	/// KPI card display of [Unplanned Failures]: the value as text, or a dash when it is blank.
+	measure 'Card Unplanned Failures' =
+			VAR Value = [Unplanned Failures]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 2052fdc0-cad4-590d-b545-a2ebebe094c3
+
 	column Value
 		dataType: int64
 		isHidden

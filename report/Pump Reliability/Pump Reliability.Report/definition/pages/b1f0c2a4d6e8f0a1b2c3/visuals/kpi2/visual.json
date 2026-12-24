@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Unplanned Downtime Hours"
+                  "Property": "Card Unplanned Downtime Hours"
                 }
               },
-              "queryRef": "_Measures.Unplanned Downtime Hours",
-              "nativeQueryRef": "Unplanned Downtime Hours",
+              "queryRef": "_Measures.Card Unplanned Downtime Hours",
+              "nativeQueryRef": "Card Unplanned Downtime Hours",
               "displayName": "Unplanned downtime (h)"
             }
           ]

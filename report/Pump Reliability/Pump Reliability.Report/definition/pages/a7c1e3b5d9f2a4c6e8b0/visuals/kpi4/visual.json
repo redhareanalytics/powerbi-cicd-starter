@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Replacement Value"
+                  "Property": "Card Replacement Value"
                 }
               },
-              "queryRef": "_Measures.Replacement Value",
-              "nativeQueryRef": "Replacement Value",
+              "queryRef": "_Measures.Card Replacement Value",
+              "nativeQueryRef": "Card Replacement Value",
               "displayName": "Fleet replacement value"
             }
           ]

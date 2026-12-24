@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Availability %"
+                  "Property": "Card Availability %"
                 }
               },
-              "queryRef": "_Measures.Availability %",
-              "nativeQueryRef": "Availability %",
+              "queryRef": "_Measures.Card Availability %",
+              "nativeQueryRef": "Card Availability %",
               "displayName": "Availability"
             }
           ]

@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Risk Score"
+                  "Property": "Card Risk Score"
                 }
               },
-              "queryRef": "_Measures.Risk Score",
-              "nativeQueryRef": "Risk Score",
+              "queryRef": "_Measures.Card Risk Score",
+              "nativeQueryRef": "Card Risk Score",
               "displayName": "Risk score (1-25)"
             }
           ]

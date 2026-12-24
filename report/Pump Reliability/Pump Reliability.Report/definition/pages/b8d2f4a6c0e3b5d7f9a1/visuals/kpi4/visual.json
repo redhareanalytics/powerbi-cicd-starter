@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Open Alerts"
+                  "Property": "Card Open Alerts"
                 }
               },
-              "queryRef": "_Measures.Open Alerts",
-              "nativeQueryRef": "Open Alerts",
+              "queryRef": "_Measures.Card Open Alerts",
+              "nativeQueryRef": "Card Open Alerts",
               "displayName": "Open alerts"
             }
           ]
