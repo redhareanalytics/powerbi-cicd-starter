@@ -13,6 +13,10 @@ Everything here is invented, including the utility, the pumps, the failures and 
 | `sql/02_create_load_procedures.sql` | Creates the two load procedures |
 | `sql/03_load_files.sql` | Loads one folder of files |
 | `sql/04_check_the_load.sql` | Checks the result. Changes nothing |
+| `equipment.py` | The list of all 65 pieces, and the file that adds them to Atlas |
+| `generate_whole_plant.py` | Makes the data for the 45 pieces that aren't pumps |
+| `sql/05` to `sql/08` | Add the whole plant. Steps are in [WHOLE_PLANT.md](WHOLE_PLANT.md) |
+| `build_whole_plant_kit.py` | Packs those scripts and data into one zip |
 
 ## Set up Fabric
 

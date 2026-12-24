@@ -195,7 +195,11 @@ BEGIN
         WHERE w.is_deleted = 0
           AND COALESCE(w.archived, 0) = 0
           /* A work order made on a sales call shows that day, then drops out at the next day's load. */
-          AND NOT (w.title LIKE 'Live demo%' AND CAST(w.created_at AS date) < CAST(@data_up_to AS date));
+          AND NOT (w.title LIKE 'Live demo%' AND CAST(w.created_at AS date) < CAST(@data_up_to AS date))
+          /* dw is the pump star. Equipment that isn't a pump goes to the plant schema instead. */
+          AND NOT EXISTS (SELECT 1 FROM inbox.asset AS x
+                          WHERE x.id = w.asset_id
+                            AND NOT EXISTS (SELECT 1 FROM inbox.pump_detail AS d WHERE d.pump_code = x.bar_code));
 
         INSERT INTO dw.dim_failure_mode (failure_mode_key, failure_mode, root_cause, is_failure)
         SELECT k.last_key + ROW_NUMBER() OVER (ORDER BY n.failure_mode, n.root_cause),
@@ -317,6 +321,9 @@ BEGIN
                        INNER JOIN dw.dim_pump AS q ON q.pump_key = o.pump_key) AS w
                    ON w.pump_code = a.bar_code
                   AND w.started_at BETWEEN DATEADD(hour, -24, d.starts_on) AND DATEADD(hour, 24, d.starts_on)
+            WHERE NOT EXISTS (SELECT 1 FROM inbox.asset AS x
+                              WHERE x.id = d.asset_id
+                                AND NOT EXISTS (SELECT 1 FROM inbox.pump_detail AS e WHERE e.pump_code = x.bar_code))
         ) AS r
         WHERE r.match_no = 1;
 

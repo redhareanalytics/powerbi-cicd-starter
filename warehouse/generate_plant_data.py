@@ -419,6 +419,33 @@ def write_book(folder: Path, book: WorkOrders, since: datetime | None, hidden: s
     return count
 
 
+def make_daily_batch(pumps, events, by_code):
+    """The work orders as they stood on December 31, and again after the changes of January 1."""
+    cutoff, next_cutoff = at(END, 23.99), at(NEXT_DAY, 23.99)
+
+    # The same random draws build both books, so the daily batch agrees with the history
+    state = rng.getstate()
+    book = make_work_orders(pumps, events, by_code, cutoff)
+    rng.setstate(state)
+    later = make_work_orders(pumps, events, by_code, next_cutoff)
+    return book, later
+
+
+def change_one_day(later, by_code) -> set[int]:
+    """The daily batch: one job finished, one deleted in Atlas, one made live, and one pump limit lowered.
+    Returns the ids of the deleted work orders."""
+    finished = next(r for r in later.orders if r["title"] == "Tighten cable gland")
+    finished.update(status=STATUS["Complete"], completed_on=at(NEXT_DAY, 11), updated_at=at(NEXT_DAY, 11))
+    later.statuses.append({"rev": len(later.statuses) + 1, "work_order_id": finished["id"],
+                           "status": STATUS["Complete"], "changed_at": at(NEXT_DAY, 11)})
+    deleted = next(r["id"] for r in later.orders if r["title"] == "Repair pump room light")
+    later.add(by_code["HS-03"], "Live demo: check vibration on HS-03", "Bearing wear", "High",
+              at(NEXT_DAY, 15), at(NEXT_DAY + timedelta(days=3), 8), at(NEXT_DAY + timedelta(days=5), 17),
+              upto=at(NEXT_DAY, 23.99))
+    by_code["HS-02"]["vibration_limit"] = 4.7
+    return {deleted}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Make the fake plant data for the Fabric warehouse demo.")
     default = Path(__file__).resolve().parents[1] / "dist" / "plant-data"
@@ -428,13 +455,7 @@ def main() -> None:
     pumps = make_pumps()
     by_code = {pump["pump_code"]: pump for pump in pumps}
     events = make_events(by_code)
-    cutoff, next_cutoff = at(END, 23.99), at(NEXT_DAY, 23.99)
-
-    # The same random draws build both books, so the daily batch agrees with the history
-    state = rng.getstate()
-    book = make_work_orders(pumps, events, by_code, cutoff)
-    rng.setstate(state)
-    later = make_work_orders(pumps, events, by_code, next_cutoff)
+    book, later = make_daily_batch(pumps, events, by_code)
 
     first_resent = datetime.combine(NEXT_DAY - timedelta(days=RESEND_DAYS), time())
     history_rows, resent = 0, []
@@ -450,18 +471,9 @@ def main() -> None:
     orders = write_book(out / "history", book, None, set())
     write_lists(out / "history", pumps, datetime(2000, 1, 1))
 
-    # The daily batch: one job finished, one deleted in Atlas, one made live, and one pump limit lowered
-    finished = next(r for r in later.orders if r["title"] == "Tighten cable gland")
-    finished.update(status=STATUS["Complete"], completed_on=at(NEXT_DAY, 11), updated_at=at(NEXT_DAY, 11))
-    later.statuses.append({"rev": len(later.statuses) + 1, "work_order_id": finished["id"],
-                           "status": STATUS["Complete"], "changed_at": at(NEXT_DAY, 11)})
-    deleted = next(r["id"] for r in later.orders if r["title"] == "Repair pump room light")
-    later.add(by_code["HS-03"], "Live demo: check vibration on HS-03", "Bearing wear", "High",
-              at(NEXT_DAY, 15), at(NEXT_DAY + timedelta(days=3), 8), at(NEXT_DAY + timedelta(days=5), 17),
-              upto=next_cutoff)
+    deleted = change_one_day(later, by_code)
     write(out / "next_day", "sensor_hour", COLUMNS["sensor_hour"], resent)
-    changed = write_book(out / "next_day", later, datetime.combine(NEXT_DAY, time()), {deleted})
-    by_code["HS-02"]["vibration_limit"] = 4.7
+    changed = write_book(out / "next_day", later, datetime.combine(NEXT_DAY, time()), deleted)
     write_lists(out / "next_day", pumps, datetime.combine(NEXT_DAY, time()))
 
     print(f"Wrote {out}")
