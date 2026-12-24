@@ -1,0 +1,33 @@
+/// Kinds of condition alert.
+table DimAlertType
+	lineageTag: 77713d3f-0861-56e5-aa55-2576c9e62a97
+
+	/// Alert type key.
+	column alert_type_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 8ecf86c0-8dd6-5d71-b2ee-4a5aa7453c19
+		summarizeBy: none
+		sourceColumn: alert_type_key
+
+	/// Vibration or Pressure.
+	column alert_type
+		dataType: string
+		displayFolder: Alert
+		lineageTag: a6422972-fe4e-543d-b5eb-40f3296786ad
+		summarizeBy: none
+		sourceColumn: alert_type
+
+	partition DimAlertType = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_alert_type"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"alert_type_key", "alert_type"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"alert_type_key", Int64.Type}, {"alert_type", type text}}, "en-US")
+				in
+				    Typed

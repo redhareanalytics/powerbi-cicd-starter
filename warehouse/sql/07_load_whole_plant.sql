@@ -107,6 +107,8 @@ BEGIN TRY
         THROW 50023, 'The files were found but came through empty. Upload the whole_plant folder again.', 1;
 
     EXEC stg.load_batch;
+    -- Uses settings saved from the report, once 09_create_settings.sql has been run.
+    IF EXISTS (SELECT 1 FROM sys.schemas WHERE name = 'cfg') EXEC cfg.apply_saved_settings;
     EXEC dw.load_warehouse;
     EXEC plant.load_plant;
 END TRY

@@ -66,6 +66,18 @@ The `next_day` batch also finishes one work order, deletes one, adds a "Live dem
 - **Pump history:** a changed limit starts a new row in `dw.dim_pump`, so old alerts keep the limit they were judged by.
 - **Live demo:** a work order whose title starts with "Live demo" shows that day and drops out at the next day's load.
 
+## Settings a plant manager can change
+
+Run `sql/09_create_settings.sql` once, after the whole plant is loaded. It adds the `cfg` schema:
+
+- **`cfg.setting_change`** keeps every save, keyed by `equipment_code` (`ALL` for the whole plant), `setting` and `reading`. `reading` is the plant's `measure_code` for an alert limit, and empty otherwise.
+- **`cfg.v_equipment_setting`** and **`cfg.v_alert_limit`** hold the values in force for every piece of equipment. With nothing saved, they come from the plant's own lists.
+- **`cfg.apply_saved_settings`** runs in the daily load (`03` and `07`) and puts saved criticality and vibration limits into the pump tables. Limits saved for other equipment are stored and shown, but `plant.load_plant` doesn't use them yet.
+
+`functions/function_app.py` is the Fabric function that saves from the report. The other scoring numbers, such as the share of design life that counts as worn, are rows in `cfg.setting`. Change them there.
+
+To use a new limit without loading new files, run `EXEC cfg.apply_saved_settings;` and then `EXEC dw.load_warehouse;`.
+
 ## Before you load real work orders
 
 The files use Atlas CMMS column names, but three things in `ref` are assumptions. Check them against your own system:

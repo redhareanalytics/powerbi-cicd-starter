@@ -1,0 +1,83 @@
+/// Pump downtime events.
+table FactDowntime
+	lineageTag: a48daac5-6aec-5dee-94eb-3a47e89da7d4
+
+	/// Downtime id.
+	column downtime_id
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 2bf1747d-c1d7-518d-a350-a7712c14dcd1
+		summarizeBy: none
+		sourceColumn: downtime_id
+
+	/// Pump version.
+	column pump_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 257ec20b-401d-57d1-adb6-3b25eb0f7d4e
+		summarizeBy: none
+		sourceColumn: pump_key
+
+	/// Failure mode.
+	column failure_mode_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 1ea9e298-d5c6-5a35-95e2-0262d90b5af6
+		summarizeBy: none
+		sourceColumn: failure_mode_key
+
+	/// Work order that explains the downtime.
+	column work_order_id
+		dataType: int64
+		formatString: 0
+		displayFolder: Downtime
+		lineageTag: 204593a0-b53c-5867-8abe-542cc64927a6
+		summarizeBy: none
+		sourceColumn: work_order_id
+
+	/// Date the downtime started.
+	column start_date
+		dataType: dateTime
+		isHidden
+		formatString: "yyyy-mm-dd"
+		displayFolder: Keys
+		lineageTag: 62b1e1a0-0f11-55ec-a9c8-e29ddf2e99aa
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Hours down.
+	column downtime_hours
+		dataType: decimal
+		formatString: "#,##0.0"
+		displayFolder: Downtime
+		lineageTag: 1547609d-b432-5c8c-8c32-662bc85efe36
+		summarizeBy: none
+		sourceColumn: downtime_hours
+
+	/// True when planned work explains it.
+	column is_planned
+		dataType: boolean
+		displayFolder: Downtime
+		lineageTag: edc03a60-f0ac-57d4-8d99-c5d7c9ecb536
+		summarizeBy: none
+		sourceColumn: is_planned
+
+	partition FactDowntime = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "dw", Item = "fact_downtime"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"downtime_id", "pump_key", "failure_mode_key", "work_order_id", "start_date", "downtime_hours", "is_planned"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"downtime_id", Int64.Type}, {"pump_key", Int64.Type}, {"failure_mode_key", Int64.Type}, {"work_order_id", Int64.Type}, {"start_date", type date}, {"downtime_hours", Currency.Type}, {"is_planned", type logical}}, "en-US")
+				in
+				    Typed

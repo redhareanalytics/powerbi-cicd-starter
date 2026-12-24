@@ -1,0 +1,89 @@
+/// Hourly sensor summary per pump.
+table FactPumpHour
+	lineageTag: add84bb2-14de-5c6c-9314-bd67b0674625
+
+	/// Pump version.
+	column pump_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 8adfa005-0a6a-512b-9c67-db45b2ecb0fa
+		summarizeBy: none
+		sourceColumn: pump_key
+
+	/// Date of the hour.
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: "yyyy-mm-dd"
+		displayFolder: Keys
+		lineageTag: eea5eebe-03bf-56c7-ba62-499c5f4a792c
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Average vibration RMS in the hour.
+	column vibration_avg
+		dataType: decimal
+		formatString: 0.000
+		displayFolder: Sensor
+		lineageTag: bded05bc-407d-53b1-8183-fa10588c7f18
+		summarizeBy: none
+		sourceColumn: vibration_avg
+
+	/// Highest vibration RMS in the hour.
+	column vibration_max
+		dataType: decimal
+		formatString: 0.000
+		displayFolder: Sensor
+		lineageTag: 0a172ddd-76c6-5eb0-bd0c-15c32b96d347
+		summarizeBy: none
+		sourceColumn: vibration_max
+
+	/// Average bearing temperature, °C.
+	column temperature_avg_c
+		dataType: decimal
+		formatString: 0.0
+		displayFolder: Sensor
+		lineageTag: 0d77a0ab-76e2-593b-ab22-61832feb809d
+		summarizeBy: none
+		sourceColumn: temperature_avg_c
+
+	/// Average discharge pressure, PSI.
+	column pressure_avg_psi
+		dataType: decimal
+		formatString: 0.0
+		displayFolder: Sensor
+		lineageTag: 356b2b2c-6c4b-5405-9c16-24e01128212a
+		summarizeBy: none
+		sourceColumn: pressure_avg_psi
+
+	/// Minutes the pump ran in the hour.
+	column run_minutes
+		dataType: int64
+		formatString: 0
+		displayFolder: Sensor
+		lineageTag: f972aef6-fda3-56b1-9ca3-4791dad6d85a
+		summarizeBy: none
+		sourceColumn: run_minutes
+
+	/// False when the sensor reported bad data.
+	column is_good_quality
+		dataType: boolean
+		displayFolder: Sensor
+		lineageTag: 91127b38-8132-55ab-a507-6da797882ccd
+		summarizeBy: none
+		sourceColumn: is_good_quality
+
+	partition FactPumpHour = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "dw", Item = "fact_pump_hour"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"pump_key", "date", "vibration_avg", "vibration_max", "temperature_avg_c", "pressure_avg_psi", "run_minutes", "is_good_quality"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"pump_key", Int64.Type}, {"date", type date}, {"vibration_avg", Currency.Type}, {"vibration_max", Currency.Type}, {"temperature_avg_c", Currency.Type}, {"pressure_avg_psi", Currency.Type}, {"run_minutes", Int64.Type}, {"is_good_quality", type logical}}, "en-US")
+				in
+				    Typed

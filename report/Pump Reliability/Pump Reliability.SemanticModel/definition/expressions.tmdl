@@ -1,0 +1,11 @@
+/// Fabric warehouse SQL endpoint, from the warehouse settings (SQL connection string). Kept out of source control: set it in Power BI Desktop under Transform data, Edit parameters.
+expression WarehouseServer = "your-warehouse-endpoint.datawarehouse.fabric.microsoft.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f7f15158-3a70-5502-9f3c-c8a088c1791d
+
+	annotation PBI_ResultType = Text
+
+/// Warehouse name.
+expression WarehouseDatabase = "plant_warehouse" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b3be4fe6-7564-52db-8661-0e576f6c2f83
+
+	annotation PBI_ResultType = Text

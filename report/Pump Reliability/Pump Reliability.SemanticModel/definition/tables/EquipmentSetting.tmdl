@@ -1,0 +1,57 @@
+/// The risk limit, criticality and downtime cost in force for each piece of equipment. Reads the values saved from the Settings page. No relationship: measures match it on the equipment code, so it can be live or imported.
+table EquipmentSetting
+	lineageTag: d9f3c615-6a32-510e-9ead-e46f04ed47e0
+
+	/// Equipment code. For pumps, the same as DimPump[pump_code].
+	column equipment_code
+		dataType: string
+		isKey
+		displayFolder: Settings
+		lineageTag: 05ae1213-25a8-51d5-ac20-e6ce9891df83
+		summarizeBy: none
+		sourceColumn: equipment_code
+
+	/// Risk score at which this equipment counts as high risk.
+	column risk_limit
+		dataType: int64
+		formatString: 0
+		displayFolder: Settings
+		lineageTag: a7632b67-3537-5c00-9624-fa151e8f8203
+		summarizeBy: none
+		sourceColumn: risk_limit
+
+	/// Consequence of failure, 1 to 5.
+	column criticality
+		dataType: int64
+		formatString: 0
+		displayFolder: Settings
+		lineageTag: 3d2fc796-b420-5ccb-bd4b-12d509e16a2b
+		summarizeBy: none
+		sourceColumn: criticality
+
+	/// What an hour down costs.
+	column downtime_cost_per_hour
+		dataType: decimal
+		formatString: "$#,##0.##"
+		displayFolder: Settings
+		lineageTag: db1a8228-5fd8-5b43-be59-81d19bd97bcf
+		summarizeBy: none
+		sourceColumn: downtime_cost_per_hour
+
+	/// How many settings were saved for this equipment itself.
+	column saved_settings
+		dataType: int64
+		formatString: 0
+		displayFolder: Settings
+		lineageTag: 9c286f74-83a6-5ed8-aae1-593cfaa85e6f
+		summarizeBy: none
+		sourceColumn: saved_settings
+
+	partition EquipmentSetting = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "cfg", Item = "v_equipment_setting"]}[Data]
+				in
+				    Data

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Pump Reliability",
+    "description": "Import model on the Fabric plant warehouse (dw schema): pumps, sensor hours, alerts, work orders and downtime."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bedf5421-228d-43d4-81e0-7bef3a414322"
+  }
+}

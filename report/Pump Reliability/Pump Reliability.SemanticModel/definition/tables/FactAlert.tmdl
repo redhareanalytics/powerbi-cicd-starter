@@ -1,0 +1,138 @@
+/// Condition alerts and what came of them.
+table FactAlert
+	lineageTag: 8b1d0c0a-82e4-54d0-93a4-ee35397c647b
+
+	/// Alert key.
+	column alert_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 3a3b3eba-f6b1-5c27-be82-83216098540f
+		summarizeBy: none
+		sourceColumn: alert_key
+
+	/// Pump version.
+	column pump_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: a1418f35-bad6-55c2-b693-73432e73c7ab
+		summarizeBy: none
+		sourceColumn: pump_key
+
+	/// Alert type.
+	column alert_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: e2db0437-885d-526b-8ccf-8fc73d69b750
+		summarizeBy: none
+		sourceColumn: alert_type_key
+
+	/// First day in alert.
+	column start_date
+		dataType: dateTime
+		isHidden
+		formatString: "yyyy-mm-dd"
+		displayFolder: Alert
+		lineageTag: 0d843bdf-c467-5878-ae15-73b861529590
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Last day in alert.
+	column last_date
+		dataType: dateTime
+		formatString: "yyyy-mm-dd"
+		displayFolder: Alert
+		lineageTag: fe364358-ba2c-5d01-a63a-2e1ffb951c24
+		summarizeBy: none
+		sourceColumn: last_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// True while the alert is still open.
+	column is_open
+		dataType: boolean
+		displayFolder: Alert
+		lineageTag: 2a96d618-d988-53af-b39c-22a1d4bc9f1e
+		summarizeBy: none
+		sourceColumn: is_open
+
+	/// Days the pump stayed in alert.
+	column days_in_alert
+		dataType: int64
+		formatString: 0
+		displayFolder: Alert
+		lineageTag: 43dbaa0e-fe63-53e5-a968-a5bafc022471
+		summarizeBy: none
+		sourceColumn: days_in_alert
+
+	/// The limit it was judged by.
+	column limit_value
+		dataType: decimal
+		formatString: 0.0
+		displayFolder: Alert
+		lineageTag: b698ffe0-5491-55cb-84e3-2c0df4559eab
+		summarizeBy: none
+		sourceColumn: limit_value
+
+	/// Worst daily value during the alert.
+	column worst_value
+		dataType: decimal
+		formatString: 0.0
+		displayFolder: Alert
+		lineageTag: c5ab20ad-f3d7-5078-98a6-f8bd4fd741b4
+		summarizeBy: none
+		sourceColumn: worst_value
+
+	/// Work order that answered the alert.
+	column work_order_id
+		dataType: int64
+		formatString: 0
+		displayFolder: Alert
+		lineageTag: 7f49a747-8a53-52eb-8cb7-3619077ea4f5
+		summarizeBy: none
+		sourceColumn: work_order_id
+
+	/// Days from the alert to its work order.
+	column days_to_work_order
+		dataType: int64
+		formatString: 0
+		displayFolder: Alert
+		lineageTag: 034ded6c-7622-56f4-b910-7a4ac499fa25
+		summarizeBy: none
+		sourceColumn: days_to_work_order
+
+	/// Days from the alert to the pump stopping.
+	column days_of_warning
+		dataType: int64
+		formatString: 0
+		displayFolder: Alert
+		lineageTag: 04269076-bc94-5cfc-b9ab-309dc559c2ef
+		summarizeBy: none
+		sourceColumn: days_of_warning
+
+	/// Ran to failure, Repaired before failure, Repair planned or No work order yet.
+	column outcome
+		dataType: string
+		displayFolder: Alert
+		lineageTag: 60ad40f0-c14f-5c56-a959-b81dd083eb9f
+		summarizeBy: none
+		sourceColumn: outcome
+
+	partition FactAlert = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "dw", Item = "fact_alert"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"alert_key", "pump_key", "alert_type_key", "start_date", "last_date", "is_open", "days_in_alert", "limit_value", "worst_value", "work_order_id", "days_to_work_order", "days_of_warning", "outcome"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"alert_key", Int64.Type}, {"pump_key", Int64.Type}, {"alert_type_key", Int64.Type}, {"start_date", type date}, {"last_date", type date}, {"is_open", type logical}, {"days_in_alert", Int64.Type}, {"limit_value", Currency.Type}, {"worst_value", Currency.Type}, {"work_order_id", Int64.Type}, {"days_to_work_order", Int64.Type}, {"days_of_warning", Int64.Type}, {"outcome", type text}}, "en-US")
+				in
+				    Typed
