@@ -348,11 +348,11 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Pump Age Years | _Measures | Asset Management | 0.0 | Average pump age in years on the as-of date. |
 | Design Life Used % | _Measures | Asset Management | 0% | Average share of design life used on the as-of date. |
 | Remaining Life Years | _Measures | Asset Management | 0.0 | Average years of design life left on the as-of date. |
-| Pumps Near End of Life | _Measures | Asset Management | #,##0 | Pumps that have used 90% or more of their design life. Returns 0 when none have. |
+| Pumps Near End of Life | _Measures | Asset Management | #,##0 | Pumps at or past the replacement life setting (90% of design life by default). Returns 0 when none are. |
 | Criticality | _Measures | Asset Management | 0 | Highest consequence-of-failure score in context, 1 to 5. |
 | Likelihood Score | _Measures | Asset Management | 0 | Demo scoring, 1 to 5, highest in context: design life used (under 50% scores 1, 50% 2, 75% 3, 90% 4), plus 1 for 2 or more unplanned failures in context, plus 1 for an open alert. |
 | Risk Score | _Measures | Asset Management | 0 | Criticality times likelihood, 1 to 25, highest pump in context. 20 or more is high risk. |
-| High Risk Pumps | _Measures | Asset Management | #,##0 | Pumps with a Risk Score of 20 or more. Returns 0 when none qualify. |
+| High Risk Pumps | _Measures | Asset Management | #,##0 | Pumps at or above the high-risk score setting (20 by default). Returns 0 when none qualify. |
 | Last 12 Months Downtime | _Measures | Story | #,##0.0 | Unplanned Downtime Hours in the 12 months up to the as-of date. |
 | Prior 12 Months Downtime | _Measures | Story | #,##0.0 | Unplanned Downtime Hours in the 12 months before that. |
 | Last 12 Months Unplanned Cost | _Measures | Story | $#,##0 | Unplanned Cost in the 12 months up to the as-of date. |
@@ -369,6 +369,10 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Story Why | _Measures | Story |  | Report text: why pumps fail. |
 | Story Trend | _Measures | Story |  | Report text: what changed in the last 12 months. |
 | Story Next | _Measures | Story |  | Report text: what to do next. |
+| Setting High Risk Score | _Measures | Settings | 0 | Risk score at or above which a pump counts as high risk. |
+| Setting Replace Life % | _Measures | Settings | 0% | Share of design life used at which a pump should be budgeted for replacement. |
+| Setting Worn Life % | _Measures | Settings | 0% | Share of design life used from which repeat failures point to replacement rather than repair. |
+| Setting Repeat Failures | _Measures | Settings | 0 | Unplanned failures in context that count as repeat failures. |
 | Suggested Action | _Measures | Story |  | Report text, one pump: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch. |
 | Next Step | _Measures | Story |  | Report text, one pump: the suggested action when it calls for work now. Blank for pumps to watch. |
 | Action Priority | _Measures | Story |  | Risk score for pumps that have a next step, blank otherwise, so the action list shows only those pumps. |
@@ -890,11 +894,11 @@ VAR AsOf = [As Of Date]
 
 ### Pumps Near End of Life
 
-Pumps that have used 90% or more of their design life. Returns 0 when none have.
+Pumps at or past the replacement life setting (90% of design life by default). Returns 0 when none are.
 
 ```dax
 VAR Near =
-			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Design Life Used %] >= 0.9 ) )
+			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Design Life Used %] >= [Setting Replace Life %] ) )
 			RETURN
 			    COALESCE ( Near, 0 )
 ```
@@ -934,11 +938,11 @@ MAXX ( VALUES ( DimPump[pump_code] ), [Criticality] * [Likelihood Score] )
 
 ### High Risk Pumps
 
-Pumps with a Risk Score of 20 or more. Returns 0 when none qualify.
+Pumps at or above the high-risk score setting (20 by default). Returns 0 when none qualify.
 
 ```dax
 VAR HighRisk =
-			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Risk Score] >= 20 ) )
+			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Risk Score] >= [Setting High Risk Score] ) )
 			RETURN
 			    COALESCE ( HighRisk, 0 )
 ```
@@ -1068,8 +1072,8 @@ VAR High = [High Risk Pumps]
 			VAR NearEnd = [Pumps Near End of Life]
 			VAR OpenA = COALESCE ( [Open Alerts], 0 )
 			RETURN
-			    FORMAT ( High, "0" ) & IF ( High = 1, " pump scores", " pumps score" ) & " 20 or more for risk. "
-			        & FORMAT ( NearEnd, "0" ) & IF ( NearEnd = 1, " has", " have" ) & " used 90% of design life, and "
+			    FORMAT ( High, "0" ) & IF ( High = 1, " pump scores", " pumps score" ) & " " & FORMAT ( [Setting High Risk Score], "0" ) & " or more for risk. "
+			        & FORMAT ( NearEnd, "0" ) & IF ( NearEnd = 1, " has", " have" ) & " used " & FORMAT ( [Setting Replace Life %], "0%" ) & " of design life, and "
 			        & FORMAT ( OpenA, "0" ) & IF ( OpenA = 1, " alert is", " alerts are" ) & " still open."
 		isHidden
 ```
@@ -1128,6 +1132,38 @@ VAR OnTimeNow = [Last 12 Months PM On-Time]
 		isHidden
 ```
 
+### Setting High Risk Score
+
+Risk score at or above which a pump counts as high risk.
+
+```dax
+20
+```
+
+### Setting Replace Life %
+
+Share of design life used at which a pump should be budgeted for replacement.
+
+```dax
+0.9
+```
+
+### Setting Worn Life %
+
+Share of design life used from which repeat failures point to replacement rather than repair.
+
+```dax
+0.75
+```
+
+### Setting Repeat Failures
+
+Unplanned failures in context that count as repeat failures.
+
+```dax
+2
+```
+
 ### Suggested Action
 
 Report text, one pump: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch.
@@ -1140,16 +1176,19 @@ IF (
 			    VAR Failures = COALESCE ( [Unplanned Failures], 0 )
 			    VAR Overdue = COALESCE ( [Overdue Work Orders], 0 )
 			    VAR OpenA = COALESCE ( [Open Alerts], 0 )
+			    VAR ReplaceAt = [Setting Replace Life %]
+			    VAR WornAt = [Setting Worn Life %]
+			    VAR Repeat = [Setting Repeat Failures]
 			    RETURN
 			        SWITCH (
 			            TRUE (),
-			            OpenA > 0 && LifeUsed >= 0.9, "Repair now (alert open), then budget a replacement: " & LifeText,
+			            OpenA > 0 && LifeUsed >= ReplaceAt, "Repair now (alert open), then budget a replacement: " & LifeText,
 			            OpenA > 0, "Repair now: a condition alert is open",
-			            LifeUsed >= 0.9, "Budget a replacement: " & LifeText,
-			            Failures >= 2 && LifeUsed >= 0.75, "Budget a replacement: " & FORMAT ( Failures, "0" ) & " failures and " & LifeText,
-			            Failures >= 2, "Find and fix the cause: " & FORMAT ( Failures, "0" ) & " unplanned failures",
+			            LifeUsed >= ReplaceAt, "Budget a replacement: " & LifeText,
+			            Failures >= Repeat && LifeUsed >= WornAt, "Budget a replacement: " & FORMAT ( Failures, "0" ) & " failures and " & LifeText,
+			            Failures >= Repeat, "Find and fix the cause: " & FORMAT ( Failures, "0" ) & " unplanned failures",
 			            Overdue > 0, "Clear " & FORMAT ( Overdue, "0" ) & IF ( Overdue = 1, " overdue work order", " overdue work orders" ),
-			            LifeUsed >= 0.75, "Watch: " & LifeText & ", plan its replacement",
+			            LifeUsed >= WornAt, "Watch: " & LifeText & ", plan its replacement",
 			            "Watch: keep PMs on schedule"
 			        )
 			)
@@ -1183,7 +1222,7 @@ Report formatting helper: red for risk 20 or more, amber for 12 or more, blue ot
 ```dax
 VAR Risk = [Risk Score]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), Risk >= 20, "#F87171", Risk >= 12, "#FBBF24", "#60A5FA" )
+			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), Risk >= [Setting High Risk Score], "#F87171", Risk >= 12, "#FBBF24", "#60A5FA" )
 		isHidden
 ```
 

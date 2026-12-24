@@ -423,10 +423,10 @@ table _Measures
 		displayFolder: Asset Management
 		lineageTag: a251b68f-4fba-53b0-9b46-496588f52cb6
 
-	/// Pumps that have used 90% or more of their design life. Returns 0 when none have.
+	/// Pumps at or past the replacement life setting (90% of design life by default). Returns 0 when none are.
 	measure 'Pumps Near End of Life' =
 			VAR Near =
-			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Design Life Used %] >= 0.9 ) )
+			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Design Life Used %] >= [Setting Replace Life %] ) )
 			RETURN
 			    COALESCE ( Near, 0 )
 		formatString: "#,##0"
@@ -461,10 +461,10 @@ table _Measures
 		displayFolder: Asset Management
 		lineageTag: 56d7e64a-57b4-546d-be51-301fc72c9616
 
-	/// Pumps with a Risk Score of 20 or more. Returns 0 when none qualify.
+	/// Pumps at or above the high-risk score setting (20 by default). Returns 0 when none qualify.
 	measure 'High Risk Pumps' =
 			VAR HighRisk =
-			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Risk Score] >= 20 ) )
+			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Risk Score] >= [Setting High Risk Score] ) )
 			RETURN
 			    COALESCE ( HighRisk, 0 )
 		formatString: "#,##0"
@@ -579,8 +579,8 @@ table _Measures
 			VAR NearEnd = [Pumps Near End of Life]
 			VAR OpenA = COALESCE ( [Open Alerts], 0 )
 			RETURN
-			    FORMAT ( High, "0" ) & IF ( High = 1, " pump scores", " pumps score" ) & " 20 or more for risk. "
-			        & FORMAT ( NearEnd, "0" ) & IF ( NearEnd = 1, " has", " have" ) & " used 90% of design life, and "
+			    FORMAT ( High, "0" ) & IF ( High = 1, " pump scores", " pumps score" ) & " " & FORMAT ( [Setting High Risk Score], "0" ) & " or more for risk. "
+			        & FORMAT ( NearEnd, "0" ) & IF ( NearEnd = 1, " has", " have" ) & " used " & FORMAT ( [Setting Replace Life %], "0%" ) & " of design life, and "
 			        & FORMAT ( OpenA, "0" ) & IF ( OpenA = 1, " alert is", " alerts are" ) & " still open."
 		isHidden
 		displayFolder: Story
@@ -634,6 +634,34 @@ table _Measures
 		displayFolder: Story
 		lineageTag: fba23754-bb51-5fa8-9572-abf291a9c700
 
+	/// Risk score at or above which a pump counts as high risk.
+	measure 'Setting High Risk Score' = 20
+		formatString: "0"
+		isHidden
+		displayFolder: Settings
+		lineageTag: 460cd020-e1c2-5692-a6d8-67940e08a5a2
+
+	/// Share of design life used at which a pump should be budgeted for replacement.
+	measure 'Setting Replace Life %' = 0.9
+		formatString: "0%"
+		isHidden
+		displayFolder: Settings
+		lineageTag: e7a10bdc-b849-5da5-8691-c7ce99e4b2c6
+
+	/// Share of design life used from which repeat failures point to replacement rather than repair.
+	measure 'Setting Worn Life %' = 0.75
+		formatString: "0%"
+		isHidden
+		displayFolder: Settings
+		lineageTag: 502ec42e-ea7c-52b4-ae18-20dc7a673213
+
+	/// Unplanned failures in context that count as repeat failures.
+	measure 'Setting Repeat Failures' = 2
+		formatString: "0"
+		isHidden
+		displayFolder: Settings
+		lineageTag: 3d24d48c-b76f-58fc-bc9e-59922d52099b
+
 	/// Report text, one pump: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch.
 	measure 'Suggested Action' =
 			IF (
@@ -643,16 +671,19 @@ table _Measures
 			    VAR Failures = COALESCE ( [Unplanned Failures], 0 )
 			    VAR Overdue = COALESCE ( [Overdue Work Orders], 0 )
 			    VAR OpenA = COALESCE ( [Open Alerts], 0 )
+			    VAR ReplaceAt = [Setting Replace Life %]
+			    VAR WornAt = [Setting Worn Life %]
+			    VAR Repeat = [Setting Repeat Failures]
 			    RETURN
 			        SWITCH (
 			            TRUE (),
-			            OpenA > 0 && LifeUsed >= 0.9, "Repair now (alert open), then budget a replacement: " & LifeText,
+			            OpenA > 0 && LifeUsed >= ReplaceAt, "Repair now (alert open), then budget a replacement: " & LifeText,
 			            OpenA > 0, "Repair now: a condition alert is open",
-			            LifeUsed >= 0.9, "Budget a replacement: " & LifeText,
-			            Failures >= 2 && LifeUsed >= 0.75, "Budget a replacement: " & FORMAT ( Failures, "0" ) & " failures and " & LifeText,
-			            Failures >= 2, "Find and fix the cause: " & FORMAT ( Failures, "0" ) & " unplanned failures",
+			            LifeUsed >= ReplaceAt, "Budget a replacement: " & LifeText,
+			            Failures >= Repeat && LifeUsed >= WornAt, "Budget a replacement: " & FORMAT ( Failures, "0" ) & " failures and " & LifeText,
+			            Failures >= Repeat, "Find and fix the cause: " & FORMAT ( Failures, "0" ) & " unplanned failures",
 			            Overdue > 0, "Clear " & FORMAT ( Overdue, "0" ) & IF ( Overdue = 1, " overdue work order", " overdue work orders" ),
-			            LifeUsed >= 0.75, "Watch: " & LifeText & ", plan its replacement",
+			            LifeUsed >= WornAt, "Watch: " & LifeText & ", plan its replacement",
 			            "Watch: keep PMs on schedule"
 			        )
 			)
@@ -679,7 +710,7 @@ table _Measures
 	measure 'Risk Color' =
 			VAR Risk = [Risk Score]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), Risk >= 20, "#F87171", Risk >= 12, "#FBBF24", "#60A5FA" )
+			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), Risk >= [Setting High Risk Score], "#F87171", Risk >= 12, "#FBBF24", "#60A5FA" )
 		isHidden
 		displayFolder: Formatting
 		lineageTag: 4e8be777-c489-5ecf-9fd5-1e82578344ff
