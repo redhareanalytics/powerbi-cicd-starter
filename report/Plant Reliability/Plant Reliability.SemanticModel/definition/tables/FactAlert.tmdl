@@ -1,0 +1,138 @@
+/// Condition alerts and what came of them.
+table FactAlert
+	lineageTag: 1014ecfc-aadb-5ec8-a4f0-c023e7590ae6
+
+	/// Alert key.
+	column alert_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: ec9b9ae9-6f0b-5c91-99a6-1f46b1315ea0
+		summarizeBy: none
+		sourceColumn: alert_key
+
+	/// The piece of equipment.
+	column equipment_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: c7fb0e6b-3328-5d4c-b60d-52d5fea610d9
+		summarizeBy: none
+		sourceColumn: equipment_key
+
+	/// The reading that went past its limit.
+	column measure_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 7ec00037-6c81-5890-897f-51bf21e16cd9
+		summarizeBy: none
+		sourceColumn: measure_key
+
+	/// First day in alert.
+	column start_date
+		dataType: dateTime
+		isHidden
+		formatString: "yyyy-mm-dd"
+		displayFolder: Alert
+		lineageTag: 6ece5cbd-a0e4-5cff-a0ec-de5a205df75a
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Last day in alert.
+	column last_date
+		dataType: dateTime
+		formatString: "yyyy-mm-dd"
+		displayFolder: Alert
+		lineageTag: 47dd69f3-b56b-5088-a497-4dd4e61d5f5f
+		summarizeBy: none
+		sourceColumn: last_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// True while the alert is still open.
+	column is_open
+		dataType: boolean
+		displayFolder: Alert
+		lineageTag: 49d1ed86-8e0f-5a44-8cb1-63ab2856399b
+		summarizeBy: none
+		sourceColumn: is_open
+
+	/// Days the equipment stayed in alert.
+	column days_in_alert
+		dataType: int64
+		formatString: 0
+		displayFolder: Alert
+		lineageTag: 2877502a-f358-51e4-a4e0-b655735ccf8b
+		summarizeBy: none
+		sourceColumn: days_in_alert
+
+	/// The limit it was judged by.
+	column limit_value
+		dataType: decimal
+		formatString: "#,##0.0##"
+		displayFolder: Alert
+		lineageTag: 8c79909e-460f-5341-836f-330a55abe2c7
+		summarizeBy: none
+		sourceColumn: limit_value
+
+	/// Worst daily value during the alert.
+	column worst_value
+		dataType: decimal
+		formatString: "#,##0.0##"
+		displayFolder: Alert
+		lineageTag: 9692c9b7-a771-5afb-9dd6-e30f42ab186b
+		summarizeBy: none
+		sourceColumn: worst_value
+
+	/// Work order that answered the alert.
+	column work_order_id
+		dataType: int64
+		formatString: 0
+		displayFolder: Alert
+		lineageTag: 4a9e1ed2-9092-5cc7-b5ef-42de1dedd227
+		summarizeBy: none
+		sourceColumn: work_order_id
+
+	/// Days from the alert to its work order.
+	column days_to_work_order
+		dataType: int64
+		formatString: 0
+		displayFolder: Alert
+		lineageTag: 87e75a75-6d84-5956-95ee-2935d4b104e1
+		summarizeBy: none
+		sourceColumn: days_to_work_order
+
+	/// Days from the alert to the equipment stopping.
+	column days_of_warning
+		dataType: int64
+		formatString: 0
+		displayFolder: Alert
+		lineageTag: 812b064f-db46-512c-854e-e63affede588
+		summarizeBy: none
+		sourceColumn: days_of_warning
+
+	/// Ran to failure, Repaired before failure, Repair planned, No work order yet or Cleared on its own.
+	column outcome
+		dataType: string
+		displayFolder: Alert
+		lineageTag: 3473361f-f790-5ee6-afb5-d36e23099e77
+		summarizeBy: none
+		sourceColumn: outcome
+
+	partition FactAlert = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "plant", Item = "fact_alert"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"alert_key", "equipment_key", "measure_key", "start_date", "last_date", "is_open", "days_in_alert", "limit_value", "worst_value", "work_order_id", "days_to_work_order", "days_of_warning", "outcome"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"alert_key", Int64.Type}, {"equipment_key", Int64.Type}, {"measure_key", Int64.Type}, {"start_date", type date}, {"last_date", type date}, {"is_open", type logical}, {"days_in_alert", Int64.Type}, {"limit_value", Currency.Type}, {"worst_value", Currency.Type}, {"work_order_id", Int64.Type}, {"days_to_work_order", Int64.Type}, {"days_of_warning", Int64.Type}, {"outcome", type text}}, "en-US")
+				in
+				    Typed

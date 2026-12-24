@@ -1,0 +1,174 @@
+/// CMMS work orders with labor, parts and other cost.
+table FactWorkOrder
+	lineageTag: 76a62b50-2565-5b30-a98c-4601d8b1c018
+
+	/// Work order id from the CMMS.
+	column work_order_id
+		dataType: int64
+		isKey
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: 8912c803-204d-5fe1-be52-32d424a2f71f
+		summarizeBy: none
+		sourceColumn: work_order_id
+
+	/// Work order title.
+	column title
+		dataType: string
+		displayFolder: Work Order
+		lineageTag: 159442fd-ecd1-5bab-adbd-8fe9c2cfb943
+		summarizeBy: none
+		sourceColumn: title
+
+	/// Open, In progress, On hold or Complete.
+	column status_name
+		dataType: string
+		displayFolder: Work Order
+		lineageTag: a7447024-7b5a-50ac-8da6-e44780dfeac4
+		summarizeBy: none
+		sourceColumn: status_name
+
+	/// The piece of equipment.
+	column equipment_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: a17e7d6b-da50-55e5-b264-94623649e858
+		summarizeBy: none
+		sourceColumn: equipment_key
+
+	/// Work type and priority.
+	column work_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 0cc0c6a3-8613-5132-b0ff-3b5d35b7b60e
+		summarizeBy: none
+		sourceColumn: work_type_key
+
+	/// Failure mode.
+	column failure_mode_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 623ce22d-8758-51d0-b56f-231ec4a508f3
+		summarizeBy: none
+		sourceColumn: failure_mode_key
+
+	/// Date created.
+	column created_date
+		dataType: dateTime
+		isHidden
+		formatString: "yyyy-mm-dd"
+		displayFolder: Dates
+		lineageTag: 566a9d34-cafd-5008-8059-19335a8c896c
+		summarizeBy: none
+		sourceColumn: created_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Due date.
+	column due_date
+		dataType: dateTime
+		formatString: "yyyy-mm-dd"
+		displayFolder: Dates
+		lineageTag: 6f10c244-f5be-55e8-89a2-3a3f2f453cd4
+		summarizeBy: none
+		sourceColumn: due_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Date completed.
+	column completed_date
+		dataType: dateTime
+		formatString: "yyyy-mm-dd"
+		displayFolder: Dates
+		lineageTag: df6d4233-6c51-58e0-a457-ffbb52340370
+		summarizeBy: none
+		sourceColumn: completed_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// True for planned work, false for unplanned failures.
+	column is_planned
+		dataType: boolean
+		displayFolder: Work Order
+		lineageTag: ad85932a-6d6a-5036-9702-cdc253f6c389
+		summarizeBy: none
+		sourceColumn: is_planned
+
+	/// True once complete.
+	column is_complete
+		dataType: boolean
+		displayFolder: Work Order
+		lineageTag: 70855c0a-0f6c-53f3-b596-8d7565d9dd3c
+		summarizeBy: none
+		sourceColumn: is_complete
+
+	/// Days past due when finished. 0 when on time, blank while open.
+	column days_late
+		dataType: int64
+		formatString: 0
+		displayFolder: Work Order
+		lineageTag: 3f874995-e672-5a96-8dd7-8f3bb8dbffc7
+		summarizeBy: none
+		sourceColumn: days_late
+
+	/// Labor hours.
+	column labor_hours
+		dataType: decimal
+		formatString: "#,##0.0"
+		displayFolder: Cost
+		lineageTag: f1446268-c3ff-5ff4-a2c0-5aeed0a05b05
+		summarizeBy: none
+		sourceColumn: labor_hours
+
+	/// Labor cost.
+	column labor_cost
+		dataType: decimal
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 2617baba-c3e1-54f7-b314-9c225e72eb0f
+		summarizeBy: none
+		sourceColumn: labor_cost
+
+	/// Parts cost.
+	column parts_cost
+		dataType: decimal
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 76694ca7-0043-51a3-afb8-cbbe291d1f31
+		summarizeBy: none
+		sourceColumn: parts_cost
+
+	/// Other cost.
+	column other_cost
+		dataType: decimal
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 4599fefe-e741-5f3d-9a9c-85f92570993e
+		summarizeBy: none
+		sourceColumn: other_cost
+
+	/// Labor, parts and other cost.
+	column total_cost
+		dataType: decimal
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 13abc032-a28b-58bb-b874-269af11d65f8
+		summarizeBy: none
+		sourceColumn: total_cost
+
+	partition FactWorkOrder = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "plant", Item = "fact_work_order"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"work_order_id", "title", "status_name", "equipment_key", "work_type_key", "failure_mode_key", "created_date", "due_date", "completed_date", "is_planned", "is_complete", "days_late", "labor_hours", "labor_cost", "parts_cost", "other_cost", "total_cost"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"work_order_id", Int64.Type}, {"title", type text}, {"status_name", type text}, {"equipment_key", Int64.Type}, {"work_type_key", Int64.Type}, {"failure_mode_key", Int64.Type}, {"created_date", type date}, {"due_date", type date}, {"completed_date", type date}, {"is_planned", type logical}, {"is_complete", type logical}, {"days_late", Int64.Type}, {"labor_hours", Currency.Type}, {"labor_cost", Currency.Type}, {"parts_cost", Currency.Type}, {"other_cost", Currency.Type}, {"total_cost", Currency.Type}}, "en-US")
+				in
+				    Typed

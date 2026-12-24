@@ -1,0 +1,73 @@
+/// Every change saved from the Settings page: who, when and what.
+table SettingHistory
+	lineageTag: 86fcd47f-7ebd-5d14-b808-0502e8743d65
+
+	/// Change id.
+	column change_id
+		dataType: string
+		isHidden
+		isKey
+		displayFolder: Settings
+		lineageTag: 9131a0c6-3587-597a-b0eb-5e9eef0f767f
+		summarizeBy: none
+		sourceColumn: change_id
+
+	/// When it was saved, in UTC.
+	column changed_at_utc
+		dataType: dateTime
+		formatString: "yyyy-mm-dd hh:nn"
+		displayFolder: Settings
+		lineageTag: 5f02849e-f6fb-5dfa-baeb-a6d16d900389
+		summarizeBy: none
+		sourceColumn: changed_at_utc
+
+	/// Who saved it.
+	column changed_by
+		dataType: string
+		displayFolder: Settings
+		lineageTag: c4f4878d-3649-5294-b78d-7ac6bad0a1e5
+		summarizeBy: none
+		sourceColumn: changed_by
+
+	/// The equipment, or the whole plant.
+	column changed_for
+		dataType: string
+		displayFolder: Settings
+		lineageTag: 005c971d-ed09-5add-890c-3ff19b11d734
+		summarizeBy: none
+		sourceColumn: changed_for
+
+	/// The setting.
+	column setting_label
+		dataType: string
+		displayFolder: Settings
+		lineageTag: 8fe23eb4-a5b6-5fd3-a9c4-cf7d5ad3972d
+		summarizeBy: none
+		sourceColumn: setting_label
+
+	/// Value before. Blank means the normal value.
+	column from_value
+		dataType: decimal
+		formatString: "#,##0.###"
+		displayFolder: Settings
+		lineageTag: 47388191-6598-5a90-a5fd-e45fa8879b93
+		summarizeBy: none
+		sourceColumn: from_value
+
+	/// Value after. Blank means put back to normal.
+	column to_value
+		dataType: decimal
+		formatString: "#,##0.###"
+		displayFolder: Settings
+		lineageTag: 99277d61-e414-5869-ab01-e6c3c4002937
+		summarizeBy: none
+		sourceColumn: to_value
+
+	partition SettingHistory = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "cfg", Item = "v_setting_history"]}[Data]
+				in
+				    Data

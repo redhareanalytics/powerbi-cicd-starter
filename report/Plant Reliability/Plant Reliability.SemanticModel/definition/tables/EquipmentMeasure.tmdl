@@ -1,0 +1,52 @@
+/// Which readings each piece of equipment is judged by, with its normal reading and its limit from the equipment list.
+table EquipmentMeasure
+	lineageTag: d8c46ab9-3ce3-5c87-a8ff-3f71ee591bab
+
+	/// The piece of equipment.
+	column equipment_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: e6ff9a85-d238-55d4-9ecf-93e0985e3612
+		summarizeBy: none
+		sourceColumn: equipment_key
+
+	/// The reading.
+	column measure_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 3ad4b3a1-cad0-59bf-b344-6bc7206681ac
+		summarizeBy: none
+		sourceColumn: measure_key
+
+	/// Normal reading for this equipment.
+	column normal_value
+		dataType: decimal
+		formatString: "#,##0.0##"
+		displayFolder: Reading
+		lineageTag: 71a7f20b-29e1-5bb8-a00c-397ecb7f3aec
+		summarizeBy: none
+		sourceColumn: normal_value
+
+	/// Limit from the equipment list.
+	column limit_value
+		dataType: decimal
+		formatString: "#,##0.0##"
+		displayFolder: Reading
+		lineageTag: afa0ee6b-b9a6-53ff-b014-27ea5780d436
+		summarizeBy: none
+		sourceColumn: limit_value
+
+	partition EquipmentMeasure = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "plant", Item = "equipment_measure"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"equipment_key", "measure_key", "normal_value", "limit_value"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"equipment_key", Int64.Type}, {"measure_key", Int64.Type}, {"normal_value", Currency.Type}, {"limit_value", Currency.Type}}, "en-US")
+				in
+				    Typed

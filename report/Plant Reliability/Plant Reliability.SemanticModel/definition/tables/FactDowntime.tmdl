@@ -1,0 +1,83 @@
+/// Equipment downtime events.
+table FactDowntime
+	lineageTag: 8be99972-ab39-5546-8434-61c23dc08d00
+
+	/// Downtime id.
+	column downtime_id
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 056a6708-0c96-5db9-9088-b037e674ed32
+		summarizeBy: none
+		sourceColumn: downtime_id
+
+	/// The piece of equipment.
+	column equipment_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 7853ec42-06a9-580b-969a-29a9b1205267
+		summarizeBy: none
+		sourceColumn: equipment_key
+
+	/// Failure mode.
+	column failure_mode_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 0b0416a8-8962-5438-b46a-cb71d85cf9f2
+		summarizeBy: none
+		sourceColumn: failure_mode_key
+
+	/// Work order that explains the downtime.
+	column work_order_id
+		dataType: int64
+		formatString: 0
+		displayFolder: Downtime
+		lineageTag: be191e5f-8263-5fd3-b0c3-d771c645393b
+		summarizeBy: none
+		sourceColumn: work_order_id
+
+	/// Date the downtime started.
+	column start_date
+		dataType: dateTime
+		isHidden
+		formatString: "yyyy-mm-dd"
+		displayFolder: Keys
+		lineageTag: 07d485ae-228c-52be-8af9-704430b90c23
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Hours down.
+	column downtime_hours
+		dataType: decimal
+		formatString: "#,##0.0"
+		displayFolder: Downtime
+		lineageTag: 22c860c0-0270-5015-80cd-b9148a7cfd1d
+		summarizeBy: none
+		sourceColumn: downtime_hours
+
+	/// True when planned work explains it.
+	column is_planned
+		dataType: boolean
+		displayFolder: Downtime
+		lineageTag: debb32e7-707d-534e-a7bb-61718388dcbc
+		summarizeBy: none
+		sourceColumn: is_planned
+
+	partition FactDowntime = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "plant", Item = "fact_downtime"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"downtime_id", "equipment_key", "failure_mode_key", "work_order_id", "start_date", "downtime_hours", "is_planned"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"downtime_id", Int64.Type}, {"equipment_key", Int64.Type}, {"failure_mode_key", Int64.Type}, {"work_order_id", Int64.Type}, {"start_date", type date}, {"downtime_hours", Currency.Type}, {"is_planned", type logical}}, "en-US")
+				in
+				    Typed

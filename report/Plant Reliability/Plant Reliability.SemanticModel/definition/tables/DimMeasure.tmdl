@@ -1,0 +1,58 @@
+/// What the plant measures on its equipment, such as vibration or turbidity.
+table DimMeasure
+	lineageTag: 51f6cd73-902f-51ba-b7cf-057c3c8e720b
+
+	/// Measure key.
+	column measure_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 423ee15c-233d-5e3c-8b79-af9032c63599
+		summarizeBy: none
+		sourceColumn: measure_key
+
+	/// Short code the settings use, such as vibration.
+	column measure_code
+		dataType: string
+		isHidden
+		displayFolder: Reading
+		lineageTag: c8aa8b5f-f27d-5f26-98ce-c652623bb382
+		summarizeBy: none
+		sourceColumn: measure_code
+
+	/// What is measured.
+	column measure_name
+		dataType: string
+		displayFolder: Reading
+		lineageTag: 6cfbb11d-3a0f-5bf0-bf07-e6eed0ddf902
+		summarizeBy: none
+		sourceColumn: measure_name
+
+	/// Unit of the reading.
+	column unit
+		dataType: string
+		displayFolder: Reading
+		lineageTag: 9363c80a-6845-5f4a-bc71-82c46c32dcae
+		summarizeBy: none
+		sourceColumn: unit
+
+	/// High when a reading above the limit is bad, Low when a reading below it is.
+	column bad_side
+		dataType: string
+		displayFolder: Reading
+		lineageTag: 8c367ca6-3b89-5a28-b4fc-8b2377603f4d
+		summarizeBy: none
+		sourceColumn: bad_side
+
+	partition DimMeasure = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "plant", Item = "dim_measure"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"measure_key", "measure_code", "measure_name", "unit", "bad_side"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"measure_key", Int64.Type}, {"measure_code", type text}, {"measure_name", type text}, {"unit", type text}, {"bad_side", type text}}, "en-US")
+				in
+				    Typed

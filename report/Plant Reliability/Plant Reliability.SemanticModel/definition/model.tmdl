@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["WarehouseServer","WarehouseDatabase","DimDate","DimSite","DimEquipment","DimMeasure","EquipmentMeasure","DimWorkType","DimFailureMode","FactReadingDay","FactAlert","FactWorkOrder","FactDowntime","EquipmentSetting","AlertLimit","PlantSetting","SettingHistory","_Measures"]
+
+ref table DimDate
+ref table DimSite
+ref table DimEquipment
+ref table DimMeasure
+ref table EquipmentMeasure
+ref table DimWorkType
+ref table DimFailureMode
+ref table FactReadingDay
+ref table FactAlert
+ref table FactWorkOrder
+ref table FactDowntime
+ref table EquipmentSetting
+ref table AlertLimit
+ref table PlantSetting
+ref table SettingHistory
+ref table _Measures
+
+ref cultureInfo en-US

@@ -1,0 +1,33 @@
+/// Sites of the made-up Thistledown Water District.
+table DimSite
+	lineageTag: 7ce9f74f-6403-59e0-ac9b-0f7633d7c5a3
+
+	/// Site key, the CMMS location id.
+	column site_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: e05da2d0-35fa-5537-abc4-7021a85df27a
+		summarizeBy: none
+		sourceColumn: site_key
+
+	/// Site name.
+	column site_name
+		dataType: string
+		displayFolder: Site
+		lineageTag: 0f9fc307-0d29-5ff8-94f7-3920211c3116
+		summarizeBy: none
+		sourceColumn: site_name
+
+	partition DimSite = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_site"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"site_key", "site_name"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"site_key", Int64.Type}, {"site_name", type text}}, "en-US")
+				in
+				    Typed

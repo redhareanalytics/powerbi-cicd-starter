@@ -1,0 +1,49 @@
+/// How equipment failed and why.
+table DimFailureMode
+	lineageTag: 5d2c6c65-69f9-56d7-a946-692af2e357fa
+
+	/// Failure mode key.
+	column failure_mode_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 0b2af398-211d-5f76-8be1-6d1cb7d29631
+		summarizeBy: none
+		sourceColumn: failure_mode_key
+
+	/// Failure mode, such as Bearing wear.
+	column failure_mode
+		dataType: string
+		displayFolder: Failure
+		lineageTag: de1de8f9-fc16-5a78-9bce-c729575df0ea
+		summarizeBy: none
+		sourceColumn: failure_mode
+
+	/// Root cause recorded on the work order.
+	column root_cause
+		dataType: string
+		displayFolder: Failure
+		lineageTag: b318693a-72d6-588a-85f4-ab8c0c0bda73
+		summarizeBy: none
+		sourceColumn: root_cause
+
+	/// False for preventive and general work.
+	column is_failure
+		dataType: boolean
+		displayFolder: Failure
+		lineageTag: e9b9b0f6-470d-543d-b95f-8424070238e7
+		summarizeBy: none
+		sourceColumn: is_failure
+
+	partition DimFailureMode = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "plant", Item = "dim_failure_mode"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"failure_mode_key", "failure_mode", "root_cause", "is_failure"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"failure_mode_key", Int64.Type}, {"failure_mode", type text}, {"root_cause", type text}, {"is_failure", type logical}}, "en-US")
+				in
+				    Typed

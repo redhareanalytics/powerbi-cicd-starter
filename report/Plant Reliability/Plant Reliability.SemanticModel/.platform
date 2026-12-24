@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Plant Reliability",
+    "description": "Import model on the Fabric plant warehouse (plant schema): all equipment, daily readings, alerts, work orders and downtime."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9ff109ac-3bb1-529a-b434-65bfa7cf6b51"
+  }
+}

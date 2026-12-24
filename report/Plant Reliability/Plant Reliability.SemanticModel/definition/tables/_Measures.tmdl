@@ -1,0 +1,1164 @@
+/// Measures for the whole-plant reliability report, grouped by Uptime Elements domain.
+table _Measures
+	lineageTag: 8f38ce02-62ed-5064-811e-e97cf4bf985d
+
+	/// Last day with readings in the model, whatever the filters. Ages and windows count from it.
+	measure 'As Of Date' = CALCULATE ( MAX ( FactReadingDay[date] ), REMOVEFILTERS () )
+		formatString: yyyy-mm-dd
+		displayFolder: Dates
+		lineageTag: e06dcbda-520a-5c94-94f1-397ce6af222f
+
+	/// All downtime hours, planned and unplanned.
+	measure 'Downtime Hours' = SUM ( FactDowntime[downtime_hours] )
+		formatString: "#,##0.0"
+		displayFolder: Reliability
+		lineageTag: 1f9f1939-f17a-535c-84b6-a6ad377064ee
+
+	/// Downtime hours with no planned work behind them.
+	measure 'Unplanned Downtime Hours' = CALCULATE ( [Downtime Hours], FactDowntime[is_planned] = FALSE () )
+		formatString: "#,##0.0"
+		displayFolder: Reliability
+		lineageTag: f8a30dd0-3aff-56ac-bd31-7e672aae6f92
+
+	/// Unplanned corrective and emergency work orders, counted as failures.
+	measure 'Unplanned Failures' = CALCULATE ( COUNTROWS ( FactWorkOrder ), FactWorkOrder[is_planned] = FALSE () )
+		formatString: "#,##0"
+		displayFolder: Reliability
+		lineageTag: 816b25ea-062f-5d8e-a0d1-d7d85e4e0715
+
+	/// Mean time between failures: calendar hours of all equipment in context per unplanned failure.
+	measure 'MTBF Hours' = DIVIDE ( [Equipment Hours], [Unplanned Failures] )
+		formatString: "#,##0"
+		displayFolder: Reliability
+		lineageTag: 1cd4dbf1-79a0-5a35-83f8-06c28bc2a8c6
+
+	/// Mean time to repair: unplanned downtime hours per unplanned failure.
+	measure 'MTTR Hours' = DIVIDE ( [Unplanned Downtime Hours], [Unplanned Failures] )
+		formatString: "#,##0.0"
+		displayFolder: Reliability
+		lineageTag: 0b6b8cf0-861e-5830-a24f-880db14f785d
+
+	/// Share of equipment hours not lost to downtime.
+	measure 'Availability %' = DIVIDE ( [Equipment Hours] - [Downtime Hours], [Equipment Hours] )
+		formatString: "0.0%"
+		displayFolder: Reliability
+		lineageTag: 60efab4d-7d3a-5cd0-8ece-5d8e4b9cd2d4
+
+	/// Calendar hours times pieces of equipment, over the days that have readings.
+	measure 'Equipment Hours' =
+			VAR AsOf = [As Of Date]
+			VAR FirstDay = CALCULATE ( MIN ( FactReadingDay[date] ), REMOVEFILTERS () )
+			VAR DayCount = COUNTROWS ( FILTER ( VALUES ( DimDate[date] ), DimDate[date] >= FirstDay && DimDate[date] <= AsOf ) )
+			RETURN
+			    DayCount * 24 * [Equipment Count]
+		formatString: "#,##0"
+		displayFolder: Reliability
+		lineageTag: 11e987a5-264e-58bb-861e-04d1d7d6312f
+
+	/// Labor, parts and other cost of work orders created in context.
+	measure 'Maintenance Cost' = SUM ( FactWorkOrder[total_cost] )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: f2dc317d-2929-5628-988e-300fb62aab40
+
+	/// Cost of unplanned work orders.
+	measure 'Unplanned Cost' = CALCULATE ( [Maintenance Cost], FactWorkOrder[is_planned] = FALSE () )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 68d0866c-432c-5589-bcdc-ae4d2aa0c8de
+
+	/// Cost of planned work orders.
+	measure 'Planned Cost' = CALCULATE ( [Maintenance Cost], FactWorkOrder[is_planned] = TRUE () )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 17bb497b-5999-5009-8596-ca006165bbef
+
+	/// Share of maintenance spend that went to unplanned work.
+	measure 'Reactive Cost %' = DIVIDE ( [Unplanned Cost], [Maintenance Cost] )
+		formatString: "0.0%"
+		displayFolder: Cost
+		lineageTag: fa94202e-2e77-5cf8-a34c-0585e25ab88a
+
+	/// What it would cost to replace the equipment in context today.
+	measure 'Replacement Value' = SUMX ( VALUES ( DimEquipment[equipment_code] ), CALCULATE ( MAX ( DimEquipment[replacement_cost] ) ) )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 9296c923-e689-5994-81e4-708a3fae3bb0
+
+	/// Maintenance cost in context as a share of replacement value.
+	measure 'Cost % of Replacement Value' = DIVIDE ( [Maintenance Cost], [Replacement Value] )
+		formatString: "0.0%"
+		displayFolder: Cost
+		lineageTag: ec3d755e-7297-5d49-82f6-d1836d333b0e
+
+	/// Unplanned downtime hours times each piece's cost of an hour down.
+	measure 'Unplanned Downtime Cost' = SUMX ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Downtime Hours] * [Downtime Cost per Hour] )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 28c059dd-7223-54f5-8215-7d6bacb6afda
+
+	/// Unplanned Downtime Cost in the 12 months up to the as-of date.
+	measure 'Last 12 Months Downtime Cost' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Downtime Cost], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 121975e5-48a1-58e7-a8b5-dda29f89c259
+
+	/// Condition alerts that started in context.
+	measure 'Alerts' = COUNTROWS ( FactAlert )
+		formatString: "#,##0"
+		displayFolder: Condition
+		lineageTag: 17df48f6-e9a2-5337-a131-5adf7198cc9a
+
+	/// Alerts where the equipment failed before it was repaired.
+	measure 'Alerts Ran To Failure' = CALCULATE ( [Alerts], FactAlert[outcome] = "Ran to failure" )
+		formatString: "#,##0"
+		displayFolder: Condition
+		lineageTag: 6998b3fd-2927-5012-b1b6-d71d3821c9da
+
+	/// Alerts answered by a repair before the equipment failed.
+	measure 'Alerts Repaired Early' = CALCULATE ( [Alerts], FactAlert[outcome] = "Repaired before failure" )
+		formatString: "#,##0"
+		displayFolder: Condition
+		lineageTag: ad164896-621d-5a8a-bde9-53c302a848ee
+
+	/// Alerts still open.
+	measure 'Open Alerts' = CALCULATE ( [Alerts], FactAlert[is_open] = TRUE () )
+		formatString: "#,##0"
+		displayFolder: Condition
+		lineageTag: 36de7e3a-9144-5f8a-ac2d-aee6e3abc810
+
+	/// Share of closed alerts that were repaired before the equipment failed.
+	measure 'Early Repair %' = DIVIDE ( [Alerts Repaired Early], [Alerts Repaired Early] + [Alerts Ran To Failure] )
+		formatString: "0%"
+		displayFolder: Condition
+		lineageTag: 038647dc-ad36-529c-8305-068e10345d50
+
+	/// Average days from an alert to the equipment stopping.
+	measure 'Avg Days of Warning' = AVERAGE ( FactAlert[days_of_warning] )
+		formatString: "0"
+		displayFolder: Condition
+		lineageTag: 90107f9d-0973-5575-bde2-25b16b183022
+
+	/// Fewest days of warning an alert gave.
+	measure 'Min Days of Warning' = MIN ( FactAlert[days_of_warning] )
+		formatString: "0"
+		displayFolder: Condition
+		lineageTag: b0d35799-f6ff-52d0-93b5-c51aef687c8d
+
+	/// Most days of warning an alert gave.
+	measure 'Max Days of Warning' = MAX ( FactAlert[days_of_warning] )
+		formatString: "0"
+		displayFolder: Condition
+		lineageTag: 7b259f66-922c-5bef-98a8-2619aef28542
+
+	/// Cost of the work orders that answered the alerts in context, whenever they were created.
+	measure 'Alert Work Order Cost' =
+			CALCULATE (
+			    [Maintenance Cost],
+			    TREATAS ( VALUES ( FactAlert[work_order_id] ), FactWorkOrder[work_order_id] ),
+			    REMOVEFILTERS ( DimDate )
+			)
+		formatString: "$#,##0"
+		displayFolder: Condition
+		lineageTag: 7ae2470d-6327-561d-8aff-e2d0bd143412
+
+	/// Downtime explained by the work orders that answered the alerts in context.
+	measure 'Alert Downtime Hours' =
+			CALCULATE (
+			    [Downtime Hours],
+			    TREATAS ( VALUES ( FactAlert[work_order_id] ), FactDowntime[work_order_id] ),
+			    REMOVEFILTERS ( DimDate )
+			)
+		formatString: "#,##0.0"
+		displayFolder: Condition
+		lineageTag: 67062ec2-11e4-5556-8cce-a0193bbab4f0
+
+	/// Average work order cost when alerted equipment ran to failure.
+	measure 'Cost per Run-to-Failure' = DIVIDE ( CALCULATE ( [Alert Work Order Cost], FactAlert[outcome] = "Ran to failure" ), [Alerts Ran To Failure] )
+		formatString: "$#,##0"
+		displayFolder: Condition
+		lineageTag: 13977d19-995a-52ce-87a5-74cdf2d49b1a
+
+	/// Average work order cost when an alert was repaired before failure.
+	measure 'Cost per Early Repair' = DIVIDE ( CALCULATE ( [Alert Work Order Cost], FactAlert[outcome] = "Repaired before failure" ), [Alerts Repaired Early] )
+		formatString: "$#,##0"
+		displayFolder: Condition
+		lineageTag: 029b8f0a-5e13-5e7f-9679-3eeb354e27f0
+
+	/// Average downtime hours when alerted equipment ran to failure.
+	measure 'Downtime per Run-to-Failure' = DIVIDE ( CALCULATE ( [Alert Downtime Hours], FactAlert[outcome] = "Ran to failure" ), [Alerts Ran To Failure] )
+		formatString: "#,##0.0"
+		displayFolder: Condition
+		lineageTag: 84dbeffa-1748-5d5c-bb50-e135552c678a
+
+	/// Average downtime hours when an alert was repaired before failure.
+	measure 'Downtime per Early Repair' = DIVIDE ( CALCULATE ( [Alert Downtime Hours], FactAlert[outcome] = "Repaired before failure" ), [Alerts Repaired Early] )
+		formatString: "#,##0.0"
+		displayFolder: Condition
+		lineageTag: a6018041-31ef-5aa9-9b22-66eb61fd460a
+
+	/// For alert tables: cost of the work orders that answered the alerts in context, 0 when none is recorded yet. Blank when no alert is in context.
+	measure 'Alert Repair Cost' = IF ( ISEMPTY ( FactAlert ), BLANK (), COALESCE ( [Alert Work Order Cost], 0 ) )
+		formatString: "$#,##0"
+		displayFolder: Condition
+		lineageTag: e66ca263-a5d9-5074-9445-95d7f0855c64
+
+	/// For alert tables: downtime booked against the work orders that answered the alerts in context. Blank when no alert is in context.
+	measure 'Alert Repair Downtime Hours' = IF ( ISEMPTY ( FactAlert ), BLANK (), [Alert Downtime Hours] )
+		formatString: "#,##0.0"
+		displayFolder: Condition
+		lineageTag: 65b7e11a-e196-5971-a6e1-c0f19ec09cef
+
+	/// Average reading, for one kind of reading at a time. Blank when several are in context, because their units differ.
+	measure 'Reading' = IF ( HASONEVALUE ( DimMeasure[measure_key] ), AVERAGE ( FactReadingDay[avg_value] ) )
+		formatString: "#,##0.0##"
+		displayFolder: Condition
+		lineageTag: a4c4b2ee-9ac9-53e5-8365-5f0ecb6b52f7
+
+	/// Normal reading, for one kind of reading at a time.
+	measure 'Normal Reading' = IF ( HASONEVALUE ( DimMeasure[measure_key] ), AVERAGE ( EquipmentMeasure[normal_value] ) )
+		formatString: "#,##0.0##"
+		displayFolder: Condition
+		lineageTag: 3b1c00cf-71a3-53e9-93bf-481524c3f2b2
+
+	/// How far a reading has moved from normal toward its limit, worst in context: 0% is normal, 100% is the limit. Puts every kind of equipment on one scale, whether high or low is bad. A reading past its limit always shows more than 100%.
+	measure 'Drift to Limit %' =
+			MAXX (
+			    SUMMARIZE ( EquipmentMeasure, DimEquipment[equipment_code], DimMeasure[measure_key], DimMeasure[bad_side] ),
+			    VAR Actual = [Reading]
+			    VAR Normal = [Normal Reading]
+			    VAR LimitNow = [Reading Limit Now]
+			    VAR PastLimit = IF ( DimMeasure[bad_side] = "Low", Actual < LimitNow, Actual > LimitNow )
+			    VAR Drift = MAX ( 0, DIVIDE ( Actual - Normal, LimitNow - Normal ) )
+			    RETURN
+			        IF ( NOT ISBLANK ( Actual ) && NOT ISBLANK ( LimitNow ), IF ( PastLimit, MAX ( 1.01, Drift ), MIN ( 1, Drift ) ) )
+			)
+		formatString: "0%"
+		displayFolder: Condition
+		lineageTag: 6935052d-2be9-526b-ba78-d652cedd6d39
+
+	/// Average reading over the last 7 days of data, for one kind of reading at a time.
+	measure 'Last 7 Days Reading' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Reading], DATESINPERIOD ( DimDate[date], AsOf, -7, DAY ) )
+		formatString: "#,##0.0##"
+		displayFolder: Condition
+		lineageTag: a3c3accc-c9cc-5c6a-9aac-7fe8532902b9
+
+	/// Drift to Limit % over the last 7 days of data, worst in context.
+	measure 'Last 7 Days Drift %' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Drift to Limit %], DATESINPERIOD ( DimDate[date], AsOf, -7, DAY ) )
+		formatString: "0%"
+		displayFolder: Condition
+		lineageTag: 1f47eff4-cee3-558e-a514-5e6ec0dedefe
+
+	/// Last 7 Days Drift % of the reading closest to its limit, whichever reading is picked.
+	measure 'Closest to Limit %' = CALCULATE ( [Last 7 Days Drift %], REMOVEFILTERS ( DimMeasure ) )
+		formatString: "0%"
+		displayFolder: Condition
+		lineageTag: 062d6b9a-17ad-5ced-98b0-8f5a5a83a3e1
+
+	/// Equipment with at least one reading past its limit over the last 7 days of data. Returns 0 when none are.
+	measure 'Equipment Past a Limit' =
+			VAR Past =
+			    COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Closest to Limit %] > 1 ) )
+			RETURN
+			    COALESCE ( Past, 0 )
+		formatString: "#,##0"
+		displayFolder: Condition
+		lineageTag: 7cb7f836-d693-5507-ac81-483d6461b373
+
+	/// Work orders created in context.
+	measure 'Work Orders' = COUNTROWS ( FactWorkOrder )
+		formatString: "#,##0"
+		displayFolder: Work Execution
+		lineageTag: edab7a0e-7b77-5777-94b5-f9aeb951021a
+
+	/// Share of work orders that were planned.
+	measure 'Planned Work %' = DIVIDE ( CALCULATE ( [Work Orders], FactWorkOrder[is_planned] = TRUE () ), [Work Orders] )
+		formatString: "0.0%"
+		displayFolder: Work Execution
+		lineageTag: 6f5656e6-bfcf-5c8a-b435-d9c3d51a8047
+
+	/// Share of labor hours spent on planned work.
+	measure 'Planned Labor %' =
+			DIVIDE (
+			    CALCULATE ( SUM ( FactWorkOrder[labor_hours] ), FactWorkOrder[is_planned] = TRUE () ),
+			    SUM ( FactWorkOrder[labor_hours] )
+			)
+		formatString: "0.0%"
+		displayFolder: Work Execution
+		lineageTag: 85281dd0-3ead-586d-88b7-2f50230db3fa
+
+	/// Completed preventive work orders.
+	measure 'PMs Completed' = CALCULATE ( [Work Orders], DimWorkType[work_type] = "Preventive", FactWorkOrder[is_complete] = TRUE () )
+		formatString: "#,##0"
+		displayFolder: Work Execution
+		lineageTag: 16f945ed-9c4c-5522-9bcb-6769d5b2f4da
+
+	/// Share of completed preventive work finished by its due date.
+	measure 'PM On-Time %' = DIVIDE ( CALCULATE ( [PMs Completed], FactWorkOrder[days_late] = 0 ), [PMs Completed] )
+		formatString: "0.0%"
+		displayFolder: Work Execution
+		lineageTag: 4a0ca96a-1b03-5651-8964-d1efa43910d5
+
+	/// Average days past due for completed preventive work.
+	measure 'Avg PM Days Late' =
+			CALCULATE (
+			    AVERAGE ( FactWorkOrder[days_late] ),
+			    DimWorkType[work_type] = "Preventive",
+			    FactWorkOrder[is_complete] = TRUE ()
+			)
+		formatString: "0.0"
+		displayFolder: Work Execution
+		lineageTag: a6eca8cb-6d8e-5995-8b69-1f3d0f72cf0e
+
+	/// Work orders not yet complete.
+	measure 'Open Work Orders' = CALCULATE ( [Work Orders], FactWorkOrder[is_complete] = FALSE () )
+		formatString: "#,##0"
+		displayFolder: Work Execution
+		lineageTag: 1034b182-cbf9-5c61-9157-4b0d401f099a
+
+	/// Open work orders past their due date on the as-of date. Returns 0 when work orders exist but none are overdue.
+	measure 'Overdue Work Orders' =
+			VAR AsOf = [As Of Date]
+			VAR Overdue =
+			    CALCULATE (
+			        [Work Orders],
+			        FactWorkOrder[is_complete] = FALSE (),
+			        FactWorkOrder[due_date] < AsOf
+			    )
+			RETURN
+			    IF ( ISEMPTY ( FactWorkOrder ), BLANK (), COALESCE ( Overdue, 0 ) )
+		formatString: "#,##0"
+		displayFolder: Work Execution
+		lineageTag: e87f607e-bbf5-5a1b-b7bc-15d022232115
+
+	/// For one open work order: days from creation to the as-of date.
+	measure 'Days Open' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    IF (
+			        NOT ISEMPTY ( FactWorkOrder )
+			            && HASONEVALUE ( FactWorkOrder[work_order_id] )
+			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] ),
+			        DATEDIFF ( SELECTEDVALUE ( FactWorkOrder[created_date] ), AsOf, DAY )
+			    )
+		formatString: "0"
+		displayFolder: Work Execution
+		lineageTag: 4348544a-338e-5775-8d95-d8a2899c5e4d
+
+	/// For one open work order: days past its due date on the as-of date. Blank when not overdue.
+	measure 'Days Overdue' =
+			VAR AsOf = [As Of Date]
+			VAR Due = SELECTEDVALUE ( FactWorkOrder[due_date] )
+			RETURN
+			    IF (
+			        NOT ISEMPTY ( FactWorkOrder )
+			            && HASONEVALUE ( FactWorkOrder[work_order_id] )
+			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] )
+			            && NOT ISBLANK ( Due )
+			            && Due < AsOf,
+			        DATEDIFF ( Due, AsOf, DAY )
+			    )
+		formatString: "0"
+		displayFolder: Work Execution
+		lineageTag: 5d834ab9-fb25-5a3e-882a-cdf17ad91f42
+
+	/// For work order tables: cost of the work orders in context, 0 when none is recorded yet. Blank when no work order is in context, so a table row only shows for a real work order.
+	measure 'WO Cost' = IF ( ISEMPTY ( FactWorkOrder ), BLANK (), COALESCE ( [Maintenance Cost], 0 ) )
+		formatString: "$#,##0"
+		displayFolder: Work Execution
+		lineageTag: bbd50012-1811-512d-b77c-a563dee5dd7c
+
+	/// For work order tables: unplanned downtime booked against the work orders in context. Blank when no work order is in context.
+	measure 'WO Unplanned Downtime Hours' =
+			IF (
+			    ISEMPTY ( FactWorkOrder ),
+			    BLANK (),
+			    CALCULATE (
+			        [Unplanned Downtime Hours],
+			        TREATAS ( VALUES ( FactWorkOrder[work_order_id] ), FactDowntime[work_order_id] ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+			)
+		formatString: "#,##0.0"
+		displayFolder: Work Execution
+		lineageTag: b96d0d8c-6884-5f02-807b-d3271777b04d
+
+	/// Pieces of equipment in context.
+	measure 'Equipment Count' = DISTINCTCOUNT ( DimEquipment[equipment_code] )
+		formatString: "#,##0"
+		displayFolder: Asset Management
+		lineageTag: 3df34240-0e04-5a66-ac88-f61b1b7466e9
+
+	/// Average equipment age in years on the as-of date.
+	measure 'Equipment Age Years' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    AVERAGEX (
+			        VALUES ( DimEquipment[equipment_code] ),
+			        YEARFRAC ( CALCULATE ( MAX ( DimEquipment[in_service_date] ) ), AsOf )
+			    )
+		formatString: "0.0"
+		displayFolder: Asset Management
+		lineageTag: d519798c-351a-53a0-9b49-3b995cf8e6dd
+
+	/// Average share of design life used on the as-of date.
+	measure 'Design Life Used %' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    AVERAGEX (
+			        VALUES ( DimEquipment[equipment_code] ),
+			        DIVIDE (
+			            YEARFRAC ( CALCULATE ( MAX ( DimEquipment[in_service_date] ) ), AsOf ),
+			            CALCULATE ( MAX ( DimEquipment[design_life_years] ) )
+			        )
+			    )
+		formatString: "0%"
+		displayFolder: Asset Management
+		lineageTag: 67c062f1-dc67-5b36-ae51-79ccf319cc9e
+
+	/// Average years of design life left on the as-of date.
+	measure 'Remaining Life Years' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    AVERAGEX (
+			        VALUES ( DimEquipment[equipment_code] ),
+			        MAX (
+			            0,
+			            CALCULATE ( MAX ( DimEquipment[design_life_years] ) )
+			                - YEARFRAC ( CALCULATE ( MAX ( DimEquipment[in_service_date] ) ), AsOf )
+			        )
+			    )
+		formatString: "0.0"
+		displayFolder: Asset Management
+		lineageTag: b5c075c4-8ae4-5d0a-8165-dfd4f819bc0c
+
+	/// Equipment at or past the replacement life setting. Returns 0 when none are.
+	measure 'Equipment Near End of Life' =
+			VAR Near =
+			    COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Design Life Used %] >= [Setting Replace Life %] ) )
+			RETURN
+			    COALESCE ( Near, 0 )
+		formatString: "#,##0"
+		displayFolder: Asset Management
+		lineageTag: 8993e57c-a798-58ad-93c8-46e2ab8c5c0c
+
+	/// Highest consequence-of-failure score in context, 1 to 5. Saved on the Settings page, or from the equipment list when nothing is saved.
+	measure 'Criticality' =
+			VAR Setting =
+			    CALCULATE ( MAX ( EquipmentSetting[criticality] ), TREATAS ( VALUES ( DimEquipment[equipment_code] ), EquipmentSetting[equipment_code] ) )
+			RETURN
+			    COALESCE ( Setting, MAX ( DimEquipment[criticality] ) )
+		formatString: "0"
+		displayFolder: Asset Management
+		lineageTag: ccb9560a-a3f7-5f8c-8235-6386db986a54
+
+	/// Demo scoring, 1 to 5, highest in context: 1 to 4 for design life used, plus 1 for repeat failures in context, plus 1 for an open alert. The life bands and the repeat count are plant settings.
+	measure 'Likelihood Score' =
+			VAR MidLife = [Setting Mid Life %]
+			VAR WornAt = [Setting Worn Life %]
+			VAR ReplaceAt = [Setting Replace Life %]
+			VAR RepeatCount = [Setting Repeat Failures]
+			RETURN
+			    MAXX (
+			        VALUES ( DimEquipment[equipment_code] ),
+			        VAR LifeUsed = [Design Life Used %]
+			        VAR LifeBand =
+			            SWITCH ( TRUE (), LifeUsed >= ReplaceAt, 4, LifeUsed >= WornAt, 3, LifeUsed >= MidLife, 2, 1 )
+			        VAR FailureBump = IF ( [Unplanned Failures] >= RepeatCount, 1, 0 )
+			        VAR AlertBump = IF ( [Open Alerts] > 0, 1, 0 )
+			        RETURN
+			            MIN ( 5, LifeBand + FailureBump + AlertBump )
+			    )
+		formatString: "0"
+		displayFolder: Asset Management
+		lineageTag: dae896d6-6746-5bf5-a4b4-793a22d86c23
+
+	/// Criticality times likelihood, 1 to 25, highest piece in context.
+	measure 'Risk Score' = MAXX ( VALUES ( DimEquipment[equipment_code] ), [Criticality] * [Likelihood Score] )
+		formatString: "0"
+		displayFolder: Asset Management
+		lineageTag: 8a13155d-ba05-51fb-a4b1-ddb33672fa73
+
+	/// Equipment whose Risk Score is at or over its own high-risk score setting. Returns 0 when none are.
+	measure 'High Risk Equipment' =
+			VAR HighRisk =
+			    COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), NOT ISBLANK ( [Setting High Risk Score] ) && [Risk Score] >= [Setting High Risk Score] ) )
+			RETURN
+			    COALESCE ( HighRisk, 0 )
+		formatString: "#,##0"
+		displayFolder: Asset Management
+		lineageTag: fbe032d2-e340-5596-9e78-44a87deaa6fe
+
+	/// Risk score at or above which a piece of equipment counts as high risk, lowest in context. Saved for the equipment, or for the whole plant.
+	measure 'Setting High Risk Score' = CALCULATE ( MIN ( EquipmentSetting[risk_limit] ), TREATAS ( VALUES ( DimEquipment[equipment_code] ), EquipmentSetting[equipment_code] ) )
+		formatString: "0"
+		isHidden
+		displayFolder: Settings
+		lineageTag: 3a5638f9-827d-5c93-8f8b-6d8984a176e5
+
+	/// Share of design life used at which a piece of equipment should be budgeted for replacement.
+	measure 'Setting Replace Life %' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "end_of_life" )
+		formatString: "0%"
+		isHidden
+		displayFolder: Settings
+		lineageTag: 15d3aa82-2dbb-583f-a31a-a9d30842ad6b
+
+	/// Share of design life used from which repeat failures point to replacement rather than repair.
+	measure 'Setting Worn Life %' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "late_life" )
+		formatString: "0%"
+		isHidden
+		displayFolder: Settings
+		lineageTag: 91d60ae4-cad7-5d83-b465-488363fb1e8e
+
+	/// Unplanned failures in context that count as repeat failures.
+	measure 'Setting Repeat Failures' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "repeat_failures" )
+		formatString: "0"
+		isHidden
+		displayFolder: Settings
+		lineageTag: cc0f9a78-6646-5270-a90a-d5a209104597
+
+	/// Risk score that turns equipment amber.
+	measure 'Setting Watch Score' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "watch_level" )
+		formatString: "0"
+		displayFolder: Settings
+		lineageTag: 363a0d8d-fb5b-57a8-8d34-2282d58e8ae4
+
+	/// Share of design life used that scores 2 for likelihood.
+	measure 'Setting Mid Life %' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "mid_life" )
+		formatString: "0%"
+		displayFolder: Settings
+		lineageTag: 248e2b7f-7d2e-5fcc-bcf9-35a25097360c
+
+	/// What an hour down costs, highest in context. Saved for the equipment, or for the whole plant.
+	measure 'Downtime Cost per Hour' = CALCULATE ( MAX ( EquipmentSetting[downtime_cost_per_hour] ), TREATAS ( VALUES ( DimEquipment[equipment_code] ), EquipmentSetting[equipment_code] ) )
+		formatString: "$#,##0"
+		displayFolder: Settings
+		lineageTag: b4514821-2d5e-5747-ba96-ad9369addac8
+
+	/// Sent to the save function: the one piece in context, ALL when nothing is picked, or SEVERAL, which the function refuses.
+	measure 'Setting Target' =
+			VAR InView = DISTINCTCOUNT ( DimEquipment[equipment_code] )
+			VAR Everything = CALCULATE ( DISTINCTCOUNT ( DimEquipment[equipment_code] ), REMOVEFILTERS () )
+			RETURN
+			    SWITCH ( InView, 1, MAX ( DimEquipment[equipment_code] ), Everything, "ALL", "SEVERAL" )
+		isHidden
+		displayFolder: Settings
+		lineageTag: 631ec454-83c0-595f-b42e-6ae76f7fcd9a
+
+	/// Report text: what a save will change.
+	measure 'Setting Target Label' =
+			VAR Target = [Setting Target]
+			VAR PickedReading = IF ( HASONEFILTER ( DimMeasure[measure_name] ), SELECTEDVALUE ( DimMeasure[measure_name] ) )
+			RETURN
+			    SWITCH (
+			        Target,
+			        "ALL", "Changing the whole plant. Click a row to change just that piece.",
+			        "SEVERAL", "Pick one piece of equipment, or clear the selection.",
+			        "Changing " & Target & " only. "
+			            & IF ( ISBLANK ( PickedReading ), "Pick a reading to change its limit.", "Alert limit: " & PickedReading & "." )
+			    )
+		isHidden
+		displayFolder: Settings
+		lineageTag: ad56354c-968d-5861-9db4-3bdcfd41145b
+
+	/// Limit in force today, for one kind of reading at a time, lowest in context. Alerts already raised keep the limit they were judged by.
+	measure 'Reading Limit Now' =
+			IF (
+			    HASONEVALUE ( DimMeasure[measure_code] ),
+			    CALCULATE (
+			        MIN ( AlertLimit[limit_value] ),
+			        TREATAS ( VALUES ( DimEquipment[equipment_code] ), AlertLimit[equipment_code] ),
+			        TREATAS ( VALUES ( DimMeasure[measure_code] ), AlertLimit[reading] )
+			    )
+			)
+		formatString: "#,##0.0##"
+		displayFolder: Settings
+		lineageTag: 04eeb437-c469-54a1-852f-596c68bfe297
+
+	/// Sent to the save function: which alert limit to change. Empty until one reading is picked on the Settings page.
+	measure 'Setting Reading' = IF ( HASONEFILTER ( DimMeasure[measure_name] ), SELECTEDVALUE ( DimMeasure[measure_code], "" ), "" )
+		isHidden
+		displayFolder: Settings
+		lineageTag: 83b78e4a-d349-506c-9639-7a9932709653
+
+	/// Unplanned Downtime Hours in the 12 months up to the as-of date.
+	measure 'Last 12 Months Downtime' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Downtime Hours], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+		formatString: "#,##0.0"
+		displayFolder: Story
+		lineageTag: 89677042-1761-58fb-8fa9-2af8a5aeeabf
+
+	/// Unplanned Downtime Hours in the 12 months before that.
+	measure 'Prior 12 Months Downtime' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Downtime Hours], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+		formatString: "#,##0.0"
+		displayFolder: Story
+		lineageTag: 8dc5c38d-2418-5440-94c8-b15b5f1ea267
+
+	/// Unplanned Cost in the 12 months up to the as-of date.
+	measure 'Last 12 Months Unplanned Cost' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Cost], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+		formatString: "$#,##0"
+		displayFolder: Story
+		lineageTag: 5baa50ac-33db-5858-9c45-e19939e2ef27
+
+	/// Unplanned Cost in the 12 months before that.
+	measure 'Prior 12 Months Unplanned Cost' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Cost], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+		formatString: "$#,##0"
+		displayFolder: Story
+		lineageTag: 37aac868-16c7-5ba1-a86a-b190b2af7a0f
+
+	/// Unplanned Failures in the 12 months up to the as-of date.
+	measure 'Last 12 Months Failures' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+		formatString: "#,##0.0"
+		displayFolder: Story
+		lineageTag: 08e74a9c-800f-59c2-8874-5b4a26004eb8
+
+	/// Unplanned Failures in the 12 months before that.
+	measure 'Prior 12 Months Failures' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+		formatString: "#,##0.0"
+		displayFolder: Story
+		lineageTag: cf3171aa-5e06-5d74-aab8-fd38d04074b1
+
+	/// PM On-Time % in the 12 months up to the as-of date.
+	measure 'Last 12 Months PM On-Time' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [PM On-Time %], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+		formatString: "0.0%"
+		displayFolder: Story
+		lineageTag: 4ed2f276-387d-5541-92c6-28382d569955
+
+	/// PM On-Time % in the 12 months before that.
+	measure 'Prior 12 Months PM On-Time' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [PM On-Time %], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+		formatString: "0.0%"
+		displayFolder: Story
+		lineageTag: 5d18b0e9-e8a1-5a78-99d1-6488b70ecf44
+
+	/// Early Repair % in the 12 months up to the as-of date.
+	measure 'Last 12 Months Early Repair' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Early Repair %], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+		formatString: "0.0%"
+		displayFolder: Story
+		lineageTag: 9489ac14-0048-5d66-b83e-b5d05f627823
+
+	/// Early Repair % in the 12 months before that.
+	measure 'Prior 12 Months Early Repair' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Early Repair %], DATESINPERIOD ( DimDate[date], EDATE ( AsOf, -12 ), -12, MONTH ) )
+		formatString: "0.0%"
+		displayFolder: Story
+		lineageTag: 9ac41c0d-60e0-5fc4-8053-9cfcc5a5eda8
+
+	/// Change in unplanned downtime, last 12 months against the 12 before.
+	measure 'Unplanned Downtime Change %' = DIVIDE ( [Last 12 Months Downtime] - [Prior 12 Months Downtime], [Prior 12 Months Downtime] )
+		formatString: "+0%;-0%;0%"
+		displayFolder: Story
+		lineageTag: d9564672-ce0f-50e3-aa25-9b2ffd15d198
+
+	/// Change in unplanned cost, last 12 months against the 12 before.
+	measure 'Unplanned Cost Change %' = DIVIDE ( [Last 12 Months Unplanned Cost] - [Prior 12 Months Unplanned Cost], [Prior 12 Months Unplanned Cost] )
+		formatString: "+0%;-0%;0%"
+		displayFolder: Story
+		lineageTag: c7fecf6a-25b0-5da0-ac4e-2e1ad44f502e
+
+	/// Report text: what's at risk.
+	measure 'Story Risk' =
+			VAR High = [High Risk Equipment]
+			VAR NearEnd = [Equipment Near End of Life]
+			VAR OpenA = COALESCE ( [Open Alerts], 0 )
+			RETURN
+			    FORMAT ( High, "0" ) & IF ( High = 1, " piece of equipment is", " pieces of equipment are" ) & " at or over the risk limit. "
+			        & FORMAT ( NearEnd, "0" ) & IF ( NearEnd = 1, " has", " have" ) & " used " & FORMAT ( [Setting Replace Life %], "0%" ) & " of design life, and "
+			        & FORMAT ( OpenA, "0" ) & IF ( OpenA = 1, " alert is", " alerts are" ) & " still open."
+		isHidden
+		displayFolder: Story
+		lineageTag: 9b560734-b198-5ef5-a42a-cdf74f265890
+
+	/// Report text: why equipment fails.
+	measure 'Story Why' =
+			VAR RanToFailure = COALESCE ( [Alerts Ran To Failure], 0 )
+			VAR Closed = RanToFailure + COALESCE ( [Alerts Repaired Early], 0 )
+			RETURN
+			    IF (
+			        Closed = 0,
+			        "No closed alerts in this selection.",
+			        "Alerts gave " & FORMAT ( [Min Days of Warning], "0" ) & " to " & FORMAT ( [Max Days of Warning], "0" )
+			            & " days of warning, yet " & FORMAT ( RanToFailure, "0" ) & " of " & FORMAT ( Closed, "0" )
+			            & " closed alerts ended in failure. Each failure cost " & FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and "
+			            & FORMAT ( [Downtime per Run-to-Failure], "0" ) & " hours down, against "
+			            & FORMAT ( [Cost per Early Repair], "$#,##0" ) & " and " & FORMAT ( [Downtime per Early Repair], "0" )
+			            & " hours when repaired early."
+			    )
+		isHidden
+		displayFolder: Story
+		lineageTag: 64765d58-48a4-5784-a265-9daf9e9c63b2
+
+	/// Report text: what changed in the last 12 months.
+	measure 'Story Trend' =
+			VAR Chg = [Unplanned Downtime Change %]
+			RETURN
+			    IF (
+			        ISBLANK ( Chg ),
+			        "Not enough history for a 12-month comparison.",
+			        "Unplanned downtime is " & IF ( Chg <= 0, "down ", "up " ) & FORMAT ( ABS ( Chg ), "0%" )
+			            & " on the 12 months before (" & FORMAT ( [Last 12 Months Downtime], "#,##0" ) & " h against "
+			            & FORMAT ( [Prior 12 Months Downtime], "#,##0" ) & " h). Alerts repaired early: "
+			            & FORMAT ( [Last 12 Months Early Repair], "0%" ) & " against " & FORMAT ( [Prior 12 Months Early Repair], "0%" ) & " the 12 months before."
+			    )
+		isHidden
+		displayFolder: Story
+		lineageTag: 3f921e6b-e11a-5936-bfde-adf69b76d2a9
+
+	/// Report text: what to do next.
+	measure 'Story Next' =
+			VAR OnTimeNow = [Last 12 Months PM On-Time]
+			VAR OnTimeBefore = [Prior 12 Months PM On-Time]
+			VAR Overdue = COALESCE ( [Overdue Work Orders], 0 )
+			RETURN
+			    "PMs finished on time " & IF ( FORMAT ( OnTimeNow, "0%" ) = FORMAT ( OnTimeBefore, "0%" ), "held at " & FORMAT ( OnTimeNow, "0%" ), IF ( OnTimeNow < OnTimeBefore, "slipped to ", "rose to " ) & FORMAT ( OnTimeNow, "0%" ) & " from " & FORMAT ( OnTimeBefore, "0%" ) )
+			        & ". Plan work at the first alert, clear the " & FORMAT ( Overdue, "0" )
+			        & IF ( Overdue = 1, " overdue order", " overdue orders" ) & ", and plan replacements for equipment near end of life."
+		isHidden
+		displayFolder: Story
+		lineageTag: b77c8fdf-e081-5f16-8070-7f26ab9d2f34
+
+	/// Report text: the equipment in context with its kind, site, role and criticality. Asks for a pick when more than one piece is in context.
+	measure 'Equipment Summary' =
+			IF (
+			    HASONEVALUE ( DimEquipment[equipment_code] ),
+			    VALUES ( DimEquipment[equipment_code] ) & "   ·   " & MAX ( DimEquipment[equipment_name] ) & "   ·   " & MAX ( DimEquipment[equipment_type] )
+			        & "   ·   " & MAX ( DimSite[site_name] ) & "   ·   " & MAX ( DimEquipment[standby_role] ) & "   ·   Criticality " & FORMAT ( [Criticality], "0" ),
+			    "Pick a piece of equipment"
+			)
+		isHidden
+		displayFolder: Story
+		lineageTag: 53817a85-9408-5776-8e2f-c7dcd41963dc
+
+	/// Report text, one piece of equipment: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch.
+	measure 'Suggested Action' =
+			IF (
+			    HASONEVALUE ( DimEquipment[equipment_code] ) && NOT ISEMPTY ( DimEquipment ),
+			    VAR LifeUsed = [Design Life Used %]
+			    VAR LifeText = FORMAT ( LifeUsed, "0%" ) & " of life used"
+			    VAR Failures = COALESCE ( [Unplanned Failures], 0 )
+			    VAR Overdue = COALESCE ( [Overdue Work Orders], 0 )
+			    VAR OpenA = COALESCE ( [Open Alerts], 0 )
+			    VAR ReplaceAt = [Setting Replace Life %]
+			    VAR WornAt = [Setting Worn Life %]
+			    VAR Repeat = [Setting Repeat Failures]
+			    VAR Risk = [Risk Score]
+			    VAR RiskLimit = [Setting High Risk Score]
+			    RETURN
+			        SWITCH (
+			            TRUE (),
+			            OpenA > 0 && LifeUsed >= ReplaceAt, "Repair now, then budget a replacement: " & LifeText,
+			            OpenA > 0, "Repair now: a condition alert is open",
+			            LifeUsed >= ReplaceAt, "Budget a replacement: " & LifeText,
+			            Failures >= Repeat && LifeUsed >= WornAt, "Budget a replacement: " & FORMAT ( Failures, "0" ) & " failures and " & LifeText,
+			            Failures >= Repeat, "Find and fix the cause: " & FORMAT ( Failures, "0" ) & " unplanned failures",
+			            Overdue > 0, "Clear " & FORMAT ( Overdue, "0" ) & IF ( Overdue = 1, " overdue work order", " overdue work orders" ),
+			            NOT ISBLANK ( RiskLimit ) && Risk >= RiskLimit, "Plan work to lower its risk: score " & FORMAT ( Risk, "0" ) & ", limit " & FORMAT ( RiskLimit, "0" ),
+			            LifeUsed >= WornAt, "Watch: " & LifeText & ", plan its replacement",
+			            "Watch: keep PMs on schedule"
+			        )
+			)
+		isHidden
+		displayFolder: Story
+		lineageTag: fdae2eb3-6d44-5e43-a725-fbb36acb9230
+
+	/// Report text, one piece of equipment: the suggested action when it calls for work now. Blank for equipment to watch.
+	measure 'Next Step' =
+			VAR Action = [Suggested Action]
+			RETURN
+			    IF ( NOT ISBLANK ( Action ) && LEFT ( Action, 6 ) <> "Watch:", Action )
+		isHidden
+		displayFolder: Story
+		lineageTag: 46842886-1f95-522e-8d9e-78e15c04fc47
+
+	/// Risk score for equipment that has a next step, blank otherwise, so the action list shows only that equipment.
+	measure 'Action Priority' = IF ( NOT ISBLANK ( [Next Step] ), [Risk Score] )
+		isHidden
+		displayFolder: Story
+		lineageTag: 182c2184-50e9-5bba-aa17-95ebe9613c0e
+
+	/// Report text, one piece of equipment: the reading that is closest to its limit.
+	measure 'Closest Reading' =
+			IF (
+			    HASONEVALUE ( DimEquipment[equipment_code] ),
+			    VAR Scored =
+			        CALCULATETABLE (
+			            ADDCOLUMNS (
+			                SUMMARIZE ( EquipmentMeasure, DimMeasure[measure_key], DimMeasure[measure_name] ),
+			                "@Drift", [Last 7 Days Drift %]
+			            ),
+			            REMOVEFILTERS ( DimMeasure )
+			        )
+			    RETURN
+			        MAXX ( TOPN ( 1, Scored, [@Drift], DESC, DimMeasure[measure_key], ASC ), DimMeasure[measure_name] )
+			)
+		isHidden
+		displayFolder: Story
+		lineageTag: a1cde5b1-9285-5b72-9715-c5f81d0eb18c
+
+	/// Report text: the name of the one piece of equipment in context, for tooltips.
+	measure 'Equipment Name' = SELECTEDVALUE ( DimEquipment[equipment_name] )
+		isHidden
+		displayFolder: Story
+		lineageTag: 9ffafbda-b297-5504-bb2b-d053a69d1646
+
+	/// Report formatting helper: red at or over its risk limit, amber from the watch score, blue otherwise.
+	measure 'Risk Color' =
+			VAR Risk = [Risk Score]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), [High Risk Equipment] > 0, "#F87171", Risk >= [Setting Watch Score], "#FBBF24", "#60A5FA" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: b5eacc02-08dd-5819-bd2c-59544e512406
+
+	/// Report formatting helper: color for an alert outcome.
+	measure 'Outcome Color' =
+			SWITCH (
+			    SELECTEDVALUE ( FactAlert[outcome] ),
+			    "Ran to failure", "#F87171",
+			    "Repaired before failure", "#60A5FA",
+			    "Repair planned", "#FBBF24",
+			    "Cleared on its own", "#94A3B8",
+			    "#CBD5E1"
+			)
+		isHidden
+		displayFolder: Formatting
+		lineageTag: 754d16b2-95d2-523d-89f4-cb5e72e0b6cc
+
+	/// Report formatting helper: color for a work order priority.
+	measure 'Priority Color' = SWITCH ( SELECTEDVALUE ( DimWorkType[priority_name] ), "High", "#F87171", "Medium", "#FBBF24", "#CBD5E1" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: f5409035-a7b6-5074-aba4-26d85f749f80
+
+	/// Report formatting helper: red when a work order is overdue.
+	measure 'Overdue Color' = IF ( NOT ISBLANK ( [Days Overdue] ), "#F87171", "#CBD5E1" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: 086b8a43-0c29-5713-8ac4-f60a8f34ed2a
+
+	/// Report formatting helper: red past the limit, amber from halfway to it.
+	measure 'Drift Color' =
+			VAR Drift = [Last 7 Days Drift %]
+			RETURN
+			    SWITCH ( TRUE (), Drift > 1, "#F87171", Drift >= 0.5, "#FBBF24", "#CBD5E1" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: 4048096c-b758-5b6a-8737-67ac30a3a52f
+
+	/// Report formatting helper: red when a reading is past its limit, amber from halfway to it.
+	measure 'Closest Color' =
+			VAR Drift = [Closest to Limit %]
+			RETURN
+			    SWITCH ( TRUE (), Drift > 1, "#F87171", Drift >= 0.5, "#FBBF24", "#CBD5E1" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: 929090cc-af64-5a45-a23c-15b4e22b29a4
+
+	/// KPI card display of [Alerts]: the value as text, or a dash when it is blank.
+	measure 'Card Alerts' =
+			VAR Value = [Alerts]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: be2935d4-f1e4-539b-a5e2-46006b7b5fde
+
+	/// KPI card display of [Availability %]: the value as text, or a dash when it is blank.
+	measure 'Card Availability %' =
+			VAR Value = [Availability %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 877fc3db-98f7-5ce2-ba48-2ec1c9016919
+
+	/// KPI card display of [Avg Days of Warning]: the value as text, or a dash when it is blank.
+	measure 'Card Avg Days of Warning' =
+			VAR Value = [Avg Days of Warning]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 3e800ed3-161c-5b14-b4c1-fc2fca5ea0bd
+
+	/// KPI card display of [Avg PM Days Late]: the value as text, or a dash when it is blank.
+	measure 'Card Avg PM Days Late' =
+			VAR Value = [Avg PM Days Late]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: e5200d30-e59e-5e24-bbcb-2cd69c0a6ef9
+
+	/// KPI card display of [Closest to Limit %]: the value as text, or a dash when it is blank.
+	measure 'Card Closest to Limit %' =
+			VAR Value = [Closest to Limit %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 202bc560-0094-59fa-9415-1eb1e9d5be07
+
+	/// KPI card display of [Cost per Early Repair]: the value as text, or a dash when it is blank.
+	measure 'Card Cost per Early Repair' =
+			VAR Value = [Cost per Early Repair]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 0b876211-143f-50d6-957a-683a7dab6813
+
+	/// KPI card display of [Cost per Run-to-Failure]: the value as text, or a dash when it is blank.
+	measure 'Card Cost per Run-to-Failure' =
+			VAR Value = [Cost per Run-to-Failure]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 5bb4d601-b587-50cf-b809-976a49fdba46
+
+	/// KPI card display of [Design Life Used %]: the value as text, or a dash when it is blank.
+	measure 'Card Design Life Used %' =
+			VAR Value = [Design Life Used %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: f262ca69-75aa-5706-aeda-be0d3142b8a8
+
+	/// KPI card display of [Downtime Cost per Hour]: the value as text, or a dash when it is blank.
+	measure 'Card Downtime Cost per Hour' =
+			VAR Value = [Downtime Cost per Hour]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: aa81da09-1e1e-554e-a7f2-e2335752f636
+
+	/// KPI card display of [Early Repair %]: the value as text, or a dash when it is blank.
+	measure 'Card Early Repair %' =
+			VAR Value = [Early Repair %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: a8333b43-83e3-56bb-b9e1-e55bbd4a2a8d
+
+	/// KPI card display of [Equipment Near End of Life]: the value as text, or a dash when it is blank.
+	measure 'Card Equipment Near End of Life' =
+			VAR Value = [Equipment Near End of Life]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 649d76f4-290f-577a-bf53-ceb04409ab79
+
+	/// KPI card display of [Equipment Past a Limit]: the value as text, or a dash when it is blank.
+	measure 'Card Equipment Past a Limit' =
+			VAR Value = [Equipment Past a Limit]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: dfca7612-af55-5dea-8032-bc0c56edbb13
+
+	/// KPI card display of [High Risk Equipment]: the value as text, or a dash when it is blank.
+	measure 'Card High Risk Equipment' =
+			VAR Value = [High Risk Equipment]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: b96d013e-87b5-53e7-bd55-305e238a6ca2
+
+	/// KPI card display of [Last 12 Months Downtime Cost]: the value as text, or a dash when it is blank.
+	measure 'Card Last 12 Months Downtime Cost' =
+			VAR Value = [Last 12 Months Downtime Cost]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 16af05cf-8a08-5880-b3d1-7f5fa4b3f320
+
+	/// KPI card display of [MTBF Hours]: the value as text, or a dash when it is blank.
+	measure 'Card MTBF Hours' =
+			VAR Value = [MTBF Hours]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 6796cc46-7790-5073-a2f4-bc872125d55c
+
+	/// KPI card display of [MTTR Hours]: the value as text, or a dash when it is blank.
+	measure 'Card MTTR Hours' =
+			VAR Value = [MTTR Hours]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 16666b9a-be6c-52b3-b747-7b68b4463758
+
+	/// KPI card display of [Maintenance Cost]: the value as text, or a dash when it is blank.
+	measure 'Card Maintenance Cost' =
+			VAR Value = [Maintenance Cost]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: ce0887d3-41a9-5123-8324-96abc00de189
+
+	/// KPI card display of [Open Alerts]: the value as text, or a dash when it is blank.
+	measure 'Card Open Alerts' =
+			VAR Value = [Open Alerts]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: a37d14cc-c2b4-5bd1-b4ee-59ddf2b0dbe4
+
+	/// KPI card display of [Open Work Orders]: the value as text, or a dash when it is blank.
+	measure 'Card Open Work Orders' =
+			VAR Value = [Open Work Orders]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 402e04bd-c351-56bb-99e5-a1092ef812f8
+
+	/// KPI card display of [Overdue Work Orders]: the value as text, or a dash when it is blank.
+	measure 'Card Overdue Work Orders' =
+			VAR Value = [Overdue Work Orders]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: ad3c30f6-f9af-54c8-852e-77247e2b2aec
+
+	/// KPI card display of [PM On-Time %]: the value as text, or a dash when it is blank.
+	measure 'Card PM On-Time %' =
+			VAR Value = [PM On-Time %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: eed433c5-d2d0-540f-b51b-3c9f4be3e029
+
+	/// KPI card display of [Planned Labor %]: the value as text, or a dash when it is blank.
+	measure 'Card Planned Labor %' =
+			VAR Value = [Planned Labor %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 3f4b112e-2d60-5cc7-bac6-7a2abe5a3978
+
+	/// KPI card display of [Planned Work %]: the value as text, or a dash when it is blank.
+	measure 'Card Planned Work %' =
+			VAR Value = [Planned Work %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 23c483fb-9fa4-57c6-8b07-0177ceea540d
+
+	/// KPI card display of [Reactive Cost %]: the value as text, or a dash when it is blank.
+	measure 'Card Reactive Cost %' =
+			VAR Value = [Reactive Cost %]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0%" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: fe148bfc-e6f7-5c53-8f02-8b593f0956e4
+
+	/// KPI card display of [Remaining Life Years]: the value as text, or a dash when it is blank.
+	measure 'Card Remaining Life Years' =
+			VAR Value = [Remaining Life Years]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0.0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 213d57fd-6fb8-5961-a34c-93558cf02510
+
+	/// KPI card display of [Replacement Value]: the value as text, or a dash when it is blank.
+	measure 'Card Replacement Value' =
+			VAR Value = [Replacement Value]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 167478fe-fc7e-5570-aff5-54ec56fdedbf
+
+	/// KPI card display of [Risk Score]: the value as text, or a dash when it is blank.
+	measure 'Card Risk Score' =
+			VAR Value = [Risk Score]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 78609e91-e66b-5164-9c94-2d0bf71d959b
+
+	/// KPI card display of [Unplanned Downtime Hours]: the value as text, or a dash when it is blank.
+	measure 'Card Unplanned Downtime Hours' =
+			VAR Value = [Unplanned Downtime Hours]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0.0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: e63c6150-3dcc-5a32-a21c-9d8a83cc2001
+
+	/// KPI card display of [Unplanned Failures]: the value as text, or a dash when it is blank.
+	measure 'Card Unplanned Failures' =
+			VAR Value = [Unplanned Failures]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: da9258a1-fed7-5aee-9126-1e7854fe62ed
+
+	column Value
+		dataType: int64
+		isHidden
+		isNameInferred
+		sourceColumn: [Value]
+		lineageTag: 4a978fad-b9cf-50d1-8757-9cb6eedd2f85
+		summarizeBy: none
+
+	partition _Measures = calculated
+		mode: import
+		source = {1}

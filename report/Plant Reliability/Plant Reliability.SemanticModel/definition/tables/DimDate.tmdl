@@ -1,0 +1,95 @@
+/// Calendar from the warehouse, one row per day.
+table DimDate
+	lineageTag: 2013b1c8-0bee-50b2-af72-85ba8432ff72
+	dataCategory: Time
+
+	/// Calendar date and key for the date table.
+	column date
+		dataType: dateTime
+		isKey
+		formatString: "yyyy-mm-dd"
+		displayFolder: Calendar
+		lineageTag: f795a1e0-1884-537f-a3d2-4af85ad56229
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Calendar year.
+	column year
+		dataType: int64
+		formatString: 0
+		displayFolder: Calendar
+		lineageTag: f91adde1-1ca5-57b1-a0dd-2c9b0e24a33a
+		summarizeBy: none
+		sourceColumn: year
+
+	/// Calendar quarter, 1 to 4.
+	column quarter
+		dataType: int64
+		formatString: 0
+		displayFolder: Calendar
+		lineageTag: 5d88b26a-9a37-5746-a280-9fe73b9483de
+		summarizeBy: none
+		sourceColumn: quarter
+
+	/// Month number. Sorts month_name.
+	column month
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Calendar
+		lineageTag: 72e899c8-27a4-539a-95a2-548420031da5
+		summarizeBy: none
+		sourceColumn: month
+
+	/// Month name.
+	column month_name
+		dataType: string
+		displayFolder: Calendar
+		lineageTag: 25adf89a-e4e9-5985-a5aa-75129d7889f6
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+	/// Monday that starts the week.
+	column week_start
+		dataType: dateTime
+		formatString: "yyyy-mm-dd"
+		displayFolder: Calendar
+		lineageTag: 4aa91d9f-84ed-5e63-9297-50be4c9561db
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Day of the week.
+	column day_name
+		dataType: string
+		displayFolder: Calendar
+		lineageTag: 527484b4-3e8d-519b-a9df-b565228aeceb
+		summarizeBy: none
+		sourceColumn: day_name
+
+	/// First day of the month, for monthly charts.
+	column month_start
+		dataType: dateTime
+		formatString: "mmm yyyy"
+		displayFolder: Calendar
+		lineageTag: 4bb4a79d-6135-524e-9770-825323252e78
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "dw", Item = "dim_date"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"date", "year", "quarter", "month", "month_name", "week_start", "day_name"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"date", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month", Int64.Type}, {"month_name", type text}, {"week_start", type date}, {"day_name", type text}}, "en-US"),
+				    Added0 = Table.AddColumn(Typed, "month_start", each Date.StartOfMonth([date]), type date)
+				in
+				    Added0

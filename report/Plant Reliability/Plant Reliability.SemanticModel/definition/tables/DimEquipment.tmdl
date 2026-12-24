@@ -1,0 +1,171 @@
+/// Every piece of equipment in the plant, one row each.
+table DimEquipment
+	lineageTag: 0cefe3c2-23eb-5d0c-9876-9b184791536d
+
+	/// Equipment key.
+	column equipment_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 6b73126a-a220-5b13-a191-bf97c3c48555
+		summarizeBy: none
+		sourceColumn: equipment_key
+
+	/// Equipment code, such as HS-03. The same code as the barcode in the CMMS.
+	column equipment_code
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 0e4b6a34-fdbb-56c5-b3bc-365aff09bc71
+		summarizeBy: none
+		sourceColumn: equipment_code
+
+	/// Equipment name.
+	column equipment_name
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 89a8b288-8030-57b6-b2ff-9db7ee73205f
+		summarizeBy: none
+		sourceColumn: equipment_name
+
+	/// Kind of equipment, such as Pump, Filter or Generator.
+	column equipment_class
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 699ddf93-7a26-5183-8620-6aa1625af430
+		summarizeBy: none
+		sourceColumn: equipment_class
+
+	/// What the equipment is for: Moving water, Treating water, or Controls and power.
+	column equipment_group
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 30d24497-99a6-5f38-9696-7f9bc83dfecd
+		summarizeBy: none
+		sourceColumn: equipment_group
+
+	/// Construction type.
+	column equipment_type
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 86699b8a-fae6-5896-bbc4-f009bc675c55
+		summarizeBy: none
+		sourceColumn: equipment_type
+
+	/// Site of the equipment.
+	column site_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: bfbe4c3a-895c-5644-8576-c2bdbbdc667c
+		summarizeBy: none
+		sourceColumn: site_key
+
+	/// Room or area where it stands.
+	column area
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 98988cb3-f813-59f3-bb32-c80b9a86041b
+		summarizeBy: none
+		sourceColumn: area
+
+	/// Code of the equipment it belongs to, such as the pump a motor drives.
+	column parent_code
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 88f64457-3e41-5c89-ae85-d01d8f94352c
+		summarizeBy: none
+		sourceColumn: parent_code
+
+	/// Duty or Standby.
+	column standby_role
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 59281906-0ba7-5752-8d33-64674af68f3f
+		summarizeBy: none
+		sourceColumn: standby_role
+
+	/// Consequence of failure, 1 to 5.
+	column criticality
+		dataType: int64
+		formatString: 0
+		displayFolder: Risk
+		lineageTag: a46f28c4-c143-5216-a7af-66ee2bf4f85b
+		summarizeBy: none
+		sourceColumn: criticality
+
+	/// Manufacturer.
+	column manufacturer
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 515886b7-31cf-5011-a2d1-c166b5949e29
+		summarizeBy: none
+		sourceColumn: manufacturer
+
+	/// Model number.
+	column model
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 800667b7-ddb4-5e45-bc03-9630126c9355
+		summarizeBy: none
+		sourceColumn: model
+
+	/// Date it went into service.
+	column in_service_date
+		dataType: dateTime
+		formatString: "yyyy-mm-dd"
+		displayFolder: Lifecycle
+		lineageTag: 0d5f39de-d444-591e-a281-1019d7926492
+		summarizeBy: none
+		sourceColumn: in_service_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Design life in years.
+	column design_life_years
+		dataType: int64
+		formatString: 0
+		displayFolder: Lifecycle
+		lineageTag: 4c81e7f5-d7d8-5996-8919-efd2b57c7ba7
+		summarizeBy: none
+		sourceColumn: design_life_years
+
+	/// Original purchase cost.
+	column purchase_cost
+		dataType: decimal
+		formatString: "$#,##0"
+		displayFolder: Lifecycle
+		lineageTag: c7e2f728-0a01-5e19-88b2-d83c3c5cf634
+		summarizeBy: none
+		sourceColumn: purchase_cost
+
+	/// Cost to replace it today.
+	column replacement_cost
+		dataType: decimal
+		formatString: "$#,##0"
+		displayFolder: Lifecycle
+		lineageTag: 2f6fe53f-1fc2-59ef-9224-bbccd5f22dd4
+		summarizeBy: none
+		sourceColumn: replacement_cost
+
+	/// Code and name together, for the equipment picker.
+	column equipment_label
+		dataType: string
+		displayFolder: Equipment
+		lineageTag: 5e45e126-7275-5344-a10b-910a17b1e77d
+		summarizeBy: none
+		sourceColumn: equipment_label
+
+	partition DimEquipment = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "plant", Item = "dim_equipment"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"equipment_key", "equipment_code", "equipment_name", "equipment_class", "equipment_group", "equipment_type", "site_key", "area", "parent_code", "standby_role", "criticality", "manufacturer", "model", "in_service_date", "design_life_years", "purchase_cost", "replacement_cost"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"equipment_key", Int64.Type}, {"equipment_code", type text}, {"equipment_name", type text}, {"equipment_class", type text}, {"equipment_group", type text}, {"equipment_type", type text}, {"site_key", Int64.Type}, {"area", type text}, {"parent_code", type text}, {"standby_role", type text}, {"criticality", Int64.Type}, {"manufacturer", type text}, {"model", type text}, {"in_service_date", type date}, {"design_life_years", Int64.Type}, {"purchase_cost", Currency.Type}, {"replacement_cost", Currency.Type}}, "en-US"),
+				    Added1 = Table.AddColumn(Typed, "equipment_label", each [equipment_code] & " · " & [equipment_name], type text)
+				in
+				    Added1

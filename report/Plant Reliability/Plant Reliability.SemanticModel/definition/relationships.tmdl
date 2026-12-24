@@ -1,0 +1,63 @@
+relationship 432aa554-d4c9-5c1e-9e60-c9146c80625b
+	fromColumn: DimEquipment.site_key
+	toColumn: DimSite.site_key
+
+relationship 27d02657-2ee6-5ce2-8c73-85111fad9b47
+	fromColumn: EquipmentMeasure.equipment_key
+	toColumn: DimEquipment.equipment_key
+
+relationship 96191c67-e7a7-5ef3-90aa-fdb08e164092
+	fromColumn: EquipmentMeasure.measure_key
+	toColumn: DimMeasure.measure_key
+
+relationship 19d5230a-c1f4-515a-9318-3bf45960bd63
+	fromColumn: FactReadingDay.equipment_key
+	toColumn: DimEquipment.equipment_key
+
+relationship 3fdda588-5b29-5464-bbeb-a31162ea1766
+	fromColumn: FactReadingDay.measure_key
+	toColumn: DimMeasure.measure_key
+
+relationship fcaf7e93-4ed0-567a-bef9-b2a3d6c26e37
+	fromColumn: FactReadingDay.date
+	toColumn: DimDate.date
+
+relationship d04a7d27-a765-5caa-89bf-2402f48a522a
+	fromColumn: FactAlert.equipment_key
+	toColumn: DimEquipment.equipment_key
+
+relationship e756fb10-793f-5e4c-88d1-0686d68e4750
+	fromColumn: FactAlert.measure_key
+	toColumn: DimMeasure.measure_key
+
+relationship 7f02ed36-1340-5ec0-addb-230f2500902a
+	fromColumn: FactAlert.start_date
+	toColumn: DimDate.date
+
+relationship 9764acc8-1be1-5e65-8fc7-bfbb6b562422
+	fromColumn: FactWorkOrder.equipment_key
+	toColumn: DimEquipment.equipment_key
+
+relationship c2e69944-5070-5b72-a70a-a6aecbccdd82
+	fromColumn: FactWorkOrder.created_date
+	toColumn: DimDate.date
+
+relationship cb404fb3-2f8c-5101-a401-46efd6724959
+	fromColumn: FactWorkOrder.work_type_key
+	toColumn: DimWorkType.work_type_key
+
+relationship 6214dc1b-12c2-53d8-95c3-84490aedfc15
+	fromColumn: FactWorkOrder.failure_mode_key
+	toColumn: DimFailureMode.failure_mode_key
+
+relationship 30247b45-5ca9-5dd6-b00e-88b5618cd341
+	fromColumn: FactDowntime.equipment_key
+	toColumn: DimEquipment.equipment_key
+
+relationship 04871b2b-2bbe-52db-9522-d2e2d8036722
+	fromColumn: FactDowntime.start_date
+	toColumn: DimDate.date
+
+relationship 649f4c0e-04f3-560f-b434-24382d1c29cc
+	fromColumn: FactDowntime.failure_mode_key
+	toColumn: DimFailureMode.failure_mode_key

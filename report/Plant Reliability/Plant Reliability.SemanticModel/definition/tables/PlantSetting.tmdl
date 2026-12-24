@@ -1,0 +1,38 @@
+/// Settings with one value for the whole plant, and the plant-wide starting values.
+table PlantSetting
+	lineageTag: 82647f91-c9fc-5052-8c6e-c711dde0c734
+
+	/// Setting key.
+	column setting
+		dataType: string
+		isKey
+		displayFolder: Settings
+		lineageTag: 08e5e25b-e5cc-5b07-947a-acc8fad769f6
+		summarizeBy: none
+		sourceColumn: setting
+
+	/// Setting name.
+	column label
+		dataType: string
+		displayFolder: Settings
+		lineageTag: 042f8d6e-6eee-52f4-9b62-a898c871b623
+		summarizeBy: none
+		sourceColumn: label
+
+	/// Value in force for the whole plant.
+	column value
+		dataType: decimal
+		formatString: "#,##0.###"
+		displayFolder: Settings
+		lineageTag: ab3ae730-034d-5fbd-a875-bbf13370698c
+		summarizeBy: none
+		sourceColumn: value
+
+	partition PlantSetting = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "cfg", Item = "v_plant_setting"]}[Data]
+				in
+				    Data

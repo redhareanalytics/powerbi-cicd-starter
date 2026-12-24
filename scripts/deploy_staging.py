@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ITEM_TYPES = ["SemanticModel", "Report"]
 # Reports that publish to their own workspace (see scripts/deploy_report.py)
 # and must never be published to the staging workspace.
-OWN_WORKSPACE_REPORTS = {"Pump Reliability"}
+OWN_WORKSPACE_REPORTS = {"Pump Reliability", "Plant Reliability"}
 
 
 def workspace_id() -> str:

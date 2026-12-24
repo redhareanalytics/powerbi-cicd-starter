@@ -1,0 +1,81 @@
+/// Daily readings: one row per piece of equipment, reading and day.
+table FactReadingDay
+	lineageTag: a5f2ee6f-3526-529d-a979-f16a90e589c2
+
+	/// The piece of equipment.
+	column equipment_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 3cee11f0-8c11-5029-9973-576863acfda4
+		summarizeBy: none
+		sourceColumn: equipment_key
+
+	/// The reading.
+	column measure_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 5335188c-a2ac-5998-84c3-ed5041a36881
+		summarizeBy: none
+		sourceColumn: measure_key
+
+	/// Day of the reading.
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: "yyyy-mm-dd"
+		displayFolder: Keys
+		lineageTag: 9439f016-9ebc-587f-a1c4-c8edb6c0f71d
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Average for the day.
+	column avg_value
+		dataType: decimal
+		formatString: "#,##0.0##"
+		displayFolder: Reading
+		lineageTag: be4ff07c-c6df-5f13-9982-6390af84533a
+		summarizeBy: none
+		sourceColumn: avg_value
+
+	/// Worst value of the day.
+	column worst_value
+		dataType: decimal
+		formatString: "#,##0.0##"
+		displayFolder: Reading
+		lineageTag: f653834d-e386-59ed-ae08-cb535c0596ea
+		summarizeBy: none
+		sourceColumn: worst_value
+
+	/// Limit the day was judged by.
+	column limit_value
+		dataType: decimal
+		formatString: "#,##0.0##"
+		displayFolder: Reading
+		lineageTag: cfaff0f1-0b63-5333-9d56-a13c2555987e
+		summarizeBy: none
+		sourceColumn: limit_value
+
+	/// True when the day's average was past the limit.
+	column is_past_limit
+		dataType: boolean
+		displayFolder: Reading
+		lineageTag: 971078fe-7c7a-5b7f-a873-e648322824ff
+		summarizeBy: none
+		sourceColumn: is_past_limit
+
+	partition FactReadingDay = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "plant", Item = "fact_reading_day"]}[Data],
+				    Kept = Table.SelectColumns(Data, {"equipment_key", "measure_key", "date", "avg_value", "worst_value", "limit_value", "is_past_limit"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"equipment_key", Int64.Type}, {"measure_key", Int64.Type}, {"date", type date}, {"avg_value", Currency.Type}, {"worst_value", Currency.Type}, {"limit_value", Currency.Type}, {"is_past_limit", type logical}}, "en-US")
+				in
+				    Typed
