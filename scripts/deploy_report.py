@@ -12,6 +12,13 @@ Environment:
                         It replaces the placeholder in the model's
                         expressions.tmdl inside a temporary copy, so the real
                         value never lands in the repository or the log.
+  SETTINGS_WORKSPACE_ID optional; workspace that holds the user data functions
+  SETTINGS_FUNCTION_ID  optional; id of the user data functions item behind the
+                        Settings page. With both set, the Save buttons are wired
+                        up and a second copy, "<report> Live", is published whose
+                        settings tables are read live (DirectQuery). Without
+                        them, only the everyday report is published and its
+                        Settings page is read-only.
 
 Usage:
   python3 scripts/deploy_report.py "Pump Reliability"            # deploy
@@ -21,15 +28,21 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import os
+import re
 import shutil
 import sys
 import tempfile
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEM_TYPES = ["SemanticModel", "Report"]
 PLACEHOLDER = "your-warehouse-endpoint.datawarehouse.fabric.microsoft.com"
+SETTINGS_WORKSPACE_PLACEHOLDER = "00000000-0000-0000-0000-000000000001"
+SETTINGS_FUNCTION_PLACEHOLDER = "00000000-0000-0000-0000-000000000002"
+SETTINGS_SCHEMA = '[Schema = "cfg"'  # model tables that read the saved settings
 
 
 def fail(message: str) -> None:
@@ -82,6 +95,69 @@ def stage_copy(folder: Path, server: str) -> Path:
     return copy
 
 
+def settings_ids() -> tuple[str, str] | None:
+    """The function's workspace and item ids, or None when the Settings page isn't set up yet."""
+    found = [os.environ.get(name, "").strip() for name in ("SETTINGS_WORKSPACE_ID", "SETTINGS_FUNCTION_ID")]
+    if not any(found):
+        return None
+    try:
+        return str(uuid.UUID(found[0])), str(uuid.UUID(found[1]))
+    except ValueError:
+        fail("SETTINGS_WORKSPACE_ID and SETTINGS_FUNCTION_ID must both be ids like the ones in a Fabric web address")
+
+
+def wire_settings(copy: Path, ids: tuple[str, str] | None) -> None:
+    """Point the Save buttons at the published functions, or take the editing controls out."""
+    buttons = 0
+    for visual in sorted(copy.glob("*.Report/definition/pages/*/visuals/edit*/visual.json")):
+        if ids is None:
+            shutil.rmtree(visual.parent)
+            continue
+        text = visual.read_text(encoding="utf-8")
+        if SETTINGS_FUNCTION_PLACEHOLDER in text:
+            text = text.replace(SETTINGS_WORKSPACE_PLACEHOLDER, ids[0]).replace(SETTINGS_FUNCTION_PLACEHOLDER, ids[1])
+            visual.write_text(text, encoding="utf-8", newline="\n")
+            buttons += 1
+    if ids is None:
+        print("Settings page: read-only, because the save function's ids aren't set.")
+    elif buttons == 0:
+        fail("no Save button was found to point at the settings function")
+    else:
+        print(f"Settings page: {buttons} button(s) pointed at the settings function.")
+
+
+def add_live_copy(copy: Path) -> None:
+    """Add "<report> Live" next to the everyday report: same report and model, settings tables read live."""
+    name = copy.name
+    for item in items(copy):
+        kind = item.suffix
+        live = copy / f"{name} Live{kind}"
+        shutil.copytree(item, live)
+        platform = live / ".platform"
+        data = json.loads(platform.read_text(encoding="utf-8"))
+        data["metadata"]["displayName"] = f"{name} Live"
+        data["config"]["logicalId"] = str(uuid.uuid5(uuid.UUID(data["config"]["logicalId"]), "live"))
+        platform.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        if kind == ".Report":
+            pbir = live / "definition.pbir"
+            data = json.loads(pbir.read_text(encoding="utf-8"))
+            data["datasetReference"]["byPath"]["path"] = f"../{name} Live.SemanticModel"
+            pbir.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        else:
+            switched = 0
+            for table in sorted((live / "definition" / "tables").glob("*.tmdl")):
+                text = table.read_text(encoding="utf-8")
+                if SETTINGS_SCHEMA in text:
+                    text, count = re.subn(r"^(\t+mode: )import$", r"\1directQuery", text, flags=re.M)
+                    if count != 1:
+                        fail(f"expected one import partition in {table.name}, found {count}")
+                    table.write_text(text, encoding="utf-8", newline="\n")
+                    switched += 1
+            if switched == 0:
+                fail("no settings tables were found to read live")
+            print(f"Live copy: {switched} settings table(s) switched to DirectQuery.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("report", help="folder name under report/")
@@ -101,6 +177,8 @@ def main() -> None:
         staging = os.environ.get("STAGING_WORKSPACE_ID", "").strip()
         if staging and target.lower() == staging.lower():
             fail("TARGET_WORKSPACE_ID is the staging workspace")
+        ids = settings_ids()
+        print("Settings function set: " + ("yes, so a Live copy would be published too." if ids else "no, so the Settings page would be read-only."))
         print(f"Dry run: would publish {', '.join(ITEM_TYPES)} items above to workspace {target}.")
         return
 
@@ -109,11 +187,15 @@ def main() -> None:
     if not server:
         fail("WAREHOUSE_SERVER is not set")
 
+    ids = settings_ids()
     from azure.identity import AzureCliCredential
     from fabric_cicd import FabricWorkspace, publish_all_items
 
     copy = stage_copy(folder, server)
     try:
+        wire_settings(copy, ids)
+        if ids:
+            add_live_copy(copy)
         workspace = FabricWorkspace(
             workspace_id=target,
             repository_directory=str(copy),

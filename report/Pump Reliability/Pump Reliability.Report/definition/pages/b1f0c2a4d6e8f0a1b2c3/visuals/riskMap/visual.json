@@ -516,7 +516,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Design life used vs. hours lost to failures. Red is risk 20+.'"
+                  "Value": "'Design life used vs. hours lost to failures. Red is at or over the risk limit.'"
                 }
               }
             },

@@ -750,7 +750,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Worst first. Risk = criticality × likelihood (life used, repeat failures, open alerts). 20 or more is high risk.'"
+                  "Value": "'Worst first. Risk = criticality × likelihood (life used, repeat failures, open alerts). Red is at or over the pump''s risk limit.'"
                 }
               }
             },

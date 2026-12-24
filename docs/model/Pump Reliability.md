@@ -19,6 +19,14 @@ erDiagram
     DimPump ||--o{ FactDowntime : "pump_key"
     DimDate ||--o{ FactDowntime : "start_date"
     DimFailureMode ||--o{ FactDowntime : "failure_mode_key"
+    AlertLimit {
+        string equipment_code
+        string reading
+        string unit
+        string alert_when
+        decimal limit_value
+        int64 is_saved
+    }
     DimAlertType {
         int64 alert_type_key "PK, hidden"
         string alert_type
@@ -68,6 +76,13 @@ erDiagram
         int64 work_type_key "PK, hidden"
         string work_type
         string priority_name
+    }
+    EquipmentSetting {
+        string equipment_code "PK"
+        int64 risk_limit
+        int64 criticality
+        decimal downtime_cost_per_hour
+        int64 saved_settings
     }
     FactAlert {
         int64 alert_key "PK, hidden"
@@ -122,12 +137,39 @@ erDiagram
         decimal other_cost
         decimal total_cost
     }
+    PlantSetting {
+        string setting "PK"
+        string label
+        decimal value
+    }
+    SettingHistory {
+        string change_id "PK, hidden"
+        dateTime changed_at_utc
+        string changed_by
+        string changed_for
+        string setting_label
+        decimal from_value
+        decimal to_value
+    }
     _Measures {
         int64 Value "hidden"
     }
 ```
 
 ## Tables and columns
+
+### AlertLimit
+
+The alert limit in force for each piece of equipment and kind of reading.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| equipment_code | string |  |  |  | Equipment code. For pumps, the same as DimPump[pump_code]. |
+| reading | string |  |  |  | What is measured, such as vibration. |
+| unit | string |  |  |  | Unit of the limit. |
+| alert_when | string |  |  |  | Whether an alert starts above or below the limit. |
+| limit_value | decimal | #,##0.0## |  |  | The limit. |
+| is_saved | int64 | 0 |  |  | 1 when the limit was saved from the report, 0 when it comes from the equipment list. |
 
 ### DimAlertType
 
@@ -211,6 +253,18 @@ Work order type and priority.
 | work_type | string |  |  |  | Preventive, Corrective or Emergency. |
 | priority_name | string |  |  |  | Priority. |
 
+### EquipmentSetting
+
+The risk limit, criticality and downtime cost in force for each piece of equipment. Reads the values saved from the Settings page. No relationship: measures match it on the equipment code, so it can be live or imported.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| equipment_code | string |  |  | yes | Equipment code. For pumps, the same as DimPump[pump_code]. |
+| risk_limit | int64 | 0 |  |  | Risk score at which this equipment counts as high risk. |
+| criticality | int64 | 0 |  |  | Consequence of failure, 1 to 5. |
+| downtime_cost_per_hour | decimal | $#,##0.## |  |  | What an hour down costs. |
+| saved_settings | int64 | 0 |  |  | How many settings were saved for this equipment itself. |
+
 ### FactAlert
 
 Condition alerts and what came of them.
@@ -284,6 +338,30 @@ CMMS work orders with labor, parts and other cost.
 | other_cost | decimal | $#,##0 |  |  | Other cost. |
 | total_cost | decimal | $#,##0 |  |  | Labor, parts and other cost. |
 
+### PlantSetting
+
+Settings with one value for the whole plant, and the plant-wide starting values.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| setting | string |  |  | yes | Setting key. |
+| label | string |  |  |  | Setting name. |
+| value | decimal | #,##0.### |  |  | Value in force for the whole plant. |
+
+### SettingHistory
+
+Every change saved from the Settings page: who, when and what.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| change_id | string |  | yes | yes | Change id. |
+| changed_at_utc | dateTime | yyyy-mm-dd hh:nn |  |  | When it was saved, in UTC. |
+| changed_by | string |  |  |  | Who saved it. |
+| changed_for | string |  |  |  | The equipment, or the whole plant. |
+| setting_label | string |  |  |  | The setting. |
+| from_value | decimal | #,##0.### |  |  | Value before. Blank means the normal value. |
+| to_value | decimal | #,##0.### |  |  | Value after. Blank means put back to normal. |
+
 ### _Measures
 
 Measures for the pump reliability report, grouped by Uptime Elements domain.
@@ -348,11 +426,11 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Pump Age Years | _Measures | Asset Management | 0.0 | Average pump age in years on the as-of date. |
 | Design Life Used % | _Measures | Asset Management | 0% | Average share of design life used on the as-of date. |
 | Remaining Life Years | _Measures | Asset Management | 0.0 | Average years of design life left on the as-of date. |
-| Pumps Near End of Life | _Measures | Asset Management | #,##0 | Pumps at or past the replacement life setting (90% of design life by default). Returns 0 when none are. |
-| Criticality | _Measures | Asset Management | 0 | Highest consequence-of-failure score in context, 1 to 5. |
-| Likelihood Score | _Measures | Asset Management | 0 | Demo scoring, 1 to 5, highest in context: design life used (under 50% scores 1, 50% 2, 75% 3, 90% 4), plus 1 for 2 or more unplanned failures in context, plus 1 for an open alert. |
-| Risk Score | _Measures | Asset Management | 0 | Criticality times likelihood, 1 to 25, highest pump in context. 20 or more is high risk. |
-| High Risk Pumps | _Measures | Asset Management | #,##0 | Pumps at or above the high-risk score setting (20 by default). Returns 0 when none qualify. |
+| Pumps Near End of Life | _Measures | Asset Management | #,##0 | Pumps at or past the replacement life setting. Returns 0 when none are. |
+| Criticality | _Measures | Asset Management | 0 | Highest consequence-of-failure score in context, 1 to 5. Saved on the Settings page, or from the pump list when nothing is saved. |
+| Likelihood Score | _Measures | Asset Management | 0 | Demo scoring, 1 to 5, highest in context: 1 to 4 for design life used, plus 1 for repeat failures in context, plus 1 for an open alert. The life bands and the repeat count are plant settings. |
+| Risk Score | _Measures | Asset Management | 0 | Criticality times likelihood, 1 to 25, highest pump in context. |
+| High Risk Pumps | _Measures | Asset Management | #,##0 | Pumps whose Risk Score is at or over their own high-risk score setting. Returns 0 when none are. |
 | Last 12 Months Downtime | _Measures | Story | #,##0.0 | Unplanned Downtime Hours in the 12 months up to the as-of date. |
 | Prior 12 Months Downtime | _Measures | Story | #,##0.0 | Unplanned Downtime Hours in the 12 months before that. |
 | Last 12 Months Unplanned Cost | _Measures | Story | $#,##0 | Unplanned Cost in the 12 months up to the as-of date. |
@@ -369,7 +447,7 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Story Why | _Measures | Story |  | Report text: why pumps fail. |
 | Story Trend | _Measures | Story |  | Report text: what changed in the last 12 months. |
 | Story Next | _Measures | Story |  | Report text: what to do next. |
-| Setting High Risk Score | _Measures | Settings | 0 | Risk score at or above which a pump counts as high risk. |
+| Setting High Risk Score | _Measures | Settings | 0 | Risk score at or above which a pump counts as high risk, lowest in context. Saved for the pump, or for the whole plant. |
 | Setting Replace Life % | _Measures | Settings | 0% | Share of design life used at which a pump should be budgeted for replacement. |
 | Setting Worn Life % | _Measures | Settings | 0% | Share of design life used from which repeat failures point to replacement rather than repair. |
 | Setting Repeat Failures | _Measures | Settings | 0 | Unplanned failures in context that count as repeat failures. |
@@ -377,7 +455,7 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Suggested Action | _Measures | Story |  | Report text, one pump: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch. |
 | Next Step | _Measures | Story |  | Report text, one pump: the suggested action when it calls for work now. Blank for pumps to watch. |
 | Action Priority | _Measures | Story |  | Risk score for pumps that have a next step, blank otherwise, so the action list shows only those pumps. |
-| Risk Color | _Measures | Formatting |  | Report formatting helper: red for risk 20 or more, amber for 12 or more, blue otherwise. |
+| Risk Color | _Measures | Formatting |  | Report formatting helper: red at or over the pump's risk limit, amber from the watch score, blue otherwise. |
 | Outcome Color | _Measures | Formatting |  | Report formatting helper: color for an alert outcome. |
 | Priority Color | _Measures | Formatting |  | Report formatting helper: color for a work order priority. |
 | Overdue Color | _Measures | Formatting |  | Report formatting helper: red when a work order is overdue. |
@@ -406,6 +484,20 @@ Measures for the pump reliability report, grouped by Uptime Elements domain.
 | Card Risk Score | _Measures | Cards |  | KPI card display of [Risk Score]: the value as text, or a dash when it is blank. |
 | Card Unplanned Downtime Hours | _Measures | Cards |  | KPI card display of [Unplanned Downtime Hours]: the value as text, or a dash when it is blank. |
 | Card Unplanned Failures | _Measures | Cards |  | KPI card display of [Unplanned Failures]: the value as text, or a dash when it is blank. |
+| Setting Watch Score | _Measures | Settings | 0 | Risk score that turns a pump amber. |
+| Setting Mid Life % | _Measures | Settings | 0% | Share of design life used that scores 2 for likelihood. |
+| Vibration Limit Now | _Measures | Settings | 0.0## | Vibration limit in force today, lowest in context. Alerts already raised keep the limit they were judged by. |
+| Last 7 Days Vibration | _Measures | Settings | 0.00 | Average vibration over the last 7 days of data. |
+| Pumps Over Vibration Limit | _Measures | Settings | #,##0 | Pumps whose average vibration over the last 7 days is above today's limit. Returns 0 when none are. |
+| Downtime Cost per Hour | _Measures | Settings | $#,##0 | What an hour down costs, highest in context. Saved for the pump, or for the whole plant. |
+| Unplanned Downtime Cost | _Measures | Cost | $#,##0 | Unplanned downtime hours times each pump's cost of an hour down. |
+| Last 12 Months Downtime Cost | _Measures | Cost | $#,##0 | Unplanned Downtime Cost in the 12 months up to the as-of date. |
+| Setting Target | _Measures | Settings |  | Sent to the save function: the one pump in context, ALL when nothing is picked, or SEVERAL, which the function refuses. |
+| Setting Target Label | _Measures | Settings |  | Report text: what a save will change. |
+| Vibration Now Color | _Measures | Formatting |  | Report formatting helper: red when recent vibration is above today's limit. |
+| Card Pumps Over Vibration Limit | _Measures | Cards |  | KPI card display of [Pumps Over Vibration Limit]: the value as text, or a dash when it is blank. |
+| Card Last 12 Months Downtime Cost | _Measures | Cards |  | KPI card display of [Last 12 Months Downtime Cost]: the value as text, or a dash when it is blank. |
+| Card Downtime Cost per Hour | _Measures | Cards |  | KPI card display of [Downtime Cost per Hour]: the value as text, or a dash when it is blank. |
 
 ## Measure expressions
 
@@ -920,7 +1012,7 @@ VAR AsOf = [As Of Date]
 
 ### Pumps Near End of Life
 
-Pumps at or past the replacement life setting (90% of design life by default). Returns 0 when none are.
+Pumps at or past the replacement life setting. Returns 0 when none are.
 
 ```dax
 VAR Near =
@@ -931,32 +1023,40 @@ VAR Near =
 
 ### Criticality
 
-Highest consequence-of-failure score in context, 1 to 5.
+Highest consequence-of-failure score in context, 1 to 5. Saved on the Settings page, or from the pump list when nothing is saved.
 
 ```dax
-MAX ( DimPump[criticality] )
+VAR Setting =
+			    CALCULATE ( MAX ( EquipmentSetting[criticality] ), TREATAS ( VALUES ( DimPump[pump_code] ), EquipmentSetting[equipment_code] ) )
+			RETURN
+			    COALESCE ( Setting, MAX ( DimPump[criticality] ) )
 ```
 
 ### Likelihood Score
 
-Demo scoring, 1 to 5, highest in context: design life used (under 50% scores 1, 50% 2, 75% 3, 90% 4), plus 1 for 2 or more unplanned failures in context, plus 1 for an open alert.
+Demo scoring, 1 to 5, highest in context: 1 to 4 for design life used, plus 1 for repeat failures in context, plus 1 for an open alert. The life bands and the repeat count are plant settings.
 
 ```dax
-MAXX (
-			    VALUES ( DimPump[pump_code] ),
-			    VAR LifeUsed = [Design Life Used %]
-			    VAR LifeBand =
-			        SWITCH ( TRUE (), LifeUsed >= 0.9, 4, LifeUsed >= 0.75, 3, LifeUsed >= 0.5, 2, 1 )
-			    VAR FailureBump = IF ( [Unplanned Failures] >= 2, 1, 0 )
-			    VAR AlertBump = IF ( [Open Alerts] > 0, 1, 0 )
-			    RETURN
-			        MIN ( 5, LifeBand + FailureBump + AlertBump )
-			)
+VAR MidLife = [Setting Mid Life %]
+			VAR WornAt = [Setting Worn Life %]
+			VAR ReplaceAt = [Setting Replace Life %]
+			VAR RepeatCount = [Setting Repeat Failures]
+			RETURN
+			    MAXX (
+			        VALUES ( DimPump[pump_code] ),
+			        VAR LifeUsed = [Design Life Used %]
+			        VAR LifeBand =
+			            SWITCH ( TRUE (), LifeUsed >= ReplaceAt, 4, LifeUsed >= WornAt, 3, LifeUsed >= MidLife, 2, 1 )
+			        VAR FailureBump = IF ( [Unplanned Failures] >= RepeatCount, 1, 0 )
+			        VAR AlertBump = IF ( [Open Alerts] > 0, 1, 0 )
+			        RETURN
+			            MIN ( 5, LifeBand + FailureBump + AlertBump )
+			    )
 ```
 
 ### Risk Score
 
-Criticality times likelihood, 1 to 25, highest pump in context. 20 or more is high risk.
+Criticality times likelihood, 1 to 25, highest pump in context.
 
 ```dax
 MAXX ( VALUES ( DimPump[pump_code] ), [Criticality] * [Likelihood Score] )
@@ -964,11 +1064,11 @@ MAXX ( VALUES ( DimPump[pump_code] ), [Criticality] * [Likelihood Score] )
 
 ### High Risk Pumps
 
-Pumps at or above the high-risk score setting (20 by default). Returns 0 when none qualify.
+Pumps whose Risk Score is at or over their own high-risk score setting. Returns 0 when none are.
 
 ```dax
 VAR HighRisk =
-			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Risk Score] >= [Setting High Risk Score] ) )
+			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), NOT ISBLANK ( [Setting High Risk Score] ) && [Risk Score] >= [Setting High Risk Score] ) )
 			RETURN
 			    COALESCE ( HighRisk, 0 )
 ```
@@ -1098,7 +1198,7 @@ VAR High = [High Risk Pumps]
 			VAR NearEnd = [Pumps Near End of Life]
 			VAR OpenA = COALESCE ( [Open Alerts], 0 )
 			RETURN
-			    FORMAT ( High, "0" ) & IF ( High = 1, " pump scores", " pumps score" ) & " " & FORMAT ( [Setting High Risk Score], "0" ) & " or more for risk. "
+			    FORMAT ( High, "0" ) & IF ( High = 1, " pump is", " pumps are" ) & " at or over the risk limit. "
 			        & FORMAT ( NearEnd, "0" ) & IF ( NearEnd = 1, " has", " have" ) & " used " & FORMAT ( [Setting Replace Life %], "0%" ) & " of design life, and "
 			        & FORMAT ( OpenA, "0" ) & IF ( OpenA = 1, " alert is", " alerts are" ) & " still open."
 		isHidden
@@ -1160,10 +1260,10 @@ VAR OnTimeNow = [Last 12 Months PM On-Time]
 
 ### Setting High Risk Score
 
-Risk score at or above which a pump counts as high risk.
+Risk score at or above which a pump counts as high risk, lowest in context. Saved for the pump, or for the whole plant.
 
 ```dax
-20
+CALCULATE ( MIN ( EquipmentSetting[risk_limit] ), TREATAS ( VALUES ( DimPump[pump_code] ), EquipmentSetting[equipment_code] ) )
 ```
 
 ### Setting Replace Life %
@@ -1171,7 +1271,7 @@ Risk score at or above which a pump counts as high risk.
 Share of design life used at which a pump should be budgeted for replacement.
 
 ```dax
-0.9
+CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "end_of_life" )
 ```
 
 ### Setting Worn Life %
@@ -1179,7 +1279,7 @@ Share of design life used at which a pump should be budgeted for replacement.
 Share of design life used from which repeat failures point to replacement rather than repair.
 
 ```dax
-0.75
+CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "late_life" )
 ```
 
 ### Setting Repeat Failures
@@ -1187,7 +1287,7 @@ Share of design life used from which repeat failures point to replacement rather
 Unplanned failures in context that count as repeat failures.
 
 ```dax
-2
+CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "repeat_failures" )
 ```
 
 ### Pump Summary
@@ -1219,6 +1319,8 @@ IF (
 			    VAR ReplaceAt = [Setting Replace Life %]
 			    VAR WornAt = [Setting Worn Life %]
 			    VAR Repeat = [Setting Repeat Failures]
+			    VAR Risk = [Risk Score]
+			    VAR RiskLimit = [Setting High Risk Score]
 			    RETURN
 			        SWITCH (
 			            TRUE (),
@@ -1228,6 +1330,7 @@ IF (
 			            Failures >= Repeat && LifeUsed >= WornAt, "Budget a replacement: " & FORMAT ( Failures, "0" ) & " failures and " & LifeText,
 			            Failures >= Repeat, "Find and fix the cause: " & FORMAT ( Failures, "0" ) & " unplanned failures",
 			            Overdue > 0, "Clear " & FORMAT ( Overdue, "0" ) & IF ( Overdue = 1, " overdue work order", " overdue work orders" ),
+			            NOT ISBLANK ( RiskLimit ) && Risk >= RiskLimit, "Plan work to lower its risk: score " & FORMAT ( Risk, "0" ) & ", limit " & FORMAT ( RiskLimit, "0" ),
 			            LifeUsed >= WornAt, "Watch: " & LifeText & ", plan its replacement",
 			            "Watch: keep PMs on schedule"
 			        )
@@ -1257,12 +1360,12 @@ IF ( NOT ISBLANK ( [Next Step] ), [Risk Score] )
 
 ### Risk Color
 
-Report formatting helper: red for risk 20 or more, amber for 12 or more, blue otherwise.
+Report formatting helper: red at or over the pump's risk limit, amber from the watch score, blue otherwise.
 
 ```dax
 VAR Risk = [Risk Score]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), Risk >= [Setting High Risk Score], "#F87171", Risk >= 12, "#FBBF24", "#60A5FA" )
+			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), [High Risk Pumps] > 0, "#F87171", Risk >= [Setting Watch Score], "#FBBF24", "#60A5FA" )
 		isHidden
 ```
 
@@ -1571,5 +1674,155 @@ KPI card display of [Unplanned Failures]: the value as text, or a dash when it i
 VAR Value = [Unplanned Failures]
 			RETURN
 			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+```
+
+### Setting Watch Score
+
+Risk score that turns a pump amber.
+
+```dax
+CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "watch_level" )
+```
+
+### Setting Mid Life %
+
+Share of design life used that scores 2 for likelihood.
+
+```dax
+CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "mid_life" )
+```
+
+### Vibration Limit Now
+
+Vibration limit in force today, lowest in context. Alerts already raised keep the limit they were judged by.
+
+```dax
+CALCULATE (
+			    MIN ( AlertLimit[limit_value] ),
+			    AlertLimit[reading] = "vibration",
+			    TREATAS ( VALUES ( DimPump[pump_code] ), AlertLimit[equipment_code] )
+			)
+```
+
+### Last 7 Days Vibration
+
+Average vibration over the last 7 days of data.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Daily Vibration], DATESINPERIOD ( DimDate[date], AsOf, -7, DAY ) )
+```
+
+### Pumps Over Vibration Limit
+
+Pumps whose average vibration over the last 7 days is above today's limit. Returns 0 when none are.
+
+```dax
+VAR Over =
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( DimPump[pump_code] ),
+			            NOT ISBLANK ( [Vibration Limit Now] ) && [Last 7 Days Vibration] > [Vibration Limit Now]
+			        )
+			    )
+			RETURN
+			    COALESCE ( Over, 0 )
+```
+
+### Downtime Cost per Hour
+
+What an hour down costs, highest in context. Saved for the pump, or for the whole plant.
+
+```dax
+CALCULATE ( MAX ( EquipmentSetting[downtime_cost_per_hour] ), TREATAS ( VALUES ( DimPump[pump_code] ), EquipmentSetting[equipment_code] ) )
+```
+
+### Unplanned Downtime Cost
+
+Unplanned downtime hours times each pump's cost of an hour down.
+
+```dax
+SUMX ( VALUES ( DimPump[pump_code] ), [Unplanned Downtime Hours] * [Downtime Cost per Hour] )
+```
+
+### Last 12 Months Downtime Cost
+
+Unplanned Downtime Cost in the 12 months up to the as-of date.
+
+```dax
+VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Downtime Cost], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+```
+
+### Setting Target
+
+Sent to the save function: the one pump in context, ALL when nothing is picked, or SEVERAL, which the function refuses.
+
+```dax
+VAR InView = DISTINCTCOUNT ( DimPump[pump_code] )
+			VAR Everything = CALCULATE ( DISTINCTCOUNT ( DimPump[pump_code] ), REMOVEFILTERS () )
+			RETURN
+			    SWITCH ( InView, 1, MAX ( DimPump[pump_code] ), Everything, "ALL", "SEVERAL" )
+		isHidden
+```
+
+### Setting Target Label
+
+Report text: what a save will change.
+
+```dax
+VAR Target = [Setting Target]
+			RETURN
+			    SWITCH (
+			        Target,
+			        "ALL", "Changing the whole plant. Click a pump to change just that one.",
+			        "SEVERAL", "Pick one pump, or clear the selection.",
+			        "Changing " & Target & " only"
+			    )
+		isHidden
+```
+
+### Vibration Now Color
+
+Report formatting helper: red when recent vibration is above today's limit.
+
+```dax
+IF ( [Pumps Over Vibration Limit] > 0, "#F87171", "#CBD5E1" )
+		isHidden
+```
+
+### Card Pumps Over Vibration Limit
+
+KPI card display of [Pumps Over Vibration Limit]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Pumps Over Vibration Limit]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+```
+
+### Card Last 12 Months Downtime Cost
+
+KPI card display of [Last 12 Months Downtime Cost]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Last 12 Months Downtime Cost]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+```
+
+### Card Downtime Cost per Hour
+
+KPI card display of [Downtime Cost per Hour]: the value as text, or a dash when it is blank.
+
+```dax
+VAR Value = [Downtime Cost per Hour]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
 		isHidden
 ```

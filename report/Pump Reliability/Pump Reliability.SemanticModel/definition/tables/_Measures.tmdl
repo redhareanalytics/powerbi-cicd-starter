@@ -423,7 +423,7 @@ table _Measures
 		displayFolder: Asset Management
 		lineageTag: a251b68f-4fba-53b0-9b46-496588f52cb6
 
-	/// Pumps at or past the replacement life setting (90% of design life by default). Returns 0 when none are.
+	/// Pumps at or past the replacement life setting. Returns 0 when none are.
 	measure 'Pumps Near End of Life' =
 			VAR Near =
 			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Design Life Used %] >= [Setting Replace Life %] ) )
@@ -433,38 +433,47 @@ table _Measures
 		displayFolder: Asset Management
 		lineageTag: 5b8e18d8-114e-532a-a819-7cea53b58022
 
-	/// Highest consequence-of-failure score in context, 1 to 5.
-	measure 'Criticality' = MAX ( DimPump[criticality] )
+	/// Highest consequence-of-failure score in context, 1 to 5. Saved on the Settings page, or from the pump list when nothing is saved.
+	measure 'Criticality' =
+			VAR Setting =
+			    CALCULATE ( MAX ( EquipmentSetting[criticality] ), TREATAS ( VALUES ( DimPump[pump_code] ), EquipmentSetting[equipment_code] ) )
+			RETURN
+			    COALESCE ( Setting, MAX ( DimPump[criticality] ) )
 		formatString: "0"
 		displayFolder: Asset Management
 		lineageTag: 84bb1e47-0b99-584b-bb14-9d1348b9faf3
 
-	/// Demo scoring, 1 to 5, highest in context: design life used (under 50% scores 1, 50% 2, 75% 3, 90% 4), plus 1 for 2 or more unplanned failures in context, plus 1 for an open alert.
+	/// Demo scoring, 1 to 5, highest in context: 1 to 4 for design life used, plus 1 for repeat failures in context, plus 1 for an open alert. The life bands and the repeat count are plant settings.
 	measure 'Likelihood Score' =
-			MAXX (
-			    VALUES ( DimPump[pump_code] ),
-			    VAR LifeUsed = [Design Life Used %]
-			    VAR LifeBand =
-			        SWITCH ( TRUE (), LifeUsed >= 0.9, 4, LifeUsed >= 0.75, 3, LifeUsed >= 0.5, 2, 1 )
-			    VAR FailureBump = IF ( [Unplanned Failures] >= 2, 1, 0 )
-			    VAR AlertBump = IF ( [Open Alerts] > 0, 1, 0 )
-			    RETURN
-			        MIN ( 5, LifeBand + FailureBump + AlertBump )
-			)
+			VAR MidLife = [Setting Mid Life %]
+			VAR WornAt = [Setting Worn Life %]
+			VAR ReplaceAt = [Setting Replace Life %]
+			VAR RepeatCount = [Setting Repeat Failures]
+			RETURN
+			    MAXX (
+			        VALUES ( DimPump[pump_code] ),
+			        VAR LifeUsed = [Design Life Used %]
+			        VAR LifeBand =
+			            SWITCH ( TRUE (), LifeUsed >= ReplaceAt, 4, LifeUsed >= WornAt, 3, LifeUsed >= MidLife, 2, 1 )
+			        VAR FailureBump = IF ( [Unplanned Failures] >= RepeatCount, 1, 0 )
+			        VAR AlertBump = IF ( [Open Alerts] > 0, 1, 0 )
+			        RETURN
+			            MIN ( 5, LifeBand + FailureBump + AlertBump )
+			    )
 		formatString: "0"
 		displayFolder: Asset Management
 		lineageTag: 94d3f47c-da72-5ae0-9707-f4e5d7763aed
 
-	/// Criticality times likelihood, 1 to 25, highest pump in context. 20 or more is high risk.
+	/// Criticality times likelihood, 1 to 25, highest pump in context.
 	measure 'Risk Score' = MAXX ( VALUES ( DimPump[pump_code] ), [Criticality] * [Likelihood Score] )
 		formatString: "0"
 		displayFolder: Asset Management
 		lineageTag: 56d7e64a-57b4-546d-be51-301fc72c9616
 
-	/// Pumps at or above the high-risk score setting (20 by default). Returns 0 when none qualify.
+	/// Pumps whose Risk Score is at or over their own high-risk score setting. Returns 0 when none are.
 	measure 'High Risk Pumps' =
 			VAR HighRisk =
-			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), [Risk Score] >= [Setting High Risk Score] ) )
+			    COUNTROWS ( FILTER ( VALUES ( DimPump[pump_code] ), NOT ISBLANK ( [Setting High Risk Score] ) && [Risk Score] >= [Setting High Risk Score] ) )
 			RETURN
 			    COALESCE ( HighRisk, 0 )
 		formatString: "#,##0"
@@ -579,7 +588,7 @@ table _Measures
 			VAR NearEnd = [Pumps Near End of Life]
 			VAR OpenA = COALESCE ( [Open Alerts], 0 )
 			RETURN
-			    FORMAT ( High, "0" ) & IF ( High = 1, " pump scores", " pumps score" ) & " " & FORMAT ( [Setting High Risk Score], "0" ) & " or more for risk. "
+			    FORMAT ( High, "0" ) & IF ( High = 1, " pump is", " pumps are" ) & " at or over the risk limit. "
 			        & FORMAT ( NearEnd, "0" ) & IF ( NearEnd = 1, " has", " have" ) & " used " & FORMAT ( [Setting Replace Life %], "0%" ) & " of design life, and "
 			        & FORMAT ( OpenA, "0" ) & IF ( OpenA = 1, " alert is", " alerts are" ) & " still open."
 		isHidden
@@ -634,29 +643,29 @@ table _Measures
 		displayFolder: Story
 		lineageTag: fba23754-bb51-5fa8-9572-abf291a9c700
 
-	/// Risk score at or above which a pump counts as high risk.
-	measure 'Setting High Risk Score' = 20
+	/// Risk score at or above which a pump counts as high risk, lowest in context. Saved for the pump, or for the whole plant.
+	measure 'Setting High Risk Score' = CALCULATE ( MIN ( EquipmentSetting[risk_limit] ), TREATAS ( VALUES ( DimPump[pump_code] ), EquipmentSetting[equipment_code] ) )
 		formatString: "0"
 		isHidden
 		displayFolder: Settings
 		lineageTag: 460cd020-e1c2-5692-a6d8-67940e08a5a2
 
 	/// Share of design life used at which a pump should be budgeted for replacement.
-	measure 'Setting Replace Life %' = 0.9
+	measure 'Setting Replace Life %' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "end_of_life" )
 		formatString: "0%"
 		isHidden
 		displayFolder: Settings
 		lineageTag: e7a10bdc-b849-5da5-8691-c7ce99e4b2c6
 
 	/// Share of design life used from which repeat failures point to replacement rather than repair.
-	measure 'Setting Worn Life %' = 0.75
+	measure 'Setting Worn Life %' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "late_life" )
 		formatString: "0%"
 		isHidden
 		displayFolder: Settings
 		lineageTag: 502ec42e-ea7c-52b4-ae18-20dc7a673213
 
 	/// Unplanned failures in context that count as repeat failures.
-	measure 'Setting Repeat Failures' = 2
+	measure 'Setting Repeat Failures' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "repeat_failures" )
 		formatString: "0"
 		isHidden
 		displayFolder: Settings
@@ -686,6 +695,8 @@ table _Measures
 			    VAR ReplaceAt = [Setting Replace Life %]
 			    VAR WornAt = [Setting Worn Life %]
 			    VAR Repeat = [Setting Repeat Failures]
+			    VAR Risk = [Risk Score]
+			    VAR RiskLimit = [Setting High Risk Score]
 			    RETURN
 			        SWITCH (
 			            TRUE (),
@@ -695,6 +706,7 @@ table _Measures
 			            Failures >= Repeat && LifeUsed >= WornAt, "Budget a replacement: " & FORMAT ( Failures, "0" ) & " failures and " & LifeText,
 			            Failures >= Repeat, "Find and fix the cause: " & FORMAT ( Failures, "0" ) & " unplanned failures",
 			            Overdue > 0, "Clear " & FORMAT ( Overdue, "0" ) & IF ( Overdue = 1, " overdue work order", " overdue work orders" ),
+			            NOT ISBLANK ( RiskLimit ) && Risk >= RiskLimit, "Plan work to lower its risk: score " & FORMAT ( Risk, "0" ) & ", limit " & FORMAT ( RiskLimit, "0" ),
 			            LifeUsed >= WornAt, "Watch: " & LifeText & ", plan its replacement",
 			            "Watch: keep PMs on schedule"
 			        )
@@ -718,11 +730,11 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 77dcf088-2625-5247-8f70-c139b8de4fae
 
-	/// Report formatting helper: red for risk 20 or more, amber for 12 or more, blue otherwise.
+	/// Report formatting helper: red at or over the pump's risk limit, amber from the watch score, blue otherwise.
 	measure 'Risk Color' =
 			VAR Risk = [Risk Score]
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), Risk >= [Setting High Risk Score], "#F87171", Risk >= 12, "#FBBF24", "#60A5FA" )
+			    SWITCH ( TRUE (), ISBLANK ( Risk ), BLANK (), [High Risk Pumps] > 0, "#F87171", Risk >= [Setting Watch Score], "#FBBF24", "#60A5FA" )
 		isHidden
 		displayFolder: Formatting
 		lineageTag: 4e8be777-c489-5ecf-9fd5-1e82578344ff
@@ -976,6 +988,131 @@ table _Measures
 		isHidden
 		displayFolder: Cards
 		lineageTag: 2052fdc0-cad4-590d-b545-a2ebebe094c3
+
+	/// Risk score that turns a pump amber.
+	measure 'Setting Watch Score' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "watch_level" )
+		formatString: "0"
+		displayFolder: Settings
+		lineageTag: e27c0f03-ec01-51ed-bb1c-58b6320674c8
+
+	/// Share of design life used that scores 2 for likelihood.
+	measure 'Setting Mid Life %' = CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "mid_life" )
+		formatString: "0%"
+		displayFolder: Settings
+		lineageTag: 5b1a74e8-f377-52f9-8212-05e606e19c67
+
+	/// Vibration limit in force today, lowest in context. Alerts already raised keep the limit they were judged by.
+	measure 'Vibration Limit Now' =
+			CALCULATE (
+			    MIN ( AlertLimit[limit_value] ),
+			    AlertLimit[reading] = "vibration",
+			    TREATAS ( VALUES ( DimPump[pump_code] ), AlertLimit[equipment_code] )
+			)
+		formatString: "0.0##"
+		displayFolder: Settings
+		lineageTag: 7f4a5f81-8847-57bc-a0dc-c1bc0d11e220
+
+	/// Average vibration over the last 7 days of data.
+	measure 'Last 7 Days Vibration' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Daily Vibration], DATESINPERIOD ( DimDate[date], AsOf, -7, DAY ) )
+		formatString: "0.00"
+		displayFolder: Settings
+		lineageTag: 94196404-0351-596a-b777-7a5e2f2a3940
+
+	/// Pumps whose average vibration over the last 7 days is above today's limit. Returns 0 when none are.
+	measure 'Pumps Over Vibration Limit' =
+			VAR Over =
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( DimPump[pump_code] ),
+			            NOT ISBLANK ( [Vibration Limit Now] ) && [Last 7 Days Vibration] > [Vibration Limit Now]
+			        )
+			    )
+			RETURN
+			    COALESCE ( Over, 0 )
+		formatString: "#,##0"
+		displayFolder: Settings
+		lineageTag: 519ba604-4186-5705-b4c2-7fb866cbff30
+
+	/// What an hour down costs, highest in context. Saved for the pump, or for the whole plant.
+	measure 'Downtime Cost per Hour' = CALCULATE ( MAX ( EquipmentSetting[downtime_cost_per_hour] ), TREATAS ( VALUES ( DimPump[pump_code] ), EquipmentSetting[equipment_code] ) )
+		formatString: "$#,##0"
+		displayFolder: Settings
+		lineageTag: 88118652-1daf-50e0-845d-b15e2cc79c47
+
+	/// Unplanned downtime hours times each pump's cost of an hour down.
+	measure 'Unplanned Downtime Cost' = SUMX ( VALUES ( DimPump[pump_code] ), [Unplanned Downtime Hours] * [Downtime Cost per Hour] )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 2787eedb-bf2e-5e0b-b892-e9d1383c91fb
+
+	/// Unplanned Downtime Cost in the 12 months up to the as-of date.
+	measure 'Last 12 Months Downtime Cost' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Unplanned Downtime Cost], DATESINPERIOD ( DimDate[date], AsOf, -12, MONTH ) )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: ca890e6c-6b4b-5a4d-92c2-502747afb358
+
+	/// Sent to the save function: the one pump in context, ALL when nothing is picked, or SEVERAL, which the function refuses.
+	measure 'Setting Target' =
+			VAR InView = DISTINCTCOUNT ( DimPump[pump_code] )
+			VAR Everything = CALCULATE ( DISTINCTCOUNT ( DimPump[pump_code] ), REMOVEFILTERS () )
+			RETURN
+			    SWITCH ( InView, 1, MAX ( DimPump[pump_code] ), Everything, "ALL", "SEVERAL" )
+		isHidden
+		displayFolder: Settings
+		lineageTag: 2b493347-9082-5690-b566-b61a7cf4594c
+
+	/// Report text: what a save will change.
+	measure 'Setting Target Label' =
+			VAR Target = [Setting Target]
+			RETURN
+			    SWITCH (
+			        Target,
+			        "ALL", "Changing the whole plant. Click a pump to change just that one.",
+			        "SEVERAL", "Pick one pump, or clear the selection.",
+			        "Changing " & Target & " only"
+			    )
+		isHidden
+		displayFolder: Settings
+		lineageTag: 4feb0dc0-2a42-503c-83ad-efa3798ce5ce
+
+	/// Report formatting helper: red when recent vibration is above today's limit.
+	measure 'Vibration Now Color' = IF ( [Pumps Over Vibration Limit] > 0, "#F87171", "#CBD5E1" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: 71187216-5bbf-5261-bd14-d94c3a2de465
+
+	/// KPI card display of [Pumps Over Vibration Limit]: the value as text, or a dash when it is blank.
+	measure 'Card Pumps Over Vibration Limit' =
+			VAR Value = [Pumps Over Vibration Limit]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: d4bf3a71-fa98-5d94-94d9-ee41978894b6
+
+	/// KPI card display of [Last 12 Months Downtime Cost]: the value as text, or a dash when it is blank.
+	measure 'Card Last 12 Months Downtime Cost' =
+			VAR Value = [Last 12 Months Downtime Cost]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 50a0986e-9e92-5610-86dd-4d54e7eb2b60
+
+	/// KPI card display of [Downtime Cost per Hour]: the value as text, or a dash when it is blank.
+	measure 'Card Downtime Cost per Hour' =
+			VAR Value = [Downtime Cost per Hour]
+			RETURN
+			    IF ( ISBLANK ( Value ), "–", FORMAT ( Value, "$#,##0" ) )
+		isHidden
+		displayFolder: Cards
+		lineageTag: 1d4c92eb-6bbb-5e64-a891-430a060dc09d
 
 	column Value
 		dataType: int64

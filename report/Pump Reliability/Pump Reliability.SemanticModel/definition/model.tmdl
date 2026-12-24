@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["WarehouseServer","WarehouseDatabase","DimDate","DimSite","DimPump","DimAlertType","DimWorkType","DimFailureMode","FactPumpHour","FactAlert","FactWorkOrder","FactDowntime","_Measures"]
+annotation PBI_QueryOrder = ["WarehouseServer","WarehouseDatabase","DimDate","DimSite","DimPump","DimAlertType","DimWorkType","DimFailureMode","FactPumpHour","FactAlert","FactWorkOrder","FactDowntime","EquipmentSetting","AlertLimit","PlantSetting","SettingHistory","_Measures"]
 
 ref table DimDate
 ref table DimSite
@@ -23,6 +23,10 @@ ref table FactPumpHour
 ref table FactAlert
 ref table FactWorkOrder
 ref table FactDowntime
+ref table EquipmentSetting
+ref table AlertLimit
+ref table PlantSetting
+ref table SettingHistory
 ref table _Measures
 
 ref cultureInfo en-US

@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Card Pumps Near End of Life",
               "nativeQueryRef": "Card Pumps Near End of Life",
-              "displayName": "Pumps past 90% of design life"
+              "displayName": "Pumps near end of life"
             }
           ]
         }

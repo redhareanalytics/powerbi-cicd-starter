@@ -1,0 +1,62 @@
+/// The alert limit in force for each piece of equipment and kind of reading.
+table AlertLimit
+	lineageTag: 4e90d605-8b30-515a-802a-95c32cdaa4d7
+
+	/// Equipment code. For pumps, the same as DimPump[pump_code].
+	column equipment_code
+		dataType: string
+		displayFolder: Settings
+		lineageTag: 58e44327-cdf7-5320-87af-7ac5da2ca4fa
+		summarizeBy: none
+		sourceColumn: equipment_code
+
+	/// What is measured, such as vibration.
+	column reading
+		dataType: string
+		displayFolder: Settings
+		lineageTag: 80c52d54-e62a-51de-b56c-dcdf49fb80dc
+		summarizeBy: none
+		sourceColumn: reading
+
+	/// Unit of the limit.
+	column unit
+		dataType: string
+		displayFolder: Settings
+		lineageTag: c8186aee-4808-5c1a-a0b9-fcdca7d3a47e
+		summarizeBy: none
+		sourceColumn: unit
+
+	/// Whether an alert starts above or below the limit.
+	column alert_when
+		dataType: string
+		displayFolder: Settings
+		lineageTag: 624cc43c-7d28-5536-985e-e10b4d59d60f
+		summarizeBy: none
+		sourceColumn: alert_when
+
+	/// The limit.
+	column limit_value
+		dataType: decimal
+		formatString: "#,##0.0##"
+		displayFolder: Settings
+		lineageTag: 7abeffa9-853c-5997-a9f2-c9235899032d
+		summarizeBy: none
+		sourceColumn: limit_value
+
+	/// 1 when the limit was saved from the report, 0 when it comes from the equipment list.
+	column is_saved
+		dataType: int64
+		formatString: 0
+		displayFolder: Settings
+		lineageTag: 686dc3ec-6c11-53f3-8988-d42bc09a7578
+		summarizeBy: none
+		sourceColumn: is_saved
+
+	partition AlertLimit = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(WarehouseServer, WarehouseDatabase),
+				    Data = Source{[Schema = "cfg", Item = "v_alert_limit"]}[Data]
+				in
+				    Data

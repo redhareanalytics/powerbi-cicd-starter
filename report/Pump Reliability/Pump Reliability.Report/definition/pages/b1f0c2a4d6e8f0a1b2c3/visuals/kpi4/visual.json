@@ -28,7 +28,7 @@
               },
               "queryRef": "_Measures.Card High Risk Pumps",
               "nativeQueryRef": "Card High Risk Pumps",
-              "displayName": "High-risk pumps (20+)"
+              "displayName": "High-risk pumps"
             }
           ]
         }

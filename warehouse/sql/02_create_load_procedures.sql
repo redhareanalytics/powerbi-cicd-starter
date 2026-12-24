@@ -150,13 +150,30 @@ BEGIN
                       a.acquisition_cost, '|', d.replacement_cost, '|', d.vibration_limit, '|',
                       d.normal_pressure_psi, '|', d.pressure_drop_limit_pct, '|', COALESCE(a.archived, 0))
         FROM inbox.asset AS a
-        INNER JOIN inbox.pump_detail AS d ON d.pump_code = a.bar_code;
+        INNER JOIN (
+            /* Criticality and vibration limit as saved from the report, or from the pump list when nothing is saved.
+               A saved change counts from the moment it was saved. */
+            SELECT x.pump_code, x.pump_type, x.standby_role,
+                   CAST(COALESCE(s.criticality, x.criticality) AS smallint) AS criticality,
+                   x.design_life_years, x.replacement_cost,
+                   CAST(COALESCE(v.limit_value, x.vibration_limit) AS decimal(9,3)) AS vibration_limit,
+                   x.normal_pressure_psi, x.pressure_drop_limit_pct,
+                   CASE WHEN c.last_change > x.valid_from THEN c.last_change ELSE x.valid_from END AS valid_from
+            FROM inbox.pump_detail AS x
+            LEFT JOIN cfg.v_equipment_setting AS s ON s.equipment_code = x.pump_code
+            LEFT JOIN cfg.v_alert_limit AS v ON v.equipment_code = x.pump_code AND v.reading = 'vibration'
+            LEFT JOIN (SELECT equipment_code, CAST(MAX(changed_at_utc) AS datetime2(0)) AS last_change
+                       FROM cfg.setting_change
+                       WHERE setting = 'criticality' OR (setting = 'alert_limit' AND reading = 'vibration')
+                       GROUP BY equipment_code) AS c ON c.equipment_code = x.pump_code
+        ) AS d ON d.pump_code = a.bar_code;
 
         /* Close the current version of each pump that changed. If the list gives no later date, use the load date. */
         UPDATE dw.dim_pump
         SET is_current = 0,
             valid_to = CASE WHEN n.changed_from > dw.dim_pump.valid_from THEN n.changed_from
-                            ELSE CAST(CAST(@data_up_to AS date) AS datetime2(0)) END
+                            WHEN CAST(@data_up_to AS date) > dw.dim_pump.valid_from THEN CAST(CAST(@data_up_to AS date) AS datetime2(0))
+                            ELSE dw.dim_pump.valid_from END  -- a change saved after the last day of data
         FROM dw.dim_pump
         INNER JOIN stg.pump_now AS n ON n.pump_code = dw.dim_pump.pump_code
         WHERE dw.dim_pump.is_current = 1
