@@ -1,11 +1,25 @@
 /*
   08  Check the whole plant. Changes nothing, so run it any time.
   Every row should say OK. LOOK means something needs your attention.
+  If the first row says LOOK, the load didn't finish, and the rows below it mean nothing yet.
 */
 
 SELECT c.check_name, c.found, CASE WHEN c.found = 0 THEN 'OK' ELSE 'LOOK' END AS result
 FROM (
-    SELECT 1 AS n, 'Equipment codes stored twice' AS check_name, COUNT(*) AS found
+    SELECT 0 AS n, 'Plant tables that are still empty' AS check_name, COUNT(*) AS found
+    FROM (
+        SELECT 'dim_equipment' AS table_name WHERE NOT EXISTS (SELECT 1 FROM plant.dim_equipment) UNION ALL
+        SELECT 'dim_measure' AS table_name WHERE NOT EXISTS (SELECT 1 FROM plant.dim_measure) UNION ALL
+        SELECT 'dim_failure_mode' AS table_name WHERE NOT EXISTS (SELECT 1 FROM plant.dim_failure_mode) UNION ALL
+        SELECT 'equipment_measure' AS table_name WHERE NOT EXISTS (SELECT 1 FROM plant.equipment_measure) UNION ALL
+        SELECT 'fact_reading_day' AS table_name WHERE NOT EXISTS (SELECT 1 FROM plant.fact_reading_day) UNION ALL
+        SELECT 'fact_work_order' AS table_name WHERE NOT EXISTS (SELECT 1 FROM plant.fact_work_order) UNION ALL
+        SELECT 'fact_downtime' AS table_name WHERE NOT EXISTS (SELECT 1 FROM plant.fact_downtime) UNION ALL
+        SELECT 'fact_alert' AS table_name WHERE NOT EXISTS (SELECT 1 FROM plant.fact_alert) UNION ALL
+        SELECT 'load_log' AS table_name WHERE NOT EXISTS (SELECT 1 FROM plant.load_log)
+    ) AS d
+    UNION ALL
+    SELECT 1, 'Equipment codes stored twice', COUNT(*)
     FROM (SELECT equipment_code FROM plant.dim_equipment GROUP BY equipment_code HAVING COUNT(*) > 1) AS d
     UNION ALL
     SELECT 2, 'Equipment with no Atlas asset', COUNT(*) FROM plant.dim_equipment WHERE site_key IS NULL

@@ -17,7 +17,7 @@ This adds 45 pieces of equipment to the made-up water plant that already holds 2
 5. Press Ctrl+H and replace every `FOLDER_URL` with this address, using the two ids:
    `https://onelake.dfs.fabric.microsoft.com/<workspace id>/<lakehouse id>/Files/whole_plant`
 6. Run the whole script.
-7. Compare the last two results with the table below. Every one of the 13 checks should say OK.
+7. Compare the last two results with the table below. Every one of the 14 checks should say OK. If the first one says LOOK, the load didn't finish.
 
 | Equipment | Daily readings | Alerts | Work orders | Downtimes |
 | ---: | ---: | ---: | ---: | ---: |
@@ -26,7 +26,8 @@ This adds 45 pieces of equipment to the made-up water plant that already holds 2
 ## If something goes wrong
 
 - Fix the cause and run the whole script again. Nothing is loaded twice.
-- If a COPY line fails, check the address from step 5 and that all the files in the folder were uploaded.
+- The load stops at the first problem and shows an error. "Wrong shape" or "must end in" means the address from step 5 needs fixing. An error on a COPY line means the address points to a place without the files, or the account can't open the lakehouse.
+- The checks still run after a failed load, so look at the first error under Messages, not only at the results.
 - Copy the full error text, without the address, and send it back.
 - Don't save the edited script in a public repository, because it now holds the two ids.
 
