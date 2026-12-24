@@ -3,10 +3,10 @@
   "name": "downtimeTrend",
   "position": {
     "x": 876,
-    "y": 292,
+    "y": 296,
     "z": 20000,
     "width": 380,
-    "height": 220,
+    "height": 216,
     "tabOrder": 20000
   },
   "visual": {

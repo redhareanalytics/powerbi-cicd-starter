@@ -3,10 +3,10 @@
   "name": "riskMap",
   "position": {
     "x": 88,
-    "y": 292,
+    "y": 296,
     "z": 18000,
     "width": 380,
-    "height": 220,
+    "height": 216,
     "tabOrder": 18000
   },
   "visual": {
