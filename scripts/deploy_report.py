@@ -34,6 +34,8 @@ import re
 import shutil
 import sys
 import tempfile
+import urllib.error
+import urllib.request
 import uuid
 from pathlib import Path
 
@@ -96,14 +98,46 @@ def stage_copy(folder: Path, server: str) -> Path:
 
 
 def settings_ids() -> tuple[str, str] | None:
-    """The function's workspace and item ids, or None when the Settings page isn't set up yet."""
-    found = [os.environ.get(name, "").strip() for name in ("SETTINGS_WORKSPACE_ID", "SETTINGS_FUNCTION_ID")]
-    if not any(found):
+    """The function's workspace and item ids, or None when the Settings page isn't set up yet.
+
+    Problems are named by secret, never by value: this log is public.
+    """
+    names = ("SETTINGS_WORKSPACE_ID", "SETTINGS_FUNCTION_ID")
+    found = {name: os.environ.get(name, "").strip() for name in names}
+    if not any(found.values()):
         return None
+    ids = []
+    for name, value in found.items():
+        if not value:
+            fail(f"{name} is missing; set both {names[0]} and {names[1]}, or neither")
+        try:
+            ids.append(str(uuid.UUID(value)))
+        except ValueError:
+            fail(f"{name} doesn't look like an id from a Fabric web address (8-4-4-4-12 letters and digits)")
+    if ids[0] == ids[1]:
+        fail(f"{names[0]} and {names[1]} hold the same id; the function's own id comes after the workspace's in its web address")
+    return ids[0], ids[1]
+
+
+def check_settings_function(ids: tuple[str, str], credential) -> None:
+    """Look the function up. Being unable to see it isn't an error: the deploy app may have no access there."""
+    token = credential.get_token("https://api.fabric.microsoft.com/.default").token
+    request = urllib.request.Request(
+        f"https://api.fabric.microsoft.com/v1/workspaces/{ids[0]}/items/{ids[1]}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
     try:
-        return str(uuid.UUID(found[0])), str(uuid.UUID(found[1]))
-    except ValueError:
-        fail("SETTINGS_WORKSPACE_ID and SETTINGS_FUNCTION_ID must both be ids like the ones in a Fabric web address")
+        with urllib.request.urlopen(request, timeout=30) as response:
+            kind = json.load(response).get("type", "unknown")
+    except urllib.error.HTTPError as error:
+        print(f"Settings function: not confirmed, because the deploy app can't look it up (HTTP {error.code}).")
+        return
+    except (OSError, ValueError):
+        print("Settings function: not confirmed, because the lookup didn't answer.")
+        return
+    if kind != "UserDataFunction":
+        fail(f"SETTINGS_FUNCTION_ID belongs to a {kind} item, not to user data functions")
+    print("Settings function: found, and it is a user data functions item.")
 
 
 def wire_settings(copy: Path, ids: tuple[str, str] | None) -> None:
@@ -191,6 +225,9 @@ def main() -> None:
     from azure.identity import AzureCliCredential
     from fabric_cicd import FabricWorkspace, publish_all_items
 
+    credential = AzureCliCredential()
+    if ids:
+        check_settings_function(ids, credential)
     copy = stage_copy(folder, server)
     try:
         wire_settings(copy, ids)
@@ -200,7 +237,7 @@ def main() -> None:
             workspace_id=target,
             repository_directory=str(copy),
             item_type_in_scope=ITEM_TYPES,
-            token_credential=AzureCliCredential(),
+            token_credential=credential,
             environment=os.environ.get("FABRIC_ENVIRONMENT", "pump-reliability"),
         )
         publish_all_items(workspace)
