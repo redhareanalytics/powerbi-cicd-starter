@@ -42,3 +42,9 @@ A new risk limit, criticality, downtime cost or alert limit changes the report's
 ## Publish from GitHub
 
 `.github/workflows/deploy-plant-reliability.yml` works like the Pump Reliability one and uses the same workspace, environment and settings. It publishes this folder as its own report and model, next to Pump Reliability, on a push to `main` or `claude/pump-reliability-report` that changes it. `scripts/deploy_staging.py` skips this folder, so the public demo is not touched.
+
+## The public website copy
+
+`scripts/deploy_public_report.py` makes **Plant Reliability Public** from this folder, for Power BI's Publish to web. Publish to web lets anyone read every table in the model, so the copy has no Settings page, no save buttons and no change log, and it reads the starting values of the settings, never the saved ones. All of its tables are imported. The script stops if it finds anything else, such as a new warehouse table nobody has looked at.
+
+There is no second folder to edit. Change this report, then raise `RELEASE` in the script to publish the copy again (`.github/workflows/deploy-plant-reliability-public.yml`). Once the copy has a public link, publishing it changes the website.
