@@ -146,8 +146,9 @@ def check(group: str) -> None:
         print(f"{name}: {row[f'[{name}]']}")
     for title, dax in (
         ("Next steps", "EVALUATE ADDCOLUMNS(VALUES(NextStep[action_no]), \"What\", [Next Step], \"How\", [Next Step How], \"Worth\", [Next Step Worth], \"Rank\", [Next Step Rank])"),
-        ("Repeat parts", "EVALUATE TOPN(8, SUMMARIZECOLUMNS(FactJob[part_name], KEEPFILTERS(TREATAS({TRUE()}, FactJob[is_repeat])), \"Jobs\", [Jobs Shipped], \"Quoted\", [Quoted Margin %], \"KeptPct\", [Margin Kept %], \"Kept\", [Margin Kept], \"Most\", [What Ate the Most], \"Change\", [Price Change Needed %]), [KeptPct], ASC)"),
-        ("Open jobs", "EVALUATE CALCULATETABLE(ADDCOLUMNS(SUMMARIZE(FactJob, FactJob[job_id], FactJob[part_name]), \"Quoted\", [Open Quoted Hours], \"Used\", [Open Hours Used], \"Likely\", [Likely Hours], \"LikelyMargin\", [Likely Margin], \"Watch\", [Job Watch], \"Days\", [Days Left]), FactJob[is_shipped] = FALSE())"),
+        ("Repeat parts", "EVALUATE TOPN(8, SUMMARIZECOLUMNS(Jobs[Part], KEEPFILTERS(TREATAS({TRUE()}, Jobs[Repeat part])), \"Jobs\", [Jobs Shipped], \"Quoted\", [Quoted Margin %], \"KeptPct\", [Margin Kept %], \"Kept\", [Margin Kept], \"Most\", [What Ate the Most], \"Change\", [Price Change Needed %]), [KeptPct], ASC)"),
+        ("Open jobs", "EVALUATE CALCULATETABLE(ADDCOLUMNS(SUMMARIZE(Jobs, Jobs[Job], Jobs[Part]), \"Quoted\", [Open Quoted Hours], \"Used\", [Open Hours Used], \"Likely\", [Likely Hours], \"LikelyMargin\", [Likely Margin], \"Watch\", [Job Watch], \"Days\", [Days Left]), Jobs[Shipped] = FALSE())"),
+        ("Excel pivot by customer", "EVALUATE ADDCOLUMNS(VALUES(Jobs[Customer]), \"Jobs\", [Jobs Shipped], \"Sales\", [Sales], \"Quoted\", [Quoted Margin], \"Kept\", [Margin Kept], \"KeptPct\", [Margin Kept %]) ORDER BY [KeptPct]"),
         ("Job 2483 steps", "EVALUATE ADDCOLUMNS(VALUES(MarginStep[step]), \"Amount\", [Picked Step Amount])"),
     ):
         print(title)

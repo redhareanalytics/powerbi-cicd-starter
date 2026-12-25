@@ -66,10 +66,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "FactJob"
+                "Entity": "Jobs"
               }
             },
-            "Property": "job_id"
+            "Property": "Job"
           }
         }
       }
@@ -83,10 +83,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "FactJob"
+                "Entity": "Jobs"
               }
             },
-            "Property": "job_id"
+            "Property": "Job"
           }
         },
         "type": "Categorical",

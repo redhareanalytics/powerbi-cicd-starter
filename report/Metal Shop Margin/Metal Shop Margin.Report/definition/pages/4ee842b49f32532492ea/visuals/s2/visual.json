@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ShopHourCost"
+                      "Entity": "Shop hour cost"
                     }
                   },
-                  "Property": "hour_cost"
+                  "Property": "Cost of a shop hour"
                 }
               },
-              "queryRef": "ShopHourCost.hour_cost",
-              "nativeQueryRef": "hour_cost",
+              "queryRef": "Shop hour cost.Cost of a shop hour",
+              "nativeQueryRef": "Cost of a shop hour",
               "displayName": "Cost of a shop hour"
             }
           ]
@@ -58,13 +58,20 @@
       "general": [
         {
           "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "filter": {
               "filter": {
                 "Version": 2,
                 "From": [
                   {
                     "Name": "h",
-                    "Entity": "ShopHourCost",
+                    "Entity": "Shop hour cost",
                     "Type": 0
                   }
                 ],
@@ -80,7 +87,7 @@
                                 "Source": "h"
                               }
                             },
-                            "Property": "hour_cost"
+                            "Property": "Cost of a shop hour"
                           }
                         },
                         "Right": {

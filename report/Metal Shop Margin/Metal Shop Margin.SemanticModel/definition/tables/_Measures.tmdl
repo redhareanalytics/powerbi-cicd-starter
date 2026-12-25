@@ -3,7 +3,7 @@ table _Measures
 	lineageTag: 4003101f-4669-500d-b569-cfd52d160025
 
 	/// Last day in the log. The report counts from it, not from today, because the data is a sample.
-	measure 'Last Day' = CALCULATE ( MAX ( FactStop[date] ), REMOVEFILTERS () )
+	measure 'Last Day' = CALCULATE ( MAX ( Downtime[date] ), REMOVEFILTERS () )
 		formatString: "mmm d, yyyy"
 		displayFolder: Dates
 		lineageTag: bf96f01f-7d76-501a-8441-8f54f89f646e
@@ -18,43 +18,43 @@ table _Measures
 		lineageTag: d2caea30-b0b7-52b9-a6ad-578a99798078
 
 	/// Price of shipped jobs.
-	measure 'Sales' = CALCULATE ( SUM ( FactJob[price] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+	measure 'Sales' = CALCULATE ( SUM ( Jobs[price] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Jobs
 		lineageTag: c2b8b6df-a4f9-51af-968e-839e71dff414
 
 	/// Material on shipped jobs.
-	measure 'Material Cost' = CALCULATE ( SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+	measure 'Material Cost' = CALCULATE ( SUM ( Jobs[material_cost] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Jobs
 		lineageTag: 913a313e-f555-5489-bd2b-bb616b9f5230
 
 	/// Hours quoted on shipped jobs.
-	measure 'Quoted Hours' = CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+	measure 'Quoted Hours' = CALCULATE ( SUM ( Jobs[quoted_hours] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 		formatString: "#,##0"
 		displayFolder: Jobs
 		lineageTag: bc3aae0d-9e6f-52b2-bf83-192584466def
 
 	/// Hours used on shipped jobs.
-	measure 'Hours Used' = CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+	measure 'Hours Used' = CALCULATE ( SUM ( Jobs[used_hours] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 		formatString: "#,##0"
 		displayFolder: Jobs
 		lineageTag: ac7c58ee-0e52-58ad-9a4f-3da2ac4ab3fc
 
 	/// Pieces on shipped jobs.
-	measure 'Pieces Shipped' = CALCULATE ( SUM ( FactJob[pieces] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+	measure 'Pieces Shipped' = CALCULATE ( SUM ( Jobs[pieces] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 		formatString: "#,##0"
 		displayFolder: Jobs
 		lineageTag: 8c19f6cd-e29a-544c-b3cd-e93aa000e927
 
 	/// Jobs shipped.
-	measure 'Jobs Shipped' = CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+	measure 'Jobs Shipped' = CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 		formatString: "#,##0"
 		displayFolder: Jobs
 		lineageTag: 58ecf3bb-5ece-55b3-bd38-fa1f5b4d3ea3
 
 	/// Shipped jobs that went out after the date promised.
-	measure 'Late Jobs' = COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_late] = TRUE () ) ), 0 )
+	measure 'Late Jobs' = COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped late] = TRUE () ) ), 0 )
 		formatString: "#,##0"
 		displayFolder: Jobs
 		lineageTag: 4fb8276a-ef41-5260-a9c3-e12c3827bc3b
@@ -86,7 +86,7 @@ table _Measures
 	/// Shipped jobs that took more hours than quoted.
 	measure 'Jobs Over Quote' =
 			COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) ), [Hours Over Quote] > 0 ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) ), [Hours Over Quote] > 0 ) ),
 			    0
 			)
 		formatString: "#,##0"
@@ -94,50 +94,50 @@ table _Measures
 		lineageTag: 055759a5-571b-5a4c-8f6f-d1bb6692921d
 
 	/// Stops in the log.
-	measure 'Stops' = COUNTROWS ( FactStop )
+	measure 'Stops' = COUNTROWS ( Downtime )
 		formatString: "#,##0"
 		displayFolder: Lost time
 		lineageTag: 8a896814-184e-5125-b8f3-8797e9223a82
 
 	/// Hours machines stood still.
-	measure 'Stopped Hours' = DIVIDE ( SUM ( FactStop[minutes] ), 60 )
+	measure 'Stopped Hours' = DIVIDE ( SUM ( Downtime[minutes] ), 60 )
 		formatString: "#,##0.0"
 		displayFolder: Lost time
 		lineageTag: d874b660-1fa7-5ef3-bd72-f2dae0e34e86
 
 	/// Average length of a stop in minutes.
-	measure 'Minutes per Stop' = DIVIDE ( SUM ( FactStop[minutes] ), [Stops] )
+	measure 'Minutes per Stop' = DIVIDE ( SUM ( Downtime[minutes] ), [Stops] )
 		formatString: "#,##0"
 		displayFolder: Lost time
 		lineageTag: b02cf543-8c80-5c12-a61e-f1a31d0de253
 
 	/// Parts scrapped, from the log.
-	measure 'Scrapped Parts' = COALESCE ( SUM ( FactStop[scrap_parts] ), 0 )
+	measure 'Scrapped Parts' = COALESCE ( SUM ( Downtime[scrap_parts] ), 0 )
 		formatString: "#,##0"
 		displayFolder: Lost time
 		lineageTag: 4e933abf-22ce-5d68-a5e6-300c4718dbad
 
 	/// Hours the crew logged as setup.
-	measure 'Setup Hours Logged' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( FactStop[setup_split] <> "Not logged as setup" ) )
+	measure 'Setup Hours Logged' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( Downtime[Setup or waiting] <> "Not logged as setup" ) )
 		formatString: "#,##0.0"
 		displayFolder: Lost time
 		lineageTag: 75c6b027-d7c6-5030-8c0e-b18715a51439
 
 	/// Hours logged as setup that the note shows were a wait for the first part to be checked.
-	measure 'Setup Hours That Were Waiting' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( FactStop[setup_split] = "Waiting for the first part to be checked" ) )
+	measure 'Setup Hours That Were Waiting' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( Downtime[Setup or waiting] = "Waiting for the first part to be checked" ) )
 		formatString: "#,##0.0"
 		displayFolder: Lost time
 		lineageTag: 04a1b3c6-8905-5cc6-a1ac-db6b9b3a14cb
 
 	/// Stops that were breakdowns or broken tools.
-	measure 'Breakdown Stops' = CALCULATE ( [Stops], KEEPFILTERS ( FactStop[cause_group] = "Breakdowns" ) )
+	measure 'Breakdown Stops' = CALCULATE ( [Stops], KEEPFILTERS ( Downtime[Cause group] = "Breakdowns" ) )
 		formatString: "#,##0"
 		displayFolder: Lost time
 		lineageTag: 04e7ced1-5624-5cd6-b940-188a759e71ae
 
 	/// Average calendar days between breakdowns over the days in the log.
 	measure 'Days Between Breakdowns' =
-			VAR __Days = CALCULATE ( DATEDIFF ( MIN ( FactStop[date] ), MAX ( FactStop[date] ), DAY ) + 1, REMOVEFILTERS () )
+			VAR __Days = CALCULATE ( DATEDIFF ( MIN ( Downtime[date] ), MAX ( Downtime[date] ), DAY ) + 1, REMOVEFILTERS () )
 			RETURN
 			    DIVIDE ( __Days, [Breakdown Stops] )
 		formatString: "#,##0.0"
@@ -148,20 +148,20 @@ table _Measures
 	measure 'Costliest Cause' =
 			IF (
 			    [Stops] > 0,
-			    MAXX ( TOPN ( 1, VALUES ( FactStop[cause] ), [Lost Time Cost], DESC, FactStop[cause], ASC ), FactStop[cause] )
+			    MAXX ( TOPN ( 1, VALUES ( Downtime[Cause] ), [Lost Time Cost], DESC, Downtime[Cause], ASC ), Downtime[Cause] )
 			)
 		isHidden
 		displayFolder: Lost time
 		lineageTag: 2ad4535d-59a0-5833-a83c-7dd72af62223
 
 	/// Hours spent waiting for the first part of a job to be checked.
-	measure 'First-Part Check Hours' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( FactStop[cause] = "Waiting on first-part check" ) )
+	measure 'First-Part Check Hours' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( Downtime[Cause] = "Waiting on first-part check" ) )
 		formatString: "#,##0.0"
 		displayFolder: Lost time
 		lineageTag: 72efe9aa-e0ba-5280-af00-89bdb818aab6
 
 	/// Minutes stopped.
-	measure 'Stop Minutes' = SUM ( FactStop[minutes] )
+	measure 'Stop Minutes' = SUM ( Downtime[minutes] )
 		formatString: "#,##0"
 		displayFolder: Lost time
 		lineageTag: 4186dd1f-5ea9-50c8-892e-7d198036d226
@@ -170,9 +170,9 @@ table _Measures
 	measure 'Lost Time Cost Color' =
 			VAR __Rank =
 			    IF (
-			        ISINSCOPE ( DimMachine[machine] ),
-			        RANKX ( ALLSELECTED ( DimMachine[machine] ), [Lost Time Cost] ),
-			        RANKX ( ALLSELECTED ( FactStop[cause] ), [Lost Time Cost] )
+			        ISINSCOPE ( Machines[Machine] ),
+			        RANKX ( ALLSELECTED ( Machines[Machine] ), [Lost Time Cost] ),
+			        RANKX ( ALLSELECTED ( Downtime[Cause] ), [Lost Time Cost] )
 			    )
 			RETURN
 			    IF ( __Rank <= 3, "#b92b27", "#d3c7ba" )
@@ -191,9 +191,9 @@ table _Measures
 			VAR __Rate = [Shop Hour Cost]
 			RETURN
 			    SUMX (
-			        FactStop,
-			        FactStop[scrap_parts]
-			            * DIVIDE ( RELATED ( FactJob[quoted_hours] ) * __Rate + RELATED ( FactJob[material_cost] ), RELATED ( FactJob[pieces] ) )
+			        Downtime,
+			        Downtime[scrap_parts]
+			            * DIVIDE ( RELATED ( Jobs[quoted_hours] ) * __Rate + RELATED ( Jobs[material_cost] ), RELATED ( Jobs[pieces] ) )
 			    )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Margin
@@ -236,25 +236,25 @@ table _Measures
 		lineageTag: ba312e07-72b9-51de-8b7e-b4c9c22ea16f
 
 	/// Stop cost of stops grouped as Breakdowns.
-	measure 'Breakdown Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "Breakdowns" ) )
+	measure 'Breakdown Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause group] = "Breakdowns" ) )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Margin
 		lineageTag: 52fd7889-6639-5374-9337-2d65371940f4
 
 	/// Stop cost of stops grouped as Waiting.
-	measure 'Waiting Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "Waiting" ) )
+	measure 'Waiting Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause group] = "Waiting" ) )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Margin
 		lineageTag: 043d5a0b-6e28-5731-9336-b0fde105b580
 
 	/// Stop cost of stops grouped as Setup.
-	measure 'Setup Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "Setup" ) )
+	measure 'Setup Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause group] = "Setup" ) )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Margin
 		lineageTag: 0e68e2c4-e065-5e49-ba40-9bd6f936027f
 
 	/// Stop cost of stops grouped as No reason given.
-	measure 'No Reason Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "No reason given" ) )
+	measure 'No Reason Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause group] = "No reason given" ) )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Margin
 		lineageTag: aa215885-3f15-5c6b-8c3b-ee04de30ea0d
@@ -277,6 +277,7 @@ table _Measures
 			    6, - [Setup Cost],
 			    7, - [No Reason Cost]
 			)
+		isHidden
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Margin
 		lineageTag: 1ad883b9-67f1-5c84-8c64-63d6ec6b4a06
@@ -297,7 +298,7 @@ table _Measures
 	/// Shipped jobs that kept less than nothing.
 	measure 'Jobs That Lost Money' =
 			VAR __Losers =
-			    FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) ), [Margin Kept] < 0 )
+			    FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) ), [Margin Kept] < 0 )
 			RETURN
 			    COALESCE ( COUNTROWS ( __Losers ), 0 )
 		formatString: "#,##0"
@@ -307,12 +308,18 @@ table _Measures
 	/// What the jobs that lost money lost between them.
 	measure 'Money Lost on Losers' =
 			VAR __Losers =
-			    FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) ), [Margin Kept] < 0 )
+			    FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) ), [Margin Kept] < 0 )
 			RETURN
 			    COALESCE ( SUMX ( __Losers, [Margin Kept] ), 0 )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Margin
 		lineageTag: 15c2050c-245f-56a9-9043-a853a45f9752
+
+	/// Cost of waiting for the first part of a job to be checked.
+	measure 'First-Part Check Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause] = "Waiting on first-part check" ) )
+		formatString: "$#,##0;-$#,##0;$0"
+		displayFolder: Margin
+		lineageTag: 9d7f6ffd-b5f4-55d4-9bdb-183aa92fa018
 
 	/// Report formatting helper: red when margin was lost.
 	measure 'Margin Color' = IF ( [Margin Kept] < 0, "#b92b27", "#1f1712" )
@@ -320,15 +327,9 @@ table _Measures
 		displayFolder: Margin
 		lineageTag: 3238582f-8975-5db4-9fbc-f6282437dc20
 
-	/// Cost of waiting for the first part of a job to be checked.
-	measure 'First-Part Check Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause] = "Waiting on first-part check" ) )
-		formatString: "$#,##0;-$#,##0;$0"
-		displayFolder: Next steps
-		lineageTag: 9d7f6ffd-b5f4-55d4-9bdb-183aa92fa018
-
 	/// What the suggestion is worth over the 52 weeks: the hours missing from the quotes of parts that run more than $5,000 over, half the scrap on the other losing parts, or half the wait for first-part checks.
 	measure 'Next Step Worth' =
-			VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( FactJob[is_repeat] = TRUE () ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+			VAR __Parts = CALCULATETABLE ( VALUES ( Jobs[Part] ), KEEPFILTERS ( Jobs[Repeat part] = TRUE () ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 			VAR __Requote = FILTER ( __Parts, [Slower Cost] > 5000 )
 			VAR __Tools = FILTER ( __Parts, [Margin Kept] < 0 && [Slower Cost] <= 5000 )
 			RETURN
@@ -341,13 +342,14 @@ table _Measures
 			        ),
 			        -2
 			    )
+		isHidden
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Next steps
 		lineageTag: de91c787-e284-5cd6-aad8-4cf2d2213649
 
 	/// Report text: what to do.
 	measure 'Next Step' =
-			VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( FactJob[is_repeat] = TRUE () ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+			VAR __Parts = CALCULATETABLE ( VALUES ( Jobs[Part] ), KEEPFILTERS ( Jobs[Repeat part] = TRUE () ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 			VAR __Requote = FILTER ( __Parts, [Slower Cost] > 5000 )
 			VAR __Tools = FILTER ( __Parts, [Margin Kept] < 0 && [Slower Cost] <= 5000 )
 			VAR __N1 = COALESCE ( COUNTROWS ( __Requote ), 0 )
@@ -365,11 +367,11 @@ table _Measures
 
 	/// Report text: where, and how.
 	measure 'Next Step How' =
-			VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( FactJob[is_repeat] = TRUE () ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+			VAR __Parts = CALCULATETABLE ( VALUES ( Jobs[Part] ), KEEPFILTERS ( Jobs[Repeat part] = TRUE () ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 			VAR __Requote = FILTER ( __Parts, [Slower Cost] > 5000 )
 			VAR __Tools = FILTER ( __Parts, [Margin Kept] < 0 && [Slower Cost] <= 5000 )
-			VAR __Names1 = CONCATENATEX ( __Requote, LOWER ( FactJob[part_name] ), ", ", [Margin Kept %], ASC )
-			VAR __Names2 = CONCATENATEX ( __Tools, LOWER ( FactJob[part_name] ), ", ", [Margin Kept %], ASC )
+			VAR __Names1 = CONCATENATEX ( __Requote, LOWER ( Jobs[Part] ), ", ", [Margin Kept %], ASC )
+			VAR __Names2 = CONCATENATEX ( __Tools, LOWER ( Jobs[Part] ), ", ", [Margin Kept %], ASC )
 			RETURN
 			    SWITCH (
 			        SELECTEDVALUE ( NextStep[action_no] ),
@@ -383,12 +385,13 @@ table _Measures
 
 	/// Order of the suggestions, most valuable first.
 	measure 'Next Step Rank' = IF ( HASONEVALUE ( NextStep[action_no] ), RANKX ( ALL ( NextStep ), [Next Step Worth], , DESC, DENSE ) )
+		isHidden
 		formatString: 0
 		displayFolder: Next steps
 		lineageTag: be801697-5422-5335-91c0-01ece556c1cf
 
 	/// Report text: the one job in context.
-	measure 'Job Line' = "Job " & SELECTEDVALUE ( FactJob[job_id] ) & "  ·  " & SELECTEDVALUE ( FactJob[part_name] ) & "  ·  " & FORMAT ( SUM ( FactJob[pieces] ), "#,##0" ) & " pieces  ·  " & SELECTEDVALUE ( FactJob[customer] )
+	measure 'Job Line' = "Job " & SELECTEDVALUE ( Jobs[Job] ) & "  ·  " & SELECTEDVALUE ( Jobs[Part] ) & "  ·  " & FORMAT ( SUM ( Jobs[pieces] ), "#,##0" ) & " pieces  ·  " & SELECTEDVALUE ( Jobs[Customer] )
 		isHidden
 		displayFolder: One job
 		lineageTag: 7208c082-8da8-547f-83e2-bb56e1449671
@@ -413,6 +416,7 @@ table _Measures
 
 	/// Job picked on the sheets page.
 	measure 'Picked Job' = SELECTEDVALUE ( JobPicker[job_id], 2483 )
+		isHidden
 		formatString: 0
 		displayFolder: One job
 		lineageTag: 187a3373-f1af-593f-8567-0b44ec19085c
@@ -421,7 +425,7 @@ table _Measures
 	measure 'Picked Job Line' =
 			VAR __Job = [Picked Job]
 			RETURN
-			    CALCULATE ( [Job Line], REMOVEFILTERS ( FactJob ), FactJob[job_id] = __Job )
+			    CALCULATE ( [Job Line], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
 		isHidden
 		displayFolder: One job
 		lineageTag: c337adfe-7cea-590b-9d85-e77cd9b0c91d
@@ -430,7 +434,7 @@ table _Measures
 	measure 'Picked Job Headline' =
 			VAR __Job = [Picked Job]
 			RETURN
-			    CALCULATE ( [Job Headline], REMOVEFILTERS ( FactJob ), FactJob[job_id] = __Job )
+			    CALCULATE ( [Job Headline], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
 		isHidden
 		displayFolder: One job
 		lineageTag: bc62183c-3bbb-533d-b4a7-3f05a3ba1baf
@@ -439,7 +443,7 @@ table _Measures
 	measure 'Picked Job Detail' =
 			VAR __Job = [Picked Job]
 			RETURN
-			    CALCULATE ( [Job Detail], REMOVEFILTERS ( FactJob ), FactJob[job_id] = __Job )
+			    CALCULATE ( [Job Detail], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
 		isHidden
 		displayFolder: One job
 		lineageTag: 046e42d7-57c7-59dd-89cd-4a98fbd49340
@@ -448,37 +452,40 @@ table _Measures
 	measure 'Picked Step Amount' =
 			VAR __Job = [Picked Job]
 			RETURN
-			    CALCULATE ( [Margin Step Amount], REMOVEFILTERS ( FactJob ), FactJob[job_id] = __Job )
+			    CALCULATE ( [Margin Step Amount], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
+		isHidden
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: One job
 		lineageTag: f4b78f12-1ace-5e4f-a962-821f1df3003b
 
 	/// Filter helper: 1 for the picked job and the two rows on each side of it.
-	measure 'Is Near Picked Job' = IF ( ABS ( SELECTEDVALUE ( FactJob[job_id] ) - [Picked Job] ) <= 2, 1, 0 )
+	measure 'Is Near Picked Job' = IF ( ABS ( SELECTEDVALUE ( Jobs[Job] ) - [Picked Job] ) <= 2, 1, 0 )
+		isHidden
 		formatString: 0
 		displayFolder: One job
 		lineageTag: 0f6759da-e0ce-5768-ba95-67b93f3425cf
 
 	/// Filter helper: 1 for stops on the picked job.
-	measure 'Is Picked Stop' = IF ( SELECTEDVALUE ( FactStop[job_id] ) = [Picked Job], 1, 0 )
+	measure 'Is Picked Stop' = IF ( SELECTEDVALUE ( Downtime[job_id] ) = [Picked Job], 1, 0 )
+		isHidden
 		formatString: 0
 		displayFolder: One job
 		lineageTag: c892083f-fba0-5dc0-acf2-27fa16dc6810
 
 	/// Report formatting helper: light red behind the picked job.
-	measure 'Picked Row Color' = IF ( SELECTEDVALUE ( FactJob[job_id] ) = [Picked Job], "#f6e4df", "#ffffff" )
+	measure 'Picked Row Color' = IF ( SELECTEDVALUE ( Jobs[Job] ) = [Picked Job], "#f6e4df", "#ffffff" )
 		isHidden
 		displayFolder: One job
 		lineageTag: 84e3c78b-5c44-5822-9ff0-96ecf3f7ae3e
 
 	/// Report formatting helper: light red behind a wait for a first-part check.
-	measure 'Stop Row Color' = IF ( SELECTEDVALUE ( FactStop[cause] ) = "Waiting on first-part check", "#f6e4df", "#ffffff" )
+	measure 'Stop Row Color' = IF ( SELECTEDVALUE ( Downtime[Cause] ) = "Waiting on first-part check", "#f6e4df", "#ffffff" )
 		isHidden
 		displayFolder: One job
 		lineageTag: d1c9d407-c6ff-5984-8a42-96b8396392a0
 
 	/// Report formatting helper: red for a wait for a first-part check.
-	measure 'Stop Cause Color' = IF ( SELECTEDVALUE ( FactStop[cause] ) = "Waiting on first-part check", "#b92b27", "#1f1712" )
+	measure 'Stop Cause Color' = IF ( SELECTEDVALUE ( Downtime[Cause] ) = "Waiting on first-part check", "#b92b27", "#1f1712" )
 		isHidden
 		displayFolder: One job
 		lineageTag: 9e6a1d88-43a0-5590-865a-059d9c69f306
@@ -511,34 +518,11 @@ table _Measures
 		lineageTag: 33f5ccfd-ee0b-5904-a52d-a2480c722274
 
 	/// Cost of a shop hour from the slider, $95 until it is moved.
-	measure 'Shop Hour Cost' = SELECTEDVALUE ( ShopHourCost[hour_cost], 95 )
+	measure 'Shop Hour Cost' = SELECTEDVALUE ( 'Shop hour cost'[Cost of a shop hour], 95 )
+		isHidden
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Setting
 		lineageTag: 549ce615-0d8e-5402-8d36-1c6734d6f386
-
-	/// Different ways the crew wrote a machine down.
-	measure 'Machine Spellings' = DISTINCTCOUNT ( FactStop[spelling_no] )
-		formatString: "#,##0"
-		displayFolder: Sheets
-		lineageTag: fe739aa9-dfbf-5a27-bc76-74d4b15df2b1
-
-	/// Machines in the log.
-	measure 'Machines' = DISTINCTCOUNT ( FactStop[machine] )
-		formatString: "#,##0"
-		displayFolder: Sheets
-		lineageTag: cec9afa4-9370-5090-80ea-6e9481afb2b0
-
-	/// Stops whose cause nobody wrote down.
-	measure 'Stops With No Reason' = CALCULATE ( [Stops], KEEPFILTERS ( FactStop[cause] = "No reason given" ) )
-		formatString: "#,##0"
-		displayFolder: Sheets
-		lineageTag: 01957d3d-0119-53f0-a687-e8e266b1e95f
-
-	/// Stops with no job number.
-	measure 'Stops With No Job' = CALCULATE ( [Stops], KEEPFILTERS ( ISBLANK ( FactStop[job_id] ) ) )
-		formatString: "#,##0"
-		displayFolder: Sheets
-		lineageTag: 8a3bfdf4-3e9c-5fdd-b22a-ccd2bc67e60e
 
 	/// Report text: a tile on the sheets page.
 	measure 'Tile Jobs' = [Jobs Shipped] & " jobs"
@@ -591,10 +575,10 @@ table _Measures
 	/// The machine that cost the most in stops and scrap in the last full month.
 	measure 'Headline Machine' =
 			VAR __End = [Last Full Month End]
-			VAR __Month = DATESBETWEEN ( DimDate[date], EOMONTH ( __End, -1 ) + 1, __End )
-			VAR __Ranked = ADDCOLUMNS ( VALUES ( DimMachine[machine] ), "@Cost", CALCULATE ( [Lost Time Cost], __Month ) )
+			VAR __Month = DATESBETWEEN ( Dates[Date], EOMONTH ( __End, -1 ) + 1, __End )
+			VAR __Ranked = ADDCOLUMNS ( VALUES ( Machines[Machine] ), "@Cost", CALCULATE ( [Lost Time Cost], __Month ) )
 			RETURN
-			    MAXX ( TOPN ( 1, __Ranked, [@Cost], DESC, DimMachine[machine], ASC ), DimMachine[machine] )
+			    MAXX ( TOPN ( 1, __Ranked, [@Cost], DESC, Machines[Machine], ASC ), Machines[Machine] )
 		isHidden
 		displayFolder: Story
 		lineageTag: aa1b8658-a287-5556-98f2-3172188479bb
@@ -602,10 +586,11 @@ table _Measures
 	/// What that machine cost in the last full month.
 	measure 'Headline Cost' =
 			VAR __End = [Last Full Month End]
-			VAR __Month = DATESBETWEEN ( DimDate[date], EOMONTH ( __End, -1 ) + 1, __End )
+			VAR __Month = DATESBETWEEN ( Dates[Date], EOMONTH ( __End, -1 ) + 1, __End )
 			VAR __Machine = [Headline Machine]
 			RETURN
-			    CALCULATE ( [Lost Time Cost], __Month, DimMachine[machine] = __Machine )
+			    CALCULATE ( [Lost Time Cost], __Month, Machines[Machine] = __Machine )
+		isHidden
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Story
 		lineageTag: ce19e0be-5e50-5e1e-8a81-77939ae69c3b
@@ -613,10 +598,11 @@ table _Measures
 	/// Hours that machine stood still in the last full month.
 	measure 'Headline Hours' =
 			VAR __End = [Last Full Month End]
-			VAR __Month = DATESBETWEEN ( DimDate[date], EOMONTH ( __End, -1 ) + 1, __End )
+			VAR __Month = DATESBETWEEN ( Dates[Date], EOMONTH ( __End, -1 ) + 1, __End )
 			VAR __Machine = [Headline Machine]
 			RETURN
-			    CALCULATE ( [Stopped Hours], __Month, DimMachine[machine] = __Machine )
+			    CALCULATE ( [Stopped Hours], __Month, Machines[Machine] = __Machine )
+		isHidden
 		formatString: "#,##0.0"
 		displayFolder: Story
 		lineageTag: 82ee58af-ddbf-523e-beaa-dde68a39801e
@@ -624,10 +610,11 @@ table _Measures
 	/// Parts scrapped on that machine in the last full month.
 	measure 'Headline Scrap' =
 			VAR __End = [Last Full Month End]
-			VAR __Month = DATESBETWEEN ( DimDate[date], EOMONTH ( __End, -1 ) + 1, __End )
+			VAR __Month = DATESBETWEEN ( Dates[Date], EOMONTH ( __End, -1 ) + 1, __End )
 			VAR __Machine = [Headline Machine]
 			RETURN
-			    CALCULATE ( [Scrapped Parts], __Month, DimMachine[machine] = __Machine )
+			    CALCULATE ( [Scrapped Parts], __Month, Machines[Machine] = __Machine )
+		isHidden
 		formatString: "#,##0"
 		displayFolder: Story
 		lineageTag: 64651414-507e-557f-ae75-65411f802158
@@ -722,7 +709,7 @@ table _Measures
 
 	/// Report text under the title of the repeat parts table.
 	measure 'Repeat Parts Note' =
-			VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( FactJob[is_repeat] = TRUE () ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+			VAR __Parts = CALCULATETABLE ( VALUES ( Jobs[Part] ), KEEPFILTERS ( Jobs[Repeat part] = TRUE () ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 			RETURN
 			    "The " & COUNTROWS ( __Parts ) & " parts you make again and again. "
 			        & COALESCE ( COUNTROWS ( FILTER ( __Parts, [Margin Kept] < 0 ) ), 0 ) & " of them lose money."
@@ -741,9 +728,9 @@ table _Measures
 
 	/// Report text: the headline of the lost time page.
 	measure 'Lost Time Headline' =
-			VAR __Machine = MAXX ( TOPN ( 1, VALUES ( DimMachine[machine] ), [Lost Time Cost], DESC, DimMachine[machine], ASC ), DimMachine[machine] )
+			VAR __Machine = MAXX ( TOPN ( 1, VALUES ( Machines[Machine] ), [Lost Time Cost], DESC, Machines[Machine], ASC ), Machines[Machine] )
 			RETURN
-			    __Machine & " cost the most over the year: " & FORMAT ( CALCULATE ( [Lost Time Cost], DimMachine[machine] = __Machine ), "$#,##0;-$#,##0;$0" ) & " in stops and scrap."
+			    __Machine & " cost the most over the year: " & FORMAT ( CALCULATE ( [Lost Time Cost], Machines[Machine] = __Machine ), "$#,##0;-$#,##0;$0" ) & " in stops and scrap."
 		isHidden
 		displayFolder: Story
 		lineageTag: d66e5a79-d3e0-55f7-904c-f2e7c4475460
@@ -820,26 +807,50 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 8ca6f7c2-937d-55b1-8de0-cc623ed892dc
 
+	/// Different ways the crew wrote a machine down.
+	measure 'Machine Spellings' = DISTINCTCOUNT ( Downtime[spelling_no] )
+		formatString: "#,##0"
+		displayFolder: The log
+		lineageTag: fe739aa9-dfbf-5a27-bc76-74d4b15df2b1
+
+	/// Machines in the log.
+	measure 'Machines' = DISTINCTCOUNT ( Downtime[machine] )
+		formatString: "#,##0"
+		displayFolder: The log
+		lineageTag: cec9afa4-9370-5090-80ea-6e9481afb2b0
+
+	/// Stops whose cause nobody wrote down.
+	measure 'Stops With No Reason' = CALCULATE ( [Stops], KEEPFILTERS ( Downtime[Cause] = "No reason given" ) )
+		formatString: "#,##0"
+		displayFolder: The log
+		lineageTag: 01957d3d-0119-53f0-a687-e8e266b1e95f
+
+	/// Stops with no job number.
+	measure 'Stops With No Job' = CALCULATE ( [Stops], KEEPFILTERS ( ISBLANK ( Downtime[job_id] ) ) )
+		formatString: "#,##0"
+		displayFolder: The log
+		lineageTag: 8a3bfdf4-3e9c-5fdd-b22a-ccd2bc67e60e
+
 	/// Hours stopped in the last 7 days of the log.
-	measure 'Week Hours Stopped' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last Day], -7, DAY ) ) )
+	measure 'Week Hours Stopped' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( DATESINPERIOD ( Dates[Date], [Last Day], -7, DAY ) ) )
 		formatString: "#,##0.0"
 		displayFolder: This week
 		lineageTag: a89d8194-c544-5f98-8ee2-1643dc4a359b
 
 	/// Stops in the last 7 days of the log.
-	measure 'Week Stops' = CALCULATE ( [Stops], KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last Day], -7, DAY ) ) )
+	measure 'Week Stops' = CALCULATE ( [Stops], KEEPFILTERS ( DATESINPERIOD ( Dates[Date], [Last Day], -7, DAY ) ) )
 		formatString: "#,##0"
 		displayFolder: This week
 		lineageTag: f104914d-323b-52be-ad3c-298e2186a8bd
 
 	/// Cost of stops and scrap in the last 7 days of the log.
-	measure 'Week Lost Time Cost' = CALCULATE ( [Lost Time Cost], KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last Day], -7, DAY ) ) )
+	measure 'Week Lost Time Cost' = CALCULATE ( [Lost Time Cost], KEEPFILTERS ( DATESINPERIOD ( Dates[Date], [Last Day], -7, DAY ) ) )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: This week
 		lineageTag: c6c8bf62-6c45-5bcc-9cbf-ed78cad92c8e
 
 	/// Minutes stopped in the last 7 days of the log.
-	measure 'Week Minutes' = CALCULATE ( SUM ( FactStop[minutes] ), KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last Day], -7, DAY ) ) )
+	measure 'Week Minutes' = CALCULATE ( SUM ( Downtime[minutes] ), KEEPFILTERS ( DATESINPERIOD ( Dates[Date], [Last Day], -7, DAY ) ) )
 		formatString: "#,##0"
 		displayFolder: This week
 		lineageTag: 69434fba-b845-5030-a56d-406d4bc3b6a0
@@ -851,25 +862,25 @@ table _Measures
 		lineageTag: b2e8e2df-8c08-5cc8-a2e9-b5f8208d468a
 
 	/// Jobs not shipped yet.
-	measure 'Open Jobs' = COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), 0 )
+	measure 'Open Jobs' = COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), 0 )
 		formatString: "#,##0"
 		displayFolder: This week
 		lineageTag: 70ccfa5f-5357-5323-8e2f-32b5871a0062
 
 	/// Hours quoted on open jobs.
-	measure 'Open Quoted Hours' = CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) )
+	measure 'Open Quoted Hours' = CALCULATE ( SUM ( Jobs[quoted_hours] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) )
 		formatString: "#,##0"
 		displayFolder: This week
 		lineageTag: 7f24fcdc-2d7b-52ce-81d2-242c1442164a
 
 	/// Hours used so far on open jobs.
-	measure 'Open Hours Used' = CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) )
+	measure 'Open Hours Used' = CALCULATE ( SUM ( Jobs[used_hours] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) )
 		formatString: "#,##0"
 		displayFolder: This week
 		lineageTag: 05052a9a-21ca-5fe8-afe9-a099e8991f1b
 
 	/// Hours this part has taken for every hour quoted, over its shipped jobs.
-	measure 'Usual Pace %' = CALCULATE ( [Hours vs Quote %], REMOVEFILTERS ( FactJob ), VALUES ( FactJob[part_name] ) )
+	measure 'Usual Pace %' = CALCULATE ( [Hours vs Quote %], REMOVEFILTERS ( Jobs ), VALUES ( Jobs[Part] ) )
 		formatString: "0%"
 		displayFolder: This week
 		lineageTag: ac610b4e-fadd-5fef-811e-970b82b8a362
@@ -877,7 +888,7 @@ table _Measures
 	/// Hours open jobs will likely take: quoted hours at the usual pace of the part, or the hours used if they are already past that.
 	measure 'Likely Hours' =
 			SUMX (
-			    CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ),
+			    CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ),
 			    MAX ( [Open Hours Used], [Open Quoted Hours] * [Usual Pace %] )
 			)
 		formatString: "#,##0"
@@ -885,13 +896,13 @@ table _Measures
 		lineageTag: 2f839e32-c2b5-5685-97ca-ba65fe1661c2
 
 	/// Margin on open jobs at the likely hours, before any scrap.
-	measure 'Likely Margin' = CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ) - [Likely Hours] * [Shop Hour Cost]
+	measure 'Likely Margin' = CALCULATE ( SUM ( Jobs[price] ) - SUM ( Jobs[material_cost] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ) - [Likely Hours] * [Shop Hour Cost]
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: This week
 		lineageTag: a3e77ebe-6462-56bd-96be-f102de37a252
 
 	/// Margin open jobs were quoted to make.
-	measure 'Open Quoted Margin' = CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ) - [Open Quoted Hours] * [Shop Hour Cost]
+	measure 'Open Quoted Margin' = CALCULATE ( SUM ( Jobs[price] ) - SUM ( Jobs[material_cost] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ) - [Open Quoted Hours] * [Shop Hour Cost]
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: This week
 		lineageTag: 06e65f62-5b81-5287-969a-3e7de441718a
@@ -899,8 +910,8 @@ table _Measures
 	/// Days from the last day of the log to the date promised.
 	measure 'Days Left' =
 			IF (
-			    [Open Jobs] > 0 && HASONEVALUE ( FactJob[job_id] ),
-			    DATEDIFF ( [Last Day], MAX ( FactJob[due_date] ), DAY )
+			    [Open Jobs] > 0 && HASONEVALUE ( Jobs[Job] ),
+			    DATEDIFF ( [Last Day], MAX ( Jobs[Due date] ), DAY )
 			)
 		formatString: "#,##0"
 		displayFolder: This week
@@ -909,7 +920,7 @@ table _Measures
 	/// Report text: how an open job stands against its quote.
 	measure 'Job Watch' =
 			IF (
-			    [Open Jobs] > 0 && HASONEVALUE ( FactJob[job_id] ),
+			    [Open Jobs] > 0 && HASONEVALUE ( Jobs[Job] ),
 			    SWITCH (
 			        TRUE (),
 			        [Open Hours Used] > [Open Quoted Hours], "Over its quote now",
@@ -931,7 +942,7 @@ table _Measures
 	/// Open jobs over their quote, or likely to keep under a quarter of the margin quoted.
 	measure 'Open Jobs to Watch' =
 			COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), [Job Watch] <> "On track" ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), [Job Watch] <> "On track" ) ),
 			    0
 			)
 		formatString: "#,##0"
@@ -941,7 +952,7 @@ table _Measures
 	/// Open jobs promised within 7 days of the last day of the log.
 	measure 'Open Jobs Due in 7 Days' =
 			COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), [Days Left] <= 7 ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), [Days Left] <= 7 ) ),
 			    0
 			)
 		formatString: "#,##0"

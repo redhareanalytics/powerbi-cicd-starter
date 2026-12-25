@@ -1,9 +1,9 @@
 /// The machines, one row each.
-table DimMachine
+table Machines
 	lineageTag: 77b634e4-52f4-5b36-a710-0e13c7c1ab01
 
 	/// Machine, such as Mill 4.
-	column machine
+	column Machine
 		dataType: string
 		isKey
 		displayFolder: Machine
@@ -12,7 +12,7 @@ table DimMachine
 		sourceColumn: machine
 
 	/// Kind of machine.
-	column machine_kind
+	column 'Kind of machine'
 		dataType: string
 		displayFolder: Machine
 		lineageTag: 5e4efcb6-542c-5646-b189-9ee6f09a76f6
@@ -20,18 +20,18 @@ table DimMachine
 		sourceColumn: machine_kind
 
 	/// Machining or Fabrication.
-	column area
+	column Area
 		dataType: string
 		displayFolder: Machine
 		lineageTag: 4b729eaf-b201-5266-9dbf-e015e61fbba9
 		summarizeBy: none
 		sourceColumn: area
 
-	partition DimMachine = m
+	partition Machines = m
 		mode: import
 		source =
 				let
-				    Units = Table.Distinct(Table.SelectColumns(FactStop, {"machine"})),
+				    Units = Table.Distinct(Table.SelectColumns(Downtime, {"machine"})),
 				    Kinds = [Mill = {"CNC mill", "Machining"}, Lathe = {"CNC lathe", "Machining"}, Saw = {"Saw", "Machining"}, Laser = {"Laser cutter", "Fabrication"}, Brake = {"Press brake", "Fabrication"}, Weld = {"Weld cell", "Fabrication"}, Grinder = {"Grinder", "Fabrication"}, Powder = {"Powder coat", "Fabrication"}],
 				    Kind = Table.AddColumn(Units, "machine_kind", each Record.Field(Kinds, Text.BeforeDelimiter([machine], " ")){0}),
 				    Area = Table.AddColumn(Kind, "area", each Record.Field(Kinds, Text.BeforeDelimiter([machine], " ")){1}),

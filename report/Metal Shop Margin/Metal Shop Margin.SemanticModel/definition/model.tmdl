@@ -11,16 +11,16 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["DataFolder","LogYear","LogEnds","MatchWord","Digits","ReadDate","ReadTime","JobList","DowntimeLog","DimDate","DimMachine","FactJob","FactStop","MarginStep","NextStep","JobPicker","ShopHourCost","_Measures"]
+annotation PBI_QueryOrder = ["DataFolder","LogYear","LogEnds","MatchWord","Digits","ReadDate","ReadTime","JobList","DowntimeLog","Dates","Machines","Jobs","Downtime","MarginStep","NextStep","JobPicker","Shop hour cost","_Measures"]
 
-ref table DimDate
-ref table DimMachine
-ref table FactJob
-ref table FactStop
+ref table Dates
+ref table Machines
+ref table Jobs
+ref table Downtime
 ref table MarginStep
 ref table NextStep
 ref table JobPicker
-ref table ShopHourCost
+ref table 'Shop hour cost'
 ref table _Measures
 
 ref cultureInfo en-US

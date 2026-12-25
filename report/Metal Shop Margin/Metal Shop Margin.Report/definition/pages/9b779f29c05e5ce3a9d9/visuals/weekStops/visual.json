@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimDate"
+                      "Entity": "Dates"
                     }
                   },
-                  "Property": "date"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "DimDate.date",
-              "nativeQueryRef": "date",
+              "queryRef": "Dates.Date",
+              "nativeQueryRef": "Date",
               "displayName": "Day"
             },
             {
@@ -35,14 +35,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
-                  "Property": "started_at"
+                  "Property": "Down at"
                 }
               },
-              "queryRef": "FactStop.started_at",
-              "nativeQueryRef": "started_at",
+              "queryRef": "Downtime.Down at",
+              "nativeQueryRef": "Down at",
               "displayName": "Down at"
             },
             {
@@ -50,14 +50,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimMachine"
+                      "Entity": "Machines"
                     }
                   },
-                  "Property": "machine"
+                  "Property": "Machine"
                 }
               },
-              "queryRef": "DimMachine.machine",
-              "nativeQueryRef": "machine",
+              "queryRef": "Machines.Machine",
+              "nativeQueryRef": "Machine",
               "displayName": "Machine"
             },
             {
@@ -65,14 +65,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
-                  "Property": "cause"
+                  "Property": "Cause"
                 }
               },
-              "queryRef": "FactStop.cause",
-              "nativeQueryRef": "cause",
+              "queryRef": "Downtime.Cause",
+              "nativeQueryRef": "Cause",
               "displayName": "Cause"
             },
             {
@@ -80,13 +80,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_notes"
                 }
               },
-              "queryRef": "FactStop.typed_notes",
+              "queryRef": "Downtime.typed_notes",
               "nativeQueryRef": "typed_notes",
               "displayName": "Note in the log"
             },
@@ -337,7 +337,7 @@
             }
           },
           "selector": {
-            "metadata": "DimDate.date"
+            "metadata": "Dates.Date"
           }
         },
         {
@@ -351,7 +351,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.started_at"
+            "metadata": "Downtime.Down at"
           }
         },
         {
@@ -365,7 +365,7 @@
             }
           },
           "selector": {
-            "metadata": "DimMachine.machine"
+            "metadata": "Machines.Machine"
           }
         },
         {
@@ -379,7 +379,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.cause"
+            "metadata": "Downtime.Cause"
           }
         },
         {
@@ -393,7 +393,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_notes"
+            "metadata": "Downtime.typed_notes"
           }
         },
         {

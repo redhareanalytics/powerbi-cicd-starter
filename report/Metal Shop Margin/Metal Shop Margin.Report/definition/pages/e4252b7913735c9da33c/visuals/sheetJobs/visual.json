@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
-                  "Property": "job_id"
+                  "Property": "Job"
                 }
               },
-              "queryRef": "FactJob.job_id",
-              "nativeQueryRef": "job_id",
+              "queryRef": "Jobs.Job",
+              "nativeQueryRef": "Job",
               "displayName": "Job"
             },
             {
@@ -35,13 +35,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
                   "Property": "typed_part"
                 }
               },
-              "queryRef": "FactJob.typed_part",
+              "queryRef": "Jobs.typed_part",
               "nativeQueryRef": "typed_part",
               "displayName": "Part"
             },
@@ -50,13 +50,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
                   "Property": "pieces"
                 }
               },
-              "queryRef": "FactJob.pieces",
+              "queryRef": "Jobs.pieces",
               "nativeQueryRef": "pieces",
               "displayName": "Qty"
             },
@@ -65,13 +65,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
                   "Property": "quoted_hours"
                 }
               },
-              "queryRef": "FactJob.quoted_hours",
+              "queryRef": "Jobs.quoted_hours",
               "nativeQueryRef": "quoted_hours",
               "displayName": "Qtd hrs"
             },
@@ -80,13 +80,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
                   "Property": "used_hours"
                 }
               },
-              "queryRef": "FactJob.used_hours",
+              "queryRef": "Jobs.used_hours",
               "nativeQueryRef": "used_hours",
               "displayName": "Hrs used"
             },
@@ -95,13 +95,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
                   "Property": "typed_matl"
                 }
               },
-              "queryRef": "FactJob.typed_matl",
+              "queryRef": "Jobs.typed_matl",
               "nativeQueryRef": "typed_matl",
               "displayName": "Matl"
             },
@@ -110,13 +110,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
                   "Property": "typed_price"
                 }
               },
-              "queryRef": "FactJob.typed_price",
+              "queryRef": "Jobs.typed_price",
               "nativeQueryRef": "typed_price",
               "displayName": "Price"
             },
@@ -125,13 +125,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
                   "Property": "typed_due"
                 }
               },
-              "queryRef": "FactJob.typed_due",
+              "queryRef": "Jobs.typed_due",
               "nativeQueryRef": "typed_due",
               "displayName": "Due"
             },
@@ -140,13 +140,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
                   "Property": "typed_shipped"
                 }
               },
-              "queryRef": "FactJob.typed_shipped",
+              "queryRef": "Jobs.typed_shipped",
               "nativeQueryRef": "typed_shipped",
               "displayName": "Shipped"
             }
@@ -160,10 +160,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "FactJob"
+                    "Entity": "Jobs"
                   }
                 },
-                "Property": "job_id"
+                "Property": "Job"
               }
             },
             "direction": "Ascending"
@@ -396,7 +396,7 @@
                 }
               }
             ],
-            "metadata": "FactJob.job_id"
+            "metadata": "Jobs.Job"
           }
         },
         {
@@ -426,7 +426,7 @@
                 }
               }
             ],
-            "metadata": "FactJob.typed_part"
+            "metadata": "Jobs.typed_part"
           }
         },
         {
@@ -456,7 +456,7 @@
                 }
               }
             ],
-            "metadata": "FactJob.pieces"
+            "metadata": "Jobs.pieces"
           }
         },
         {
@@ -486,7 +486,7 @@
                 }
               }
             ],
-            "metadata": "FactJob.quoted_hours"
+            "metadata": "Jobs.quoted_hours"
           }
         },
         {
@@ -516,7 +516,7 @@
                 }
               }
             ],
-            "metadata": "FactJob.used_hours"
+            "metadata": "Jobs.used_hours"
           }
         },
         {
@@ -546,7 +546,7 @@
                 }
               }
             ],
-            "metadata": "FactJob.typed_matl"
+            "metadata": "Jobs.typed_matl"
           }
         },
         {
@@ -576,7 +576,7 @@
                 }
               }
             ],
-            "metadata": "FactJob.typed_price"
+            "metadata": "Jobs.typed_price"
           }
         },
         {
@@ -606,7 +606,7 @@
                 }
               }
             ],
-            "metadata": "FactJob.typed_due"
+            "metadata": "Jobs.typed_due"
           }
         },
         {
@@ -636,7 +636,7 @@
                 }
               }
             ],
-            "metadata": "FactJob.typed_shipped"
+            "metadata": "Jobs.typed_shipped"
           }
         }
       ],
@@ -652,7 +652,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.job_id"
+            "metadata": "Jobs.Job"
           }
         },
         {
@@ -666,7 +666,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.typed_part"
+            "metadata": "Jobs.typed_part"
           }
         },
         {
@@ -680,7 +680,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.pieces"
+            "metadata": "Jobs.pieces"
           }
         },
         {
@@ -694,7 +694,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.quoted_hours"
+            "metadata": "Jobs.quoted_hours"
           }
         },
         {
@@ -708,7 +708,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.used_hours"
+            "metadata": "Jobs.used_hours"
           }
         },
         {
@@ -722,7 +722,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.typed_matl"
+            "metadata": "Jobs.typed_matl"
           }
         },
         {
@@ -736,7 +736,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.typed_price"
+            "metadata": "Jobs.typed_price"
           }
         },
         {
@@ -750,7 +750,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.typed_due"
+            "metadata": "Jobs.typed_due"
           }
         },
         {
@@ -764,7 +764,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.typed_shipped"
+            "metadata": "Jobs.typed_shipped"
           }
         }
       ],

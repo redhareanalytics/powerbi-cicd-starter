@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
-                  "Property": "cause"
+                  "Property": "Cause"
                 }
               },
-              "queryRef": "FactStop.cause",
-              "nativeQueryRef": "cause",
+              "queryRef": "Downtime.Cause",
+              "nativeQueryRef": "Cause",
               "displayName": "Cause",
               "active": true
             }

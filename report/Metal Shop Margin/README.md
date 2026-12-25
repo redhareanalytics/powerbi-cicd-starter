@@ -15,7 +15,7 @@ Two spreadsheets a small shop already has, saved as CSV in `data/sample/metal-sh
 
 There is no database and no Fabric capacity. The model imports both files, so Power BI Pro is enough.
 
-For a real shop, change `JobList` and `DowntimeLog` in `expressions.tmdl` to read its Excel files in SharePoint. The rules that read machine names and reasons are lists at the top of the `FactStop` query.
+For a real shop, change `JobList` and `DowntimeLog` in `expressions.tmdl` to read its Excel files in SharePoint. The rules that read machine names and reasons are lists at the top of the `Downtime` query.
 
 ## Pages
 

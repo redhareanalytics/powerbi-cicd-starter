@@ -1,10 +1,10 @@
 /// Calendar, one row per day.
-table DimDate
+table Dates
 	lineageTag: c22c3e74-0a34-5fd7-b3e4-5445f72446f1
 	dataCategory: Time
 
 	/// Calendar date.
-	column date
+	column Date
 		dataType: dateTime
 		isKey
 		formatString: "mmm d, yyyy"
@@ -16,7 +16,7 @@ table DimDate
 		annotation UnderlyingDateTimeDataType = Date
 
 	/// First day of the month.
-	column month_start
+	column Month
 		dataType: dateTime
 		formatString: "mmm yyyy"
 		displayFolder: Calendar
@@ -27,7 +27,7 @@ table DimDate
 		annotation UnderlyingDateTimeDataType = Date
 
 	/// Sunday that starts the week.
-	column week_start
+	column Week
 		dataType: dateTime
 		formatString: "mmm d, yyyy"
 		displayFolder: Calendar
@@ -38,7 +38,7 @@ table DimDate
 		annotation UnderlyingDateTimeDataType = Date
 
 	/// Calendar year.
-	column year
+	column Year
 		dataType: int64
 		formatString: 0
 		displayFolder: Calendar
@@ -46,11 +46,11 @@ table DimDate
 		summarizeBy: none
 		sourceColumn: year
 
-	partition DimDate = m
+	partition Dates = m
 		mode: import
 		source =
 				let
-				    First = Date.StartOfMonth(List.Min(FactStop[date])),
+				    First = Date.StartOfMonth(List.Min(Downtime[date])),
 				    Last = Date.EndOfMonth(LogEnds),
 				    Days = Table.FromList(List.Dates(First, Duration.Days(Last - First) + 1, #duration(1, 0, 0, 0)), Splitter.SplitByNothing(), {"date"}),
 				    Month = Table.AddColumn(Days, "month_start", each Date.StartOfMonth([date])),

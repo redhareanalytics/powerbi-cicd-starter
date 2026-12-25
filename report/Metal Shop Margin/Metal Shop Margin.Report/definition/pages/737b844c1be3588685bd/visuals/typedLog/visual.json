@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
-                  "Property": "row_no"
+                  "Property": "Log row"
                 }
               },
-              "queryRef": "FactStop.row_no",
-              "nativeQueryRef": "row_no",
+              "queryRef": "Downtime.Log row",
+              "nativeQueryRef": "Log row",
               "displayName": "Row"
             },
             {
@@ -35,13 +35,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_date"
                 }
               },
-              "queryRef": "FactStop.typed_date",
+              "queryRef": "Downtime.typed_date",
               "nativeQueryRef": "typed_date",
               "displayName": "Date"
             },
@@ -50,13 +50,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_shift"
                 }
               },
-              "queryRef": "FactStop.typed_shift",
+              "queryRef": "Downtime.typed_shift",
               "nativeQueryRef": "typed_shift",
               "displayName": "Shift"
             },
@@ -65,13 +65,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_job"
                 }
               },
-              "queryRef": "FactStop.typed_job",
+              "queryRef": "Downtime.typed_job",
               "nativeQueryRef": "typed_job",
               "displayName": "Job"
             },
@@ -80,13 +80,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_machine"
                 }
               },
-              "queryRef": "FactStop.typed_machine",
+              "queryRef": "Downtime.typed_machine",
               "nativeQueryRef": "typed_machine",
               "displayName": "Machine"
             },
@@ -95,13 +95,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_down"
                 }
               },
-              "queryRef": "FactStop.typed_down",
+              "queryRef": "Downtime.typed_down",
               "nativeQueryRef": "typed_down",
               "displayName": "Down"
             },
@@ -110,13 +110,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_min"
                 }
               },
-              "queryRef": "FactStop.typed_min",
+              "queryRef": "Downtime.typed_min",
               "nativeQueryRef": "typed_min",
               "displayName": "Min"
             },
@@ -125,13 +125,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_reason"
                 }
               },
-              "queryRef": "FactStop.typed_reason",
+              "queryRef": "Downtime.typed_reason",
               "nativeQueryRef": "typed_reason",
               "displayName": "Reason"
             },
@@ -140,13 +140,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_notes"
                 }
               },
-              "queryRef": "FactStop.typed_notes",
+              "queryRef": "Downtime.typed_notes",
               "nativeQueryRef": "typed_notes",
               "displayName": "Notes"
             },
@@ -155,13 +155,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
                   "Property": "typed_scrap"
                 }
               },
-              "queryRef": "FactStop.typed_scrap",
+              "queryRef": "Downtime.typed_scrap",
               "nativeQueryRef": "typed_scrap",
               "displayName": "Scrap"
             }
@@ -175,10 +175,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "FactStop"
+                    "Entity": "Downtime"
                   }
                 },
-                "Property": "row_no"
+                "Property": "Log row"
               }
             },
             "direction": "Ascending"
@@ -397,7 +397,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.row_no"
+            "metadata": "Downtime.Log row"
           }
         },
         {
@@ -411,7 +411,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_date"
+            "metadata": "Downtime.typed_date"
           }
         },
         {
@@ -425,7 +425,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_shift"
+            "metadata": "Downtime.typed_shift"
           }
         },
         {
@@ -439,7 +439,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_job"
+            "metadata": "Downtime.typed_job"
           }
         },
         {
@@ -453,7 +453,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_machine"
+            "metadata": "Downtime.typed_machine"
           }
         },
         {
@@ -467,7 +467,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_down"
+            "metadata": "Downtime.typed_down"
           }
         },
         {
@@ -481,7 +481,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_min"
+            "metadata": "Downtime.typed_min"
           }
         },
         {
@@ -495,7 +495,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_reason"
+            "metadata": "Downtime.typed_reason"
           }
         },
         {
@@ -509,7 +509,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_notes"
+            "metadata": "Downtime.typed_notes"
           }
         },
         {
@@ -523,7 +523,7 @@
             }
           },
           "selector": {
-            "metadata": "FactStop.typed_scrap"
+            "metadata": "Downtime.typed_scrap"
           }
         }
       ],

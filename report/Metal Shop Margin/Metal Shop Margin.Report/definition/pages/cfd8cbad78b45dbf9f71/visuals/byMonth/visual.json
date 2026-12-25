@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
-                  "Property": "shipped_month"
+                  "Property": "Ship month"
                 }
               },
-              "queryRef": "FactJob.shipped_month",
-              "nativeQueryRef": "shipped_month",
+              "queryRef": "Jobs.Ship month",
+              "nativeQueryRef": "Ship month",
               "displayName": "Month",
               "active": true
             }
@@ -75,10 +75,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "FactJob"
+                    "Entity": "Jobs"
                   }
                 },
-                "Property": "shipped_month"
+                "Property": "Ship month"
               }
             },
             "direction": "Ascending"

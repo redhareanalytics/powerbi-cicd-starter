@@ -6,71 +6,71 @@ Auto-generated from `report/Metal Shop Margin/Metal Shop Margin.SemanticModel`.
 
 ```mermaid
 erDiagram
-    FactJob ||--o{ FactStop : "job_id"
-    DimMachine ||--o{ FactStop : "machine"
-    DimDate ||--o{ FactStop : "date"
-    DimDate {
-        dateTime date "PK"
-        dateTime month_start
-        dateTime week_start
-        int64 year
+    Jobs ||--o{ Downtime : "job_id"
+    Machines ||--o{ Downtime : "machine"
+    Dates ||--o{ Downtime : "date"
+    Dates {
+        dateTime Date "PK"
+        dateTime Month
+        dateTime Week
+        int64 Year
     }
-    DimMachine {
-        string machine "PK"
-        string machine_kind
-        string area
-    }
-    FactJob {
-        int64 job_id "PK"
-        string part_no
-        string part_name
-        boolean is_repeat
-        string work
-        string customer
-        int64 pieces
-        int64 quoted_hours
-        int64 used_hours
-        decimal material_cost
-        decimal price
-        dateTime due_date
-        dateTime shipped_date
-        dateTime shipped_month
-        boolean is_shipped
-        boolean is_late
-        string typed_part
-        string typed_matl
-        string typed_price
-        string typed_due
-        string typed_shipped
-    }
-    FactStop {
-        int64 row_no "PK"
+    Downtime {
+        int64 Log row "PK"
         int64 job_id "hidden"
         string machine "hidden"
         dateTime date "hidden"
-        dateTime started_at
+        dateTime Down at
         int64 hour "hidden"
-        string hour_label
-        string shift
-        int64 minutes
-        int64 scrap_parts
-        string logged_as
-        string cause
-        string cause_group
-        string setup_split
+        string Hour of day
+        string Shift
+        int64 minutes "hidden"
+        int64 scrap_parts "hidden"
+        string Logged as
+        string Cause
+        string Cause group
+        string Setup or waiting
         int64 spelling_no "hidden"
-        string typed_date
-        string typed_shift
-        string typed_job
-        string typed_machine
-        string typed_down
-        string typed_min
-        string typed_reason
-        string typed_notes
-        string typed_scrap
+        string typed_date "hidden"
+        string typed_shift "hidden"
+        string typed_job "hidden"
+        string typed_machine "hidden"
+        string typed_down "hidden"
+        string typed_min "hidden"
+        string typed_reason "hidden"
+        string typed_notes "hidden"
+        string typed_scrap "hidden"
     }
     JobPicker {
         int64 job_id "PK"
+    }
+    Jobs {
+        int64 Job "PK"
+        string Part number
+        string Part
+        boolean Repeat part
+        string Work
+        string Customer
+        int64 pieces "hidden"
+        int64 quoted_hours "hidden"
+        int64 used_hours "hidden"
+        decimal material_cost "hidden"
+        decimal price "hidden"
+        dateTime Due date
+        dateTime Ship date
+        dateTime Ship month
+        boolean Shipped
+        boolean Shipped late
+        string typed_part "hidden"
+        string typed_matl "hidden"
+        string typed_price "hidden"
+        string typed_due "hidden"
+        string typed_shipped "hidden"
+    }
+    Machines {
+        string Machine "PK"
+        string Kind of machine
+        string Area
     }
     MarginStep {
         int64 step_no "PK, hidden"
@@ -81,8 +81,8 @@ erDiagram
         int64 action_no "PK"
         string action
     }
-    ShopHourCost {
-        int64 hour_cost "PK"
+    Shop hour cost {
+        int64 Cost of a shop hour "PK"
     }
     _Measures {
         int64 Value "hidden"
@@ -91,7 +91,7 @@ erDiagram
 
 ## Tables and columns
 
-### DimDate
+### Dates
 
 Calendar, one row per day.
 
@@ -99,79 +99,41 @@ Data category: `Time`
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| date | dateTime | mmm d, yyyy |  | yes | Calendar date. |
-| month_start | dateTime | mmm yyyy |  |  | First day of the month. |
-| week_start | dateTime | mmm d, yyyy |  |  | Sunday that starts the week. |
-| year | int64 | 0 |  |  | Calendar year. |
+| Date | dateTime | mmm d, yyyy |  | yes | Calendar date. |
+| Month | dateTime | mmm yyyy |  |  | First day of the month. |
+| Week | dateTime | mmm d, yyyy |  |  | Sunday that starts the week. |
+| Year | int64 | 0 |  |  | Calendar year. |
 
-### DimMachine
-
-The machines, one row each.
-
-| Column | Type | Format | Hidden | Key | Description |
-| --- | --- | --- | --- | --- | --- |
-| machine | string |  |  | yes | Machine, such as Mill 4. |
-| machine_kind | string |  |  |  | Kind of machine. |
-| area | string |  |  |  | Machining or Fabrication. |
-
-### FactJob
-
-The job list, one row per job: what it was quoted to take, what it took and what it sold for.
-
-| Column | Type | Format | Hidden | Key | Description |
-| --- | --- | --- | --- | --- | --- |
-| job_id | int64 | 0 |  | yes | Job number. |
-| part_no | string |  |  |  | Part number, blank for one-off work. |
-| part_name | string |  |  |  | Part name. |
-| is_repeat | boolean |  |  |  | True for parts the shop makes again and again. |
-| work | string |  |  |  | Machining, Fabrication or One-off, from the part number. |
-| customer | string |  |  |  | Customer. |
-| pieces | int64 | #,##0 |  |  | Pieces ordered. |
-| quoted_hours | int64 | #,##0 |  |  | Shop hours in the quote. |
-| used_hours | int64 | #,##0 |  |  | Shop hours used so far. |
-| material_cost | decimal | $#,##0 |  |  | Material cost. |
-| price | decimal | $#,##0 |  |  | Selling price. |
-| due_date | dateTime | mmm d, yyyy |  |  | Date promised. |
-| shipped_date | dateTime | mmm d, yyyy |  |  | Date shipped, blank while the job is open. |
-| shipped_month | dateTime | mmm yyyy |  |  | Month shipped, for monthly charts. |
-| is_shipped | boolean |  |  |  | True once shipped. |
-| is_late | boolean |  |  |  | True when it shipped after the date promised. |
-| typed_part | string |  |  |  | Part, as typed in the job list. |
-| typed_matl | string |  |  |  | Material, as typed in the job list. |
-| typed_price | string |  |  |  | Price, as typed in the job list. |
-| typed_due | string |  |  |  | Due date, as typed in the job list. |
-| typed_shipped | string |  |  |  | Ship date, as typed in the job list. |
-
-### FactStop
+### Downtime
 
 The downtime log, one row per stop, cleaned and beside what was typed.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| row_no | int64 | 0 |  | yes | Row of the sheet. |
+| Log row | int64 | 0 |  | yes | Row of the sheet. |
 | job_id | int64 | 0 | yes |  | Job on the machine, blank when nobody wrote it down. |
 | machine | string |  | yes |  | Machine. |
 | date | dateTime | mmm d, yyyy | yes |  | Day of the stop. |
-| started_at | dateTime | h:mm AM/PM |  |  | Time the machine went down. |
+| Down at | dateTime | h:mm AM/PM |  |  | Time the machine went down. |
 | hour | int64 | 0 | yes |  | Hour the stop began. Sorts hour_label. |
-| hour_label | string |  |  |  | Hour the stop began. |
-| shift | string |  |  |  | Day or Night. Night starts at 2 PM. |
-| minutes | int64 | #,##0 |  |  | Minutes down. |
-| scrap_parts | int64 | #,##0 |  |  | Parts scrapped. |
-| logged_as | string |  |  |  | Cause as the crew logged it. |
-| cause | string |  |  |  | Cause after reading the note as well. |
-| cause_group | string |  |  |  | Breakdowns, Waiting, Setup or No reason given. |
-| setup_split | string |  |  |  | Splits what was logged as setup into setup and waiting for the first part to be checked. |
+| Hour of day | string |  |  |  | Hour the stop began. |
+| Shift | string |  |  |  | Day or Night. Night starts at 2 PM. |
+| minutes | int64 | #,##0 | yes |  | Minutes down. |
+| scrap_parts | int64 | #,##0 | yes |  | Parts scrapped. |
+| Logged as | string |  |  |  | Cause as the crew logged it. |
+| Cause | string |  |  |  | Cause after reading the note as well. |
+| Cause group | string |  |  |  | Breakdowns, Waiting, Setup or No reason given. |
+| Setup or waiting | string |  |  |  | Splits what was logged as setup into setup and waiting for the first part to be checked. |
 | spelling_no | int64 | 0 | yes |  | Number of the spelling used for the machine. |
-| typed_date | string |  |  |  | Date, as typed in the log. |
-| typed_shift | string |  |  |  | Shift, as typed in the log. |
-| typed_job | string |  |  |  | Job, as typed in the log. |
-| typed_machine | string |  |  |  | Machine, as typed in the log. |
-| typed_down | string |  |  |  | Time down, as typed in the log. |
-| typed_min | string |  |  |  | Minutes, as typed in the log. |
-| typed_reason | string |  |  |  | Reason, as typed in the log. |
-| typed_notes | string |  |  |  | Notes, as typed in the log. |
-| typed_scrap | string |  |  |  | Scrap, as typed in the log. |
+| typed_date | string |  | yes |  | Date, as typed in the log. |
+| typed_shift | string |  | yes |  | Shift, as typed in the log. |
+| typed_job | string |  | yes |  | Job, as typed in the log. |
+| typed_machine | string |  | yes |  | Machine, as typed in the log. |
+| typed_down | string |  | yes |  | Time down, as typed in the log. |
+| typed_min | string |  | yes |  | Minutes, as typed in the log. |
+| typed_reason | string |  | yes |  | Reason, as typed in the log. |
+| typed_notes | string |  | yes |  | Notes, as typed in the log. |
+| typed_scrap | string |  | yes |  | Scrap, as typed in the log. |
 
 ### JobPicker
 
@@ -180,6 +142,44 @@ Job numbers for the picker on the sheets page. Not related to the other tables, 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
 | job_id | int64 | 0 |  | yes | Job to look at. |
+
+### Jobs
+
+The job list, one row per job: what it was quoted to take, what it took and what it sold for.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| Job | int64 | 0 |  | yes | Job number. |
+| Part number | string |  |  |  | Part number, blank for one-off work. |
+| Part | string |  |  |  | Part name. |
+| Repeat part | boolean |  |  |  | True for parts the shop makes again and again. |
+| Work | string |  |  |  | Machining, Fabrication or One-off, from the part number. |
+| Customer | string |  |  |  | Customer. |
+| pieces | int64 | #,##0 | yes |  | Pieces ordered. |
+| quoted_hours | int64 | #,##0 | yes |  | Shop hours in the quote. |
+| used_hours | int64 | #,##0 | yes |  | Shop hours used so far. |
+| material_cost | decimal | $#,##0 | yes |  | Material cost. |
+| price | decimal | $#,##0 | yes |  | Selling price. |
+| Due date | dateTime | mmm d, yyyy |  |  | Date promised. |
+| Ship date | dateTime | mmm d, yyyy |  |  | Date shipped, blank while the job is open. |
+| Ship month | dateTime | mmm yyyy |  |  | Month shipped, for monthly charts. |
+| Shipped | boolean |  |  |  | True once shipped. |
+| Shipped late | boolean |  |  |  | True when it shipped after the date promised. |
+| typed_part | string |  | yes |  | Part, as typed in the job list. |
+| typed_matl | string |  | yes |  | Material, as typed in the job list. |
+| typed_price | string |  | yes |  | Price, as typed in the job list. |
+| typed_due | string |  | yes |  | Due date, as typed in the job list. |
+| typed_shipped | string |  | yes |  | Ship date, as typed in the job list. |
+
+### Machines
+
+The machines, one row each.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| Machine | string |  |  | yes | Machine, such as Mill 4. |
+| Kind of machine | string |  |  |  | Kind of machine. |
+| Area | string |  |  |  | Machining or Fabrication. |
 
 ### MarginStep
 
@@ -200,13 +200,13 @@ The three suggestions on the briefing page.
 | action_no | int64 | 0 |  | yes | Action. |
 | action | string |  |  |  | Short name of the action. |
 
-### ShopHourCost
+### Shop hour cost
 
 What an hour in the shop costs: wages, machine and overhead. The slider on every page sets it.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| hour_cost | int64 | $#,##0 |  | yes | Cost of a shop hour. |
+| Cost of a shop hour | int64 | $#,##0 |  | yes | Cost of a shop hour. |
 
 ### _Measures
 
@@ -263,8 +263,8 @@ Measures for the metal shop margin report.
 | What Ate the Most | _Measures | Margin |  | Report text: the step that took the most margin from the jobs in context. |
 | Jobs That Lost Money | _Measures | Margin | #,##0 | Shipped jobs that kept less than nothing. |
 | Money Lost on Losers | _Measures | Margin | $#,##0;-$#,##0;$0 | What the jobs that lost money lost between them. |
+| First-Part Check Cost | _Measures | Margin | $#,##0;-$#,##0;$0 | Cost of waiting for the first part of a job to be checked. |
 | Margin Color | _Measures | Margin |  | Report formatting helper: red when margin was lost. |
-| First-Part Check Cost | _Measures | Next steps | $#,##0;-$#,##0;$0 | Cost of waiting for the first part of a job to be checked. |
 | Next Step Worth | _Measures | Next steps | $#,##0;-$#,##0;$0 | What the suggestion is worth over the 52 weeks: the hours missing from the quotes of parts that run more than $5,000 over, half the scrap on the other losing parts, or half the wait for first-part checks. |
 | Next Step | _Measures | Next steps |  | Report text: what to do. |
 | Next Step How | _Measures | Next steps |  | Report text: where, and how. |
@@ -287,10 +287,6 @@ Measures for the metal shop margin report.
 | Price Change Needed % | _Measures | Requote | +0%;-0%;0% | How much the price would have to move to keep the margin quoted. |
 | Price Change Color | _Measures | Requote |  | Report formatting helper: red when the price is at least 10% short. |
 | Shop Hour Cost | _Measures | Setting | $#,##0;-$#,##0;$0 | Cost of a shop hour from the slider, $95 until it is moved. |
-| Machine Spellings | _Measures | Sheets | #,##0 | Different ways the crew wrote a machine down. |
-| Machines | _Measures | Sheets | #,##0 | Machines in the log. |
-| Stops With No Reason | _Measures | Sheets | #,##0 | Stops whose cause nobody wrote down. |
-| Stops With No Job | _Measures | Sheets | #,##0 | Stops with no job number. |
 | Tile Jobs | _Measures | Sheets |  | Report text: a tile on the sheets page. |
 | Tile Stops | _Measures | Sheets |  | Report text: a tile on the sheets page. |
 | Tile Spellings | _Measures | Sheets |  | Report text: a tile on the sheets page. |
@@ -331,6 +327,10 @@ Measures for the metal shop margin report.
 | Due Note | _Measures | Story |  | Report text under the card of jobs due. |
 | Week Stopped Note | _Measures | Story |  | Report text under the card of hours stopped this week. |
 | Week Cost Note | _Measures | Story |  | Report text under the card of this week's cost. |
+| Machine Spellings | _Measures | The log | #,##0 | Different ways the crew wrote a machine down. |
+| Machines | _Measures | The log | #,##0 | Machines in the log. |
+| Stops With No Reason | _Measures | The log | #,##0 | Stops whose cause nobody wrote down. |
+| Stops With No Job | _Measures | The log | #,##0 | Stops with no job number. |
 | Week Hours Stopped | _Measures | This week | #,##0.0 | Hours stopped in the last 7 days of the log. |
 | Week Stops | _Measures | This week | #,##0 | Stops in the last 7 days of the log. |
 | Week Lost Time Cost | _Measures | This week | $#,##0;-$#,##0;$0 | Cost of stops and scrap in the last 7 days of the log. |
@@ -356,7 +356,7 @@ Measures for the metal shop margin report.
 Last day in the log. The report counts from it, not from today, because the data is a sample.
 
 ```dax
-CALCULATE ( MAX ( FactStop[date] ), REMOVEFILTERS () )
+CALCULATE ( MAX ( Downtime[date] ), REMOVEFILTERS () )
 ```
 
 ### Last Full Month End
@@ -374,7 +374,7 @@ VAR __LastDay = [Last Day]
 Price of shipped jobs.
 
 ```dax
-CALCULATE ( SUM ( FactJob[price] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+CALCULATE ( SUM ( Jobs[price] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 ```
 
 ### Material Cost
@@ -382,7 +382,7 @@ CALCULATE ( SUM ( FactJob[price] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () 
 Material on shipped jobs.
 
 ```dax
-CALCULATE ( SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+CALCULATE ( SUM ( Jobs[material_cost] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 ```
 
 ### Quoted Hours
@@ -390,7 +390,7 @@ CALCULATE ( SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] = 
 Hours quoted on shipped jobs.
 
 ```dax
-CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+CALCULATE ( SUM ( Jobs[quoted_hours] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 ```
 
 ### Hours Used
@@ -398,7 +398,7 @@ CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] = T
 Hours used on shipped jobs.
 
 ```dax
-CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+CALCULATE ( SUM ( Jobs[used_hours] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 ```
 
 ### Pieces Shipped
@@ -406,7 +406,7 @@ CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] = TRU
 Pieces on shipped jobs.
 
 ```dax
-CALCULATE ( SUM ( FactJob[pieces] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+CALCULATE ( SUM ( Jobs[pieces] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 ```
 
 ### Jobs Shipped
@@ -414,7 +414,7 @@ CALCULATE ( SUM ( FactJob[pieces] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE ()
 Jobs shipped.
 
 ```dax
-CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 ```
 
 ### Late Jobs
@@ -422,7 +422,7 @@ CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () )
 Shipped jobs that went out after the date promised.
 
 ```dax
-COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_late] = TRUE () ) ), 0 )
+COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped late] = TRUE () ) ), 0 )
 ```
 
 ### On Time %
@@ -463,7 +463,7 @@ Shipped jobs that took more hours than quoted.
 
 ```dax
 COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) ), [Hours Over Quote] > 0 ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) ), [Hours Over Quote] > 0 ) ),
 			    0
 			)
 ```
@@ -473,7 +473,7 @@ COALESCE (
 Stops in the log.
 
 ```dax
-COUNTROWS ( FactStop )
+COUNTROWS ( Downtime )
 ```
 
 ### Stopped Hours
@@ -481,7 +481,7 @@ COUNTROWS ( FactStop )
 Hours machines stood still.
 
 ```dax
-DIVIDE ( SUM ( FactStop[minutes] ), 60 )
+DIVIDE ( SUM ( Downtime[minutes] ), 60 )
 ```
 
 ### Minutes per Stop
@@ -489,7 +489,7 @@ DIVIDE ( SUM ( FactStop[minutes] ), 60 )
 Average length of a stop in minutes.
 
 ```dax
-DIVIDE ( SUM ( FactStop[minutes] ), [Stops] )
+DIVIDE ( SUM ( Downtime[minutes] ), [Stops] )
 ```
 
 ### Scrapped Parts
@@ -497,7 +497,7 @@ DIVIDE ( SUM ( FactStop[minutes] ), [Stops] )
 Parts scrapped, from the log.
 
 ```dax
-COALESCE ( SUM ( FactStop[scrap_parts] ), 0 )
+COALESCE ( SUM ( Downtime[scrap_parts] ), 0 )
 ```
 
 ### Setup Hours Logged
@@ -505,7 +505,7 @@ COALESCE ( SUM ( FactStop[scrap_parts] ), 0 )
 Hours the crew logged as setup.
 
 ```dax
-CALCULATE ( [Stopped Hours], KEEPFILTERS ( FactStop[setup_split] <> "Not logged as setup" ) )
+CALCULATE ( [Stopped Hours], KEEPFILTERS ( Downtime[Setup or waiting] <> "Not logged as setup" ) )
 ```
 
 ### Setup Hours That Were Waiting
@@ -513,7 +513,7 @@ CALCULATE ( [Stopped Hours], KEEPFILTERS ( FactStop[setup_split] <> "Not logged 
 Hours logged as setup that the note shows were a wait for the first part to be checked.
 
 ```dax
-CALCULATE ( [Stopped Hours], KEEPFILTERS ( FactStop[setup_split] = "Waiting for the first part to be checked" ) )
+CALCULATE ( [Stopped Hours], KEEPFILTERS ( Downtime[Setup or waiting] = "Waiting for the first part to be checked" ) )
 ```
 
 ### Breakdown Stops
@@ -521,7 +521,7 @@ CALCULATE ( [Stopped Hours], KEEPFILTERS ( FactStop[setup_split] = "Waiting for 
 Stops that were breakdowns or broken tools.
 
 ```dax
-CALCULATE ( [Stops], KEEPFILTERS ( FactStop[cause_group] = "Breakdowns" ) )
+CALCULATE ( [Stops], KEEPFILTERS ( Downtime[Cause group] = "Breakdowns" ) )
 ```
 
 ### Days Between Breakdowns
@@ -529,7 +529,7 @@ CALCULATE ( [Stops], KEEPFILTERS ( FactStop[cause_group] = "Breakdowns" ) )
 Average calendar days between breakdowns over the days in the log.
 
 ```dax
-VAR __Days = CALCULATE ( DATEDIFF ( MIN ( FactStop[date] ), MAX ( FactStop[date] ), DAY ) + 1, REMOVEFILTERS () )
+VAR __Days = CALCULATE ( DATEDIFF ( MIN ( Downtime[date] ), MAX ( Downtime[date] ), DAY ) + 1, REMOVEFILTERS () )
 			RETURN
 			    DIVIDE ( __Days, [Breakdown Stops] )
 ```
@@ -541,7 +541,7 @@ Report text: the cause that cost the most in stops and scrap.
 ```dax
 IF (
 			    [Stops] > 0,
-			    MAXX ( TOPN ( 1, VALUES ( FactStop[cause] ), [Lost Time Cost], DESC, FactStop[cause], ASC ), FactStop[cause] )
+			    MAXX ( TOPN ( 1, VALUES ( Downtime[Cause] ), [Lost Time Cost], DESC, Downtime[Cause], ASC ), Downtime[Cause] )
 			)
 		isHidden
 ```
@@ -551,7 +551,7 @@ IF (
 Hours spent waiting for the first part of a job to be checked.
 
 ```dax
-CALCULATE ( [Stopped Hours], KEEPFILTERS ( FactStop[cause] = "Waiting on first-part check" ) )
+CALCULATE ( [Stopped Hours], KEEPFILTERS ( Downtime[Cause] = "Waiting on first-part check" ) )
 ```
 
 ### Stop Minutes
@@ -559,7 +559,7 @@ CALCULATE ( [Stopped Hours], KEEPFILTERS ( FactStop[cause] = "Waiting on first-p
 Minutes stopped.
 
 ```dax
-SUM ( FactStop[minutes] )
+SUM ( Downtime[minutes] )
 ```
 
 ### Lost Time Cost Color
@@ -569,9 +569,9 @@ Report formatting helper: red for the three machines or causes that cost the mos
 ```dax
 VAR __Rank =
 			    IF (
-			        ISINSCOPE ( DimMachine[machine] ),
-			        RANKX ( ALLSELECTED ( DimMachine[machine] ), [Lost Time Cost] ),
-			        RANKX ( ALLSELECTED ( FactStop[cause] ), [Lost Time Cost] )
+			        ISINSCOPE ( Machines[Machine] ),
+			        RANKX ( ALLSELECTED ( Machines[Machine] ), [Lost Time Cost] ),
+			        RANKX ( ALLSELECTED ( Downtime[Cause] ), [Lost Time Cost] )
 			    )
 			RETURN
 			    IF ( __Rank <= 3, "#b92b27", "#d3c7ba" )
@@ -594,9 +594,9 @@ Scrapped parts at what each was quoted to cost in hours and material. Scrap logg
 VAR __Rate = [Shop Hour Cost]
 			RETURN
 			    SUMX (
-			        FactStop,
-			        FactStop[scrap_parts]
-			            * DIVIDE ( RELATED ( FactJob[quoted_hours] ) * __Rate + RELATED ( FactJob[material_cost] ), RELATED ( FactJob[pieces] ) )
+			        Downtime,
+			        Downtime[scrap_parts]
+			            * DIVIDE ( RELATED ( Jobs[quoted_hours] ) * __Rate + RELATED ( Jobs[material_cost] ), RELATED ( Jobs[pieces] ) )
 			    )
 ```
 
@@ -653,7 +653,7 @@ DIVIDE ( [Margin Kept], [Hours Used] )
 Stop cost of stops grouped as Breakdowns.
 
 ```dax
-CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "Breakdowns" ) )
+CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause group] = "Breakdowns" ) )
 ```
 
 ### Waiting Cost
@@ -661,7 +661,7 @@ CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "Breakdowns" ) )
 Stop cost of stops grouped as Waiting.
 
 ```dax
-CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "Waiting" ) )
+CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause group] = "Waiting" ) )
 ```
 
 ### Setup Cost
@@ -669,7 +669,7 @@ CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "Waiting" ) )
 Stop cost of stops grouped as Setup.
 
 ```dax
-CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "Setup" ) )
+CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause group] = "Setup" ) )
 ```
 
 ### No Reason Cost
@@ -677,7 +677,7 @@ CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "Setup" ) )
 Stop cost of stops grouped as No reason given.
 
 ```dax
-CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause_group] = "No reason given" ) )
+CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause group] = "No reason given" ) )
 ```
 
 ### Slower Cost
@@ -703,6 +703,7 @@ SWITCH (
 			    6, - [Setup Cost],
 			    7, - [No Reason Cost]
 			)
+		isHidden
 ```
 
 ### What Ate the Most
@@ -726,7 +727,7 @@ Shipped jobs that kept less than nothing.
 
 ```dax
 VAR __Losers =
-			    FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) ), [Margin Kept] < 0 )
+			    FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) ), [Margin Kept] < 0 )
 			RETURN
 			    COALESCE ( COUNTROWS ( __Losers ), 0 )
 ```
@@ -737,9 +738,17 @@ What the jobs that lost money lost between them.
 
 ```dax
 VAR __Losers =
-			    FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) ), [Margin Kept] < 0 )
+			    FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) ), [Margin Kept] < 0 )
 			RETURN
 			    COALESCE ( SUMX ( __Losers, [Margin Kept] ), 0 )
+```
+
+### First-Part Check Cost
+
+Cost of waiting for the first part of a job to be checked.
+
+```dax
+CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause] = "Waiting on first-part check" ) )
 ```
 
 ### Margin Color
@@ -751,20 +760,12 @@ IF ( [Margin Kept] < 0, "#b92b27", "#1f1712" )
 		isHidden
 ```
 
-### First-Part Check Cost
-
-Cost of waiting for the first part of a job to be checked.
-
-```dax
-CALCULATE ( [Stop Cost], KEEPFILTERS ( FactStop[cause] = "Waiting on first-part check" ) )
-```
-
 ### Next Step Worth
 
 What the suggestion is worth over the 52 weeks: the hours missing from the quotes of parts that run more than $5,000 over, half the scrap on the other losing parts, or half the wait for first-part checks.
 
 ```dax
-VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( FactJob[is_repeat] = TRUE () ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+VAR __Parts = CALCULATETABLE ( VALUES ( Jobs[Part] ), KEEPFILTERS ( Jobs[Repeat part] = TRUE () ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 			VAR __Requote = FILTER ( __Parts, [Slower Cost] > 5000 )
 			VAR __Tools = FILTER ( __Parts, [Margin Kept] < 0 && [Slower Cost] <= 5000 )
 			RETURN
@@ -777,6 +778,7 @@ VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( Fact
 			        ),
 			        -2
 			    )
+		isHidden
 ```
 
 ### Next Step
@@ -784,7 +786,7 @@ VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( Fact
 Report text: what to do.
 
 ```dax
-VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( FactJob[is_repeat] = TRUE () ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+VAR __Parts = CALCULATETABLE ( VALUES ( Jobs[Part] ), KEEPFILTERS ( Jobs[Repeat part] = TRUE () ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 			VAR __Requote = FILTER ( __Parts, [Slower Cost] > 5000 )
 			VAR __Tools = FILTER ( __Parts, [Margin Kept] < 0 && [Slower Cost] <= 5000 )
 			VAR __N1 = COALESCE ( COUNTROWS ( __Requote ), 0 )
@@ -804,11 +806,11 @@ VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( Fact
 Report text: where, and how.
 
 ```dax
-VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( FactJob[is_repeat] = TRUE () ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+VAR __Parts = CALCULATETABLE ( VALUES ( Jobs[Part] ), KEEPFILTERS ( Jobs[Repeat part] = TRUE () ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 			VAR __Requote = FILTER ( __Parts, [Slower Cost] > 5000 )
 			VAR __Tools = FILTER ( __Parts, [Margin Kept] < 0 && [Slower Cost] <= 5000 )
-			VAR __Names1 = CONCATENATEX ( __Requote, LOWER ( FactJob[part_name] ), ", ", [Margin Kept %], ASC )
-			VAR __Names2 = CONCATENATEX ( __Tools, LOWER ( FactJob[part_name] ), ", ", [Margin Kept %], ASC )
+			VAR __Names1 = CONCATENATEX ( __Requote, LOWER ( Jobs[Part] ), ", ", [Margin Kept %], ASC )
+			VAR __Names2 = CONCATENATEX ( __Tools, LOWER ( Jobs[Part] ), ", ", [Margin Kept %], ASC )
 			RETURN
 			    SWITCH (
 			        SELECTEDVALUE ( NextStep[action_no] ),
@@ -825,6 +827,7 @@ Order of the suggestions, most valuable first.
 
 ```dax
 IF ( HASONEVALUE ( NextStep[action_no] ), RANKX ( ALL ( NextStep ), [Next Step Worth], , DESC, DENSE ) )
+		isHidden
 ```
 
 ### Job Line
@@ -832,7 +835,7 @@ IF ( HASONEVALUE ( NextStep[action_no] ), RANKX ( ALL ( NextStep ), [Next Step W
 Report text: the one job in context.
 
 ```dax
-"Job " & SELECTEDVALUE ( FactJob[job_id] ) & "  ·  " & SELECTEDVALUE ( FactJob[part_name] ) & "  ·  " & FORMAT ( SUM ( FactJob[pieces] ), "#,##0" ) & " pieces  ·  " & SELECTEDVALUE ( FactJob[customer] )
+"Job " & SELECTEDVALUE ( Jobs[Job] ) & "  ·  " & SELECTEDVALUE ( Jobs[Part] ) & "  ·  " & FORMAT ( SUM ( Jobs[pieces] ), "#,##0" ) & " pieces  ·  " & SELECTEDVALUE ( Jobs[Customer] )
 		isHidden
 ```
 
@@ -864,6 +867,7 @@ Job picked on the sheets page.
 
 ```dax
 SELECTEDVALUE ( JobPicker[job_id], 2483 )
+		isHidden
 ```
 
 ### Picked Job Line
@@ -873,7 +877,7 @@ Job Line, for the job picked on the sheets page.
 ```dax
 VAR __Job = [Picked Job]
 			RETURN
-			    CALCULATE ( [Job Line], REMOVEFILTERS ( FactJob ), FactJob[job_id] = __Job )
+			    CALCULATE ( [Job Line], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
 		isHidden
 ```
 
@@ -884,7 +888,7 @@ Job Headline, for the job picked on the sheets page.
 ```dax
 VAR __Job = [Picked Job]
 			RETURN
-			    CALCULATE ( [Job Headline], REMOVEFILTERS ( FactJob ), FactJob[job_id] = __Job )
+			    CALCULATE ( [Job Headline], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
 		isHidden
 ```
 
@@ -895,7 +899,7 @@ Job Detail, for the job picked on the sheets page.
 ```dax
 VAR __Job = [Picked Job]
 			RETURN
-			    CALCULATE ( [Job Detail], REMOVEFILTERS ( FactJob ), FactJob[job_id] = __Job )
+			    CALCULATE ( [Job Detail], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
 		isHidden
 ```
 
@@ -906,7 +910,8 @@ Margin Step Amount, for the job picked on the sheets page.
 ```dax
 VAR __Job = [Picked Job]
 			RETURN
-			    CALCULATE ( [Margin Step Amount], REMOVEFILTERS ( FactJob ), FactJob[job_id] = __Job )
+			    CALCULATE ( [Margin Step Amount], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
+		isHidden
 ```
 
 ### Is Near Picked Job
@@ -914,7 +919,8 @@ VAR __Job = [Picked Job]
 Filter helper: 1 for the picked job and the two rows on each side of it.
 
 ```dax
-IF ( ABS ( SELECTEDVALUE ( FactJob[job_id] ) - [Picked Job] ) <= 2, 1, 0 )
+IF ( ABS ( SELECTEDVALUE ( Jobs[Job] ) - [Picked Job] ) <= 2, 1, 0 )
+		isHidden
 ```
 
 ### Is Picked Stop
@@ -922,7 +928,8 @@ IF ( ABS ( SELECTEDVALUE ( FactJob[job_id] ) - [Picked Job] ) <= 2, 1, 0 )
 Filter helper: 1 for stops on the picked job.
 
 ```dax
-IF ( SELECTEDVALUE ( FactStop[job_id] ) = [Picked Job], 1, 0 )
+IF ( SELECTEDVALUE ( Downtime[job_id] ) = [Picked Job], 1, 0 )
+		isHidden
 ```
 
 ### Picked Row Color
@@ -930,7 +937,7 @@ IF ( SELECTEDVALUE ( FactStop[job_id] ) = [Picked Job], 1, 0 )
 Report formatting helper: light red behind the picked job.
 
 ```dax
-IF ( SELECTEDVALUE ( FactJob[job_id] ) = [Picked Job], "#f6e4df", "#ffffff" )
+IF ( SELECTEDVALUE ( Jobs[Job] ) = [Picked Job], "#f6e4df", "#ffffff" )
 		isHidden
 ```
 
@@ -939,7 +946,7 @@ IF ( SELECTEDVALUE ( FactJob[job_id] ) = [Picked Job], "#f6e4df", "#ffffff" )
 Report formatting helper: light red behind a wait for a first-part check.
 
 ```dax
-IF ( SELECTEDVALUE ( FactStop[cause] ) = "Waiting on first-part check", "#f6e4df", "#ffffff" )
+IF ( SELECTEDVALUE ( Downtime[Cause] ) = "Waiting on first-part check", "#f6e4df", "#ffffff" )
 		isHidden
 ```
 
@@ -948,7 +955,7 @@ IF ( SELECTEDVALUE ( FactStop[cause] ) = "Waiting on first-part check", "#f6e4df
 Report formatting helper: red for a wait for a first-part check.
 
 ```dax
-IF ( SELECTEDVALUE ( FactStop[cause] ) = "Waiting on first-part check", "#b92b27", "#1f1712" )
+IF ( SELECTEDVALUE ( Downtime[Cause] ) = "Waiting on first-part check", "#b92b27", "#1f1712" )
 		isHidden
 ```
 
@@ -992,39 +999,8 @@ IF ( [Price Change Needed %] >= 0.1, "#b92b27", "#1f1712" )
 Cost of a shop hour from the slider, $95 until it is moved.
 
 ```dax
-SELECTEDVALUE ( ShopHourCost[hour_cost], 95 )
-```
-
-### Machine Spellings
-
-Different ways the crew wrote a machine down.
-
-```dax
-DISTINCTCOUNT ( FactStop[spelling_no] )
-```
-
-### Machines
-
-Machines in the log.
-
-```dax
-DISTINCTCOUNT ( FactStop[machine] )
-```
-
-### Stops With No Reason
-
-Stops whose cause nobody wrote down.
-
-```dax
-CALCULATE ( [Stops], KEEPFILTERS ( FactStop[cause] = "No reason given" ) )
-```
-
-### Stops With No Job
-
-Stops with no job number.
-
-```dax
-CALCULATE ( [Stops], KEEPFILTERS ( ISBLANK ( FactStop[job_id] ) ) )
+SELECTEDVALUE ( 'Shop hour cost'[Cost of a shop hour], 95 )
+		isHidden
 ```
 
 ### Tile Jobs
@@ -1105,10 +1081,10 @@ The machine that cost the most in stops and scrap in the last full month.
 
 ```dax
 VAR __End = [Last Full Month End]
-			VAR __Month = DATESBETWEEN ( DimDate[date], EOMONTH ( __End, -1 ) + 1, __End )
-			VAR __Ranked = ADDCOLUMNS ( VALUES ( DimMachine[machine] ), "@Cost", CALCULATE ( [Lost Time Cost], __Month ) )
+			VAR __Month = DATESBETWEEN ( Dates[Date], EOMONTH ( __End, -1 ) + 1, __End )
+			VAR __Ranked = ADDCOLUMNS ( VALUES ( Machines[Machine] ), "@Cost", CALCULATE ( [Lost Time Cost], __Month ) )
 			RETURN
-			    MAXX ( TOPN ( 1, __Ranked, [@Cost], DESC, DimMachine[machine], ASC ), DimMachine[machine] )
+			    MAXX ( TOPN ( 1, __Ranked, [@Cost], DESC, Machines[Machine], ASC ), Machines[Machine] )
 		isHidden
 ```
 
@@ -1118,10 +1094,11 @@ What that machine cost in the last full month.
 
 ```dax
 VAR __End = [Last Full Month End]
-			VAR __Month = DATESBETWEEN ( DimDate[date], EOMONTH ( __End, -1 ) + 1, __End )
+			VAR __Month = DATESBETWEEN ( Dates[Date], EOMONTH ( __End, -1 ) + 1, __End )
 			VAR __Machine = [Headline Machine]
 			RETURN
-			    CALCULATE ( [Lost Time Cost], __Month, DimMachine[machine] = __Machine )
+			    CALCULATE ( [Lost Time Cost], __Month, Machines[Machine] = __Machine )
+		isHidden
 ```
 
 ### Headline Hours
@@ -1130,10 +1107,11 @@ Hours that machine stood still in the last full month.
 
 ```dax
 VAR __End = [Last Full Month End]
-			VAR __Month = DATESBETWEEN ( DimDate[date], EOMONTH ( __End, -1 ) + 1, __End )
+			VAR __Month = DATESBETWEEN ( Dates[Date], EOMONTH ( __End, -1 ) + 1, __End )
 			VAR __Machine = [Headline Machine]
 			RETURN
-			    CALCULATE ( [Stopped Hours], __Month, DimMachine[machine] = __Machine )
+			    CALCULATE ( [Stopped Hours], __Month, Machines[Machine] = __Machine )
+		isHidden
 ```
 
 ### Headline Scrap
@@ -1142,10 +1120,11 @@ Parts scrapped on that machine in the last full month.
 
 ```dax
 VAR __End = [Last Full Month End]
-			VAR __Month = DATESBETWEEN ( DimDate[date], EOMONTH ( __End, -1 ) + 1, __End )
+			VAR __Month = DATESBETWEEN ( Dates[Date], EOMONTH ( __End, -1 ) + 1, __End )
 			VAR __Machine = [Headline Machine]
 			RETURN
-			    CALCULATE ( [Scrapped Parts], __Month, DimMachine[machine] = __Machine )
+			    CALCULATE ( [Scrapped Parts], __Month, Machines[Machine] = __Machine )
+		isHidden
 ```
 
 ### Headline Start
@@ -1278,7 +1257,7 @@ Report text under the title of the margin chart.
 Report text under the title of the repeat parts table.
 
 ```dax
-VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( FactJob[is_repeat] = TRUE () ), KEEPFILTERS ( FactJob[is_shipped] = TRUE () ) )
+VAR __Parts = CALCULATETABLE ( VALUES ( Jobs[Part] ), KEEPFILTERS ( Jobs[Repeat part] = TRUE () ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 			RETURN
 			    "The " & COUNTROWS ( __Parts ) & " parts you make again and again. "
 			        & COALESCE ( COUNTROWS ( FILTER ( __Parts, [Margin Kept] < 0 ) ), 0 ) & " of them lose money."
@@ -1301,9 +1280,9 @@ VAR __Share = DIVIDE ( [Setup Hours That Were Waiting], [Setup Hours Logged] )
 Report text: the headline of the lost time page.
 
 ```dax
-VAR __Machine = MAXX ( TOPN ( 1, VALUES ( DimMachine[machine] ), [Lost Time Cost], DESC, DimMachine[machine], ASC ), DimMachine[machine] )
+VAR __Machine = MAXX ( TOPN ( 1, VALUES ( Machines[Machine] ), [Lost Time Cost], DESC, Machines[Machine], ASC ), Machines[Machine] )
 			RETURN
-			    __Machine & " cost the most over the year: " & FORMAT ( CALCULATE ( [Lost Time Cost], DimMachine[machine] = __Machine ), "$#,##0;-$#,##0;$0" ) & " in stops and scrap."
+			    __Machine & " cost the most over the year: " & FORMAT ( CALCULATE ( [Lost Time Cost], Machines[Machine] = __Machine ), "$#,##0;-$#,##0;$0" ) & " in stops and scrap."
 		isHidden
 ```
 
@@ -1415,12 +1394,44 @@ Report text under the card of this week's cost.
 		isHidden
 ```
 
+### Machine Spellings
+
+Different ways the crew wrote a machine down.
+
+```dax
+DISTINCTCOUNT ( Downtime[spelling_no] )
+```
+
+### Machines
+
+Machines in the log.
+
+```dax
+DISTINCTCOUNT ( Downtime[machine] )
+```
+
+### Stops With No Reason
+
+Stops whose cause nobody wrote down.
+
+```dax
+CALCULATE ( [Stops], KEEPFILTERS ( Downtime[Cause] = "No reason given" ) )
+```
+
+### Stops With No Job
+
+Stops with no job number.
+
+```dax
+CALCULATE ( [Stops], KEEPFILTERS ( ISBLANK ( Downtime[job_id] ) ) )
+```
+
 ### Week Hours Stopped
 
 Hours stopped in the last 7 days of the log.
 
 ```dax
-CALCULATE ( [Stopped Hours], KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last Day], -7, DAY ) ) )
+CALCULATE ( [Stopped Hours], KEEPFILTERS ( DATESINPERIOD ( Dates[Date], [Last Day], -7, DAY ) ) )
 ```
 
 ### Week Stops
@@ -1428,7 +1439,7 @@ CALCULATE ( [Stopped Hours], KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last 
 Stops in the last 7 days of the log.
 
 ```dax
-CALCULATE ( [Stops], KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last Day], -7, DAY ) ) )
+CALCULATE ( [Stops], KEEPFILTERS ( DATESINPERIOD ( Dates[Date], [Last Day], -7, DAY ) ) )
 ```
 
 ### Week Lost Time Cost
@@ -1436,7 +1447,7 @@ CALCULATE ( [Stops], KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last Day], -7
 Cost of stops and scrap in the last 7 days of the log.
 
 ```dax
-CALCULATE ( [Lost Time Cost], KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last Day], -7, DAY ) ) )
+CALCULATE ( [Lost Time Cost], KEEPFILTERS ( DATESINPERIOD ( Dates[Date], [Last Day], -7, DAY ) ) )
 ```
 
 ### Week Minutes
@@ -1444,7 +1455,7 @@ CALCULATE ( [Lost Time Cost], KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last
 Minutes stopped in the last 7 days of the log.
 
 ```dax
-CALCULATE ( SUM ( FactStop[minutes] ), KEEPFILTERS ( DATESINPERIOD ( DimDate[date], [Last Day], -7, DAY ) ) )
+CALCULATE ( SUM ( Downtime[minutes] ), KEEPFILTERS ( DATESINPERIOD ( Dates[Date], [Last Day], -7, DAY ) ) )
 ```
 
 ### Usual Week Hours
@@ -1460,7 +1471,7 @@ DIVIDE ( [Stopped Hours], 52 )
 Jobs not shipped yet.
 
 ```dax
-COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), 0 )
+COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), 0 )
 ```
 
 ### Open Quoted Hours
@@ -1468,7 +1479,7 @@ COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] 
 Hours quoted on open jobs.
 
 ```dax
-CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) )
+CALCULATE ( SUM ( Jobs[quoted_hours] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) )
 ```
 
 ### Open Hours Used
@@ -1476,7 +1487,7 @@ CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] == 
 Hours used so far on open jobs.
 
 ```dax
-CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) )
+CALCULATE ( SUM ( Jobs[used_hours] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) )
 ```
 
 ### Usual Pace %
@@ -1484,7 +1495,7 @@ CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] == FA
 Hours this part has taken for every hour quoted, over its shipped jobs.
 
 ```dax
-CALCULATE ( [Hours vs Quote %], REMOVEFILTERS ( FactJob ), VALUES ( FactJob[part_name] ) )
+CALCULATE ( [Hours vs Quote %], REMOVEFILTERS ( Jobs ), VALUES ( Jobs[Part] ) )
 ```
 
 ### Likely Hours
@@ -1493,7 +1504,7 @@ Hours open jobs will likely take: quoted hours at the usual pace of the part, or
 
 ```dax
 SUMX (
-			    CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ),
+			    CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ),
 			    MAX ( [Open Hours Used], [Open Quoted Hours] * [Usual Pace %] )
 			)
 ```
@@ -1503,7 +1514,7 @@ SUMX (
 Margin on open jobs at the likely hours, before any scrap.
 
 ```dax
-CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ) - [Likely Hours] * [Shop Hour Cost]
+CALCULATE ( SUM ( Jobs[price] ) - SUM ( Jobs[material_cost] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ) - [Likely Hours] * [Shop Hour Cost]
 ```
 
 ### Open Quoted Margin
@@ -1511,7 +1522,7 @@ CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS
 Margin open jobs were quoted to make.
 
 ```dax
-CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ) - [Open Quoted Hours] * [Shop Hour Cost]
+CALCULATE ( SUM ( Jobs[price] ) - SUM ( Jobs[material_cost] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ) - [Open Quoted Hours] * [Shop Hour Cost]
 ```
 
 ### Days Left
@@ -1520,8 +1531,8 @@ Days from the last day of the log to the date promised.
 
 ```dax
 IF (
-			    [Open Jobs] > 0 && HASONEVALUE ( FactJob[job_id] ),
-			    DATEDIFF ( [Last Day], MAX ( FactJob[due_date] ), DAY )
+			    [Open Jobs] > 0 && HASONEVALUE ( Jobs[Job] ),
+			    DATEDIFF ( [Last Day], MAX ( Jobs[Due date] ), DAY )
 			)
 ```
 
@@ -1531,7 +1542,7 @@ Report text: how an open job stands against its quote.
 
 ```dax
 IF (
-			    [Open Jobs] > 0 && HASONEVALUE ( FactJob[job_id] ),
+			    [Open Jobs] > 0 && HASONEVALUE ( Jobs[Job] ),
 			    SWITCH (
 			        TRUE (),
 			        [Open Hours Used] > [Open Quoted Hours], "Over its quote now",
@@ -1558,7 +1569,7 @@ Open jobs over their quote, or likely to keep under a quarter of the margin quot
 
 ```dax
 COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), [Job Watch] <> "On track" ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), [Job Watch] <> "On track" ) ),
 			    0
 			)
 ```
@@ -1569,7 +1580,7 @@ Open jobs promised within 7 days of the last day of the log.
 
 ```dax
 COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), [Days Left] <= 7 ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( Jobs[Job] ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), [Days Left] <= 7 ) ),
 			    0
 			)
 ```

@@ -1,9 +1,9 @@
 /// The job list, one row per job: what it was quoted to take, what it took and what it sold for.
-table FactJob
+table Jobs
 	lineageTag: f5476a9c-94f9-5a7f-b754-384830a1f30d
 
 	/// Job number.
-	column job_id
+	column Job
 		dataType: int64
 		isKey
 		formatString: 0
@@ -13,7 +13,7 @@ table FactJob
 		sourceColumn: job_id
 
 	/// Part number, blank for one-off work.
-	column part_no
+	column 'Part number'
 		dataType: string
 		displayFolder: Job
 		lineageTag: 974c4f32-a3cf-558c-be43-d1433fdd8ffc
@@ -21,7 +21,7 @@ table FactJob
 		sourceColumn: part_no
 
 	/// Part name.
-	column part_name
+	column Part
 		dataType: string
 		displayFolder: Job
 		lineageTag: e06fe6b3-9bde-5a96-a6da-041263573fc0
@@ -29,7 +29,7 @@ table FactJob
 		sourceColumn: part_name
 
 	/// True for parts the shop makes again and again.
-	column is_repeat
+	column 'Repeat part'
 		dataType: boolean
 		displayFolder: Job
 		lineageTag: f9c48287-86b1-5226-a911-60320de4e2d2
@@ -37,7 +37,7 @@ table FactJob
 		sourceColumn: is_repeat
 
 	/// Machining, Fabrication or One-off, from the part number.
-	column work
+	column Work
 		dataType: string
 		displayFolder: Job
 		lineageTag: 31aaffb3-f563-5451-913b-4c3bc960ea24
@@ -45,7 +45,7 @@ table FactJob
 		sourceColumn: work
 
 	/// Customer.
-	column customer
+	column Customer
 		dataType: string
 		displayFolder: Job
 		lineageTag: 7dee5418-0128-54b7-a2b1-aee36147665c
@@ -55,6 +55,7 @@ table FactJob
 	/// Pieces ordered.
 	column pieces
 		dataType: int64
+		isHidden
 		formatString: "#,##0"
 		displayFolder: Job
 		lineageTag: b6a76db9-14ab-534c-8803-d976618e199c
@@ -64,6 +65,7 @@ table FactJob
 	/// Shop hours in the quote.
 	column quoted_hours
 		dataType: int64
+		isHidden
 		formatString: "#,##0"
 		displayFolder: Hours
 		lineageTag: dcf7731c-f3a4-512a-bdce-9e3c1ee75115
@@ -73,6 +75,7 @@ table FactJob
 	/// Shop hours used so far.
 	column used_hours
 		dataType: int64
+		isHidden
 		formatString: "#,##0"
 		displayFolder: Hours
 		lineageTag: bc1ac331-daca-56f9-bccb-ed7ac1134609
@@ -82,6 +85,7 @@ table FactJob
 	/// Material cost.
 	column material_cost
 		dataType: decimal
+		isHidden
 		formatString: "$#,##0"
 		displayFolder: Money
 		lineageTag: 733cf4fb-c2e5-55df-b4ea-44a90de86685
@@ -91,6 +95,7 @@ table FactJob
 	/// Selling price.
 	column price
 		dataType: decimal
+		isHidden
 		formatString: "$#,##0"
 		displayFolder: Money
 		lineageTag: 667976f4-6b88-539e-855c-d5e7b57e5dd1
@@ -98,7 +103,7 @@ table FactJob
 		sourceColumn: price
 
 	/// Date promised.
-	column due_date
+	column 'Due date'
 		dataType: dateTime
 		formatString: "mmm d, yyyy"
 		displayFolder: Dates
@@ -109,7 +114,7 @@ table FactJob
 		annotation UnderlyingDateTimeDataType = Date
 
 	/// Date shipped, blank while the job is open.
-	column shipped_date
+	column 'Ship date'
 		dataType: dateTime
 		formatString: "mmm d, yyyy"
 		displayFolder: Dates
@@ -120,7 +125,7 @@ table FactJob
 		annotation UnderlyingDateTimeDataType = Date
 
 	/// Month shipped, for monthly charts.
-	column shipped_month
+	column 'Ship month'
 		dataType: dateTime
 		formatString: "mmm yyyy"
 		displayFolder: Dates
@@ -131,7 +136,7 @@ table FactJob
 		annotation UnderlyingDateTimeDataType = Date
 
 	/// True once shipped.
-	column is_shipped
+	column Shipped
 		dataType: boolean
 		displayFolder: Dates
 		lineageTag: 9ec410b9-2aba-5235-8235-c4c44654d8c6
@@ -139,7 +144,7 @@ table FactJob
 		sourceColumn: is_shipped
 
 	/// True when it shipped after the date promised.
-	column is_late
+	column 'Shipped late'
 		dataType: boolean
 		displayFolder: Dates
 		lineageTag: b03b771d-7578-5a29-a177-79b686cbe32d
@@ -149,6 +154,7 @@ table FactJob
 	/// Part, as typed in the job list.
 	column typed_part
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 91692431-cf21-5a8f-b919-d5fe5f844da5
 		summarizeBy: none
@@ -157,6 +163,7 @@ table FactJob
 	/// Material, as typed in the job list.
 	column typed_matl
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 9ef9a0f1-a6b3-5582-98c2-6d403e3be549
 		summarizeBy: none
@@ -165,6 +172,7 @@ table FactJob
 	/// Price, as typed in the job list.
 	column typed_price
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 1d6a1a8e-59e5-5e8d-a3ef-3e0be95ab9d7
 		summarizeBy: none
@@ -173,6 +181,7 @@ table FactJob
 	/// Due date, as typed in the job list.
 	column typed_due
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 6093f97a-e9ce-53a6-99c8-c0280c3ee252
 		summarizeBy: none
@@ -181,12 +190,13 @@ table FactJob
 	/// Ship date, as typed in the job list.
 	column typed_shipped
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 28c793dc-66ae-515d-8e54-f2d231e95bac
 		summarizeBy: none
 		sourceColumn: typed_shipped
 
-	partition FactJob = m
+	partition Jobs = m
 		mode: import
 		source =
 				let

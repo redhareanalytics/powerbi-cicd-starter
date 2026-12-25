@@ -1,5 +1,6 @@
 /// Job numbers for the picker on the sheets page. Not related to the other tables, so the neighbors of the picked job stay in view.
 table JobPicker
+	isHidden
 	lineageTag: 9608419d-3450-5b6f-bca7-f0f5ff6b764e
 
 	/// Job to look at.
@@ -16,7 +17,7 @@ table JobPicker
 		mode: import
 		source =
 				let
-				    Shipped = Table.SelectRows(FactJob, each [is_shipped]),
+				    Shipped = Table.SelectRows(Jobs, each [is_shipped]),
 				    Kept = Table.SelectColumns(Shipped, {"job_id"}),
 				    Typed = Table.TransformColumnTypes(Kept, {{"job_id", Int64.Type}}, "en-US")
 				in

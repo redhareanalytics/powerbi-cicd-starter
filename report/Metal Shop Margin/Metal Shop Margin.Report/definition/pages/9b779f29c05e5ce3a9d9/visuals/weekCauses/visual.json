@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimMachine"
+                      "Entity": "Machines"
                     }
                   },
-                  "Property": "machine"
+                  "Property": "Machine"
                 }
               },
-              "queryRef": "DimMachine.machine",
-              "nativeQueryRef": "machine",
+              "queryRef": "Machines.Machine",
+              "nativeQueryRef": "Machine",
               "displayName": "Machine",
               "active": true
             }

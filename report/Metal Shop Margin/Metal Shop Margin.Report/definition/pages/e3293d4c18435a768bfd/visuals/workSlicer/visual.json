@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
-                  "Property": "work"
+                  "Property": "Work"
                 }
               },
-              "queryRef": "FactJob.work",
-              "nativeQueryRef": "work",
+              "queryRef": "Jobs.Work",
+              "nativeQueryRef": "Work",
               "displayName": "Work"
             }
           ]

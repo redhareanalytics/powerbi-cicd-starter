@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
-                  "Property": "part_name"
+                  "Property": "Part"
                 }
               },
-              "queryRef": "FactJob.part_name",
-              "nativeQueryRef": "part_name",
+              "queryRef": "Jobs.Part",
+              "nativeQueryRef": "Part",
               "displayName": "Part"
             },
             {
@@ -382,7 +382,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.part_name"
+            "metadata": "Jobs.Part"
           }
         },
         {
@@ -845,10 +845,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "FactJob"
+                "Entity": "Jobs"
               }
             },
-            "Property": "is_repeat"
+            "Property": "Repeat part"
           }
         },
         "type": "Categorical",
@@ -857,7 +857,7 @@
           "From": [
             {
               "Name": "f",
-              "Entity": "FactJob",
+              "Entity": "Jobs",
               "Type": 0
             }
           ],
@@ -873,7 +873,7 @@
                             "Source": "f"
                           }
                         },
-                        "Property": "is_repeat"
+                        "Property": "Repeat part"
                       }
                     }
                   ],
@@ -898,10 +898,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "FactJob"
+                "Entity": "Jobs"
               }
             },
-            "Property": "is_shipped"
+            "Property": "Shipped"
           }
         },
         "type": "Categorical",
@@ -910,7 +910,7 @@
           "From": [
             {
               "Name": "f",
-              "Entity": "FactJob",
+              "Entity": "Jobs",
               "Type": 0
             }
           ],
@@ -926,7 +926,7 @@
                             "Source": "f"
                           }
                         },
-                        "Property": "is_shipped"
+                        "Property": "Shipped"
                       }
                     }
                   ],

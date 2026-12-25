@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
-                  "Property": "hour_label"
+                  "Property": "Hour of day"
                 }
               },
-              "queryRef": "FactStop.hour_label",
-              "nativeQueryRef": "hour_label",
+              "queryRef": "Downtime.Hour of day",
+              "nativeQueryRef": "Hour of day",
               "displayName": "Hour",
               "active": true
             }
@@ -59,14 +59,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
-                  "Property": "setup_split"
+                  "Property": "Setup or waiting"
                 }
               },
-              "queryRef": "FactStop.setup_split",
-              "nativeQueryRef": "setup_split",
+              "queryRef": "Downtime.Setup or waiting",
+              "nativeQueryRef": "Setup or waiting",
               "displayName": "Logged as setup"
             }
           ]
@@ -79,10 +79,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "FactStop"
+                    "Entity": "Downtime"
                   }
                 },
-                "Property": "hour_label"
+                "Property": "Hour of day"
               }
             },
             "direction": "Ascending"
@@ -117,10 +117,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "FactStop"
+                            "Entity": "Downtime"
                           }
                         },
-                        "Property": "setup_split"
+                        "Property": "Setup or waiting"
                       }
                     },
                     "Right": {
@@ -158,10 +158,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "FactStop"
+                            "Entity": "Downtime"
                           }
                         },
-                        "Property": "setup_split"
+                        "Property": "Setup or waiting"
                       }
                     },
                     "Right": {

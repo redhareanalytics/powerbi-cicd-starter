@@ -1,9 +1,9 @@
 /// The downtime log, one row per stop, cleaned and beside what was typed.
-table FactStop
+table Downtime
 	lineageTag: c3541eb8-0713-53d5-9f90-1dfb6fc00141
 
 	/// Row of the sheet.
-	column row_no
+	column 'Log row'
 		dataType: int64
 		isKey
 		formatString: 0
@@ -44,7 +44,7 @@ table FactStop
 		annotation UnderlyingDateTimeDataType = Date
 
 	/// Time the machine went down.
-	column started_at
+	column 'Down at'
 		dataType: dateTime
 		formatString: "h:mm AM/PM"
 		displayFolder: Stop
@@ -63,7 +63,7 @@ table FactStop
 		sourceColumn: hour
 
 	/// Hour the stop began.
-	column hour_label
+	column 'Hour of day'
 		dataType: string
 		displayFolder: Stop
 		lineageTag: 6371d3bc-e460-5340-ba77-73db94468a18
@@ -72,7 +72,7 @@ table FactStop
 		sortByColumn: hour
 
 	/// Day or Night. Night starts at 2 PM.
-	column shift
+	column Shift
 		dataType: string
 		displayFolder: Stop
 		lineageTag: bea8d195-2a77-52f9-b881-2c1810474b09
@@ -82,6 +82,7 @@ table FactStop
 	/// Minutes down.
 	column minutes
 		dataType: int64
+		isHidden
 		formatString: "#,##0"
 		displayFolder: Stop
 		lineageTag: a87bb764-fff4-5254-bbd3-3466a9e8d988
@@ -91,6 +92,7 @@ table FactStop
 	/// Parts scrapped.
 	column scrap_parts
 		dataType: int64
+		isHidden
 		formatString: "#,##0"
 		displayFolder: Stop
 		lineageTag: ca4b33c6-272f-51a3-883c-5a8064633c37
@@ -98,7 +100,7 @@ table FactStop
 		sourceColumn: scrap_parts
 
 	/// Cause as the crew logged it.
-	column logged_as
+	column 'Logged as'
 		dataType: string
 		displayFolder: Stop
 		lineageTag: 8684a32a-b7a9-5459-a756-7cfca6c3b47f
@@ -106,7 +108,7 @@ table FactStop
 		sourceColumn: logged_as
 
 	/// Cause after reading the note as well.
-	column cause
+	column Cause
 		dataType: string
 		displayFolder: Stop
 		lineageTag: afc78e2f-363f-5934-acf6-09d8eea26c2f
@@ -114,7 +116,7 @@ table FactStop
 		sourceColumn: cause
 
 	/// Breakdowns, Waiting, Setup or No reason given.
-	column cause_group
+	column 'Cause group'
 		dataType: string
 		displayFolder: Stop
 		lineageTag: 0a512a90-3b74-5528-8733-09cbe787dc87
@@ -122,7 +124,7 @@ table FactStop
 		sourceColumn: cause_group
 
 	/// Splits what was logged as setup into setup and waiting for the first part to be checked.
-	column setup_split
+	column 'Setup or waiting'
 		dataType: string
 		displayFolder: Stop
 		lineageTag: 6c66bfad-81cd-5c63-9c69-4008a63c7bb0
@@ -142,6 +144,7 @@ table FactStop
 	/// Date, as typed in the log.
 	column typed_date
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 462569ec-a813-53cb-aa24-ada34057a0b2
 		summarizeBy: none
@@ -150,6 +153,7 @@ table FactStop
 	/// Shift, as typed in the log.
 	column typed_shift
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: cc4bff9f-c11e-5657-a96f-d97731145084
 		summarizeBy: none
@@ -158,6 +162,7 @@ table FactStop
 	/// Job, as typed in the log.
 	column typed_job
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 5533861c-1a96-5a16-8019-2ab4647f7c2a
 		summarizeBy: none
@@ -166,6 +171,7 @@ table FactStop
 	/// Machine, as typed in the log.
 	column typed_machine
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: fc5199c5-c9de-5a00-8e8c-033a8d8f08af
 		summarizeBy: none
@@ -174,6 +180,7 @@ table FactStop
 	/// Time down, as typed in the log.
 	column typed_down
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 362cb71c-e50b-5a37-87c4-2495ebc8887c
 		summarizeBy: none
@@ -182,6 +189,7 @@ table FactStop
 	/// Minutes, as typed in the log.
 	column typed_min
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 387acac2-b2a5-5734-ab39-d3c025f7238f
 		summarizeBy: none
@@ -190,6 +198,7 @@ table FactStop
 	/// Reason, as typed in the log.
 	column typed_reason
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: b1c28a55-cb7d-5ec9-bc82-d5c247c92ce9
 		summarizeBy: none
@@ -198,6 +207,7 @@ table FactStop
 	/// Notes, as typed in the log.
 	column typed_notes
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: adcf3ee5-8f11-5874-a630-c4f7350ba4a7
 		summarizeBy: none
@@ -206,12 +216,13 @@ table FactStop
 	/// Scrap, as typed in the log.
 	column typed_scrap
 		dataType: string
+		isHidden
 		displayFolder: As typed
 		lineageTag: 41b9eca6-fef7-5d89-bb01-d450215f98c0
 		summarizeBy: none
 		sourceColumn: typed_scrap
 
-	partition FactStop = m
+	partition Downtime = m
 		mode: import
 		source =
 				let

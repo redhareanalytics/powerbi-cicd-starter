@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimDate"
+                      "Entity": "Dates"
                     }
                   },
-                  "Property": "month_start"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "DimDate.month_start",
-              "nativeQueryRef": "month_start",
+              "queryRef": "Dates.Month",
+              "nativeQueryRef": "Month",
               "displayName": "Month",
               "active": true
             }
@@ -59,14 +59,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactStop"
+                      "Entity": "Downtime"
                     }
                   },
-                  "Property": "cause_group"
+                  "Property": "Cause group"
                 }
               },
-              "queryRef": "FactStop.cause_group",
-              "nativeQueryRef": "cause_group",
+              "queryRef": "Downtime.Cause group",
+              "nativeQueryRef": "Cause group",
               "displayName": "Why"
             }
           ]
@@ -79,10 +79,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "DimDate"
+                    "Entity": "Dates"
                   }
                 },
-                "Property": "month_start"
+                "Property": "Month"
               }
             },
             "direction": "Ascending"
@@ -117,10 +117,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "FactStop"
+                            "Entity": "Downtime"
                           }
                         },
-                        "Property": "cause_group"
+                        "Property": "Cause group"
                       }
                     },
                     "Right": {
@@ -158,10 +158,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "FactStop"
+                            "Entity": "Downtime"
                           }
                         },
-                        "Property": "cause_group"
+                        "Property": "Cause group"
                       }
                     },
                     "Right": {
@@ -199,10 +199,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "FactStop"
+                            "Entity": "Downtime"
                           }
                         },
-                        "Property": "cause_group"
+                        "Property": "Cause group"
                       }
                     },
                     "Right": {
@@ -240,10 +240,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "FactStop"
+                            "Entity": "Downtime"
                           }
                         },
-                        "Property": "cause_group"
+                        "Property": "Cause group"
                       }
                     },
                     "Right": {

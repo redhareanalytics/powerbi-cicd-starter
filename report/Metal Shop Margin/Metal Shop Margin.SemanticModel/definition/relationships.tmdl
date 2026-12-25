@@ -1,11 +1,11 @@
 relationship 9f6377ae-8377-5a88-a22d-8b6d5b501be3
-	fromColumn: FactStop.job_id
-	toColumn: FactJob.job_id
+	fromColumn: Downtime.job_id
+	toColumn: Jobs.Job
 
 relationship 91f26816-ba00-506d-8d78-8b725cc7059c
-	fromColumn: FactStop.machine
-	toColumn: DimMachine.machine
+	fromColumn: Downtime.machine
+	toColumn: Machines.Machine
 
 relationship c5e67af6-0864-589d-b58d-da750acaaa6a
-	fromColumn: FactStop.date
-	toColumn: DimDate.date
+	fromColumn: Downtime.date
+	toColumn: Dates.Date

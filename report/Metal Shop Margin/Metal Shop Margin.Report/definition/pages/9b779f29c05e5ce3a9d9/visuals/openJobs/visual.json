@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
-                  "Property": "job_id"
+                  "Property": "Job"
                 }
               },
-              "queryRef": "FactJob.job_id",
-              "nativeQueryRef": "job_id",
+              "queryRef": "Jobs.Job",
+              "nativeQueryRef": "Job",
               "displayName": "Job"
             },
             {
@@ -35,14 +35,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
-                  "Property": "part_name"
+                  "Property": "Part"
                 }
               },
-              "queryRef": "FactJob.part_name",
-              "nativeQueryRef": "part_name",
+              "queryRef": "Jobs.Part",
+              "nativeQueryRef": "Part",
               "displayName": "Part"
             },
             {
@@ -50,14 +50,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
-                  "Property": "customer"
+                  "Property": "Customer"
                 }
               },
-              "queryRef": "FactJob.customer",
-              "nativeQueryRef": "customer",
+              "queryRef": "Jobs.Customer",
+              "nativeQueryRef": "Customer",
               "displayName": "Customer"
             },
             {
@@ -65,14 +65,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactJob"
+                      "Entity": "Jobs"
                     }
                   },
-                  "Property": "due_date"
+                  "Property": "Due date"
                 }
               },
-              "queryRef": "FactJob.due_date",
-              "nativeQueryRef": "due_date",
+              "queryRef": "Jobs.Due date",
+              "nativeQueryRef": "Due date",
               "displayName": "Due"
             },
             {
@@ -205,10 +205,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "FactJob"
+                    "Entity": "Jobs"
                   }
                 },
-                "Property": "due_date"
+                "Property": "Due date"
               }
             },
             "direction": "Ascending"
@@ -457,7 +457,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.job_id"
+            "metadata": "Jobs.Job"
           }
         },
         {
@@ -471,7 +471,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.part_name"
+            "metadata": "Jobs.Part"
           }
         },
         {
@@ -485,7 +485,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.customer"
+            "metadata": "Jobs.Customer"
           }
         },
         {
@@ -499,7 +499,7 @@
             }
           },
           "selector": {
-            "metadata": "FactJob.due_date"
+            "metadata": "Jobs.Due date"
           }
         },
         {
@@ -990,10 +990,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "FactJob"
+                "Entity": "Jobs"
               }
             },
-            "Property": "is_shipped"
+            "Property": "Shipped"
           }
         },
         "type": "Categorical",
@@ -1002,7 +1002,7 @@
           "From": [
             {
               "Name": "f",
-              "Entity": "FactJob",
+              "Entity": "Jobs",
               "Type": 0
             }
           ],
@@ -1018,7 +1018,7 @@
                             "Source": "f"
                           }
                         },
-                        "Property": "is_shipped"
+                        "Property": "Shipped"
                       }
                     }
                   ],

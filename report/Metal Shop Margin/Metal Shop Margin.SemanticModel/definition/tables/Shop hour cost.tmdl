@@ -1,9 +1,9 @@
 /// What an hour in the shop costs: wages, machine and overhead. The slider on every page sets it.
-table ShopHourCost
+table 'Shop hour cost'
 	lineageTag: 43f4fea4-32b7-5aed-8653-a098470902dc
 
 	/// Cost of a shop hour.
-	column hour_cost
+	column 'Cost of a shop hour'
 		dataType: int64
 		isKey
 		formatString: "$#,##0"
@@ -17,7 +17,7 @@ table ShopHourCost
 				  "version": 0
 				}
 
-	partition ShopHourCost = m
+	partition 'Shop hour cost' = m
 		mode: import
 		source =
 				let

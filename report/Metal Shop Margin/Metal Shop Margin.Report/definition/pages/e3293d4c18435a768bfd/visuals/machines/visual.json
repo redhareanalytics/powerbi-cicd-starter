@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimMachine"
+                      "Entity": "Machines"
                     }
                   },
-                  "Property": "machine"
+                  "Property": "Machine"
                 }
               },
-              "queryRef": "DimMachine.machine",
-              "nativeQueryRef": "machine",
+              "queryRef": "Machines.Machine",
+              "nativeQueryRef": "Machine",
               "displayName": "Machine"
             },
             {
@@ -35,14 +35,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimMachine"
+                      "Entity": "Machines"
                     }
                   },
-                  "Property": "area"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "DimMachine.area",
-              "nativeQueryRef": "area",
+              "queryRef": "Machines.Area",
+              "nativeQueryRef": "Area",
               "displayName": "Area"
             },
             {
@@ -382,7 +382,7 @@
             }
           },
           "selector": {
-            "metadata": "DimMachine.machine"
+            "metadata": "Machines.Machine"
           }
         },
         {
@@ -396,7 +396,7 @@
             }
           },
           "selector": {
-            "metadata": "DimMachine.area"
+            "metadata": "Machines.Area"
           }
         },
         {

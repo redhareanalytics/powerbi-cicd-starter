@@ -1,5 +1,6 @@
 /// The steps from the margin quoted to the margin kept.
 table MarginStep
+	isHidden
 	lineageTag: 150cfa00-c6c8-5e76-b27a-cdef2d693596
 
 	/// Order of the steps.
