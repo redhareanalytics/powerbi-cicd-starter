@@ -264,6 +264,7 @@ Measures for the metal shop margin report.
 | Jobs That Lost Money | _Measures | Margin | #,##0 | Shipped jobs that kept less than nothing. |
 | Money Lost on Losers | _Measures | Margin | $#,##0;-$#,##0;$0 | What the jobs that lost money lost between them. |
 | First-Part Check Cost | _Measures | Margin | $#,##0;-$#,##0;$0 | Cost of waiting for the first part of a job to be checked. |
+| Margin Kept Bar | _Measures | Margin | $#,##0;-$#,##0;$0 | Report helper: the margin kept again, for the bars beside it. |
 | Margin Color | _Measures | Margin |  | Report formatting helper: red when margin was lost. |
 | Next Step Worth | _Measures | Next steps | $#,##0;-$#,##0;$0 | What the suggestion is worth over the 52 weeks: the hours missing from the quotes of parts that run more than $5,000 over, half the scrap on the other losing parts, or half the wait for first-part checks. |
 | Next Step | _Measures | Next steps |  | Report text: what to do. |
@@ -277,11 +278,13 @@ Measures for the metal shop margin report.
 | Picked Job Headline | _Measures | One job |  | Job Headline, for the job picked on the sheets page. |
 | Picked Job Detail | _Measures | One job |  | Job Detail, for the job picked on the sheets page. |
 | Picked Step Amount | _Measures | One job | $#,##0;-$#,##0;$0 | Margin Step Amount, for the job picked on the sheets page. |
+| Picked Step Floor | _Measures | One job | $#,##0;-$#,##0;$0 | Step Floor, for the job picked on the sheets page. |
 | Is Near Picked Job | _Measures | One job | 0 | Filter helper: 1 for the picked job and the two rows on each side of it. |
 | Is Picked Stop | _Measures | One job | 0 | Filter helper: 1 for stops on the picked job. |
 | Picked Row Color | _Measures | One job |  | Report formatting helper: light red behind the picked job. |
 | Stop Row Color | _Measures | One job |  | Report formatting helper: light red behind a wait for a first-part check. |
 | Stop Cause Color | _Measures | One job |  | Report formatting helper: red for a wait for a first-part check. |
+| Step Floor | _Measures | One job | $#,##0;-$#,##0;$0 | Report helper: lowest value on the margin chart, with room for the labels. |
 | Price Each | _Measures | Requote | $#,##0.00;-$#,##0.00;$0.00 | Average price a piece. |
 | Price Each Needed | _Measures | Requote | $#,##0.00;-$#,##0.00;$0.00 | Price a piece that would have kept the margin quoted, at the hours, material and scrap the jobs really took. |
 | Price Change Needed % | _Measures | Requote | +0%;-0%;0% | How much the price would have to move to keep the margin quoted. |
@@ -422,7 +425,7 @@ CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped] = TRUE () ) )
 Shipped jobs that went out after the date promised.
 
 ```dax
-COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped late] = TRUE () ) ), 0 )
+IF ( NOT ISEMPTY ( Jobs ), COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped late] = TRUE () ) ), 0 ) )
 ```
 
 ### On Time %
@@ -497,7 +500,7 @@ DIVIDE ( SUM ( Downtime[minutes] ), [Stops] )
 Parts scrapped, from the log.
 
 ```dax
-COALESCE ( SUM ( Downtime[scrap_parts] ), 0 )
+IF ( NOT ISEMPTY ( Downtime ), COALESCE ( SUM ( Downtime[scrap_parts] ), 0 ) )
 ```
 
 ### Setup Hours Logged
@@ -751,6 +754,15 @@ Cost of waiting for the first part of a job to be checked.
 CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause] = "Waiting on first-part check" ) )
 ```
 
+### Margin Kept Bar
+
+Report helper: the margin kept again, for the bars beside it.
+
+```dax
+[Margin Kept]
+		isHidden
+```
+
 ### Margin Color
 
 Report formatting helper: red when margin was lost.
@@ -914,6 +926,17 @@ VAR __Job = [Picked Job]
 		isHidden
 ```
 
+### Picked Step Floor
+
+Step Floor, for the job picked on the sheets page.
+
+```dax
+VAR __Job = [Picked Job]
+			RETURN
+			    CALCULATE ( [Step Floor], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
+		isHidden
+```
+
 ### Is Near Picked Job
 
 Filter helper: 1 for the picked job and the two rows on each side of it.
@@ -956,6 +979,18 @@ Report formatting helper: red for a wait for a first-part check.
 
 ```dax
 IF ( SELECTEDVALUE ( Downtime[Cause] ) = "Waiting on first-part check", "#b92b27", "#1f1712" )
+		isHidden
+```
+
+### Step Floor
+
+Report helper: lowest value on the margin chart, with room for the labels.
+
+```dax
+VAR __Quoted = [Quoted Margin]
+			VAR __Kept = [Margin Kept]
+			RETURN
+			    MIN ( 0, __Kept ) - 0.18 * ( MAX ( __Quoted, 0 ) - MIN ( 0, __Kept ) )
 		isHidden
 ```
 
@@ -1471,7 +1506,7 @@ DIVIDE ( [Stopped Hours], 52 )
 Jobs not shipped yet.
 
 ```dax
-COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), 0 )
+IF ( NOT ISEMPTY ( Jobs ), COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), 0 ) )
 ```
 
 ### Open Quoted Hours

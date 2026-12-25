@@ -158,6 +158,21 @@
                       "Entity": "_Measures"
                     }
                   },
+                  "Property": "Margin Kept Bar"
+                }
+              },
+              "queryRef": "_Measures.Margin Kept Bar",
+              "nativeQueryRef": "Margin Kept Bar",
+              "displayName": " "
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
                   "Property": "What Ate the Most"
                 }
               },
@@ -383,6 +398,36 @@
               }
             }
           }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Margin Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Margin Kept"
+          }
         }
       ],
       "columnWidth": [
@@ -405,7 +450,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "141D"
+                  "Value": "140D"
                 }
               }
             }
@@ -419,7 +464,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "129D"
+                  "Value": "127D"
                 }
               }
             }
@@ -433,7 +478,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "103D"
+                  "Value": "102D"
                 }
               }
             }
@@ -447,7 +492,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "77D"
+                  "Value": "76D"
                 }
               }
             }
@@ -461,7 +506,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "77D"
+                  "Value": "76D"
                 }
               }
             }
@@ -475,7 +520,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "77D"
+                  "Value": "76D"
                 }
               }
             }
@@ -489,7 +534,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "103D"
+                  "Value": "102D"
                 }
               }
             }
@@ -503,7 +548,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "180D"
+                  "Value": "89D"
                 }
               }
             }
@@ -517,7 +562,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "180D"
+                  "Value": "102D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Margin Kept Bar"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "178D"
                 }
               }
             }
@@ -587,14 +646,14 @@
               "hideText": {
                 "expr": {
                   "Literal": {
-                    "Value": "false"
+                    "Value": "true"
                   }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Margin Kept"
+            "metadata": "_Measures.Margin Kept Bar"
           }
         }
       ]

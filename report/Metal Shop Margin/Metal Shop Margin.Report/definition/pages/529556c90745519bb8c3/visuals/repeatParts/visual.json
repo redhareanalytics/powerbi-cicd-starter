@@ -88,7 +88,22 @@
               },
               "queryRef": "_Measures.Margin Kept",
               "nativeQueryRef": "Margin Kept",
-              "displayName": "Margin kept, $"
+              "displayName": "Margin kept"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Margin Kept Bar"
+                }
+              },
+              "queryRef": "_Measures.Margin Kept Bar",
+              "nativeQueryRef": "Margin Kept Bar",
+              "displayName": " "
             },
             {
               "field": {
@@ -353,6 +368,36 @@
             ],
             "metadata": "_Measures.Margin Kept %"
           }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Margin Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Margin Kept"
+          }
         }
       ],
       "columnWidth": [
@@ -417,13 +462,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "166D"
+                  "Value": "73D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "_Measures.Margin Kept"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "93D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Margin Kept Bar"
           }
         },
         {
@@ -501,14 +560,14 @@
               "hideText": {
                 "expr": {
                   "Literal": {
-                    "Value": "false"
+                    "Value": "true"
                   }
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Margin Kept"
+            "metadata": "_Measures.Margin Kept Bar"
           }
         }
       ]

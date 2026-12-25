@@ -39,3 +39,15 @@ For a real shop, change `JobList` and `DowntimeLog` in `expressions.tmdl` to rea
 ## Publishing
 
 `.github/workflows/deploy-metal-shop.yml` publishes the report to the private demo workspace, loads the files and checks 23 figures against the approved mockup. Until this is merged, the `DataFolder` parameter points at this branch; change it to `main` afterwards.
+
+## Build a pivot in Excel from the same model
+
+1. In Excel, open **Insert > PivotTable > From Power BI**.
+2. In the pane on the right, find **Metal Shop Margin** and choose **Insert PivotTable**.
+3. Drag **Customer** (under **Jobs**) to Rows.
+4. Tick **Sales** (measure folder **Jobs**), then **Quoted Margin**, **Margin Kept** and **Margin Kept %** (folder **Margin**).
+5. Right-click a value in **Margin Kept %** and choose **Sort > Sort Smallest to Largest**.
+
+At $95 a shop hour the total row reads $1,685,800 in sales, $279,430 quoted margin, $100,758 kept and 6.0%. The publish check compares the same figures by customer.
+
+Connecting takes Build permission on the model and, in a Pro workspace, a Power BI Pro or Premium Per User license. A new model can take up to a day to show in Excel's pane. Until then, open the report and use **Analyze in Excel**.

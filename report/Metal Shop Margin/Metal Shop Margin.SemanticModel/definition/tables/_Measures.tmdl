@@ -54,7 +54,7 @@ table _Measures
 		lineageTag: 58ecf3bb-5ece-55b3-bd38-fa1f5b4d3ea3
 
 	/// Shipped jobs that went out after the date promised.
-	measure 'Late Jobs' = COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped late] = TRUE () ) ), 0 )
+	measure 'Late Jobs' = IF ( NOT ISEMPTY ( Jobs ), COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped late] = TRUE () ) ), 0 ) )
 		formatString: "#,##0"
 		displayFolder: Jobs
 		lineageTag: 4fb8276a-ef41-5260-a9c3-e12c3827bc3b
@@ -112,7 +112,7 @@ table _Measures
 		lineageTag: b02cf543-8c80-5c12-a61e-f1a31d0de253
 
 	/// Parts scrapped, from the log.
-	measure 'Scrapped Parts' = COALESCE ( SUM ( Downtime[scrap_parts] ), 0 )
+	measure 'Scrapped Parts' = IF ( NOT ISEMPTY ( Downtime ), COALESCE ( SUM ( Downtime[scrap_parts] ), 0 ) )
 		formatString: "#,##0"
 		displayFolder: Lost time
 		lineageTag: 4e933abf-22ce-5d68-a5e6-300c4718dbad
@@ -321,6 +321,13 @@ table _Measures
 		displayFolder: Margin
 		lineageTag: 9d7f6ffd-b5f4-55d4-9bdb-183aa92fa018
 
+	/// Report helper: the margin kept again, for the bars beside it.
+	measure 'Margin Kept Bar' = [Margin Kept]
+		isHidden
+		formatString: "$#,##0;-$#,##0;$0"
+		displayFolder: Margin
+		lineageTag: 62fd4cc8-0e61-5581-a7e9-bbd223659811
+
 	/// Report formatting helper: red when margin was lost.
 	measure 'Margin Color' = IF ( [Margin Kept] < 0, "#b92b27", "#1f1712" )
 		isHidden
@@ -458,6 +465,16 @@ table _Measures
 		displayFolder: One job
 		lineageTag: f4b78f12-1ace-5e4f-a962-821f1df3003b
 
+	/// Step Floor, for the job picked on the sheets page.
+	measure 'Picked Step Floor' =
+			VAR __Job = [Picked Job]
+			RETURN
+			    CALCULATE ( [Step Floor], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
+		isHidden
+		formatString: "$#,##0;-$#,##0;$0"
+		displayFolder: One job
+		lineageTag: ba83b434-3b7c-5c7d-9110-9eee0ba128a8
+
 	/// Filter helper: 1 for the picked job and the two rows on each side of it.
 	measure 'Is Near Picked Job' = IF ( ABS ( SELECTEDVALUE ( Jobs[Job] ) - [Picked Job] ) <= 2, 1, 0 )
 		isHidden
@@ -489,6 +506,17 @@ table _Measures
 		isHidden
 		displayFolder: One job
 		lineageTag: 9e6a1d88-43a0-5590-865a-059d9c69f306
+
+	/// Report helper: lowest value on the margin chart, with room for the labels.
+	measure 'Step Floor' =
+			VAR __Quoted = [Quoted Margin]
+			VAR __Kept = [Margin Kept]
+			RETURN
+			    MIN ( 0, __Kept ) - 0.18 * ( MAX ( __Quoted, 0 ) - MIN ( 0, __Kept ) )
+		isHidden
+		formatString: "$#,##0;-$#,##0;$0"
+		displayFolder: One job
+		lineageTag: 424578c3-dfda-5bfb-b05d-570da639511c
 
 	/// Average price a piece.
 	measure 'Price Each' = DIVIDE ( [Sales], [Pieces Shipped] )
@@ -862,7 +890,7 @@ table _Measures
 		lineageTag: b2e8e2df-8c08-5cc8-a2e9-b5f8208d468a
 
 	/// Jobs not shipped yet.
-	measure 'Open Jobs' = COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), 0 )
+	measure 'Open Jobs' = IF ( NOT ISEMPTY ( Jobs ), COALESCE ( CALCULATE ( COUNTROWS ( Jobs ), KEEPFILTERS ( Jobs[Shipped] == FALSE () ) ), 0 ) )
 		formatString: "#,##0"
 		displayFolder: This week
 		lineageTag: 70ccfa5f-5357-5323-8e2f-32b5871a0062

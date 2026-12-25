@@ -166,6 +166,18 @@
                   "Value": "false"
                 }
               }
+            },
+            "start": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Picked Step Floor"
+                }
+              }
             }
           }
         }
