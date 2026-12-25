@@ -116,7 +116,14 @@ def refresh(group: str) -> None:
     if sources:
         print("The sample files are public, so the model reads them with no sign-in.")
     started = time.time()
-    call("POST", f"groups/{group}/datasets/{model}/refreshes", {"notifyOption": "NoNotification"})
+    try:
+        call("POST", f"groups/{group}/datasets/{model}/refreshes", {"notifyOption": "NoNotification"})
+    except RuntimeError as error:
+        if "HTTP 429" not in str(error):
+            raise
+        # A Pro workspace allows a set number of loads a day. Publishing keeps the loaded data, and the check that follows fails if it didn't.
+        print("Today's loads are used up, so the model keeps the data it already has.")
+        return
     while time.time() - started < 900:
         time.sleep(8)
         last = call("GET", f"groups/{group}/datasets/{model}/refreshes?$top=1")["value"][0]
