@@ -3,11 +3,11 @@
   "name": "sampleNote",
   "position": {
     "x": 1064,
-    "y": 706,
-    "z": 11000,
+    "y": 701,
+    "z": 12000,
     "width": 200,
-    "height": 13,
-    "tabOrder": 11000
+    "height": 19,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",

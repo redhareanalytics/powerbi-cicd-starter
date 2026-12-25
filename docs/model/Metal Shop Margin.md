@@ -82,7 +82,7 @@ erDiagram
         string action
     }
     ShopHourCost {
-        decimal hour_cost "PK"
+        int64 hour_cost "PK"
     }
     _Measures {
         int64 Value "hidden"
@@ -206,7 +206,7 @@ What an hour in the shop costs: wages, machine and overhead. The slider on every
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| hour_cost | decimal | $#,##0 |  | yes | Cost of a shop hour. |
+| hour_cost | int64 | $#,##0 |  | yes | Cost of a shop hour. |
 
 ### _Measures
 

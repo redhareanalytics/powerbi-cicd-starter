@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "t1",
+  "name": "hourCostLabel",
   "position": {
-    "x": 20,
-    "y": 80,
-    "z": 2000,
-    "width": 600,
-    "height": 50,
-    "tabOrder": 2000
+    "x": 1058,
+    "y": 10,
+    "z": 10000,
+    "width": 206,
+    "height": 66,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,136 +19,28 @@
               {
                 "textRuns": [
                   {
-                    "value": {
-                      "propertyIdentifier": {
-                        "objectName": "values",
-                        "propertyName": "expr"
-                      },
-                      "selector": {
-                        "id": "a"
-                      }
-                    },
+                    "value": "Cost of a",
                     "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#1f1712",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
+                      "fontSize": "9pt",
+                      "color": "#5a4b3e",
+                      "fontFamily": "Segoe UI"
                     }
-                  },
+                  }
+                ]
+              },
+              {
+                "textRuns": [
                   {
-                    "value": " ",
+                    "value": "shop hour",
                     "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#1f1712",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": {
-                      "propertyIdentifier": {
-                        "objectName": "values",
-                        "propertyName": "expr"
-                      },
-                      "selector": {
-                        "id": "b"
-                      }
-                    },
-                    "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#b92b27",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#1f1712",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": {
-                      "propertyIdentifier": {
-                        "objectName": "values",
-                        "propertyName": "expr"
-                      },
-                      "selector": {
-                        "id": "c"
-                      }
-                    },
-                    "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#1f1712",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
+                      "fontSize": "9pt",
+                      "color": "#5a4b3e",
+                      "fontFamily": "Segoe UI"
                     }
                   }
                 ]
               }
             ]
-          }
-        }
-      ],
-      "values": [
-        {
-          "properties": {
-            "expr": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Headline Start"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "a"
-          }
-        },
-        {
-          "properties": {
-            "expr": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Headline Amount"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "b"
-          }
-        },
-        {
-          "properties": {
-            "expr": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Headline End"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "c"
           }
         }
       ]
@@ -160,7 +52,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -169,7 +61,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#fcfbf7'"
+                      "Value": "'#ffffff'"
                     }
                   }
                 }
@@ -178,7 +70,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "0D"
                 }
               }
             }
@@ -191,7 +83,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -242,28 +134,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "16D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "2D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "2D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "12D"
                 }
               }
             }

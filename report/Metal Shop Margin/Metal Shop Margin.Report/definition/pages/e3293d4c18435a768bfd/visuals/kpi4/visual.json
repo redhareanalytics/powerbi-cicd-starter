@@ -4,10 +4,10 @@
   "position": {
     "x": 982,
     "y": 156,
-    "z": 23000,
+    "z": 24000,
     "width": 282,
     "height": 76,
-    "tabOrder": 23000
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -294,7 +294,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "15D"
                 }
               }
             },

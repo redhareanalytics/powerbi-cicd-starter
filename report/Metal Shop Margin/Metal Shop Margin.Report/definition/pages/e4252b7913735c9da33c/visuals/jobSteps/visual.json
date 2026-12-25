@@ -4,10 +4,10 @@
   "position": {
     "x": 728,
     "y": 168,
-    "z": 19000,
+    "z": 20000,
     "width": 524,
     "height": 178,
-    "tabOrder": 19000
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "waterfallChart",

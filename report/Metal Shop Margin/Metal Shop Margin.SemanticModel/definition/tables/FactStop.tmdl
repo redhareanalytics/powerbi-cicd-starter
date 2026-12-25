@@ -264,7 +264,7 @@ table FactStop
 				                date = ReadDate(r[Date]),
 				                started_at = #time(Hour, Number.Mod(Started, 60), 0),
 				                hour = Hour,
-				                hour_label = Text.From(Number.Mod(Hour + 11, 12) + 1) & (if Hour < 12 then " AM" else " PM"),
+				                hour_label = Text.From(Number.Mod(Hour + 11, 12) + 1) & (if Hour < 12 then "a" else "p"),
 				                shift = if Started < 840 then "Day" else "Night",
 				                minutes = Digits(r[Min]) * (if Text.Contains(r[Min], "hr") then 60 else 1),
 				                scrap_parts = if Digits(r[Scrap]) = null then 0 else Digits(r[Scrap]),

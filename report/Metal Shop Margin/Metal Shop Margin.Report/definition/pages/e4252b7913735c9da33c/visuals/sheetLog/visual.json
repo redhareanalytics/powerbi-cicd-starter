@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 308,
-    "z": 14000,
+    "z": 15000,
     "width": 600,
     "height": 280,
-    "tabOrder": 14000
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "tableEx",
@@ -391,7 +391,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "30D"
+                  "Value": "37D"
                 }
               }
             }
@@ -405,7 +405,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "61D"
+                  "Value": "65D"
                 }
               }
             }
@@ -419,7 +419,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "38D"
+                  "Value": "39D"
                 }
               }
             }
@@ -433,7 +433,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "53D"
+                  "Value": "55D"
                 }
               }
             }
@@ -447,7 +447,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "68D"
+                  "Value": "69D"
                 }
               }
             }
@@ -461,7 +461,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "53D"
+                  "Value": "51D"
                 }
               }
             }
@@ -475,7 +475,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "46D"
+                  "Value": "39D"
                 }
               }
             }
@@ -489,7 +489,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "83D"
+                  "Value": "79D"
                 }
               }
             }
@@ -503,7 +503,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "83D"
+                  "Value": "87D"
                 }
               }
             }
@@ -517,7 +517,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "38D"
+                  "Value": "45D"
                 }
               }
             }

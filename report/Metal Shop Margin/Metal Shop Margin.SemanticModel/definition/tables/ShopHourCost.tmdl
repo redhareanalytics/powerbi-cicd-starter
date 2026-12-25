@@ -4,7 +4,7 @@ table ShopHourCost
 
 	/// Cost of a shop hour.
 	column hour_cost
-		dataType: decimal
+		dataType: int64
 		isKey
 		formatString: "$#,##0"
 		displayFolder: Setting
@@ -23,6 +23,6 @@ table ShopHourCost
 				let
 				    Costs = List.Transform({0..16}, each 60 + _ * 5),
 				    Rows = Table.FromList(Costs, Splitter.SplitByNothing(), {"hour_cost"}),
-				    Typed = Table.TransformColumnTypes(Rows, {{"hour_cost", Currency.Type}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Rows, {{"hour_cost", Int64.Type}}, "en-US")
 				in
 				    Typed

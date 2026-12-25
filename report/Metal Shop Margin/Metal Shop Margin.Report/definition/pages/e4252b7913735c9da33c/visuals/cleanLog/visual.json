@@ -4,10 +4,10 @@
   "position": {
     "x": 720,
     "y": 350,
-    "z": 20000,
+    "z": 21000,
     "width": 540,
     "height": 232,
-    "tabOrder": 20000
+    "tabOrder": 21000
   },
   "visual": {
     "visualType": "tableEx",
@@ -599,7 +599,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "87D"
+                  "Value": "77D"
                 }
               }
             }
@@ -613,7 +613,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "68D"
+                  "Value": "62D"
                 }
               }
             }
@@ -627,7 +627,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "63D"
                 }
               }
             }
@@ -641,7 +641,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "145D"
+                  "Value": "153D"
                 }
               }
             }
@@ -655,7 +655,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "48D"
+                  "Value": "58D"
                 }
               }
             }
@@ -669,7 +669,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "39D"
+                  "Value": "48D"
                 }
               }
             }
@@ -683,7 +683,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "48D"
+                  "Value": "46D"
                 }
               }
             }
