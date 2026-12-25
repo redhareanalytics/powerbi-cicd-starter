@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Metal Shop Margin",
+    "description": "Import model on two sample spreadsheets, a job list and a downtime log, for a made-up machine and fabrication shop."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5166514d-04e9-545f-bcd9-2bfe260b231c"
+  }
+}

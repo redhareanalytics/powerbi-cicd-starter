@@ -1,0 +1,61 @@
+/// Calendar, one row per day.
+table DimDate
+	lineageTag: c22c3e74-0a34-5fd7-b3e4-5445f72446f1
+	dataCategory: Time
+
+	/// Calendar date.
+	column date
+		dataType: dateTime
+		isKey
+		formatString: "mmm d, yyyy"
+		displayFolder: Calendar
+		lineageTag: 07052ee0-9500-5d32-b426-1b7020491479
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// First day of the month.
+	column month_start
+		dataType: dateTime
+		formatString: "mmm yyyy"
+		displayFolder: Calendar
+		lineageTag: 0e5ef5cb-93bf-56d4-ba7f-7371b5f4afc3
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Sunday that starts the week.
+	column week_start
+		dataType: dateTime
+		formatString: "mmm d, yyyy"
+		displayFolder: Calendar
+		lineageTag: a1988a46-f36b-5044-93a9-5d6d2689edc3
+		summarizeBy: none
+		sourceColumn: week_start
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Calendar year.
+	column year
+		dataType: int64
+		formatString: 0
+		displayFolder: Calendar
+		lineageTag: 76da994a-7ae9-5834-88d6-346e24ea9c32
+		summarizeBy: none
+		sourceColumn: year
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    First = Date.StartOfMonth(List.Min(FactStop[date])),
+				    Last = Date.EndOfMonth(LogEnds),
+				    Days = Table.FromList(List.Dates(First, Duration.Days(Last - First) + 1, #duration(1, 0, 0, 0)), Splitter.SplitByNothing(), {"date"}),
+				    Month = Table.AddColumn(Days, "month_start", each Date.StartOfMonth([date])),
+				    Week = Table.AddColumn(Month, "week_start", each Date.StartOfWeek([date], Day.Sunday)),
+				    Year = Table.AddColumn(Week, "year", each Date.Year([date])),
+				    Typed = Table.TransformColumnTypes(Year, {{"date", type date}, {"month_start", type date}, {"week_start", type date}, {"year", Int64.Type}}, "en-US")
+				in
+				    Typed

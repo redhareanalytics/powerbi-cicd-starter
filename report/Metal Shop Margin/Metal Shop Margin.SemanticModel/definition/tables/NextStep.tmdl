@@ -1,0 +1,34 @@
+/// The three suggestions on the briefing page.
+table NextStep
+	lineageTag: e49bd1e4-4484-5f1d-888e-7d66384878be
+
+	/// Action.
+	column action_no
+		dataType: int64
+		isKey
+		formatString: 0
+		displayFolder: Action
+		lineageTag: fcfd8ffe-b4f1-51e7-8c32-4ea82efa263b
+		summarizeBy: none
+		sourceColumn: action_no
+
+	/// Short name of the action.
+	column action
+		dataType: string
+		displayFolder: Action
+		lineageTag: 16a5164d-f36e-59b2-bf92-f7a353589cbe
+		summarizeBy: none
+		sourceColumn: action
+
+	partition NextStep = m
+		mode: import
+		source =
+				let
+				    Rows = #table({"action_no", "action"}, {
+				        {1, "Requote"},
+				        {2, "Scrap"},
+				        {3, "First-part checks"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Rows, {{"action_no", Int64.Type}, {"action", type text}}, "en-US")
+				in
+				    Typed

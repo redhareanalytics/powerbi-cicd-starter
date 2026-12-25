@@ -21,6 +21,9 @@ from fabric_cicd import FabricWorkspace, publish_all_items
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEM_TYPES = ["SemanticModel", "Report"]
+# Reports that publish to their own workspace (see scripts/deploy_report.py and scripts/metal_shop.py)
+# and must never be published to the staging workspace.
+OWN_WORKSPACE_REPORTS = {"Pump Reliability", "Plant Reliability", "Metal Shop Margin"}
 
 
 def workspace_id() -> str:
@@ -45,6 +48,8 @@ def discover_report_directories() -> list[Path]:
     configured = os.environ.get("FABRIC_REPOSITORY_DIRECTORY")
     if configured:
         path = Path(configured).resolve()
+        if path.name in OWN_WORKSPACE_REPORTS:
+            raise SystemExit(f"{path.name} publishes to its own workspace, not staging.")
         if not path.exists():
             raise SystemExit(f"Repository directory does not exist: {path}")
         return [path]
@@ -56,7 +61,7 @@ def discover_report_directories() -> list[Path]:
     reports = [
         child
         for child in sorted(report_root.iterdir())
-        if child.is_dir() and any(child.glob("*.pbip"))
+        if child.is_dir() and any(child.glob("*.pbip")) and child.name not in OWN_WORKSPACE_REPORTS
     ]
     if not reports:
         raise SystemExit("No report folders with a .pbip file were found under report/.")

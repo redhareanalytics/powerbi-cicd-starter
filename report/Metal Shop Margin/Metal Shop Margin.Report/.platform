@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Metal Shop Margin",
+    "description": "Job margin report for a made-up machine and fabrication shop, from a job list and a downtime log."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "99778ed2-ba9a-5c5e-a830-3f0e83c6052e"
+  }
+}

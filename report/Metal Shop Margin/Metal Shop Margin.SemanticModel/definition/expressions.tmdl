@@ -1,0 +1,118 @@
+/// Folder that holds job_list.csv and downtime_log.csv, copies of the shop's two spreadsheets. Point it at the main branch once this is merged. For a real shop, change JobList and DowntimeLog to read the Excel files in SharePoint.
+expression DataFolder = "https://raw.githubusercontent.com/redhareanalytics/powerbi-cicd-starter/claude/project-thread-bpadhk/data/sample/metal-shop" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1ff686d9-81f7-5a21-b18f-8e48ef62b11a
+
+	annotation PBI_ResultType = Text
+
+/// Year of the log, for dates typed without one, such as 28-May.
+expression LogYear = 2026 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: bff40957-21e4-5273-94bd-967b3e4d2965
+
+	annotation PBI_ResultType = Number
+
+/// Last day in the log. A date typed without a year that would fall after it belongs to the year before.
+expression LogEnds = #date(2026, 12, 19) meta [IsParameterQuery=true, Type="Date", IsParameterQueryRequired=true]
+	lineageTag: 9e367d03-61e4-5389-a1c7-250fc27e8613
+
+	annotation PBI_ResultType = Date
+
+/// Finds the first rule whose word is in the text. A word starting with ^ must open the text, and one starting with = must be all of it.
+expression MatchWord =
+		let
+		    MatchWord = (typed as nullable text, rules as list) as text =>
+		        let
+		            Said = Text.Lower(Text.Trim(if typed = null then "" else typed)),
+		            Fits = (word as text) as logical =>
+		                if Text.StartsWith(word, "^") then Text.StartsWith(Said, Text.Middle(word, 1))
+		                else if Text.StartsWith(word, "=") then Said = Text.Middle(word, 1)
+		                else Text.Contains(Said, word),
+		            Found = List.First(List.Select(rules, (rule) => List.AnyTrue(List.Transform(rule{1}, Fits))))
+		        in
+		            if Found = null then error "No rule for: " & Said else Found{0}
+		in
+		    MatchWord
+	lineageTag: 28ce3976-c3dd-5c98-8743-d9267b4087f5
+
+	annotation PBI_ResultType = Function
+
+/// The digits in a text as a whole number, or null.
+expression Digits =
+		let
+		    Digits = (typed as nullable text) as nullable number =>
+		        let
+		            Kept = Text.Select(if typed = null then "" else typed, {"0".."9"})
+		        in
+		            if Kept = "" then null else Int64.From(Kept)
+		in
+		    Digits
+	lineageTag: 4c072537-0ffa-5c94-a503-d7044c306b72
+
+	annotation PBI_ResultType = Function
+
+/// Reads the ways the shop types a date: 5/21/26, 5/21/2026, 2026-05-21 and 21-May. Returns null for a blank.
+expression ReadDate =
+		let
+		    ReadDate = (typed as nullable text) as nullable date =>
+		        let
+		            Said = Text.Trim(if typed = null then "" else typed),
+		            Slash = Text.Split(Said, "/"),
+		            Dash = Text.Split(Said, "-"),
+		            Year = (y as number) as number => if y < 100 then 2000 + y else y,
+		            Months = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"},
+		            Result =
+		                if Said = "" then null
+		                else if List.Count(Slash) = 3 then #date(Year(Number.From(Slash{2})), Number.From(Slash{0}), Number.From(Slash{1}))
+		                else if List.Count(Dash) = 3 then #date(Number.From(Dash{0}), Number.From(Dash{1}), Number.From(Dash{2}))
+		                else
+		                    let
+		                        ThisYear = #date(LogYear, List.PositionOf(Months, Dash{1}) + 1, Number.From(Dash{0}))
+		                    in
+		                        if ThisYear > LogEnds then Date.AddYears(ThisYear, -1) else ThisYear
+		        in
+		            Result
+		in
+		    ReadDate
+	lineageTag: e4ab3cea-206e-56f1-8da9-35b7e8b3011f
+
+	annotation PBI_ResultType = Function
+
+/// Reads 7:05p, 19:05, 7:05 PM and 1905 as minutes after midnight.
+expression ReadTime =
+		let
+		    ReadTime = (typed as text) as number =>
+		        let
+		            Said = Text.Lower(typed),
+		            Number4 = Digits(Said),
+		            Hour = Number.IntegerDivide(Number4, 100),
+		            Minute = Number.Mod(Number4, 100),
+		            Hour24 = if Text.Contains(Said, "p") and Hour < 12 then Hour + 12 else Hour
+		        in
+		            Hour24 * 60 + Minute
+		in
+		    ReadTime
+	lineageTag: 8a9adc79-1802-545c-81b2-8e2bc456c357
+
+	annotation PBI_ResultType = Function
+
+/// The job list as typed.
+expression JobList =
+		let
+		    Source = Csv.Document(Web.Contents(DataFolder, [RelativePath = "job_list.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		    Headers
+	lineageTag: 8965569e-328b-5062-b873-77fdf62e7bd7
+
+	annotation PBI_ResultType = Table
+
+/// The downtime log as typed, with the row number of the sheet.
+expression DowntimeLog =
+		let
+		    Source = Csv.Document(Web.Contents(DataFolder, [RelativePath = "downtime_log.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    Rows = Table.AddIndexColumn(Headers, "Row", 2, 1, Int64.Type)
+		in
+		    Rows
+	lineageTag: dfa09ad2-7600-5021-9fcc-216ae7591ad7
+
+	annotation PBI_ResultType = Table

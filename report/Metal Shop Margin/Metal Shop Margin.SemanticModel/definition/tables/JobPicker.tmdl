@@ -1,0 +1,23 @@
+/// Job numbers for the picker on the sheets page. Not related to the other tables, so the neighbors of the picked job stay in view.
+table JobPicker
+	lineageTag: 9608419d-3450-5b6f-bca7-f0f5ff6b764e
+
+	/// Job to look at.
+	column job_id
+		dataType: int64
+		isKey
+		formatString: 0
+		displayFolder: Job
+		lineageTag: 736bfa01-6a1e-5d51-becc-c1f3a6eeed7f
+		summarizeBy: none
+		sourceColumn: job_id
+
+	partition JobPicker = m
+		mode: import
+		source =
+				let
+				    Shipped = Table.SelectRows(FactJob, each [is_shipped]),
+				    Kept = Table.SelectColumns(Shipped, {"job_id"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"job_id", Int64.Type}}, "en-US")
+				in
+				    Typed

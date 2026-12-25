@@ -1,0 +1,280 @@
+/// The downtime log, one row per stop, cleaned and beside what was typed.
+table FactStop
+	lineageTag: c3541eb8-0713-53d5-9f90-1dfb6fc00141
+
+	/// Row of the sheet.
+	column row_no
+		dataType: int64
+		isKey
+		formatString: 0
+		displayFolder: Stop
+		lineageTag: 05b92df9-137d-57cc-9c96-ab92b50826e0
+		summarizeBy: none
+		sourceColumn: row_no
+
+	/// Job on the machine, blank when nobody wrote it down.
+	column job_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Keys
+		lineageTag: 869bfcfb-65fd-5467-9cca-d8571f3735fd
+		summarizeBy: none
+		sourceColumn: job_id
+
+	/// Machine.
+	column machine
+		dataType: string
+		isHidden
+		displayFolder: Keys
+		lineageTag: ca59aa7b-bf10-5a14-8e46-a12db041bfe3
+		summarizeBy: none
+		sourceColumn: machine
+
+	/// Day of the stop.
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: "mmm d, yyyy"
+		displayFolder: Keys
+		lineageTag: cef91e59-d2c6-5929-a0ce-d09289a3a3e6
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Time the machine went down.
+	column started_at
+		dataType: dateTime
+		formatString: "h:mm AM/PM"
+		displayFolder: Stop
+		lineageTag: 6a9815c9-8d8b-526e-9334-1a65276aed36
+		summarizeBy: none
+		sourceColumn: started_at
+
+	/// Hour the stop began. Sorts hour_label.
+	column hour
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: Stop
+		lineageTag: bdc8ffe8-c276-5067-aec9-4bc81710e410
+		summarizeBy: none
+		sourceColumn: hour
+
+	/// Hour the stop began.
+	column hour_label
+		dataType: string
+		displayFolder: Stop
+		lineageTag: 6371d3bc-e460-5340-ba77-73db94468a18
+		summarizeBy: none
+		sourceColumn: hour_label
+		sortByColumn: hour
+
+	/// Day or Night. Night starts at 2 PM.
+	column shift
+		dataType: string
+		displayFolder: Stop
+		lineageTag: bea8d195-2a77-52f9-b881-2c1810474b09
+		summarizeBy: none
+		sourceColumn: shift
+
+	/// Minutes down.
+	column minutes
+		dataType: int64
+		formatString: "#,##0"
+		displayFolder: Stop
+		lineageTag: a87bb764-fff4-5254-bbd3-3466a9e8d988
+		summarizeBy: none
+		sourceColumn: minutes
+
+	/// Parts scrapped.
+	column scrap_parts
+		dataType: int64
+		formatString: "#,##0"
+		displayFolder: Stop
+		lineageTag: ca4b33c6-272f-51a3-883c-5a8064633c37
+		summarizeBy: none
+		sourceColumn: scrap_parts
+
+	/// Cause as the crew logged it.
+	column logged_as
+		dataType: string
+		displayFolder: Stop
+		lineageTag: 8684a32a-b7a9-5459-a756-7cfca6c3b47f
+		summarizeBy: none
+		sourceColumn: logged_as
+
+	/// Cause after reading the note as well.
+	column cause
+		dataType: string
+		displayFolder: Stop
+		lineageTag: afc78e2f-363f-5934-acf6-09d8eea26c2f
+		summarizeBy: none
+		sourceColumn: cause
+
+	/// Breakdowns, Waiting, Setup or No reason given.
+	column cause_group
+		dataType: string
+		displayFolder: Stop
+		lineageTag: 0a512a90-3b74-5528-8733-09cbe787dc87
+		summarizeBy: none
+		sourceColumn: cause_group
+
+	/// Splits what was logged as setup into setup and waiting for the first part to be checked.
+	column setup_split
+		dataType: string
+		displayFolder: Stop
+		lineageTag: 6c66bfad-81cd-5c63-9c69-4008a63c7bb0
+		summarizeBy: none
+		sourceColumn: setup_split
+
+	/// Number of the spelling used for the machine.
+	column spelling_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		displayFolder: As typed
+		lineageTag: 2f2698d9-d786-5ce5-9440-6dbc0642ec84
+		summarizeBy: none
+		sourceColumn: spelling_no
+
+	/// Date, as typed in the log.
+	column typed_date
+		dataType: string
+		displayFolder: As typed
+		lineageTag: 462569ec-a813-53cb-aa24-ada34057a0b2
+		summarizeBy: none
+		sourceColumn: typed_date
+
+	/// Shift, as typed in the log.
+	column typed_shift
+		dataType: string
+		displayFolder: As typed
+		lineageTag: cc4bff9f-c11e-5657-a96f-d97731145084
+		summarizeBy: none
+		sourceColumn: typed_shift
+
+	/// Job, as typed in the log.
+	column typed_job
+		dataType: string
+		displayFolder: As typed
+		lineageTag: 5533861c-1a96-5a16-8019-2ab4647f7c2a
+		summarizeBy: none
+		sourceColumn: typed_job
+
+	/// Machine, as typed in the log.
+	column typed_machine
+		dataType: string
+		displayFolder: As typed
+		lineageTag: fc5199c5-c9de-5a00-8e8c-033a8d8f08af
+		summarizeBy: none
+		sourceColumn: typed_machine
+
+	/// Time down, as typed in the log.
+	column typed_down
+		dataType: string
+		displayFolder: As typed
+		lineageTag: 362cb71c-e50b-5a37-87c4-2495ebc8887c
+		summarizeBy: none
+		sourceColumn: typed_down
+
+	/// Minutes, as typed in the log.
+	column typed_min
+		dataType: string
+		displayFolder: As typed
+		lineageTag: 387acac2-b2a5-5734-ab39-d3c025f7238f
+		summarizeBy: none
+		sourceColumn: typed_min
+
+	/// Reason, as typed in the log.
+	column typed_reason
+		dataType: string
+		displayFolder: As typed
+		lineageTag: b1c28a55-cb7d-5ec9-bc82-d5c247c92ce9
+		summarizeBy: none
+		sourceColumn: typed_reason
+
+	/// Notes, as typed in the log.
+	column typed_notes
+		dataType: string
+		displayFolder: As typed
+		lineageTag: adcf3ee5-8f11-5874-a630-c4f7350ba4a7
+		summarizeBy: none
+		sourceColumn: typed_notes
+
+	/// Scrap, as typed in the log.
+	column typed_scrap
+		dataType: string
+		displayFolder: As typed
+		lineageTag: 41b9eca6-fef7-5d89-bb01-d450215f98c0
+		summarizeBy: none
+		sourceColumn: typed_scrap
+
+	partition FactStop = m
+		mode: import
+		source =
+				let
+				    MachineRules = {
+				        {"Powder coat", {"powder", "paint", "coat", "oven", "^pc"}},
+				        {"Press brake", {"br", "^pb"}},
+				        {"Laser cutter", {"laser", "lazer", "^lz"}},
+				        {"CNC lathe", {"lathe", "turn", "^l-"}},
+				        {"CNC mill", {"mill", "vmc", "^m-"}},
+				        {"Saw", {"saw", "^sw"}},
+				        {"Weld cell", {"weld", "^w-"}},
+				        {"Grinder", {"grind", "deburr", "^gr"}}
+				    },
+				    CauseRules = {
+				        {"No reason given", {"=", "=down", "=?", "^see "}},
+				        {"Setup ran over", {"setup", "set up", "setting", "changeover"}},
+				        {"Waiting on material", {"^no stock", "^no material", "waiting on"}},
+				        {"Waiting, reason not clear", {"=waiting"}},
+				        {"Broken or worn tool", {"endmill", "tool", "insert", "drill"}},
+				        {"Low shop air", {"air", "compressor"}},
+				        {"Laser fault", {"nozzle", "lens", "laser", "gas", "crash"}},
+				        {"Spindle or axis alarm", {"spindle", "servo", "axis", "turret"}},
+				        {"Coolant or chips", {"coolant", "chip"}},
+				        {"Weld wire or gas", {"bird", "wire", "tip"}},
+				        {"Brake hydraulics", {"hyd", "ram", "gauge", "oil"}},
+				        {"Powder coat line", {"oven", "gun", "chain", "finish"}},
+				        {"Grinder fault", {"belt", "wheel", "dust"}}
+				    },
+				    UnitNames = [#"Powder coat" = "Powder coat", #"Press brake" = "Brake", #"Laser cutter" = "Laser", #"CNC lathe" = "Lathe", #"CNC mill" = "Mill", Saw = "Saw", #"Weld cell" = "Weld cell", Grinder = "Grinder"],
+				    CheckWords = {"qc", "1st pc", "first art", "to check", "cmm", "insp"},
+				    Spellings = List.Buffer(List.Distinct(DowntimeLog[Machine])),
+				    Clean = (r as record) as record =>
+				        let
+				            Kind = MatchWord(r[Machine], MachineRules),
+				            Unit = Digits(r[Machine]),
+				            Said = MatchWord(r[Reason], CauseRules),
+				            Logged = if Kind = "Weld cell" and Text.Contains(r[Reason], "gas") then "Weld wire or gas" else Said,
+				            Started = ReadTime(r[Down]),
+				            // Setup, a bare "waiting" or a blank whose note talks about QC or the first part was really a wait for the check.
+				            WasCheck = List.Contains({"Setup ran over", "Waiting, reason not clear", "No reason given"}, Logged)
+				                and List.AnyTrue(List.Transform(CheckWords, (word) => Text.Contains(Text.Lower(r[Notes]), word))),
+				            Cause = if WasCheck then "Waiting on first-part check" else if Logged = "Waiting, reason not clear" then "No reason given" else Logged,
+				            Hour = Number.IntegerDivide(Started, 60)
+				        in
+				            [
+				                row_no = r[Row],
+				                job_id = Digits(r[Job]),
+				                machine = Record.Field(UnitNames, Kind) & (if Unit = null then "" else " " & Text.From(Unit)),
+				                date = ReadDate(r[Date]),
+				                started_at = #time(Hour, Number.Mod(Started, 60), 0),
+				                hour = Hour,
+				                hour_label = Text.From(Number.Mod(Hour + 11, 12) + 1) & (if Hour < 12 then " AM" else " PM"),
+				                shift = if Started < 840 then "Day" else "Night",
+				                minutes = Digits(r[Min]) * (if Text.Contains(r[Min], "hr") then 60 else 1),
+				                scrap_parts = if Digits(r[Scrap]) = null then 0 else Digits(r[Scrap]),
+				                logged_as = Logged,
+				                cause = Cause,
+				                cause_group = if Cause = "Setup ran over" then "Setup" else if Text.StartsWith(Cause, "Waiting") then "Waiting" else if Cause = "No reason given" then "No reason given" else "Breakdowns",
+				                setup_split = if Logged <> "Setup ran over" then "Not logged as setup" else if WasCheck then "Waiting for the first part to be checked" else "Setup itself",
+				                spelling_no = List.PositionOf(Spellings, r[Machine]) + 1,
+				                typed_date = r[Date], typed_shift = r[Shift], typed_job = r[Job], typed_machine = r[Machine], typed_down = r[Down], typed_min = r[Min], typed_reason = r[Reason], typed_notes = r[Notes], typed_scrap = r[Scrap]
+				            ],
+				    Cleaned = Table.FromRecords(Table.TransformRows(DowntimeLog, Clean)),
+				    Typed = Table.TransformColumnTypes(Cleaned, {{"row_no", Int64.Type}, {"job_id", Int64.Type}, {"machine", type text}, {"date", type date}, {"started_at", type time}, {"hour", Int64.Type}, {"hour_label", type text}, {"shift", type text}, {"minutes", Int64.Type}, {"scrap_parts", Int64.Type}, {"logged_as", type text}, {"cause", type text}, {"cause_group", type text}, {"setup_split", type text}, {"spelling_no", Int64.Type}, {"typed_date", type text}, {"typed_shift", type text}, {"typed_job", type text}, {"typed_machine", type text}, {"typed_down", type text}, {"typed_min", type text}, {"typed_reason", type text}, {"typed_notes", type text}, {"typed_scrap", type text}}, "en-US")
+				in
+				    Typed

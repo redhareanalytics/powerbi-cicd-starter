@@ -1,0 +1,49 @@
+/// The steps from the margin quoted to the margin kept.
+table MarginStep
+	lineageTag: 150cfa00-c6c8-5e76-b27a-cdef2d693596
+
+	/// Order of the steps.
+	column step_no
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		displayFolder: Step
+		lineageTag: 435ce549-a259-56ea-852e-cbe51fb1be0b
+		summarizeBy: none
+		sourceColumn: step_no
+
+	/// Step.
+	column step
+		dataType: string
+		displayFolder: Step
+		lineageTag: 6810cd04-4992-5269-9361-1615ae677e2a
+		summarizeBy: none
+		sourceColumn: step
+		sortByColumn: step_no
+
+	/// Short reason, for tables.
+	column loss_label
+		dataType: string
+		displayFolder: Step
+		lineageTag: 00b890ef-1c82-5848-9859-cc7d101f1535
+		summarizeBy: none
+		sourceColumn: loss_label
+		sortByColumn: step_no
+
+	partition MarginStep = m
+		mode: import
+		source =
+				let
+				    Rows = #table({"step_no", "step", "loss_label"}, {
+				        {1, "Quoted margin", "Quoted margin"},
+				        {2, "Scrapped parts", "Scrapped parts"},
+				        {3, "Breakdowns, broken tools", "Breakdowns, broken tools"},
+				        {4, "Slower than quoted", "Quote is too short"},
+				        {5, "Waiting on checks, stock", "Waiting on checks, stock"},
+				        {6, "Setup ran over", "Setup ran over"},
+				        {7, "No reason in the log", "No reason in the log"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Rows, {{"step_no", Int64.Type}, {"step", type text}, {"loss_label", type text}}, "en-US")
+				in
+				    Typed

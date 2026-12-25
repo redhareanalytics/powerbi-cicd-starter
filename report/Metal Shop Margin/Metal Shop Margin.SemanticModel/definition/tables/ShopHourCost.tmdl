@@ -1,0 +1,28 @@
+/// What an hour in the shop costs: wages, machine and overhead. The slider on every page sets it.
+table ShopHourCost
+	lineageTag: 43f4fea4-32b7-5aed-8653-a098470902dc
+
+	/// Cost of a shop hour.
+	column hour_cost
+		dataType: decimal
+		isKey
+		formatString: "$#,##0"
+		displayFolder: Setting
+		lineageTag: 5391cfe5-9fce-5ce8-8357-76b5b0019587
+		summarizeBy: none
+		sourceColumn: hour_cost
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition ShopHourCost = m
+		mode: import
+		source =
+				let
+				    Costs = List.Transform({0..16}, each 60 + _ * 5),
+				    Rows = Table.FromList(Costs, Splitter.SplitByNothing(), {"hour_cost"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"hour_cost", Currency.Type}}, "en-US")
+				in
+				    Typed

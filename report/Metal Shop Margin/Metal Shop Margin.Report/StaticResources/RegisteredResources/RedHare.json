@@ -1,0 +1,44 @@
+{
+  "name": "Red Hare",
+  "dataColors": [
+    "#1f1712",
+    "#b92b27",
+    "#d3c7ba",
+    "#7a6a5c",
+    "#5a4b3e",
+    "#8f7d6b",
+    "#e8e0d3",
+    "#7d1f1c"
+  ],
+  "background": "#ffffff",
+  "foreground": "#1f1712",
+  "tableAccent": "#b92b27",
+  "good": "#1f1712",
+  "neutral": "#d3c7ba",
+  "bad": "#b92b27",
+  "maximum": "#1f1712",
+  "center": "#d3c7ba",
+  "minimum": "#b92b27",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5a4b3e"
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 18,
+      "color": "#1f1712"
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#1f1712"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#1f1712"
+    }
+  }
+}

@@ -1,0 +1,1188 @@
+Date,Shift,Job,Machine,Down,Min,Reason,Notes,Scrap,By
+12/23/2025,Day,2403,PB-1,6:38 AM,102m,ram drift,,,mb
+2025-12-23,1st,job 2403,PB-2,7:58 AM,147 min,no material,,,mb
+2025-12-23,Day,2401,Mill 3,9:13,30,,reset,,mb
+12/23/25,1,2403,PB-2,12:49,47,Setup long,,,JT
+12/23/25,2,job 2403,press brake 2,2:08p,111,ram drift,,,CP
+12/23/25,2,2402,CNC mill 3,3:52p,66,still setting up,reset,,CP
+12/23/25,2nd,2402,Mill 4,1738,94,setup,first article,,JT
+12/23/2025,2ND,2403,brake 1,6:16 PM,126 min,hyd leak,maint called,,DK
+23-Dec,nights,2402,saw,18:54,31,chip conv jam,maint called,,CP
+12/29/2025,Day,2402,M-1,8:41,32,,2nd time today,,TW
+29-Dec,1,2403,Lazer,0843,48,no stock,,,CP
+2025-12-29,Day,,Oven,10:59 AM,85 min,bad finish,,12 pcs,JT
+2025-12-29,Day,#2401,M-2,12:53p,41 min,low air,maint called,,mb
+12/29/25,2nd,J2401,M-4,16:08,107,waiting,first article,,CP
+12/29/25,nights,#2401,CNC mill 1,19:48,52 min,,,,L.S.
+12/30/25,2,J2404,LZ-1,4:52p,55m,tip up crash,fixed it,,RM
+12/31/25,1st,job 2404,W-3,10:45a,35,birdnest,maint called,,JT
+1/2/2026,Day,2404,weld cell 3,11:04,51,,fixed it,,mb
+1/5/26,nights,2405,M-4,6:06p,14,air alarm,,,RM
+1/6/2026,1st ,2405,mill 4,6:52,71 min,still setting up,,,L.S.
+6-Jan,1,2406,Press brk 1,7:35 AM,31 min,see Mike,reset,,L.S.
+1/7/26,2nd,2404,Welder 3,19:09,22,wire feed,fixed it,,TW
+1/8/26,2,2405,Mill 3,14:12,34,coolant pump,,,CP
+1/9/26,Day,,VMC 2,10:42,~50,coolant pump,fixed it,,RM
+1/9/26,2ND,#2407,CNC mill 3,14:33,11,drill broke,reset,,mb
+1/9/26,2nd,2405,M-2,17:31,68,changeover,,,RM
+1/13/26,Day,2407,VMC 3,11:41a,23m,set up,,,mb
+2026-01-13,2nd,2407,mill 1,9:09p,18,tool broke,,5 pcs,mb
+2026-01-14,2,2407,M-4,5:36p,37,setup,,,mb
+14-Jan,2nd,job 2408,Welder 3,21:05,37 min,no material,2nd time today,,L.S.
+1/15/26,2nd,2409,M-4,2:02p,~34,setup,1st pc check,,mb
+2026-01-15,2ND,2408,Grinder,3:34p,33 min,wheel,maint called,,mb
+1/15/26,2nd,job 2407,SW-1,20:53,35,waiting on stock,ran slow after,,mb
+1/16/26,1st,2407,CNC mill 1,8:41a,~24,"bad finish, chgd tool",,,RM
+1/16/26,1,J2407,SW-1,10:41,12,chip conv jam,,,DK
+1/16/26,2,#2409,M-2,18:35,28,changeover,,,CP
+1/19/26,1,,M-2,6:06 AM,26,tool broke,ran slow after,3,DK
+1/19/26,2ND,job 2409,CNC mill 4,2:51 PM,22m,still setting up,,,TW
+1/19/26,2nd,2409,CNC mill 2,7:02p,28,changeover,,,RM
+1/20/26,1st,,Laser,10:53 AM,64,waiting on parts from laser,fixed it,,mb
+1/20/26,1st,2409,CNC mill 3,12:46,33 min,,maint called,1 pc,DK
+1/20/26,nights,job 2409,mill 1,20:01,13 min,tool broke,,,mb
+20-Jan,nights,2410,Laser table,8:55p,23,waiting on parts from laser,ran slow after,,L.S.
+1/21/26,1st ,,weld cell 1,13:41,21,bad tip,2nd time today,,TW
+2026-01-21,2nd,#2409,M-4,15:26,97,still setting up,waiting on QC,,RM
+1/21/26,2ND,2412,W-1,3:36 PM,22,bad tip,fixed it,,mb
+1/21/26,2nd,2411,mill 1,4:44p,99,still setting up,CMM busy,,L.S.
+1/22/26,nights,2415,M-1,2:28p,21,chips,reset,,DK
+2026-01-22,2ND,J2411,CNC lathe 2,1550,47,setup,,,RM
+22-Jan,2ND,#2409,M-1,7:06 PM,~37,tool broke,,,L.S.
+1/23/26,1st,,CNC mill 2,6:47 AM,37 min,chip conv jam,fixed it,,CP
+1/23/26,1st ,2416,Turning ctr 3,13:25,14,"bad finish, chgd tool",,,mb
+1/23/2026,2nd,2414,W-2,15:42,27,wire feed,,,JT
+1/23/26,2nd,2409,M-1,5:21p,24,"bad finish, chgd tool",,2 pc,TW
+2026-01-23,nights,J2416,Mill 4,6:55p,25,insert chipped,reset,,DK
+2026-01-23,2nd,J2417,weld cell 3,6:57 PM,42 min,no stock,,,JT
+1/23/26,2nd,J2409,Mill 4,7:53 PM,13,worn tool,fixed it,3,RM
+1/23/2026,2nd,2417,Weld 3,20:29,35,birdnest,2nd time today,,RM
+1/26/2026,1st ,#2416,M-1,12:29,20 min,broke endmill,,,CP
+2026-01-27,1st ,J2408,Weld booth 3,7:12,45,waiting on stock,,,L.S.
+2026-01-27,Day,job 2419,LZ-1,8:35 AM,~66,assist gas,,,DK
+1/27/2026,1,job 2416,Mill 4,10:40a,36m,insert chipped,,2 pc,TW
+1/27/26,1,job 2416,M-4,10:45,9,broke endmill,,2 pc,mb
+1/27/2026,2ND,J2419,PB-1,6:52p,43,,2nd time today,,JT
+1/28/26,Day,2415,CNC mill 2,1:00p,50 min,still setting up,,,DK
+2026-01-29,1st,2415,M-4,6:07a,144,spindle alarm,fixed it,3,JT
+1/29/26,Day,2416,VMC 4,9:05a,~17,insert chipped,fixed it,2,RM
+1/29/2026,1st,J2416,Mill 1,9:54a,20 min,broke endmill,reset,,CP
+1/29/2026,1,2415,VMC 4,13:31,24,setup,,,RM
+1/29/26,nights,job 2418,L-3,8:37p,93 min,axis alarm,2nd time today,,CP
+1/29/26,nights,job 2419,GR-1,9:08 PM,26,dust collector,reset,,RM
+1/30/2026,1st ,#2420,VMC 3,6:35,41,insert chipped,reset,,L.S.
+1/30/2026,1,2419,Brake 2,9:17 AM,58m,still setting up,maint called,,CP
+2/2/2026,Day,2416,L-2,1139,41,tool broke,2nd time today,,L.S.
+2/3/2026,1st,job 2422,CNC mill 4,0739,156,servo alarm,reset,,JT
+2/3/26,2ND,,Laser table,2:49 PM,93 min,tip up crash,ran slow after,,CP
+2/3/26,2nd,2412,Lazer,2:53 PM,53 min,low air,,,DK
+2/3/26,2ND,2420,M-2,3:00 PM,18,,,,mb
+2/3/26,2,2412,Lazer,1517,185 min,laser alarm,,,CP
+2/3/26,nights,2416,M-2,16:35,59 min,,ran slow after,,L.S.
+2/3/26,2,2416,mill 1,19:07,19,worn tool,,,JT
+2/3/26,nights,job 2419,laser,20:29,78,assist gas,,,TW
+2/3/26,2ND,2421,VMC 1,21:01,22,broke endmill,ran slow after,2 pc,RM
+2/4/26,1,,CNC lathe 3,7:00,14,tool broke,reset,,mb
+2/4/2026,1st ,2421,L-3,8:38 AM,~12,low air,,,mb
+2/4/2026,1,job 2422,mill 4,9:24a,19 min,chips,,,L.S.
+2/4/26,1st ,2421,VMC 2,12:07p,41,changeover,2nd time today,,TW
+2/4/26,1st,,Weld 1,12:42p,40,bad tip,,,DK
+2/4/26,1st,2416,CNC mill 2,1:10p,16,tool broke,,,DK
+2/4/26,nights,2421,M-2,2:49p,25,coolant pump,ran slow after,,RM
+2/4/26,2nd,J2421,Mill 1,3:36 PM,22,coolant pump,maint called,,mb
+2/4/26,nights,2416,lathe 3,4:26p,16,tool broke,,,CP
+2/4/26,nights,job 2421,M-2,16:50,93,Setup long,first article,,mb
+2/4/26,nights,2419,W-3,17:25,41m,out of gas,reset,,RM
+2026-02-04,2nd,J2422,mill 3,19:33,~20,drill broke,,,CP
+2/4/2026,2ND,2412,Weld 3,8:14p,53,waiting on stock,,,JT
+2/5/2026,Day,#2423,Welder 3,9:46 AM,40,wire feed,maint called,,CP
+2/5/26,nights,#2420,mill 1,15:22,113,setup,1st pc check,,CP
+2026-02-05,2nd,job 2420,mill 4,4:32p,89,still setting up,wait on insp,,JT
+2/5/26,2ND,J2416,mill 2,5:23p,43m,set up,first article,,L.S.
+2/5/2026,nights,J2422,Mill 1,9:18p,10,worn tool,reset,,L.S.
+2/6/26,1st ,J2425,CNC mill 2,7:46 AM,29,broke endmill,,4,DK
+2/6/26,1st ,job 2422,mill 3,10:35a,76 min,,,,TW
+2/6/2026,1,2424,CNC mill 1,12:58,70,setup,,,TW
+2/6/2026,2ND,2424,Saw,2:53p,67,waiting on parts from laser,,,RM
+2/6/26,2,job 2422,CNC mill 4,16:10,21 min,coolant low,,,TW
+2026-02-06,2ND,2421,M-4,16:16,77,changeover,,,RM
+2/6/26,nights,2421,L-3,6:14 PM,~23,see Mike,fixed it,,JT
+9-Feb,Day,2422,M-3,7:45a,15,chips,reset,,mb
+9-Feb,1st ,2425,M-2,8:20a,26 min,setup,first article,,DK
+2/9/26,Day,#2427,PC-1,12:50p,62 min,bad finish,,6 pcs,L.S.
+2/9/26,1,2424,VMC 3,13:38,34,worn tool,,,DK
+9-Feb,nights,#2422,M-3,2:45 PM,21,setup,first article,,RM
+2/9/2026,2,2423,W-3,7:37 PM,~31,no material,,,RM
+2/10/26,1st ,J2427,paint line,6:06a,32,oven temp,reset,,JT
+2/10/26,1st,#2421,M-1,8:19 AM,41,Setup long,,,L.S.
+2/10/26,1,2425,saw,10:13a,64 min,waiting on parts from laser,,,CP
+2026-02-10,1,J2421,L-3,11:16a,48,setup,,,TW
+2/10/2026,nights,2424,CNC mill 1,3:02p,24,tool broke,maint called,,RM
+2/10/26,2,2422,CNC mill 4,3:14p,18,"bad finish, chgd tool",maint called,,L.S.
+2/10/2026,nights,2428,Laser,15:49,91m,lens dirty,,,JT
+2/10/26,2nd,job 2426,Mill 2,3:58p,106,,wait on insp,,L.S.
+2/10/26,2ND,2425,saw,17:57,17,chips,maint called,,mb
+2/10/26,nights,J2427,Press brk 1,8:51 PM,57 min,changeover,,,L.S.
+2/11/26,Day,2422,M-2,8:03,16,coolant pump,,,mb
+2/11/2026,1st ,2422,M-3,1154,12,tool broke,maint called,,TW
+2/11/26,1,2425,M-1,12:29 PM,6,worn tool,,,L.S.
+2/11/26,2,2421,L-1,7:32p,26,worn tool,,2,mb
+2/11/26,2nd,job 2424,M-3,21:04,15m,worn tool,reset,,RM
+2/12/26,1st,2421,Mill 3,7:26,9,drill broke,,,L.S.
+2/12/2026,1,J2424,VMC 4,0938,213,servo alarm,maint called,,CP
+2/12/26,Day,,mill 2,11:23a,30,insert chipped,,,CP
+2/12/2026,nights,2425,mill 4,14:22,35,set up,,,DK
+12-Feb,2nd,2425,Mill 4,3:35p,70,still setting up,wait on insp,,CP
+2/12/26,nights,2422,VMC 3,5:14p,85,changeover,reset,,DK
+2026-02-13,1st ,job 2428,Lazer,7:39a,51 min,lens dirty,ran slow after,,JT
+2/13/2026,Day,2425,Mill 4,10:39,16,drill broke,fixed it,,CP
+13-Feb,Day,2426,mill 2,13:39,85m,?,ran slow after,,mb
+2/13/26,nights,2427,LZ-1,17:06,102 min,tip up crash,ran slow after,2,CP
+2/13/26,2nd,J2426,CNC mill 1,1946,79,set up,,,DK
+13-Feb,2ND,job 2426,M-3,9:17p,52,,ran slow after,,mb
+2/16/2026,2,#2428,Weld booth 1,1921,~30,wire feed,fixed it,,mb
+2/17/2026,1st ,2430,brake 1,11:28a,61,hyd leak,,,TW
+2/17/26,1st ,J2431,W-2,1:04p,9,birdnest,maint called,,TW
+2/18/26,Day,J2429,Lazer,0623,50 min,lens dirty,2nd time today,,CP
+2/18/26,1,J2429,brake 2,8:39a,45,,,,mb
+2/18/26,1,J2430,PB-2,9:58 AM,26,Setup long,,,CP
+2/18/26,Day,2433,LZ-1,11:10 AM,38,laser alarm,,,L.S.
+18-Feb,2ND,2429,brake 2,16:16,43,waiting on parts from laser,reset,,TW
+2/18/26,2,2431,Deburr stn,5:15 PM,44 min,dust collector,,,DK
+2/18/2026,2,#2432,mill 3,7:55p,51 min,drill broke,,,CP
+2/18/26,2ND,2429,Lazer,20:42,21,waiting on parts from laser,ran slow after,,CP
+2/19/2026,Day,J2430,LZ-1,7:54a,46,laser alarm,,,DK
+2/19/2026,1st ,J2429,deburr,8:34,17,belt broke,,,RM
+2/19/26,1,job 2430,W-2,1:43 PM,24,wire feed,maint called,,L.S.
+19-Feb,2nd,2434,paint line,14:15,67,gun clogged,,,RM
+2/19/2026,2nd,2432,VMC 2,17:33,75,set up,no one to check,,DK
+2/19/26,2,job 2433,LZ-1,5:43 PM,~34,laser alarm,reset,,L.S.
+2/19/26,2nd,job 2432,L-3,18:03,66,compressor,,,RM
+2/19/26,2,2428,Laser,7:28p,57,no material,ran slow after,,RM
+2/20/26,Day,#2429,PB-2,9:16,30,Setup long,,,TW
+2/20/2026,Day,2433,LZ-1,1011,~84,tip up crash,reset,,TW
+20-Feb,2,2434,PB-2,3:57p,~51,set up,2nd time today,,RM
+2/20/26,nights,job 2432,L-2,16:26,47 min,changeover,CMM busy,,JT
+2/20/26,2,J2432,M-2,17:06,42,still setting up,CMM busy,,DK
+2/20/26,nights,2428,Weld 3,7:20p,21,,,,RM
+2/20/26,2ND,job 2432,Turning ctr 1,7:58p,37,broke endmill,maint called,,CP
+2/23/26,1,2432,M-3,9:26a,29,broke endmill,,,L.S.
+2026-02-23,1,2429,Welder 1,13:45,55 min,,reset,,mb
+2/23/2026,1,#2430,Lazer,1:49p,299 min,assist gas,maint called,,TW
+2/23/2026,1st,#2430,Weld 1,1:52p,18,bad tip,,2,L.S.
+23-Feb,1st ,2428,W-3,1:52p,22,birdnest,,,RM
+2/23/26,2,J2433,LZ-1,2:33 PM,51,lens dirty,,,mb
+2026-02-23,nights,J2428,Deburr stn,4:36 PM,~33,wheel,,,TW
+23-Feb,2,2431,weld cell 2,8:18 PM,44,,,,DK
+2/24/26,1,job 2431,W-1,9:02a,7,birdnest,,,CP
+2/24/26,Day,2434,Weld booth 2,11:55,33 min,birdnest,reset,,CP
+2026-02-24,Day,J2435,PB-2,12:50 PM,112,ram drift,reset,,CP
+2/24/26,2,2432,Mill 4,16:06,19m,"bad finish, chgd tool",fixed it,,CP
+2/24/26,2,job 2431,Laser,1615,37 min,nozzle,reset,,TW
+2/24/26,2ND,2432,mill 4,4:25p,~25,insert chipped,,,JT
+2/24/2026,2ND,2428,Laser,19:13,41,tip up crash,,,RM
+2/24/2026,nights,,Laser table,20:00,57,tip up crash,2nd time today,,mb
+24-Feb,2,2432,L-1,2021,~16,drill broke,reset,3 pc,RM
+2/25/26,1,job 2430,PB-2,8:16 AM,26,waiting on stock,2nd time today,,mb
+2/25/26,Day,2436,M-4,11:25 AM,46,changeover,fixed it,,L.S.
+25-Feb,1,#2431,Lazer,12:22 PM,66,waiting on parts from laser,reset,,mb
+2/25/26,2nd,2430,Weld 1,15:00,15 min,waiting on stock,,,CP
+2/25/26,2nd,2433,LZ-1,7:36 PM,33,compressor,,,L.S.
+2/26/26,1st,#2434,W-1,6:34,13,no stock,ran slow after,,CP
+26-Feb,1st,J2430,Laser,6:58a,31,laser alarm,,3 pcs,JT
+2/26/2026,1st,2431,Laser table,7:15a,98 min,lens dirty,maint called,,mb
+2/26/2026,1st ,2435,brake 2,9:54a,17,,,,RM
+2/26/26,1st ,2432,M-3,10:50 AM,34m,"bad finish, chgd tool",ran slow after,3 pcs,TW
+2/26/26,1st ,2434,weld cell 1,1:48 PM,41,birdnest,,,CP
+2/26/26,2ND,#2432,Lathe 2,5:59p,13,tool broke,,2 pc,mb
+2/26/2026,2ND,2434,Welder 2,2035,~34,wire feed,fixed it,,DK
+2/27/26,1st,2430,Press brk 2,7:01,65,hyd leak,reset,,JT
+2/27/26,Day,2436,mill 2,9:08a,96 min,changeover,reset,,JT
+2/27/2026,2nd,J2432,CNC mill 2,14:08,20,insert chipped,,,TW
+2/27/2026,nights,2432,VMC 2,14:54,16,tool broke,ran slow after,,L.S.
+2/27/2026,2,#2430,PB-1,5:48p,103,hyd leak,,,TW
+2/27/26,nights,2432,M-2,7:49p,43,Setup long,fixed it,,CP
+3/2/26,1st,2435,Press brk 1,6:36,~57,oil hot,fixed it,,TW
+3/2/26,1,J2432,VMC 1,1:11p,26,insert chipped,,,DK
+3/2/26,2ND,J2435,PB-2,14:28,56,no material,2nd time today,,CP
+3/2/26,nights,2435,laser,15:11,57,waiting on parts from laser,,,mb
+3/2/26,2,J2432,mill 3,5:14 PM,4,worn tool,,,TW
+3/2/26,2ND,job 2432,VMC 3,17:53,73,waiting,,,RM
+2026-03-02,2,2435,Brake 2,7:04p,35,no material,,,TW
+3/2/26,2,job 2430,Brake 2,9:28 PM,57,hyd leak,,,L.S.
+3/3/26,Day,2437,VMC 4,6:21 AM,~25,chip conv jam,maint called,,L.S.
+3/3/2026,1st,2436,M-1,9:36,24,chip conv jam,,,CP
+3/4/2026,1st,2431,Laser table,13:18,80,assist gas,,,L.S.
+3/4/26,nights,2432,M-4,1406,18,insert chipped,maint called,3,L.S.
+3/4/26,nights,2431,LZ-1,3:36p,143m,lens dirty,,,DK
+3/4/2026,2ND,2432,M-1,4:38p,34,still setting up,no one to check,,L.S.
+5-Mar,2nd,2438,Lathe 3,21:08,~87,,,,CP
+3/6/26,1st,2431,W-1,9:08a,28,bad tip,maint called,,mb
+3/6/26,1st,2431,weld cell 2,10:10 AM,17,out of gas,,,L.S.
+3/6/26,Day,2431,W-3,12:00,24,?,ran slow after,,mb
+2026-03-06,1st ,2438,Lathe 2,1:18 PM,15,chip conv jam,ran slow after,,JT
+3/6/26,2ND,#2431,Laser,3:25 PM,26,assist gas,,,JT
+6-Mar,2,J2439,VMC 4,4:22p,61 min,,QC gone home,,JT
+3/6/26,2,2431,LZ-1,17:43,24 min,low air,,,mb
+3/9/26,Day,2440,Lazer,7:16a,57 min,no material,,,RM
+3/9/26,2ND,2438,Turning ctr 2,7:05p,~97,servo alarm,2nd time today,,DK
+3/10/26,1,2441,Mill 1,1:40 PM,38,broke endmill,,,JT
+3/11/26,1st ,job 2441,VMC 4,8:05 AM,33,changeover,reset,,DK
+3/11/26,nights,2442,Brake 1,2:22p,1 hr,Setup long,ran slow after,,RM
+3/11/2026,2ND,2439,Mill 2,19:52,27 min,see Mike,,,JT
+2026-03-12,Day,2439,mill 1,10:07a,15,drill broke,,5 pc,DK
+3/12/26,1st,#2442,PB-2,10:17a,69 min,setup,maint called,,RM
+3/12/2026,Day,#2440,Lazer,12:24p,86,assist gas,2nd time today,,JT
+3/12/26,1,2439,M-1,1:10p,39 min,"bad finish, chgd tool",,2 pcs,mb
+3/12/26,nights,J2442,Brake 2,5:51 PM,50,set up,,,TW
+3/13/26,1st ,,M-3,11:39 AM,18,chip conv jam,,,TW
+3/16/26,Day,2440,W-2,7:58,75,,reset,,DK
+3/16/26,1st,job 2442,Brake 2,9:51a,20,set up,2nd time today,,CP
+3/17/26,nights,J2442,W-3,7:30p,12,wire feed,,,JT
+2026-03-18,1,2442,press brake 2,9:21 AM,59,hyd leak,,,JT
+18-Mar,nights,J2442,W-2,7:15 PM,12,birdnest,ran slow after,,L.S.
+3/20/2026,Day,2444,saw,6:11 AM,~10,chips,reset,,CP
+3/20/2026,1st ,2445,Welder 3,8:48,66,waiting on parts from laser,,,TW
+3/20/26,2nd,#2444,CNC mill 2,15:52,35,chips,reset,,CP
+3/20/26,nights,J2444,mill 2,4:03p,36,setup,waiting on QC,,TW
+3/20/2026,2nd,2444,M-4,5:33p,~72,setup,1st pc check,,mb
+3/23/26,1,J2447,Mill 1,10:57a,20,coolant pump,fixed it,,CP
+3/23/26,1st,J2447,CNC mill 3,11:58,51,low air,reset,,JT
+3/23/26,1st ,2440,Weld booth 1,1:42p,~85,wire feed,ran slow after,,L.S.
+3/23/26,Day,2444,M-3,1:42 PM,66 min,,CMM busy,,JT
+23-Mar,2nd,job 2444,mill 3,2:44 PM,32,changeover,,,DK
+3/23/26,2ND,#2447,M-3,16:08,~84,setup,waiting on QC,,mb
+3/23/26,nights,job 2444,Mill 3,4:17p,36,still setting up,,,JT
+3/23/26,2ND,,L-3,1816,94 min,setup,no one to check,,mb
+23-Mar,2ND,2440,weld cell 1,8:23p,~28,out of gas,maint called,,JT
+24-Mar,1st ,2444,SW-1,6:40 AM,36 min,waiting on parts from laser,ran slow after,,mb
+3/24/26,2,job 2444,VMC 3,6:49 PM,108,set up,reset,,CP
+3/25/26,1st ,J2446,saw,8:12,21 min,coolant low,ran slow after,,TW
+3/25/26,2ND,2449,M-3,4:18 PM,84,changeover,no one to check,,JT
+26-Mar,nights,2444,VMC 2,3:32 PM,117,setup,fixed it,,CP
+3/26/26,nights,2444,CNC mill 1,4:27p,67 min,still setting up,wait on insp,,RM
+2026-03-27,1st,2448,Weld booth 2,6:26a,64,out of gas,,,TW
+3/27/2026,Day,job 2449,M-2,11:33,17,broke endmill,fixed it,,mb
+2026-03-27,1st ,J2445,LZ-1,11:44 AM,18 min,low air,,,L.S.
+3/27/2026,1st,2448,Laser table,12:16 PM,84,laser alarm,reset,,JT
+3/27/26,2ND,2446,L-3,5:16p,55m,Setup long,,,mb
+30-Mar,1,2449,mill 4,12:23p,46,see Mike,reset,,RM
+3/30/26,2,job 2449,VMC 1,16:34,88,waiting,waiting on QC,,RM
+3/31/26,Day,#2449,CNC mill 2,7:05 AM,12,tool broke,2nd time today,,L.S.
+3/31/26,1st,2449,Mill 3,12:30 PM,53 min,air alarm,,,TW
+3/31/26,1st,#2449,VMC 2,1357,23,coolant low,fixed it,,TW
+3/31/26,nights,#2446,SW-1,3:50p,20,chips,fixed it,,TW
+3/31/26,2,job 2446,L-3,4:19p,44,,no one to check,,CP
+3/31/2026,2,job 2446,Lathe 3,4:22 PM,136,still setting up,CMM busy,,JT
+3/31/26,2nd,2449,Mill 1,5:49p,22,chips,,1,RM
+3/31/26,2ND,2448,Laser,6:18p,37 min,low air,,,JT
+4/1/26,1st,2451,W-1,7:37 AM,22,,,,mb
+2026-04-01,2,2449,M-3,3:32p,67m,still setting up,2nd time today,,DK
+4/1/26,2ND,2449,Mill 1,1716,121,setup,no one to check,,mb
+4/1/2026,2nd,J2452,Weld 3,8:43 PM,14 min,bad tip,reset,,RM
+2-Apr,1st ,#2455,mill 2,12:38 PM,26,Setup long,first article,,L.S.
+4/2/26,nights,2451,PB-1,2:17 PM,109,set up,,,mb
+4/3/26,2,2454,laser,2:13p,35,no stock,,,DK
+4/6/26,1st ,#2453,Brake 1,11:56 AM,30 min,,fixed it,1,L.S.
+4/7/26,Day,job 2451,brake 2,0806,138,oil hot,fixed it,,TW
+4/7/26,nights,2455,Mill 3,4:17p,46 min,changeover,1st pc check,,TW
+7-Apr,nights,J2456,VMC 3,19:03,17m,chips,maint called,,TW
+2026-04-07,2ND,2456,CNC mill 1,7:23 PM,13,tool broke,,,JT
+4/7/26,2ND,2451,PC-1,7:45p,80,gun clogged,,,JT
+2026-04-08,2ND,2455,mill 4,20:07,49,?,reset,,mb
+4/9/26,1st ,J2451,GR-1,7:09,75,belt broke,,,JT
+4/9/2026,1,2457,Brake 2,11:36a,43,no material,reset,,RM
+4/9/26,2nd,,Lazer,7:22p,125,lens dirty,reset,,DK
+4/10/26,1st ,2457,PB-1,9:07 AM,20 min,set up,maint called,,TW
+4/10/2026,1,job 2457,PB-1,11:14 AM,~47,no material,,,CP
+4/10/26,1st,J2454,Weld 1,12:50p,28 min,wire feed,maint called,,L.S.
+13-Apr,1,2456,L-1,6:57a,51 min,changeover,,,mb
+4/13/26,Day,J2456,M-3,9:03 AM,26,drill broke,fixed it,,mb
+4/13/26,2,2459,Turning ctr 3,16:47,96,set up,wait on insp,,RM
+4/13/26,2nd,,CNC lathe 2,5:03 PM,66 min,low air,,,mb
+4/13/26,nights,2458,Turning ctr 3,8:07p,8,broke endmill,reset,5,mb
+4/14/26,1st,J2460,M-3,10:14,73 min,setup,CMM busy,,DK
+4/14/26,1,2458,L-2,13:36,41,drill broke,2nd time today,,DK
+4/14/26,2ND,2457,Brake 2,3:43 PM,29,Setup long,ran slow after,,TW
+4/14/26,nights,2458,L-1,4:50p,96,waiting,wait on insp,,RM
+2026-04-14,2,2458,L-1,5:33p,65,changeover,CMM busy,,DK
+4/14/26,2,2459,lathe 2,5:38p,74,waiting,first article,,L.S.
+4/14/2026,2,2458,Lathe 2,8:25 PM,75,changeover,1st pc check,,L.S.
+4/15/26,1st ,2458,CNC lathe 2,11:51 AM,35,setup,,,mb
+4/15/26,2ND,2459,Lathe 1,7:02 PM,36,insert chipped,reset,3,L.S.
+4/16/26,1,2462,Welder 2,11:44,38,wire feed,,,CP
+4/16/26,1,2458,Turning ctr 1,11:45 AM,34,changeover,2nd time today,,JT
+4/16/26,2,2460,Mill 2,1613,54m,set up,waiting on QC,,TW
+4/17/26,Day,2460,M-2,12:56,30,still setting up,maint called,,CP
+4/17/26,2ND,2461,Weld booth 3,6:34p,24,birdnest,,,mb
+4/20/26,1st,2464,Brake 1,13:57,96,still setting up,,,L.S.
+4/20/2026,2nd,2463,M-1,4:01p,54 min,changeover,QC gone home,,CP
+4/21/26,1st ,job 2464,Weld 2,7:47a,19m,bad tip,reset,,CP
+21-Apr,1,2463,M-4,10:20a,175 min,servo alarm,,,L.S.
+4/21/26,2ND,J2463,M-3,9:03p,21,?,ran slow after,,mb
+4/22/2026,1st,2465,CNC mill 3,8:17a,29,broke endmill,,,RM
+4/22/26,Day,2464,Weld 3,12:16,55m,wire feed,fixed it,,RM
+4/22/26,2,job 2463,Mill 4,1621,39 min,still setting up,,,DK
+4/23/26,1st,J2461,Weld booth 1,6:32a,40,out of gas,reset,,CP
+4/23/2026,1,2465,Mill 2,8:13,12,broke endmill,ran slow after,,CP
+4/23/26,2ND,,weld cell 1,3:17p,8,out of gas,reset,,mb
+4/24/26,1st,2465,mill 2,12:06p,13,chips,,,DK
+24-Apr,Day,2461,Weld 3,12:11,26 min,out of gas,,,mb
+2026-04-24,1,2461,PC-1,1:51 PM,79,chain stopped,,,mb
+24-Apr,nights,#2466,W-2,4:09 PM,14,out of gas,reset,,L.S.
+4/24/26,nights,J2464,Weld 1,1730,25,wire feed,fixed it,,L.S.
+2026-04-27,Day,2466,PB-1,0715,15 min,Setup long,,,JT
+4/27/26,1st ,J2465,M-4,7:57 AM,34,,no one to check,,mb
+4/27/26,nights,J2467,L-1,19:07,14 min,coolant low,,,CP
+4/28/26,1st ,#2467,CNC lathe 2,7:05 AM,32,chip conv jam,,,L.S.
+4/28/2026,Day,2468,mill 2,8:21 AM,31 min,setup,fixed it,,JT
+4/28/26,1st ,2465,Mill 1,11:19 AM,39,chips,,,RM
+4/28/26,2,job 2465,CNC mill 3,17:57,44,setup,QC gone home,,RM
+4/28/26,2,2465,Mill 3,8:51 PM,18,drill broke,maint called,,RM
+4/29/26,1st,#2465,mill 3,6:10a,~11,drill broke,,2 pcs,DK
+4/29/26,1,,CNC mill 2,6:48,22,Setup long,,,mb
+4/29/26,Day,#2468,M-2,8:37 AM,45,Setup long,fixed it,,mb
+4/29/26,1,2469,PB-1,1130,26,set up,fixed it,,L.S.
+4/29/26,1,2469,PB-2,12:38,37,still setting up,reset,,mb
+4/29/26,2,2467,lathe 2,20:08,130,set up,ran slow after,,JT
+30-Apr,1,2468,Lathe 1,7:11,22,coolant low,fixed it,,TW
+4/30/26,nights,,mill 3,1534,95,,QC gone home,,TW
+4/30/26,2,2468,lathe 3,4:13p,83 min,still setting up,wait on insp,,DK
+30-Apr,nights,2464,Coating,5:06 PM,64,gun clogged,,,L.S.
+4/30/2026,2ND,2468,Mill 3,5:13p,103,setup,1st pc check,,TW
+5/1/26,1st ,2468,M-4,11:11a,17 min,set up,1st pc check,,CP
+5/1/26,1st,2468,lathe 3,1:02 PM,78m,,maint called,,CP
+2026-05-01,nights,2465,M-2,15:21,69,setup,first article,,mb
+5/1/2026,2nd,2468,M-3,15:49,21,insert chipped,fixed it,,TW
+1-May,2,#2467,CNC lathe 2,17:22,91,setup,1st pc check,,mb
+1-May,nights,J2468,M-1,6:58p,39,?,2nd time today,,CP
+5/1/26,nights,2468,VMC 2,7:19p,45 min,tool broke,,,RM
+5/1/2026,2,2468,VMC 1,9:04 PM,95,changeover,,,CP
+2026-05-04,1,job 2470,M-2,6:14a,26,,maint called,,mb
+2026-05-04,1st,2468,mill 4,1:18p,16 min,drill broke,,,TW
+5/4/26,2,2470,VMC 4,9:12 PM,~68,set up,,,JT
+5/5/26,nights,2468,CNC mill 2,14:29,~21,insert chipped,2nd time today,,RM
+5/5/2026,2,2468,CNC mill 1,5:53 PM,26 min,chip conv jam,maint called,,TW
+5/7/26,Day,2468,L-3,6:36a,26,changeover,2nd time today,,RM
+5/7/2026,1st,2468,mill 2,8:50,80,set up,,,RM
+5/7/2026,1st ,2473,M-3,0930,15 min,"bad finish, chgd tool",reset,,TW
+7-May,2ND,2473,mill 3,15:30,1 hr,,,1,TW
+5/8/26,1st ,J2471,PB-1,0636,21,Setup long,maint called,,DK
+5/8/26,1,2472,VMC 4,10:44 AM,~16,worn tool,ran slow after,,CP
+5/8/26,2,2472,M-1,6:59p,156m,spindle alarm,ran slow after,2 pcs,DK
+11-May,Day,J2473,L-3,6:18a,15 min,air alarm,maint called,,DK
+5/11/26,1,job 2475,CNC mill 4,7:12a,20 min,insert chipped,,4 pcs,TW
+5/11/26,1st ,,mill 1,9:42 AM,14,coolant pump,fixed it,,CP
+5/11/26,Day,#2471,LZ-1,11:28a,81,laser alarm,ran slow after,,DK
+5/11/26,1st,J2474,mill 2,11:59a,19,worn tool,reset,,mb
+5/11/26,Day,#2472,VMC 4,1:53p,17,insert chipped,reset,5 pc,TW
+5/11/26,nights,2473,Mill 1,2:02 PM,40,setup,fixed it,,CP
+11-May,2,2475,M-3,2:56p,23m,waiting,QC gone home,,JT
+11-May,2,#2472,CNC mill 1,3:05p,44,chips,reset,3,JT
+11-May,nights,2468,CNC mill 4,8:57 PM,12 min,"bad finish, chgd tool",fixed it,,RM
+5/12/26,1st ,2474,VMC 4,6:14a,29,drill broke,,,DK
+5/12/26,Day,2468,mill 3,9:14,13,chip conv jam,maint called,,TW
+5/12/26,1st ,2473,M-1,12:14,38 min,tool broke,maint called,,TW
+12-May,nights,2477,laser,2:02p,130,nozzle,fixed it,,TW
+5/12/2026,2nd,2473,Mill 2,2:42p,38,insert chipped,,,L.S.
+12-May,2ND,2468,M-3,18:09,13,"bad finish, chgd tool",ran slow after,,L.S.
+5/12/26,2nd,job 2468,L-2,19:24,73,chips,,,RM
+5/13/2026,Day,2472,mill 2,7:23,~35,chips,,,DK
+5/13/2026,1,J2476,CNC lathe 1,0943,22,changeover,ran slow after,,RM
+5/13/2026,1,J2474,M-2,11:30 AM,31,coolant low,fixed it,,TW
+5/13/26,1,2475,L-1,13:40,47,compressor,,,TW
+5/13/26,nights,2470,mill 2,2:46 PM,13,?,maint called,,TW
+2026-05-13,nights,2473,M-2,4:19p,75,drill broke,reset,,TW
+5/13/26,2nd,#2472,Mill 3,4:48 PM,31,,,,DK
+5/13/26,2ND,2473,M-1,5:02 PM,12,drill broke,reset,,L.S.
+5/13/26,2ND,2472,VMC 4,5:27p,10,tool broke,,,CP
+5/13/26,2ND,J2472,M-2,6:11p,37m,set up,QC gone home,,CP
+5/13/2026,2,#2475,mill 2,18:45,35,broke endmill,maint called,5,JT
+2026-05-13,2,,VMC 4,8:16p,28 min,compressor,2nd time today,,JT
+5/13/26,nights,job 2476,Lathe 1,20:53,28,worn tool,,,L.S.
+5/14/26,1,2476,Lathe 2,6:38a,277,still setting up,,,RM
+5/14/26,1,2474,VMC 1,9:06a,42,set up,maint called,,RM
+5/14/26,1,job 2477,PB-1,10:28a,40,Setup long,,,DK
+5/14/26,1,J2475,lathe 1,10:38a,86,setup,,,L.S.
+5/14/26,Day,J2476,Saw,11:31,27,chip conv jam,ran slow after,,CP
+5/14/26,nights,2472,band saw,5:16p,~30,no stock,,,L.S.
+5/14/26,nights,J2472,VMC 1,19:09,2 hr,turret alarm,,,DK
+5/14/26,2nd,2476,lathe 1,7:59 PM,10,coolant low,maint called,,L.S.
+15-May,Day,2478,GR-1,6:05a,22m,belt broke,,,CP
+5/15/26,Day,#2475,Lathe 2,6:46a,8 min,chips,reset,,CP
+5/15/2026,1,#2479,Coating,7:48a,65 min,gun clogged,fixed it,,JT
+5/15/26,nights,J2478,laser,2:02p,65 min,laser alarm,,,JT
+5/15/26,2,2475,L-3,5:48p,72,setup,waiting on QC,,L.S.
+5/15/26,2,J2472,saw,6:19 PM,16,coolant pump,,,mb
+2026-05-18,1st ,job 2479,weld cell 3,6:34,39,?,,,DK
+5/18/26,1,J2478,Weld 3,8:55a,19,waiting on parts from laser,,,L.S.
+5/18/26,Day,#2475,L-2,1137,39,tool broke,,4,JT
+5/18/2026,2ND,2476,CNC lathe 2,4:05p,38 min,,ran slow after,,DK
+5/18/26,2ND,2478,weld cell 1,4:55 PM,57,out of gas,,,TW
+5/18/26,2ND,J2475,M-1,17:04,57,?,ran slow after,,JT
+5/19/2026,nights,2477,press brake 2,9:30 PM,117,hyd leak,reset,,mb
+5/20/26,1,job 2480,mill 2,7:21,79 min,changeover,ran slow after,,mb
+5/20/2026,Day,2480,M-2,7:42 AM,20,waiting,no one to check,,mb
+5/20/2026,1st ,2479,Weld 2,11:34,99,,,,CP
+5/20/2026,2,2479,W-1,4:00 PM,25,no material,,,L.S.
+5/20/26,2nd,#2482,CNC lathe 2,16:21,72,changeover,2nd time today,,TW
+5/20/26,2,2480,VMC 3,18:58,63 min,?,2nd time today,,JT
+5/21/2026,1,#2479,Welder 3,6:09 AM,17,wire feed,,,JT
+5/21/26,1st ,,L-2,9:03,42,tool broke,ran slow after,,CP
+5/21/26,Day,2483,CNC mill 1,12:40,30,setup,first article,,TW
+5/21/26,Day,#2484,VMC 4,13:32,20m,drill broke,fixed it,,CP
+2026-05-21,nights,job 2480,VMC 4,4:34 PM,15,?,,,RM
+5/21/26,nights,2480,mill 4,5:00p,56,drill broke,,,L.S.
+5/22/26,Day,2483,band saw,11:49a,66,no stock,,,mb
+5/22/2026,1,J2483,M-2,1:00 PM,22m,chip conv jam,maint called,,JT
+5/22/26,1st,2478,weld cell 1,13:18,16 min,birdnest,reset,,JT
+5/22/2026,2,2479,weld cell 3,2:26 PM,74,see Mike,,,RM
+5/22/26,nights,2479,Welder 1,17:47,14 min,wire feed,,,DK
+5/26/26,Day,2484,L-3,7:53a,8,tool broke,,5 pc,mb
+2026-05-26,Day,2484,CNC lathe 2,9:43a,24 min,still setting up,,,L.S.
+5/26/26,2ND,2486,VMC 4,3:07 PM,80 min,setup,1st pc check,,L.S.
+5/26/26,2ND,J2485,Welder 2,6:59 PM,36,out of gas,fixed it,,TW
+2026-05-26,nights,J2480,M-4,7:59p,29,chips,,,CP
+5/27/26,1,2484,lathe 3,0620,~41,axis alarm,2nd time today,,DK
+5/27/2026,nights,#2484,CNC lathe 3,15:29,229,spindle alarm,maint called,,CP
+5/27/26,2,2480,VMC 2,17:27,102 min,set up,,,DK
+5/28/26,2nd,2487,brake 1,2:39 PM,43,no stock,,,JT
+28-May,2,2483,CNC mill 1,3:59p,27,compressor,,,L.S.
+5/28/2026,2nd,2485,Weld 1,5:15p,~56,no material,fixed it,,RM
+2026-05-29,1st ,2488,press brake 2,1358,74,backgauge,2nd time today,,JT
+5/29/26,nights,2485,Laser table,3:00 PM,55,no material,,,TW
+5/29/26,2,2485,Grinder,3:13p,26 min,dust collector,2nd time today,,mb
+5/29/2026,2nd,2481,L-3,3:28p,129,setup,wait on insp,,DK
+5/29/2026,2,2481,L-2,16:02,58 min,changeover,first article,,DK
+5/29/2026,2ND,,Mill 1,1616,~169,Setup long,QC gone home,,mb
+5/29/2026,nights,#2484,L-1,4:26 PM,81,still setting up,first article,,CP
+5/29/26,2ND,2481,L-1,19:45,19 min,insert chipped,,,DK
+5/29/26,nights,job 2486,M-4,8:48p,54m,set up,,,RM
+1-Jun,1st ,,VMC 3,10:06a,29,see Mike,fixed it,,L.S.
+6/1/26,1st ,2483,M-1,1239,44,worn tool,,6 pc,CP
+6/1/26,2nd,job 2485,PB-2,1409,80,hyd leak,2nd time today,,DK
+2026-06-01,2,J2487,Lazer,3:49p,105,nozzle,,,JT
+1-Jun,2nd,job 2483,CNC mill 2,17:00,38,setup,no one to check,,RM
+6/1/2026,nights,2486,CNC mill 4,7:54p,16,"bad finish, chgd tool",2nd time today,,DK
+2-Jun,Day,2488,Press brk 1,12:02p,42 min,still setting up,reset,,TW
+6/3/26,2ND,J2488,Laser table,3:30p,44 min,no material,,,JT
+6/4/26,Day,#2489,laser,8:22a,39 min,nozzle,2nd time today,,TW
+6/5/26,nights,J2488,Weld booth 2,15:50,28 min,out of gas,2nd time today,,RM
+2026-06-10,1st,job 2491,L-1,9:18 AM,236,servo alarm,fixed it,,DK
+6/10/26,nights,,M-2,3:28p,23,worn tool,ran slow after,,TW
+6/10/26,2,job 2490,Brake 1,4:20 PM,82 min,waiting on stock,ran slow after,,mb
+6/10/26,nights,job 2491,Lathe 2,5:00 PM,~84,setup,waiting on QC,,CP
+6/10/26,2nd,2491,mill 3,1819,89,Setup long,QC gone home,,DK
+6/11/26,1st ,#2494,W-1,11:13a,29,,2nd time today,,CP
+11-Jun,2ND,job 2490,paint line,1444,~72,oven temp,,6 pc,L.S.
+6/11/2026,nights,2494,W-1,1614,71,waiting on parts from laser,fixed it,,L.S.
+6/12/26,1,2492,SW-1,9:59a,20,chip conv jam,,,RM
+6/12/26,nights,job 2491,VMC 4,4:52p,72 min,changeover,fixed it,,mb
+6/12/26,2nd,2493,Mill 4,7:05p,19,"bad finish, chgd tool",,2 pc,DK
+6/15/26,1st ,#2492,M-2,1118,~375,servo alarm,2nd time today,4 pc,CP
+6/15/26,2ND,job 2493,mill 4,2:11 PM,175 min,axis alarm,fixed it,,CP
+2026-06-16,1st,2491,M-1,8:18 AM,16,insert chipped,,,L.S.
+6/16/26,Day,2492,mill 1,10:58 AM,38,changeover,wait on insp,,CP
+6/16/2026,1st ,2491,mill 2,11:44 AM,37,chip conv jam,,,CP
+6/16/26,1st,job 2493,Mill 3,1:28p,28,changeover,,,DK
+2026-06-17,1st ,J2493,M-2,6:37 AM,67 min,low air,,,L.S.
+6/17/26,1st ,2491,CNC mill 3,12:54p,41,tool broke,fixed it,,JT
+6/17/26,2ND,J2491,lathe 3,6:14p,78,setup,waiting on QC,,TW
+2026-06-17,2,2493,M-3,6:23p,23m,broke endmill,fixed it,2,L.S.
+6/17/26,nights,J2493,CNC mill 2,20:44,49,coolant low,,,TW
+6/18/2026,1st ,job 2496,M-3,0730,18,tool broke,reset,3,DK
+18-Jun,1st ,job 2496,Mill 1,11:47 AM,28m,coolant low,,,TW
+6/18/2026,1st ,J2491,M-3,12:31p,38,setup,1st pc check,,RM
+6/18/26,2nd,2496,VMC 2,16:35,14m,tool broke,ran slow after,3 pc,DK
+6/18/2026,nights,job 2493,Mill 2,18:26,39m,Setup long,waiting on QC,,JT
+6/18/26,2ND,2496,M-1,8:18p,21,broke endmill,ran slow after,,mb
+6/18/26,2ND,2496,CNC mill 4,9:13 PM,22,chips,,,mb
+6/18/26,2ND,J2491,Mill 2,21:19,50,insert chipped,maint called,,mb
+6/19/26,2,2495,Weld 2,5:14p,46,down,reset,,JT
+6/22/26,Day,job 2494,GR-1,6:05 AM,19,belt broke,,,mb
+2026-06-22,1st ,2496,M-4,7:38 AM,13,,,,L.S.
+6/22/26,1,J2494,Grinder,1:05 PM,44,belt broke,reset,,TW
+6/22/26,nights,2494,Weld booth 3,3:48 PM,56,waiting on stock,,,JT
+6/22/26,2nd,job 2496,CNC mill 2,7:08 PM,33m,coolant pump,ran slow after,,L.S.
+6/23/26,1st,#2497,weld cell 1,12:27 PM,38 min,out of gas,fixed it,,L.S.
+6/23/2026,Day,2497,Press brk 2,1:39p,63,Setup long,ran slow after,,mb
+6/23/26,2ND,2497,weld cell 2,16:03,27,bad tip,,,RM
+6/23/26,nights,#2497,brake 2,7:53 PM,24,hyd leak,reset,,CP
+6/23/26,2ND,#2494,Deburr stn,9:06 PM,46,wheel,maint called,,TW
+6/24/26,1st ,2497,weld cell 1,8:32,22,bad tip,ran slow after,,JT
+6/24/26,1st ,2497,Weld 2,12:30,~18,bad tip,,,JT
+6/24/26,Day,#2495,weld cell 2,13:09,29,down,,,CP
+6/24/26,nights,#2496,VMC 4,4:01 PM,17,broke endmill,,3 pcs,RM
+24-Jun,nights,job 2497,brake 2,4:05p,70 min,setup,,,JT
+24-Jun,nights,2495,press brake 1,8:48p,1 hr,set up,,,CP
+6/25/2026,1,2496,Mill 1,8:46a,19,insert chipped,,3 pc,mb
+6/25/26,1st,2498,VMC 3,12:45p,206,spindle alarm,,,JT
+6/25/2026,1,2498,Lathe 1,1:40 PM,24 min,Setup long,,,TW
+6/25/26,2ND,2495,PB-1,20:37,103,ram drift,ran slow after,,DK
+6/26/26,1,2497,Welder 1,1:51p,34,bad tip,,,mb
+6/29/26,2ND,2495,Weld booth 2,2:10 PM,26 min,out of gas,,,JT
+6/29/26,2,2498,M-1,6:11p,~22,,reset,,mb
+6/30/26,Day,2495,press brake 1,6:07 AM,90,no material,,,TW
+6/30/26,1,#2498,lathe 1,12:11p,63 min,still setting up,maint called,,RM
+6/30/26,2,2498,Turning ctr 1,21:08,26,coolant pump,,,mb
+7/1/2026,1st ,2499,Mill 1,6:05,8,worn tool,,,CP
+7/1/2026,nights,job 2498,Mill 3,3:57p,21,tool broke,maint called,,CP
+7/2/26,Day,2498,L-3,7:02,41,"bad finish, chgd tool",fixed it,,mb
+2-Jul,1st,J2499,mill 2,11:37,29,coolant pump,,,L.S.
+7/2/26,nights,2498,lathe 3,3:31p,66,,,,JT
+2-Jul,nights,2498,mill 1,1913,11,chips,maint called,,DK
+2026-07-06,Day,2502,CNC lathe 1,0726,17,chips,fixed it,,TW
+7/6/26,1st ,J2499,Mill 1,11:39 AM,36,chips,ran slow after,,DK
+7/6/2026,1st ,J2499,CNC mill 1,12:14p,25,chips,reset,,CP
+6-Jul,nights,2501,CNC mill 2,4:09 PM,99 min,setup,fixed it,,CP
+7/7/2026,1,,M-4,8:04,15,chip conv jam,maint called,,RM
+7/7/26,1st ,#2502,CNC lathe 3,9:27a,39 min,,first article,,L.S.
+7/7/26,Day,job 2501,CNC mill 2,11:52 AM,151 min,turret alarm,,4,mb
+2026-07-07,2nd,job 2501,CNC mill 3,2:06p,19,coolant low,maint called,,JT
+7/7/26,2ND,#2504,Laser table,2:28p,~69,compressor,ran slow after,,mb
+7/8/26,1st,2503,M-4,6:20,84,still setting up,fixed it,,RM
+7/8/26,1st ,2500,CNC mill 3,0722,20,chip conv jam,fixed it,,L.S.
+8-Jul,1st,job 2503,M-2,10:45a,11,tool broke,,,TW
+7/8/26,1st ,2505,M-1,1:25p,17 min,coolant pump,,,CP
+7/8/2026,2nd,2502,CNC lathe 2,1450,15 min,?,,,JT
+7/8/26,2ND,job 2501,M-4,1713,110 min,,,,TW
+7/8/26,2,job 2505,Mill 3,18:11,55,still setting up,QC gone home,,CP
+7/8/26,2nd,#2502,L-1,6:41p,~50,setup,wait on insp,,TW
+7/9/26,1st,2499,mill 2,6:52 AM,11 min,worn tool,,,DK
+7/9/26,Day,job 2499,M-4,8:43 AM,15 min,drill broke,,,TW
+7/9/26,1st ,2506,Lathe 3,8:52,35,insert chipped,reset,,TW
+9-Jul,1st,job 2500,CNC mill 1,10:55,48 min,chip conv jam,,,CP
+7/9/26,Day,2503,mill 1,11:00 AM,66,air alarm,,,mb
+9-Jul,2ND,2499,M-4,2:20p,27,setup,,,JT
+7/9/26,2ND,#2499,mill 2,16:15,85 min,set up,wait on insp,,L.S.
+2026-07-09,2ND,J2506,lathe 2,4:25 PM,44 min,,CMM busy,,CP
+7/9/2026,2ND,2506,Lathe 3,5:07p,25 min,still setting up,,,TW
+7/10/2026,1,2506,Mill 1,10:38,21,broke endmill,,6 pc,TW
+7/10/26,1st,job 2505,mill 3,12:37,32,chip conv jam,ran slow after,,TW
+10-Jul,1st,job 2507,Welder 3,1:24p,35,no material,fixed it,,CP
+2026-07-10,2ND,2507,Weld booth 2,2:35p,47,wire feed,fixed it,,RM
+2026-07-10,nights,#2499,mill 3,17:49,12 min,"bad finish, chgd tool",reset,,mb
+7/10/26,2,2506,Lathe 2,7:23p,30,Setup long,,,RM
+7/10/26,nights,J2502,Lathe 2,8:50 PM,~38,,,,DK
+7/13/2026,1st,,VMC 2,6:51a,571m,turret alarm,,,RM
+7/13/2026,Day,job 2506,M-3,1210,147m,servo alarm,ran slow after,,DK
+7/13/26,2,2506,VMC 2,1630,72 min,setup,first article,,CP
+7/13/2026,2nd,2503,SW-1,1856,72,waiting on stock,ran slow after,,JT
+2026-07-13,2nd,2505,mill 4,7:12 PM,11 min,"bad finish, chgd tool",maint called,,TW
+7/14/26,1st,2503,M-3,11:03a,207,servo alarm,reset,,DK
+7/14/2026,Day,J2502,L-1,13:57,27,insert chipped,maint called,,JT
+7/14/26,nights,2503,M-3,14:15,22 min,chip conv jam,,,JT
+14-Jul,2ND,2506,L-1,4:22p,1 hr,coolant low,,,mb
+14-Jul,2nd,2501,Saw,19:13,26,chips,,,mb
+7/15/26,2nd,#2503,M-2,3:45 PM,85m,changeover,QC gone home,,mb
+7/15/26,nights,#2503,CNC mill 2,5:41p,177,,1st pc check,,DK
+7/15/26,2,J2501,mill 4,6:18p,25 min,chip conv jam,maint called,,RM
+7/15/26,nights,2505,mill 3,8:27 PM,11m,tool broke,2nd time today,,TW
+7/15/26,2,2509,Brake 1,8:29 PM,~35,Setup long,,,JT
+7/16/26,1,2510,Weld 1,6:20,29 min,wire feed,maint called,,CP
+7/16/26,1st ,2509,PC-1,6:47,162,bad finish,,,L.S.
+7/16/26,1st,2508,Turning ctr 2,8:37,24,coolant low,,,DK
+7/16/26,1st ,2508,CNC lathe 3,11:32a,13 min,broke endmill,ran slow after,,L.S.
+2026-07-16,1st,2509,Laser,1:20p,79m,waiting on parts from laser,reset,,DK
+7/16/2026,2ND,2506,L-3,2:18p,219,axis alarm,,,mb
+7/16/26,2,2511,L-3,20:56,26 min,see Mike,,,mb
+7/17/26,Day,J2512,mill 4,6:49 AM,22m,"bad finish, chgd tool",,,JT
+7/17/26,1st,J2503,M-1,7:40 AM,34,set up,2nd time today,,RM
+7/17/26,2ND,2506,CNC mill 4,3:42 PM,22 min,worn tool,,,JT
+7/17/26,nights,2506,VMC 2,16:11,149,Setup long,CMM busy,,JT
+7/17/26,2,#2510,Laser table,4:12p,~80,lens dirty,,,DK
+7/17/26,2ND,2503,M-4,16:31,49 min,,1st pc check,,DK
+17-Jul,2nd,2509,Welder 1,4:42 PM,36,wire feed,reset,,JT
+7/17/26,nights,2513,Welder 2,5:06p,31m,bad tip,reset,,mb
+7/17/2026,nights,2503,SW-1,19:32,36,coolant low,reset,,L.S.
+7/20/26,Day,2507,Laser,8:24a,59 min,no stock,,,TW
+7/20/26,Day,2508,CNC lathe 3,1112,23,tool broke,ran slow after,,mb
+7/20/26,Day,#2512,VMC 4,12:19,29,broke endmill,maint called,3 pcs,mb
+7/20/26,1st ,2514,mill 3,1241,27,chip conv jam,2nd time today,,L.S.
+7/20/2026,1,2514,mill 1,1:06p,59,down,2nd time today,,CP
+7/20/26,2,#2513,LZ-1,18:06,53,no stock,,,TW
+7/20/26,2nd,J2508,M-2,8:06 PM,42,worn tool,ran slow after,,CP
+7/20/26,2ND,2515,press brake 1,8:22p,90,hyd leak,,2 pc,L.S.
+2026-07-20,2ND,2511,CNC lathe 3,8:58 PM,159,turret alarm,maint called,3,RM
+7/21/2026,1st ,J2508,L-2,10:11 AM,26,Setup long,maint called,,JT
+7/21/26,1st,job 2513,W-3,12:42p,37,see Mike,fixed it,,CP
+7/21/26,2,J2509,Welder 3,3:48p,17,out of gas,,,JT
+7/21/26,2nd,#2511,CNC lathe 3,16:07,13 min,insert chipped,,,mb
+7/21/26,2,job 2511,Turning ctr 3,17:18,68 min,setup,waiting on QC,,CP
+7/21/26,2ND,job 2510,Coating,5:33p,107,gun clogged,,,JT
+2026-07-22,Day,2513,Laser table,7:48 AM,39,lens dirty,,,CP
+22-Jul,1,#2508,M-1,8:21,~8,worn tool,,,DK
+7/22/26,1,#2513,W-3,8:27a,43,wire feed,,,JT
+7/22/26,1,2509,Brake 2,1015,54,changeover,,,JT
+22-Jul,2nd,J2512,CNC mill 2,3:20 PM,11,broke endmill,,,mb
+7/22/26,2nd,#2512,M-3,3:35p,37 min,setup,2nd time today,,TW
+7/22/26,nights,#2514,VMC 3,5:50 PM,20,broke endmill,maint called,,mb
+7/22/26,2nd,job 2507,Lazer,5:56p,81,lens dirty,reset,,DK
+7/22/26,2ND,2508,CNC mill 4,6:00 PM,9,insert chipped,fixed it,,TW
+7/22/26,2nd,job 2507,Weld booth 1,7:58 PM,~40,out of gas,ran slow after,,L.S.
+7/22/2026,2ND,2508,mill 3,8:22p,23 min,changeover,,,JT
+7/23/26,1,2508,M-3,6:48a,81,set up,,,TW
+7/23/26,1,2508,Mill 1,8:31a,30,broke endmill,maint called,,RM
+23-Jul,1st,2515,Powder coat,11:38a,105,oven temp,maint called,5 pcs,mb
+7/23/26,1st ,2512,Mill 2,12:19,47,changeover,,,JT
+23-Jul,2ND,2510,W-2,2:50 PM,17 min,wire feed,,,L.S.
+7/23/26,2,2513,W-2,3:13p,57 min,wire feed,,,RM
+7/23/26,2ND,#2516,LZ-1,3:41 PM,89,lens dirty,,,JT
+7/23/2026,2ND,J2513,weld cell 1,5:07p,17,,,,DK
+7/23/26,2ND,2509,Powder coat,17:39,121m,bad finish,maint called,4,L.S.
+2026-07-23,2ND,J2513,Lazer,6:26p,53m,no stock,reset,,JT
+7/24/26,1st ,#2509,Laser,6:31a,43,waiting on parts from laser,,,TW
+7/24/2026,Day,#2508,L-3,6:57a,10,chip conv jam,,,mb
+7/24/26,Day,#2508,mill 3,7:50,12 min,"bad finish, chgd tool",reset,,JT
+7/24/26,1st,job 2508,Mill 4,8:54a,35,changeover,no one to check,,JT
+24-Jul,1st,#2513,Weld booth 3,12:40,37,out of gas,ran slow after,,mb
+7/24/2026,2,2514,M-3,2:11p,20,tool broke,ran slow after,5 pcs,RM
+7/24/26,2ND,2514,CNC lathe 2,14:46,27 min,coolant pump,reset,,JT
+7/24/26,2nd,job 2508,Lathe 1,3:21 PM,~107,setup,,,L.S.
+7/24/26,2ND,J2515,PB-1,3:36 PM,20,down,2nd time today,,CP
+2026-07-24,nights,J2508,CNC lathe 1,15:48,37,,first article,,CP
+7/24/2026,2ND,J2514,L-2,5:04 PM,23,insert chipped,reset,,JT
+7/24/2026,2nd,2508,M-2,19:25,11,chip conv jam,,,L.S.
+7/27/26,1,2509,W-3,8:38,45 min,out of gas,,,DK
+2026-07-27,1st,2508,mill 3,9:22 AM,26,drill broke,reset,2,mb
+7/27/26,1st ,2508,M-2,1222,28,broke endmill,reset,,L.S.
+2026-07-27,1st ,#2517,M-1,12:22,35 min,,,,CP
+7/27/26,1st ,J2514,CNC mill 1,12:55p,13m,Setup long,,,RM
+7/27/26,nights,2517,M-3,15:10,116 min,waiting,QC gone home,,RM
+2026-07-27,2,2515,PB-1,18:32,44,Setup long,,,TW
+2026-07-27,2,2508,M-2,7:38 PM,55,changeover,ran slow after,,JT
+28-Jul,1st ,J2513,Laser,9:28 AM,76,assist gas,,,RM
+28-Jul,nights,#2508,Lathe 2,16:47,34 min,worn tool,reset,,L.S.
+7/28/2026,2ND,job 2508,CNC lathe 3,4:47 PM,48,waiting,wait on insp,,L.S.
+7/29/26,2nd,2508,Lathe 2,5:14 PM,19,coolant low,,,TW
+7/29/26,2nd,#2513,Weld 2,6:50p,23,no material,,,JT
+7/29/26,nights,2508,lathe 3,9:19p,18,worn tool,,,DK
+8/3/26,nights,job 2521,Weld booth 2,3:21 PM,35,no stock,2nd time today,,mb
+8/4/26,1st ,2518,W-2,11:04a,29,bad tip,,1 pc,DK
+8/4/26,Day,2519,Turning ctr 2,11:54a,22,chip conv jam,ran slow after,,CP
+8/4/2026,2ND,2521,Weld 1,3:45 PM,49m,wire feed,,,RM
+8/5/2026,Day,2519,M-1,8:35 AM,11,insert chipped,ran slow after,5 pcs,L.S.
+8/5/26,Day,2519,L-1,10:16 AM,28 min,chips,2nd time today,,L.S.
+6-Aug,1st ,J2520,W-3,8:46a,58,bad tip,ran slow after,,JT
+8/6/26,1st ,2520,paint line,9:49 AM,58,gun clogged,maint called,3 pc,CP
+8/6/2026,1,2523,LZ-1,10:24a,36 min,nozzle,,,CP
+2026-08-06,2ND,J2520,Weld booth 2,6:29p,11,birdnest,,,RM
+2026-08-06,2,J2521,Welder 2,1920,19,bad tip,maint called,,L.S.
+8/7/2026,1st ,2521,Welder 2,7:33,43 min,,2nd time today,,L.S.
+8/7/26,1,2525,mill 2,8:58 AM,23,drill broke,ran slow after,3 pc,CP
+8/7/26,Day,2522,VMC 1,9:47,25,coolant low,fixed it,,TW
+8/7/26,nights,2522,Mill 1,14:50,25 min,waiting,maint called,,JT
+8/10/26,1,2522,CNC mill 2,8:24,166 min,turret alarm,,,mb
+8/10/2026,1st,2521,Weld booth 2,9:27a,23,out of gas,maint called,,L.S.
+8/10/26,Day,2520,Brake 1,9:42,58,setup,fixed it,,JT
+8/10/26,1st ,J2521,laser,11:36 AM,78,tip up crash,ran slow after,,RM
+8/10/26,2nd,job 2526,CNC mill 2,2:40p,~11,chip conv jam,,,CP
+8/10/26,2,2525,SW-1,15:34,16,chip conv jam,ran slow after,,mb
+8/10/26,2nd,#2526,mill 3,17:07,54,setup,maint called,,mb
+8/11/26,nights,2521,Weld 2,1458,25 min,birdnest,,,JT
+2026-08-11,nights,2525,VMC 2,2106,11 min,"bad finish, chgd tool",fixed it,,RM
+8/12/26,1,2523,weld cell 1,6:22a,91,see Mike,,,L.S.
+12-Aug,1st,job 2523,W-3,9:19a,20,bad tip,,,DK
+8/12/2026,1st,2525,mill 4,10:04 AM,51,Setup long,,,L.S.
+8/12/26,1st ,2520,W-1,1155,21,,fixed it,,CP
+8/13/26,1,2525,mill 3,0810,113,changeover,,,CP
+8/13/26,Day,2526,mill 2,1016,30,worn tool,ran slow after,,RM
+2026-08-13,Day,2520,W-1,12:37p,~35,waiting on parts from laser,,,TW
+8/13/2026,2ND,2525,CNC mill 2,2:59p,14 min,broke endmill,ran slow after,,L.S.
+8/13/2026,2ND,job 2525,M-1,16:03,81m,setup,2nd time today,,RM
+8/14/26,1st ,2523,LZ-1,8:07a,86m,lens dirty,,,L.S.
+8/14/26,1st,2523,Press brk 2,9:01 AM,23,setup,2nd time today,,RM
+8/14/26,Day,2520,brake 2,10:08 AM,61m,changeover,reset,,CP
+14-Aug,nights,#2526,L-2,14:41,38,air alarm,reset,,mb
+8/14/26,2nd,#2526,lathe 1,2:43p,22,insert chipped,,,RM
+8/14/26,2nd,2520,PC-1,21:09,71,oven temp,fixed it,,RM
+17-Aug,Day,#2526,Mill 3,7:31,12,"bad finish, chgd tool",reset,,JT
+17-Aug,Day,2525,SW-1,10:25 AM,33,waiting on parts from laser,maint called,,JT
+8/17/26,1,job 2528,M-4,1:21p,20,coolant low,,,CP
+8/17/26,2,#2527,Weld 3,14:20,~32,out of gas,2nd time today,,RM
+8/17/26,2ND,J2526,M-1,3:14 PM,47,drill broke,,,RM
+8/17/26,nights,job 2527,W-1,16:03,29,out of gas,,,DK
+17-Aug,2ND,2526,M-2,19:50,64,waiting,no one to check,,TW
+18-Aug,1st,#2527,Weld 2,12:55,31 min,birdnest,ran slow after,,DK
+8/19/26,1st ,2526,lathe 1,7:17a,~14,worn tool,fixed it,,JT
+8/19/2026,Day,J2529,Lazer,11:12a,43,laser alarm,,2,CP
+8/19/2026,1st,J2528,Mill 4,11:13a,38 min,worn tool,2nd time today,6,L.S.
+2026-08-19,nights,#2530,saw,2:05p,8 min,coolant pump,,,JT
+8/19/2026,2ND,,PB-2,4:14p,26,,fixed it,,JT
+8/20/2026,1st,2527,weld cell 2,6:47a,24,see Mike,2nd time today,,mb
+8/20/2026,1st,2530,CNC mill 4,7:13,37 min,setup,2nd time today,,TW
+8/20/26,1,J2531,Laser table,8:31a,61 min,compressor,fixed it,,JT
+8/20/26,1,2526,L-2,12:02p,16,coolant pump,,,RM
+20-Aug,Day,#2526,Lathe 2,12:29p,18,worn tool,fixed it,,DK
+8/20/26,2ND,2530,mill 3,1645,20m,insert chipped,,,TW
+8/20/26,nights,2526,lathe 3,4:54 PM,22,chips,fixed it,,mb
+20-Aug,2,2526,VMC 2,6:29p,25,"bad finish, chgd tool",fixed it,,CP
+8/20/26,nights,job 2527,deburr,6:34 PM,~19,dust collector,ran slow after,,RM
+8/21/26,1,J2527,Weld booth 2,8:46 AM,100,down,,,mb
+8/21/26,1st ,2530,mill 2,10:30a,151,changeover,,,mb
+8/21/26,1st,2526,Lathe 1,11:04 AM,33m,changeover,2nd time today,,JT
+2026-08-21,nights,2531,Laser table,2:58p,56 min,waiting on stock,reset,,CP
+2026-08-21,2,job 2526,L-3,4:14p,45 min,Setup long,1st pc check,,L.S.
+24-Aug,1,J2530,Mill 2,6:52a,122 min,turret alarm,,,L.S.
+8/24/26,1,2529,LZ-1,10:32a,63m,laser alarm,2nd time today,,CP
+8/24/26,2ND,job 2530,VMC 2,2:30 PM,43,chips,,,RM
+8/24/2026,2nd,2530,band saw,17:41,25,no stock,fixed it,,TW
+8/25/26,2,2530,M-2,8:59p,27,chips,2nd time today,,mb
+8/26/26,2ND,2530,SW-1,1717,25,waiting on stock,,,mb
+8/27/2026,2,J2532,M-1,14:35,~40,chip conv jam,,,CP
+8/27/26,2,2532,mill 1,15:15,18,tool broke,,2 pcs,RM
+8/27/26,2nd,#2530,CNC mill 2,3:50 PM,76,set up,CMM busy,,L.S.
+8/28/2026,1st ,#2534,mill 4,7:32 AM,49,chips,fixed it,,RM
+8/31/26,1,job 2532,CNC lathe 3,12:51,15 min,tool broke,ran slow after,3 pcs,mb
+8/31/26,1st ,job 2533,PB-2,1:05p,32 min,no stock,,,DK
+8/31/26,Day,2532,M-3,1:50p,45,worn tool,ran slow after,,DK
+8/31/26,2nd,job 2534,VMC 3,3:06p,58,Setup long,1st pc check,,mb
+8/31/26,nights,2533,Lazer,3:23p,23,waiting on parts from laser,fixed it,,JT
+8/31/26,2ND,2532,Lathe 3,16:55,65,,wait on insp,,TW
+8/31/2026,2,,Weld 2,5:38p,27,out of gas,,,RM
+2026-08-31,2nd,J2534,M-4,20:34,41,down,,,mb
+9/1/26,1st,,L-2,8:45 AM,16,chips,,,RM
+2026-09-01,1st,2535,LZ-1,8:58,26 min,air alarm,reset,,CP
+9/1/26,1st ,#2534,M-3,10:33a,29,set up,wait on insp,,L.S.
+1-Sep,2ND,2532,M-3,2:44 PM,22,broke endmill,maint called,,JT
+9/1/26,2,job 2532,M-2,3:47p,39,insert chipped,,2 pcs,CP
+9/1/26,2,job 2534,VMC 2,16:29,18,drill broke,2nd time today,,mb
+9/1/26,2nd,#2532,VMC 1,4:36 PM,36,,,,JT
+9/1/26,2,J2533,PB-2,19:08,40,Setup long,,,DK
+2026-09-02,Day,J2533,brake 2,11:37a,138,changeover,,,JT
+9/2/26,1st ,2535,weld cell 3,12:37 PM,15,wire feed,,,RM
+2-Sep,nights,#2536,CNC lathe 1,5:39p,44,still setting up,ran slow after,,DK
+9/2/2026,nights,2533,Powder coat,8:28p,124 min,gun clogged,fixed it,,TW
+9/3/2026,1,2533,Weld 2,7:57 AM,109 min,waiting on stock,fixed it,,mb
+9/3/26,1st,2536,M-2,8:53,19m,chips,,,RM
+9/3/26,nights,2536,VMC 2,14:59,38,,ran slow after,,CP
+9/3/26,2,2532,L-1,3:58p,105m,down,,,TW
+9/3/26,2nd,2534,Mill 2,17:09,108 min,Setup long,,,RM
+9/3/26,2,job 2534,CNC mill 4,6:08p,87,setup,,,JT
+9/3/26,2nd,2534,M-3,18:11,53,drill broke,2nd time today,,mb
+9/3/26,2nd,J2535,W-1,7:12 PM,26 min,out of gas,,,RM
+9/3/26,2ND,2535,Laser table,9:21 PM,175,assist gas,,,RM
+2026-09-04,1st,,Grinder,7:05 AM,15,dust collector,maint called,,TW
+2026-09-04,1st,,VMC 2,7:44a,31,"bad finish, chgd tool",,,TW
+9/4/26,1st,2535,W-2,8:08,39,out of gas,reset,1 pcs,L.S.
+9/4/26,1st,2533,W-3,11:31 AM,12 min,bad tip,maint called,,TW
+9/4/26,1st ,J2533,weld cell 2,12:05,23 min,bad tip,,,TW
+9/4/26,2ND,job 2536,CNC lathe 3,4:23 PM,~71,setup,wait on insp,,RM
+9/4/26,2ND,job 2534,M-2,18:22,19,see Mike,,,DK
+9/4/2026,nights,2534,CNC mill 1,20:14,44,coolant low,2nd time today,,mb
+9/4/26,2ND,2533,Weld booth 3,9:01p,34,bad tip,reset,,DK
+9/8/26,2ND,J2536,Lathe 3,14:02,35 min,set up,,,TW
+2026-09-08,2ND,#2538,PB-1,14:05,68,changeover,,,CP
+9/8/2026,2nd,2536,M-2,3:46p,18 min,insert chipped,,,TW
+9/8/26,2ND,2538,Laser table,7:00 PM,101,nozzle,,,JT
+9/8/26,2,2536,CNC mill 1,7:04 PM,92,,1st pc check,,RM
+9/8/26,2ND,,M-2,19:09,57,still setting up,QC gone home,,TW
+2026-09-08,2nd,2538,PC-1,20:36,77,oven temp,,,DK
+9/9/26,1st ,2538,Brake 1,8:54a,179m,backgauge,fixed it,,TW
+9/9/2026,2ND,2532,CNC mill 3,4:26 PM,42 min,"bad finish, chgd tool",,,TW
+9/9/26,nights,2536,VMC 2,4:27 PM,59,setup,1st pc check,,TW
+9/9/26,nights,2532,M-2,5:36 PM,87,insert chipped,maint called,,mb
+9-Sep,2ND,2536,M-4,5:47p,112,waiting,QC gone home,,DK
+9/9/26,2nd,2538,W-3,7:07 PM,18,bad tip,,1,CP
+2026-09-10,1st ,J2539,weld cell 2,6:39a,25,no material,,,L.S.
+9/10/26,1,#2536,Turning ctr 2,7:06,34 min,coolant low,,,mb
+9/10/26,Day,#2538,press brake 1,9:20,85,changeover,maint called,,mb
+9/10/26,1,job 2539,Lazer,1301,30,assist gas,,,L.S.
+9/10/26,1,2540,VMC 4,1:09p,16,tool broke,ran slow after,2 pcs,RM
+9/10/26,2,2541,Mill 2,4:14 PM,185,axis alarm,,,CP
+9/10/26,2,J2541,mill 2,4:57 PM,49 min,,2nd time today,,CP
+9/10/2026,nights,2536,mill 4,17:24,62,compressor,ran slow after,,TW
+9/10/26,2nd,job 2540,M-2,17:34,23,broke endmill,reset,2 pcs,mb
+9/10/26,2ND,job 2536,M-3,1825,27,drill broke,maint called,,CP
+11-Sep,Day,2537,Press brk 1,8:25,56,Setup long,maint called,,TW
+9/11/26,1st,J2536,Lathe 1,1106,14,insert chipped,,3 pcs,DK
+9/11/26,2nd,#2536,VMC 1,3:34 PM,31,coolant low,,,RM
+9/11/2026,nights,job 2541,CNC mill 3,1646,71 min,changeover,QC gone home,,mb
+9/11/2026,nights,2536,M-2,5:21 PM,37,Setup long,ran slow after,,mb
+9/11/26,2,2541,VMC 4,5:51 PM,62,Setup long,maint called,,DK
+9/14/26,1st ,J2541,VMC 3,7:23 AM,16 min,insert chipped,,,DK
+9/14/26,2nd,#2541,M-1,2:20p,56,setup,,,L.S.
+9/14/2026,nights,2540,mill 3,15:33,42 min,setup,CMM busy,,TW
+9/14/26,2ND,2541,CNC mill 2,6:46 PM,54 min,set up,QC gone home,,L.S.
+9/15/2026,1st,2541,Mill 1,6:36,21,set up,wait on insp,,mb
+9/15/2026,1st ,2540,mill 3,1:02p,25 min,tool broke,2nd time today,,TW
+9/15/2026,2,2544,LZ-1,15:58,138,low air,,,JT
+9/15/2026,nights,2541,M-3,4:43p,28 min,coolant low,,,mb
+9/15/26,2ND,J2539,GR-1,17:03,21 min,wheel,,,JT
+9/16/26,1,2540,M-2,7:50,48 min,changeover,CMM busy,,JT
+2026-09-16,1st ,2541,M-1,8:32 AM,21,Setup long,2nd time today,,L.S.
+9/16/26,2ND,2546,Coating,16:04,39,chain stopped,,4 pcs,L.S.
+16-Sep,2ND,2541,VMC 3,4:13 PM,~74,setup,first article,,DK
+16-Sep,2ND,,Mill 1,5:14p,24,chips,fixed it,,mb
+9/16/26,2,#2540,VMC 1,5:29p,29 min,"bad finish, chgd tool",2nd time today,,CP
+16-Sep,nights,,CNC mill 3,7:29p,~76,,no one to check,,L.S.
+9/17/2026,Day,#2545,M-1,10:14a,55,setup,fixed it,,mb
+9/17/26,1st ,job 2545,Mill 4,11:03,40,setup,2nd time today,,CP
+9/17/26,1,2540,M-2,1341,31,set up,,,TW
+9/17/26,2,#2547,M-3,4:32 PM,70,,waiting on QC,,CP
+9/17/2026,2nd,#2542,Lazer,6:11 PM,18 min,air alarm,2nd time today,,DK
+9/18/26,1st,#2543,SW-1,9:44 AM,10,coolant low,,,CP
+9/18/26,1,2546,PB-2,11:01,117 min,oil hot,fixed it,,TW
+9/18/26,Day,job 2540,mill 2,11:48a,15,tool broke,,,JT
+9/18/2026,Day,2543,saw,1:58p,24,no material,,,L.S.
+9/18/26,2nd,2540,M-1,1419,21,waiting,waiting on QC,,JT
+2026-09-18,2,J2540,CNC mill 2,4:51p,104,set up,1st pc check,,JT
+9/18/26,2,#2543,Mill 3,17:17,45,low air,reset,,mb
+9/18/2026,2ND,2541,M-4,17:27,80,,wait on insp,,TW
+9/18/26,2nd,#2540,M-4,6:13p,22,"bad finish, chgd tool",maint called,,JT
+18-Sep,2ND,J2547,saw,8:40 PM,31,waiting on parts from laser,,,CP
+2026-09-21,1st,2545,M-3,7:20 AM,16,see Mike,,,L.S.
+9/21/26,1st,job 2543,band saw,7:54 AM,61 min,no material,2nd time today,,JT
+9/21/26,1st,J2547,CNC mill 2,11:08,54 min,setup,no one to check,,RM
+2026-09-21,1st,#2548,Press brk 2,12:08 PM,~142,hyd leak,,,DK
+9/21/2026,2nd,#2543,Saw,2:47 PM,16 min,chip conv jam,,,TW
+9/21/26,nights,#2547,M-2,4:33 PM,87 min,setup,CMM busy,,DK
+9/21/26,2ND,2543,mill 4,4:44p,85,Setup long,wait on insp,,JT
+9/21/26,2ND,2543,mill 2,1915,25 min,?,reset,,L.S.
+9/21/2026,2ND,job 2547,VMC 2,21:02,~9,coolant low,,,L.S.
+22-Sep,Day,2544,PB-2,9:54a,36,no stock,,,CP
+9/22/26,1st ,2549,laser,1339,1 hr,waiting on parts from laser,reset,,JT
+2026-09-22,2ND,2547,M-4,1550,101 min,still setting up,CMM busy,,L.S.
+9/22/26,2,2543,M-1,5:51p,179 min,changeover,CMM busy,,mb
+9/23/2026,Day,2545,mill 4,9:02a,48 min,Setup long,2nd time today,,RM
+2026-09-23,Day,2548,PB-1,1011,~58,set up,maint called,,TW
+9/23/26,1st,J2547,Saw,11:53a,15,no stock,ran slow after,,TW
+23-Sep,2ND,2548,press brake 2,19:32,~65,oil hot,ran slow after,,mb
+9/23/26,2,2544,W-2,7:50p,46,wire feed,,,JT
+9/23/26,nights,J2547,band saw,8:18 PM,24m,waiting on parts from laser,maint called,,L.S.
+24-Sep,1,#2549,Weld booth 3,0659,19,bad tip,,,JT
+9/24/2026,1,J2547,SW-1,7:10a,22,coolant low,ran slow after,,mb
+9/24/2026,1,2547,VMC 1,11:34,45m,coolant pump,,,RM
+24-Sep,1st ,2547,Saw,1319,63 min,waiting on parts from laser,,,L.S.
+24-Sep,Day,2550,M-2,1:49 PM,11m,tool broke,maint called,5,mb
+9/24/26,1st ,2550,M-4,1:50 PM,65 min,changeover,reset,,TW
+9/24/26,1,job 2547,saw,13:55,42,coolant low,reset,,DK
+24-Sep,2,2544,LZ-1,2:52p,127,laser alarm,,2 pcs,L.S.
+9/24/26,2nd,2550,Mill 4,3:33p,105,,wait on insp,,TW
+9/24/26,nights,2545,Saw,5:43 PM,48,chip conv jam,,,RM
+2026-09-24,2ND,#2549,weld cell 2,18:35,22m,out of gas,,,TW
+9/24/26,2,2544,W-1,1843,31 min,bad tip,,,DK
+9/24/26,nights,2550,mill 2,7:40 PM,67m,setup,first article,,TW
+2026-09-24,2ND,J2548,brake 2,19:58,~48,oil hot,ran slow after,,RM
+9/24/26,2nd,2546,Laser,20:24,146 min,assist gas,fixed it,,DK
+9/24/2026,2ND,,W-2,20:28,59 min,wire feed,,,mb
+9/25/26,1,2552,Weld booth 1,7:22a,56,bad tip,,,mb
+9/25/26,1st ,#2552,LZ-1,7:24,51,waiting on stock,reset,,DK
+9/25/2026,1st,J2550,M-4,8:24,12 min,drill broke,2nd time today,,RM
+9/25/26,2nd,2547,Saw,3:18 PM,38,waiting on stock,fixed it,,L.S.
+9/25/26,2ND,2547,M-1,6:09 PM,107,waiting,maint called,,L.S.
+9/28/26,1,2550,VMC 3,6:15a,~8,coolant low,,,CP
+9/28/26,1st,2551,laser,6:18a,66 min,waiting on stock,,,L.S.
+9/28/2026,nights,2548,press brake 1,15:24,24 min,down,ran slow after,,TW
+9/28/2026,2,2550,mill 2,4:28 PM,~52,,first article,,DK
+28-Sep,nights,2549,Welder 1,6:08 PM,20m,no material,2nd time today,,JT
+9/28/26,2,2548,W-1,21:27,54,out of gas,,,DK
+9/30/26,1st ,J2553,W-1,7:34,29,see Mike,,,mb
+9/30/26,1st,2550,mill 3,8:33 AM,10,tool broke,,5,CP
+2026-09-30,nights,job 2551,LZ-1,4:29 PM,25,no material,,,mb
+9/30/26,2,job 2550,Mill 4,4:59p,93 min,setup,,,DK
+9/30/26,2nd,,paint line,5:33p,161,oven temp,,15 pc,TW
+9/30/2026,2,J2552,Weld 2,8:08 PM,24,birdnest,,,JT
+10/1/26,1st ,2554,weld cell 3,7:48a,10,bad tip,maint called,,TW
+10/1/26,Day,job 2550,CNC mill 3,10:47a,19,"bad finish, chgd tool",2nd time today,5,L.S.
+10/1/2026,Day,job 2554,LZ-1,12:09p,70,nozzle,,4,L.S.
+10/1/2026,2ND,job 2550,VMC 4,6:18p,121 min,changeover,,,TW
+1-Oct,nights,2554,Brake 1,6:47p,102 min,ram drift,,,DK
+10/1/26,2,2552,weld cell 1,8:28 PM,25,wire feed,,,L.S.
+10/2/2026,1st ,2553,Laser,7:02a,19,waiting on parts from laser,,,JT
+10/2/26,2,2550,Mill 3,2:24p,53,,,,CP
+10/2/2026,nights,J2550,Mill 4,4:33p,25 min,setup,QC gone home,,JT
+10/2/26,2nd,job 2550,Mill 2,5:29 PM,101,changeover,QC gone home,,TW
+10/2/26,2,job 2554,Weld booth 2,6:30p,9 min,bad tip,maint called,,mb
+10/5/26,1,2550,VMC 1,6:47 AM,20m,"bad finish, chgd tool",,5 pcs,CP
+10/5/26,Day,job 2550,mill 2,12:46,22,chip conv jam,,,RM
+2026-10-06,1st,J2554,brake 2,7:21a,9,Setup long,,,CP
+10/6/26,1st ,2554,Welder 3,1350,40,birdnest,,,DK
+10/6/26,2,2550,Mill 1,3:54p,63,setup,QC gone home,,RM
+10/6/26,2nd,job 2550,CNC mill 1,21:04,20,broke endmill,,3,CP
+10/7/26,Day,2553,brake 2,9:11,116,oil hot,,,DK
+10/7/26,1st ,#2554,GR-1,12:26,9,belt broke,,,DK
+10/8/26,2nd,,CNC mill 3,3:03p,70,set up,CMM busy,,mb
+10/9/2026,1st,,Powder coat,9:43a,~54,oven temp,2nd time today,,CP
+10/9/26,Day,2556,VMC 4,9:52 AM,~27,waiting,wait on insp,,JT
+10/9/2026,Day,2553,PB-2,1109,48,changeover,,,CP
+10/9/26,1st ,2557,VMC 3,12:01 PM,18,,QC gone home,,L.S.
+10/9/26,1,2556,VMC 1,12:36p,79,down,reset,,mb
+10/9/26,2nd,job 2553,Welder 2,4:32 PM,16,bad tip,,,DK
+10/9/2026,2nd,2558,W-3,5:09 PM,16,out of gas,,,DK
+2026-10-09,2nd,job 2555,press brake 2,1733,66,set up,maint called,,mb
+10/12/26,Day,2557,Mill 4,6:53,47,?,2nd time today,,CP
+10/12/26,1st ,job 2556,M-1,10:48 AM,13 min,setup,waiting on QC,,CP
+10/12/26,1st,#2558,W-2,11:52a,42,wire feed,,,DK
+10/12/2026,Day,2558,W-2,12:46p,22,birdnest,maint called,,RM
+10/12/26,2,#2556,Turning ctr 1,3:37 PM,63 min,,,,L.S.
+10/12/26,2,2556,Mill 2,4:33p,80,setup,waiting on QC,,mb
+2026-10-12,2ND,2553,Press brk 2,5:49p,~24,changeover,,,TW
+10/12/2026,2nd,2558,PC-1,8:52 PM,128,bad finish,maint called,,JT
+10/13/26,1,2560,W-3,9:23,89,no material,,,CP
+10/13/2026,2nd,2556,M-4,1526,103,Setup long,wait on insp,,JT
+2026-10-13,2ND,#2558,W-2,21:15,44,down,,,RM
+10/14/26,1st ,job 2556,Lathe 1,6:15a,319m,axis alarm,,,mb
+10/14/26,1st ,J2556,VMC 1,6:36 AM,51 min,still setting up,2nd time today,,DK
+10/14/26,1st,,Lazer,8:08 AM,62m,laser alarm,,,TW
+10/14/26,Day,2561,M-3,9:20a,26,setup,no one to check,,L.S.
+10/14/26,1st,#2560,GR-1,10:09,24 min,belt broke,2nd time today,,mb
+10/14/26,1,2556,CNC mill 2,10:34 AM,24,chips,,,mb
+10/14/2026,2nd,2556,CNC lathe 2,15:34,73,still setting up,first article,,RM
+10/14/26,2,2561,M-1,4:08 PM,115,,waiting on QC,,DK
+10/14/2026,2ND,2556,M-2,4:15p,132,setup,first article,,DK
+10/14/26,nights,2557,Lathe 3,4:17p,103,Setup long,wait on insp,,TW
+10/14/26,2ND,2556,L-3,18:37,27,coolant pump,,,JT
+10/14/26,2ND,2558,Lazer,8:39p,62,assist gas,,,RM
+10/15/26,2nd,2556,VMC 1,4:22p,109,Setup long,first article,,RM
+10/15/26,2nd,2561,mill 4,18:38,87 min,,first article,,CP
+10/15/2026,nights,2560,PB-1,7:47 PM,66,oil hot,,,JT
+10/16/26,2,J2562,Lathe 2,16:18,91,set up,no one to check,,JT
+10/16/2026,2nd,2559,weld cell 3,8:56p,25 min,,,,L.S.
+10/19/26,2nd,J2558,LZ-1,2:15p,77,no material,,,RM
+10/19/26,nights,job 2562,M-2,4:03p,10,chips,ran slow after,,L.S.
+10/19/26,2nd,2562,Mill 3,9:00p,~14,tool broke,ran slow after,,L.S.
+10/19/2026,2ND,2561,Mill 4,9:20p,33,broke endmill,maint called,2 pc,TW
+10/20/26,1st ,job 2560,brake 1,12:38 PM,70,waiting on parts from laser,,,TW
+20-Oct,Day,job 2558,Oven,12:39p,163,chain stopped,maint called,,L.S.
+10/20/2026,1st,J2558,W-1,1:30 PM,27,bad tip,reset,,L.S.
+10/20/26,2nd,2560,brake 2,2:09 PM,~96,changeover,,,JT
+10/20/26,2ND,2558,weld cell 3,16:53,9,wire feed,,,CP
+20-Oct,nights,job 2561,VMC 3,17:09,~52,?,2nd time today,,mb
+10/20/26,2ND,2562,L-1,5:11 PM,84,waiting,QC gone home,,DK
+10/20/2026,nights,2559,W-3,6:29 PM,25,see Mike,reset,,TW
+21-Oct,1st,2559,Coating,7:36 AM,165 min,oven temp,,2 pcs,DK
+10/21/26,1st ,2561,CNC mill 1,10:18a,21 min,"bad finish, chgd tool",,,L.S.
+10/21/26,2,2560,LZ-1,14:50,79,assist gas,,3 pcs,DK
+22-Oct,1st ,2563,mill 4,9:51a,19,Setup long,wait on insp,,JT
+10/22/26,1st ,2559,Press brk 2,11:06a,29,Setup long,,,mb
+10/22/26,1,2562,Turning ctr 1,12:14 PM,24,setup,wait on insp,,RM
+10/22/26,2ND,2561,M-2,4:24 PM,64,changeover,CMM busy,,JT
+22-Oct,2nd,J2562,Lathe 2,5:07p,65,turret alarm,fixed it,,TW
+10/23/2026,Day,2563,mill 1,6:40,24 min,broke endmill,ran slow after,,DK
+10/23/26,2nd,2561,M-4,2:25 PM,19,insert chipped,fixed it,3 pcs,DK
+10/23/26,nights,#2561,M-4,3:53 PM,106,,2nd time today,,mb
+10/23/26,2ND,job 2561,VMC 3,4:28 PM,37 min,setup,fixed it,,JT
+23-Oct,nights,2561,Mill 3,6:19p,42,Setup long,reset,,CP
+10/23/26,2,job 2561,M-2,7:31p,85 min,changeover,reset,,L.S.
+10/23/26,nights,2563,CNC mill 3,2025,16,worn tool,,,L.S.
+10/26/2026,nights,2559,Press brk 2,16:11,36,set up,,,DK
+28-Oct,1st ,job 2563,M-4,12:19,~146,axis alarm,,,mb
+10/28/26,2,#2563,VMC 4,5:15 PM,143,Setup long,waiting on QC,,RM
+10/30/26,Day,2564,M-1,8:40 AM,12,broke endmill,,,JT
+2026-10-30,nights,2564,mill 3,2:13p,41,changeover,reset,,TW
+30-Oct,2ND,2564,CNC mill 1,14:34,~12,broke endmill,reset,,mb
+11/2/26,1,2565,M-3,10:41 AM,29,compressor,,,L.S.
+11/2/2026,1st,J2565,mill 1,11:40 AM,12,chip conv jam,2nd time today,,DK
+11/2/26,1st,2564,mill 3,12:21,29,coolant low,,,mb
+11/2/26,2nd,2565,Lathe 3,17:58,28,tool broke,,,DK
+11/2/26,nights,,Lathe 3,19:35,122 min,Setup long,first article,,mb
+2026-11-03,1st ,#2564,mill 2,1154,17 min,coolant pump,maint called,,mb
+3-Nov,nights,2569,M-3,2:51p,28m,setup,waiting on QC,,JT
+11/3/26,2ND,2566,L-2,17:20,41,setup,wait on insp,,TW
+2026-11-03,2nd,2566,Lathe 2,6:46p,71,set up,reset,,JT
+11/3/26,2ND,2566,lathe 1,7:06 PM,47 min,waiting,1st pc check,,L.S.
+11/3/26,2ND,2564,M-1,8:53p,1 hr,Setup long,first article,,DK
+2026-11-04,1st,J2565,Mill 2,7:56a,43 min,tool broke,,,JT
+11/4/26,1,,mill 2,8:22a,27,drill broke,,,DK
+11/4/26,1,2566,lathe 3,9:30a,80,Setup long,ran slow after,,mb
+11/4/26,1st,2565,VMC 4,10:03,49m,setup,wait on insp,,CP
+11/4/26,1st ,#2565,Mill 2,1106,15,worn tool,2nd time today,,RM
+11/4/26,1,J2568,Laser,11:06a,98m,nozzle,maint called,,JT
+11/4/2026,1st,2566,Turning ctr 2,12:46p,31,worn tool,2nd time today,,L.S.
+11/4/2026,2,2569,CNC mill 4,3:39p,55 min,,,,CP
+11/4/26,2nd,J2571,VMC 4,3:40p,113,waiting,fixed it,,JT
+11/4/2026,2ND,2571,CNC mill 1,15:59,71,waiting,maint called,,L.S.
+11/4/26,2,2569,M-2,4:48p,82 min,,QC gone home,,CP
+11/4/26,2nd,2565,lathe 3,5:46 PM,100 min,still setting up,ran slow after,,mb
+11/4/26,nights,J2568,Weld 1,6:55 PM,22 min,waiting on parts from laser,reset,,mb
+11/4/26,2,2567,Press brk 1,9:21p,35,changeover,fixed it,,mb
+11/4/26,nights,J2568,paint line,21:24,40,gun clogged,,5 pc,mb
+11/5/2026,1st,,Deburr stn,8:58,54,dust collector,fixed it,,DK
+5-Nov,1,job 2566,Turning ctr 3,9:07,~11,broke endmill,ran slow after,,JT
+11/5/26,1st ,,CNC mill 1,9:32a,10,tool broke,maint called,,RM
+5-Nov,2,2568,W-3,2:16p,38,no stock,,,DK
+11/5/26,nights,2566,L-2,14:39,31 min,set up,QC gone home,,mb
+11/5/26,2,2570,CNC mill 3,1458,19 min,worn tool,,,JT
+11/5/2026,nights,J2565,CNC mill 2,1538,125 min,still setting up,no one to check,,RM
+11/5/26,2nd,J2569,Turning ctr 3,3:42p,52 min,still setting up,no one to check,,CP
+11/5/26,nights,2566,Turning ctr 3,17:30,46,insert chipped,,,CP
+11/5/26,2ND,2566,L-2,17:43,71,setup,1st pc check,,JT
+11/5/26,2ND,2564,CNC mill 1,5:53p,78,setup,wait on insp,,RM
+11/5/2026,nights,2564,M-3,17:59,78,setup,first article,,mb
+11/6/26,Day,job 2568,PB-2,9:14 AM,40 min,set up,,,L.S.
+6-Nov,Day,,VMC 1,11:14a,12 min,chips,maint called,,RM
+11/6/26,1st,2570,VMC 2,13:40,13,chips,fixed it,,mb
+11/6/2026,nights,2564,CNC mill 3,1450,23,set up,,,DK
+11/6/26,2,#2565,L-1,4:38p,54,setup,wait on insp,,mb
+11/6/26,nights,2570,CNC lathe 2,5:30 PM,149,setup,wait on insp,,RM
+11/6/26,2,2570,M-2,8:32 PM,32 min,"bad finish, chgd tool",,,mb
+11/6/26,2,#2570,L-1,8:51 PM,145m,still setting up,1st pc check,,DK
+9-Nov,Day,2570,M-2,6:23a,24 min,drill broke,,,mb
+11/9/26,1st ,2564,CNC mill 4,1152,39,broke endmill,,5,RM
+11/9/26,1st ,#2564,M-4,12:05 PM,32,still setting up,first article,,JT
+11/9/2026,2ND,2569,CNC lathe 1,14:02,176 min,axis alarm,,,CP
+11/9/26,2nd,J2564,M-1,2:49p,31,Setup long,wait on insp,,DK
+11/9/26,2,job 2565,CNC mill 1,1531,23,"bad finish, chgd tool",fixed it,,mb
+11/9/26,2nd,2569,lathe 1,3:41 PM,101,Setup long,1st pc check,,TW
+11/9/26,nights,J2572,M-2,16:49,70,Setup long,first article,,CP
+2026-11-09,2nd,J2565,Turning ctr 3,17:08,65,waiting,waiting on QC,,DK
+11/9/26,2,job 2568,press brake 1,7:19p,30m,setup,,,CP
+11/9/2026,2ND,job 2570,L-2,7:58p,76,setup,,,JT
+11/10/26,Day,job 2569,M-1,9:33a,20,worn tool,,,TW
+11/10/26,1st ,J2565,lathe 3,10:05,21 min,coolant pump,,,L.S.
+11/10/26,1st ,2565,M-4,11:45,24,chips,fixed it,,CP
+11/10/26,1,2573,Brake 1,12:00p,103,set up,maint called,,mb
+11/10/26,1st ,J2570,M-2,12:11,48,setup,,,DK
+11/10/26,Day,2572,Mill 2,12:57p,22,coolant pump,,,CP
+10-Nov,nights,2572,M-1,14:42,~40,air alarm,fixed it,,mb
+10-Nov,2,2564,VMC 4,3:53 PM,28,tool broke,,,RM
+11/10/26,2ND,job 2564,Mill 4,1635,65,setup,fixed it,,mb
+11/10/26,2,job 2570,M-1,1749,147 min,changeover,1st pc check,,RM
+10-Nov,2ND,2565,L-2,5:52p,158 min,changeover,waiting on QC,,JT
+11/10/2026,nights,,CNC mill 2,20:42,41,tool broke,fixed it,,CP
+10-Nov,2ND,2572,VMC 3,9:17p,22 min,broke endmill,,1,L.S.
+11/11/26,1,2571,CNC mill 3,6:16,72 min,setup,wait on insp,,CP
+11/11/26,1,#2569,L-3,8:41a,25,tool broke,,,JT
+11-Nov,1st ,2573,press brake 1,9:10a,34,no material,ran slow after,,L.S.
+11/11/26,1st,job 2565,VMC 1,0938,22,drill broke,,,mb
+11/11/26,1,job 2573,PB-2,10:43a,27,setup,fixed it,,mb
+11/11/26,1st ,2569,Lathe 1,10:56a,16 min,drill broke,,,JT
+11/11/2026,Day,2570,M-1,11:16a,67,chip conv jam,maint called,,mb
+11/11/26,1st,2572,CNC mill 2,11:25,29 min,?,,,mb
+11/11/26,1,2570,Lathe 1,12:33,26,chip conv jam,2nd time today,,DK
+11/11/26,1,2573,Laser,12:50,45,no material,,,RM
+2026-11-11,1st,job 2569,Lathe 2,12:59p,25,,,,mb
+2026-11-11,1st ,2572,VMC 2,1:11p,12,drill broke,,,DK
+11/11/26,Day,2573,Laser,1:13 PM,~31,no stock,,,TW
+11/11/26,2ND,#2572,mill 4,4:20 PM,54 min,setup,1st pc check,,RM
+11/11/2026,2ND,2574,M-1,16:26,110,setup,,,DK
+11/11/26,2nd,job 2571,CNC mill 4,5:27 PM,9,drill broke,,,DK
+11/11/26,2ND,2569,mill 3,1756,164m,setup,first article,,mb
+11/11/2026,2nd,job 2572,VMC 4,5:58 PM,64,setup,QC gone home,,L.S.
+11/11/26,2ND,J2572,Deburr stn,8:00 PM,32,dust collector,,,CP
+11/12/26,1st ,2572,mill 2,6:59a,59,changeover,,,RM
+11/12/26,Day,2572,Mill 1,9:36 AM,13 min,coolant pump,fixed it,,JT
+11/12/2026,1,2565,L-3,10:09,26 min,,wait on insp,,TW
+11/12/2026,1,J2570,Lathe 3,10:29a,90,setup,reset,,CP
+12-Nov,Day,2565,M-3,13:02,98m,changeover,,,RM
+11/12/26,2ND,job 2569,M-4,4:47p,85,Setup long,wait on insp,,RM
+2026-11-12,2ND,job 2569,L-1,4:56 PM,12m,tool broke,reset,,JT
+11/12/26,nights,job 2565,L-3,1844,1 hr,setup,CMM busy,,JT
+2026-11-12,2,2574,M-3,7:14 PM,~9,coolant pump,2nd time today,,mb
+11/12/26,2,2570,CNC lathe 1,9:08 PM,16,broke endmill,,,TW
+11/13/26,1st,#2571,mill 3,7:54 AM,28,see Mike,reset,,TW
+2026-11-13,2nd,job 2565,VMC 4,2:08 PM,12,setup,first article,,JT
+13-Nov,nights,2570,L-2,3:12p,~99,changeover,1st pc check,,JT
+11/13/26,2,J2574,mill 3,3:46p,86 min,setup,wait on insp,,CP
+11/13/26,2ND,2565,mill 1,16:20,70,still setting up,waiting on QC,,mb
+11/13/26,nights,#2574,CNC mill 2,4:44p,58,still setting up,first article,,DK
+13-Nov,nights,2570,Mill 4,4:54 PM,86 min,changeover,CMM busy,,JT
+13-Nov,2ND,2571,CNC mill 4,5:04p,80m,setup,ran slow after,,mb
+11/13/2026,2nd,2572,M-4,17:10,53,set up,first article,,RM
+11/13/2026,2,#2573,Welder 1,5:41p,51,bad tip,maint called,,RM
+11/13/26,2nd,2574,VMC 2,7:17 PM,57 min,still setting up,QC gone home,,RM
+11/16/26,Day,2575,Mill 4,7:28a,18 min,worn tool,,,mb
+11/16/26,1st ,2576,Welder 2,10:52 AM,44,birdnest,,,CP
+11/16/26,1st ,2570,M-4,13:35,16 min,setup,first article,,CP
+16-Nov,nights,#2570,mill 2,2:16p,~46,set up,wait on insp,,RM
+11/16/26,2ND,2573,Brake 1,3:33 PM,42,set up,,,CP
+11/16/26,2nd,J2575,M-1,4:08p,94,Setup long,wait on insp,,mb
+11/16/26,2nd,2575,M-1,8:56 PM,28 min,tool broke,2nd time today,,RM
+11/17/26,1,2578,weld cell 1,0614,28,out of gas,,,RM
+11/17/26,1st,job 2570,M-2,7:08 AM,33,"bad finish, chgd tool",maint called,,DK
+17-Nov,2nd,job 2570,L-2,1613,101,still setting up,CMM busy,,CP
+2026-11-17,2,2575,CNC mill 4,6:14p,10,broke endmill,,,RM
+11/17/26,2nd,2576,PB-2,6:27 PM,62,ram drift,2nd time today,,TW
+11/17/26,2,J2578,laser,7:30 PM,405,lens dirty,reset,,mb
+11/18/26,1st,2579,CNC mill 2,7:35,40,changeover,maint called,,TW
+2026-11-18,1,2573,Welder 2,0902,17,birdnest,,,JT
+2026-11-18,2ND,2570,mill 3,3:35 PM,1 hr,Setup long,,,mb
+11/18/26,2,J2574,CNC mill 1,1605,63,,first article,,mb
+11/18/2026,nights,#2577,Weld 1,5:13 PM,27 min,birdnest,fixed it,,mb
+11/18/26,2,2575,CNC mill 1,5:20p,96,setup,1st pc check,,JT
+11/18/26,2nd,#2575,VMC 4,5:39p,62,waiting,waiting on QC,,TW
+11/19/26,1,job 2580,press brake 2,0948,14,changeover,,,TW
+11/19/26,1st,2570,VMC 1,10:41 AM,11,tool broke,,3,TW
+19-Nov,1st,2577,brake 1,13:11,58,hyd leak,ran slow after,,RM
+11/19/2026,2nd,job 2580,Press brk 2,2:45 PM,122 min,ram drift,,,RM
+11/19/2026,2ND,2579,Mill 2,3:19p,83,,wait on insp,,RM
+11/19/2026,nights,J2575,M-4,1620,98 min,Setup long,1st pc check,,mb
+11/19/2026,2nd,2575,CNC mill 4,18:54,127,Setup long,ran slow after,,DK
+11/20/26,Day,2580,Lazer,11:03,54,no stock,reset,,TW
+11/20/26,Day,#2578,GR-1,11:07,16,dust collector,,,mb
+11/20/2026,1st ,2570,CNC lathe 2,11:51 AM,13m,worn tool,reset,,TW
+11/20/2026,2nd,2570,mill 4,15:16,62 min,,CMM busy,,JT
+11/20/26,2ND,J2570,Turning ctr 2,8:42p,33,tool broke,,,mb
+11/23/2026,1st ,,VMC 1,7:37a,37 min,set up,reset,,JT
+11/23/26,1st ,J2577,W-1,8:44 AM,13,bad tip,,,TW
+11/23/2026,2ND,#2579,M-4,4:08p,41,changeover,,,RM
+11/23/26,nights,2575,VMC 2,16:11,53 min,setup,,,L.S.
+2026-11-23,nights,job 2579,M-4,4:51p,71,Setup long,waiting on QC,,DK
+11/23/26,2,2577,PB-1,16:59,~59,setup,fixed it,,JT
+23-Nov,2nd,2579,M-2,9:12 PM,24m,chips,ran slow after,,TW
+11/24/26,1st,2577,W-1,11:59a,17,birdnest,,,DK
+11/24/26,2ND,job 2579,M-2,4:58 PM,76,compressor,,,RM
+11/24/26,2,2577,press brake 2,6:32p,74,changeover,ran slow after,,TW
+25-Nov,Day,2583,PB-2,8:30a,34 min,Setup long,,,L.S.
+11/25/2026,1,2578,Welder 3,10:53 AM,26,bad tip,2nd time today,,mb
+11/25/26,1st ,2577,LZ-1,11:35a,62 min,tip up crash,,,CP
+11/25/2026,1st,2577,weld cell 3,12:02p,11,birdnest,2nd time today,,TW
+11/25/2026,Day,2578,W-3,13:07,48,no stock,,,TW
+11/25/26,1st,2578,PB-2,1:39p,47,backgauge,fixed it,,L.S.
+2026-11-25,2ND,job 2578,Brake 2,2:42 PM,49,Setup long,,,mb
+11/25/2026,2ND,#2580,PB-1,15:33,43,set up,,,CP
+11/25/26,2nd,#2581,Weld booth 2,1742,65,waiting on parts from laser,fixed it,,TW
+11/25/26,2nd,2577,Lazer,20:23,76,lens dirty,,,CP
+1-Dec,1,2582,Weld booth 2,10:20a,25 min,birdnest,reset,,TW
+12/1/26,2,J2584,VMC 1,6:12p,39,setup,ran slow after,,JT
+12/1/26,2ND,2584,lathe 1,6:46 PM,16 min,broke endmill,2nd time today,,CP
+12/2/26,nights,2581,Laser table,3:58 PM,93,lens dirty,reset,,DK
+12/2/2026,nights,job 2581,Lazer,4:32p,75,lens dirty,,,CP
+12/2/2026,nights,2584,Mill 4,4:47p,56,,maint called,,CP
+12/3/26,1,2582,Weld 3,10:32 AM,66m,waiting on stock,,,L.S.
+12/3/2026,1,#2585,Brake 1,12:44p,55,,,,JT
+12/3/26,1,job 2581,Weld 1,1:19p,22,bad tip,,,L.S.
+2026-12-03,2ND,2585,Lazer,3:11 PM,30 min,waiting on stock,,,TW
+12/3/26,nights,job 2584,Turning ctr 2,16:44,123 min,still setting up,wait on insp,,RM
+12/4/26,1st,2585,Brake 2,9:19 AM,16,setup,fixed it,,mb
+12/4/26,1st,2584,M-3,9:49 AM,48 min,coolant pump,,,L.S.
+12/4/26,1,2586,Weld 3,1006,30,birdnest,,,TW
+12/4/2026,Day,2582,Lazer,10:47 AM,22,waiting on parts from laser,,,mb
+12/4/26,2ND,2584,VMC 4,4:16p,29,setup,reset,,mb
+12/4/26,2,2581,Weld 3,6:10 PM,36 min,see Mike,reset,,TW
+12/4/2026,2nd,J2584,L-3,8:46 PM,22 min,,ran slow after,,JT
+12/7/26,1st ,2585,PB-2,6:24a,26,still setting up,,,DK
+12/7/26,1st,job 2581,LZ-1,8:37 AM,136,laser alarm,,,RM
+12/7/2026,2nd,J2588,Grinder,2:49p,25,dust collector,,,CP
+12/7/26,2,job 2586,brake 2,1503,52 min,no stock,,,L.S.
+7-Dec,nights,job 2587,Brake 2,20:15,65,see Mike,,,JT
+12/7/2026,2nd,2582,Weld 1,9:19 PM,22,no material,,,DK
+12/8/2026,1,2587,Lazer,7:57a,38,waiting on stock,ran slow after,,RM
+12/8/26,1st,2582,LZ-1,8:30a,33 min,air alarm,,,RM
+12/8/2026,1,2588,W-2,10:42a,21,out of gas,2nd time today,,RM
+2026-12-08,1st ,,Weld 1,1:45p,38,birdnest,,,JT
+2026-12-08,2nd,job 2582,Weld 1,3:57 PM,252,down,,,L.S.
+2026-12-08,2nd,2586,Brake 2,5:01p,78 min,waiting on parts from laser,,,RM
+12/9/26,Day,job 2588,press brake 1,11:31a,~62,set up,ran slow after,,mb
+12/9/26,1,2585,Weld booth 3,12:24p,62,wire feed,,,DK
+12/9/26,2,#2585,weld cell 2,3:01 PM,47,?,maint called,,L.S.
+9-Dec,2ND,2586,Brake 2,5:25p,68,setup,,,DK
+2026-12-10,1st ,2582,weld cell 2,1157,19,down,,,TW
+12/10/26,2ND,2585,W-3,7:16 PM,32 min,birdnest,fixed it,,mb
+12/10/26,2,2590,PB-2,9:07p,39m,no material,ran slow after,,CP
+2026-12-11,Day,2586,Press brk 2,6:20 AM,139m,oil hot,,,RM
+12/11/26,1,J2588,Oven,8:07a,~141,bad finish,,2,CP
+12/11/26,1st,2582,GR-1,10:20,22,wheel,,,L.S.
+12/11/26,Day,2588,PB-2,10:45 AM,~29,set up,,,TW
+12/11/26,2ND,job 2585,LZ-1,3:21p,69,lens dirty,ran slow after,,L.S.
+12/11/26,nights,2587,PB-2,6:36p,36,waiting on parts from laser,,,DK
+12/11/2026,2,J2582,GR-1,2039,37,wheel,fixed it,,JT
+2026-12-14,1,2589,VMC 4,13:58,20,drill broke,2nd time today,3,L.S.
+12/16/2026,Day,2589,VMC 1,7:10,35,broke endmill,maint called,,TW
+12/16/26,2ND,2588,PB-1,15:02,~91,Setup long,reset,,mb
+12/16/26,2nd,2589,mill 1,1957,307,servo alarm,,3 pc,TW
+2026-12-17,Day,2590,Oven,10:41,1 hr,gun clogged,maint called,,RM
+2026-12-17,nights,2589,Mill 3,15:32,95 min,setup,wait on insp,,mb
+12/17/2026,2nd,2589,CNC mill 1,16:45,115,,wait on insp,,RM
+12/18/2026,nights,#2590,Brake 2,3:02 PM,~59,Setup long,ran slow after,,JT

@@ -1,0 +1,201 @@
+Job,Part,Customer,Qty,Qtd hrs,Hrs used,Matl,Price,Due,Shipped
+2401,HR-1105 Bearing block,Material handling,59,36,46,"1,620","$5,920",1/1/26,1/4/26
+2402,HR-1042 Motor mount,Material handling,46,32,37,"1,500","$5,480",1/1/26,12/31/25
+2403,HR-2064 Mounting bracket,Rail,185,32,43,"2,920","$6,910",1/1/26,1/1/26
+2404,Adapter ring,Walk-in work,6,52,65,"4,420","$10,790",1/11/26,1/9/26
+2405,HR-1203 Fixture plate,Rail,11,29,34,"1,410","$5,290",1/14/26,1/14/26
+2406,HR-2140 Cable tray,Rail,94,29,30,"3,760","$7,590",1/15/26,1/12/26
+2407,HR-1042 Motor mount,Material handling,82,47,48,"2,630","$8,600",1/21/26,1/21/26
+2408,HR-2015 Control enclosure,Packaging lines,35,73,94,"5,950","$14,960",1/30/26,1/27/26
+2409,HR-1160 Manifold block,Packaging lines,34,47,53,"2,150","$8,250",1/27/26,1/25/26
+2410,Repair weldment,Walk-in work,2,30,29,"1,090","$4,900",1/24/26,1/21/26
+2411,Custom plate,Walk-in work,1,25,27,"4,090","$7,930",1/25/26,1/25/26
+2412,HR-2091 Base frame,Material handling,10,83,88,"6,770","$17,920",2/8/26,2/7/26
+2413,HR-2140 Cable tray,Rail,112,32,30,"4,530","$8,770",1/29/26,1/31/26
+2414,Adapter ring,Walk-in work,6,50,57,"4,190","$10,280",2/3/26,2/2/26
+2415,HR-1188 Coupling hub,Packaging lines,64,38,40,"1,750","$6,480",2/2/26,1/30/26
+2416,HR-1077 Gear housing,Farm equipment,28,71,79,"4,320","$13,620",2/9/26,2/7/26
+2417,Prototype part,Walk-in work,3,38,44,"2,620","$7,130",2/3/26,2/1/26
+2418,Custom plate,Walk-in work,1,28,29,"4,460","$8,800",2/1/26,1/31/26
+2419,HR-2117 Access door,Rail,38,41,56,"3,010","$7,960",2/7/26,2/6/26
+2420,HR-1105 Bearing block,Material handling,67,39,51,"2,070","$6,960",2/10/26,2/10/26
+2421,HR-1077 Gear housing,Farm equipment,25,65,75,"3,990","$12,420",2/19/26,2/17/26
+2422,HR-1160 Manifold block,Packaging lines,31,44,52,"2,010","$7,750",2/15/26,2/20/26
+2423,Prototype part,Walk-in work,2,34,37,"2,150","$6,140",2/15/26,2/13/26
+2424,HR-1042 Motor mount,Material handling,44,31,39,"1,350","$5,220",2/15/26,2/13/26
+2425,HR-1042 Motor mount,Material handling,72,43,45,"2,290","$7,570",2/18/26,2/18/26
+2426,HR-1203 Fixture plate,Rail,12,30,35,"1,450","$5,350",2/18/26,2/16/26
+2427,HR-2064 Mounting bracket,Rail,169,31,33,"2,510","$6,490",2/18/26,2/18/26
+2428,HR-2091 Base frame,Material handling,9,78,88,"6,480","$16,580",2/28/26,2/28/26
+2429,HR-2038 Machine guard,Packaging lines,25,41,46,"3,170","$8,380",2/27/26,2/26/26
+2430,HR-2015 Control enclosure,Packaging lines,34,72,95,"6,250","$15,250",3/6/26,3/13/26
+2431,HR-2091 Base frame,Material handling,10,83,99,"7,090","$18,220",3/9/26,3/7/26
+2432,HR-1077 Gear housing,Farm equipment,30,74,90,"5,070","$14,820",3/8/26,3/10/26
+2433,Repair weldment,Walk-in work,14,53,63,"4,750","$11,130",3/4/26,3/3/26
+2434,HR-2117 Access door,Rail,56,53,66,"4,890","$11,540",3/5/26,3/3/26
+2435,HR-2140 Cable tray,Rail,72,24,29,"2,900","$6,160",3/5/26,3/4/26
+2436,HR-1203 Fixture plate,Rail,13,32,37,"1,690","$5,980",3/6/26,3/4/26
+2437,HR-1203 Fixture plate,Rail,9,25,25,"1,120","$4,390",3/8/26,3/8/26
+2438,HR-1188 Coupling hub,Packaging lines,78,43,43,"2,080","$7,300",3/16/26,3/16/26
+2439,HR-1105 Bearing block,Material handling,73,41,53,"2,230","$7,240",3/16/26,3/17/26
+2440,HR-2091 Base frame,Material handling,8,69,75,"5,160","$14,250",3/26/26,3/26/26
+2441,Prototype part,Walk-in work,2,21,22,"1,560","$4,330",3/19/26,3/18/26
+2442,Custom plate,Walk-in work,5,54,54,680,"$6,950",3/25/26,3/25/26
+2443,HR-2117 Access door,Rail,36,39,48,"2,990","$7,740",3/23/26,3/21/26
+2444,HR-1042 Motor mount,Material handling,59,38,49,"1,950","$6,750",3/29/26,3/27/26
+2445,HR-2166 Tank stand,Farm equipment,10,53,54,"4,110","$11,100",4/3/26,4/2/26
+2446,HR-1131 Drive shaft,Farm equipment,67,44,48,"2,810","$8,110",4/4/26,4/4/26
+2447,HR-1203 Fixture plate,Rail,13,32,35,"1,720","$5,870",4/1/26,3/30/26
+2448,HR-2166 Tank stand,Farm equipment,8,45,47,"3,210","$9,130",4/5/26,4/3/26
+2449,HR-1203 Fixture plate,Rail,16,36,47,"2,010","$6,870",4/4/26,4/4/26
+2450,One-off bracket,Walk-in work,5,27,29,"2,660","$6,320",4/5/26,4/2/26
+2451,HR-2038 Machine guard,Packaging lines,35,51,59,"4,310","$10,890",4/13/26,4/11/26
+2452,Repair weldment,Walk-in work,1,44,50,"1,320","$6,310",4/12/26,4/12/26
+2453,HR-2015 Control enclosure,Packaging lines,23,55,66,"3,770","$10,440",4/15/26,4/15/26
+2454,HR-2166 Tank stand,Farm equipment,7,44,47,"2,960","$8,570",4/13/26,4/14/26
+2455,HR-1203 Fixture plate,Rail,12,30,33,"1,570","$5,470",4/11/26,4/8/26
+2456,One-off bracket,Walk-in work,6,28,32,"2,580","$6,490",4/16/26,4/15/26
+2457,HR-2140 Cable tray,Rail,99,30,31,"3,600","$7,700",4/17/26,4/16/26
+2458,HR-1131 Drive shaft,Farm equipment,58,40,47,"2,520","$7,470",4/21/26,4/25/26
+2459,HR-1131 Drive shaft,Farm equipment,38,30,33,"1,620","$5,330",4/19/26,4/16/26
+2460,Prototype part,Walk-in work,2,17,19,"1,150","$3,430",4/23/26,4/23/26
+2461,HR-2166 Tank stand,Farm equipment,9,50,51,"3,480","$9,860",4/28/26,4/25/26
+2462,One-off bracket,Walk-in work,2,19,19,400,"$2,810",4/24/26,4/24/26
+2463,HR-1203 Fixture plate,Rail,12,31,35,"1,600","$5,720",4/29/26,4/28/26
+2464,HR-2117 Access door,Rail,53,51,64,"4,210","$10,510",5/3/26,5/5/26
+2465,HR-1160 Manifold block,Packaging lines,29,43,47,"1,830","$7,430",5/4/26,5/11/26
+2466,One-off bracket,Walk-in work,3,27,26,690,"$4,060",5/2/26,5/1/26
+2467,One-off bracket,Walk-in work,9,30,38,"3,350","$7,530",5/6/26,5/13/26
+2468,HR-1077 Gear housing,Farm equipment,29,72,88,"4,720","$13,880",5/15/26,5/14/26
+2469,HR-2064 Mounting bracket,Rail,246,39,39,"3,750","$8,840",5/9/26,5/7/26
+2470,Adapter ring,Walk-in work,14,47,49,"4,640","$11,130",5/16/26,5/13/26
+2471,HR-2140 Cable tray,Rail,92,28,30,"3,520","$7,360",5/14/26,5/12/26
+2472,HR-1042 Motor mount,Material handling,82,47,54,"2,530","$8,440",5/18/26,5/16/26
+2473,HR-1077 Gear housing,Farm equipment,18,53,60,"2,800","$9,570",5/21/26,5/20/26
+2474,HR-1203 Fixture plate,Rail,15,35,38,"1,930","$6,540",5/17/26,5/17/26
+2475,HR-1188 Coupling hub,Packaging lines,54,34,41,"1,490","$5,680",5/21/26,5/19/26
+2476,HR-1131 Drive shaft,Farm equipment,51,36,42,"2,110","$6,560",5/22/26,5/19/26
+2477,HR-2064 Mounting bracket,Rail,248,39,43,"4,020","$9,240",5/23/26,5/22/26
+2478,HR-2038 Machine guard,Packaging lines,29,45,45,"3,400","$9,190",5/27/26,5/27/26
+2479,HR-2166 Tank stand,Farm equipment,7,45,49,"2,900","$8,590",5/27/26,5/24/26
+2480,HR-1042 Motor mount,Material handling,55,36,42,"1,800","$6,210",5/30/26,5/27/26
+2481,HR-1131 Drive shaft,Farm equipment,66,44,48,"2,760","$8,280",6/1/26,5/31/26
+2482,HR-1131 Drive shaft,Farm equipment,38,30,30,"1,690","$5,260",5/29/26,5/27/26
+2483,HR-1105 Bearing block,Material handling,111,55,72,"3,200","$9,890",6/4/26,6/12/26
+2484,HR-1188 Coupling hub,Packaging lines,88,47,51,"2,380","$8,270",6/2/26,6/2/26
+2485,HR-2015 Control enclosure,Packaging lines,22,54,68,"4,020","$10,950",6/5/26,6/2/26
+2486,Adapter ring,Walk-in work,7,31,36,"2,360","$6,580",6/4/26,6/2/26
+2487,HR-2064 Mounting bracket,Rail,229,37,39,"3,830","$8,500",6/7/26,6/10/26
+2488,HR-2038 Machine guard,Packaging lines,22,38,42,"2,680","$7,390",6/9/26,6/9/26
+2489,HR-2140 Cable tray,Rail,74,25,26,"2,880","$6,280",6/10/26,6/8/26
+2490,HR-2064 Mounting bracket,Rail,214,36,38,"3,270","$7,900",6/14/26,6/14/26
+2491,HR-1077 Gear housing,Farm equipment,17,52,63,"2,830","$9,370",6/21/26,6/18/26
+2492,HR-1042 Motor mount,Material handling,52,35,43,"1,720","$6,000",6/19/26,6/16/26
+2493,HR-1160 Manifold block,Packaging lines,31,44,53,"2,060","$7,580",6/21/26,6/18/26
+2494,HR-2091 Base frame,Material handling,6,61,67,"4,510","$12,560",6/26/26,6/25/26
+2495,HR-2015 Control enclosure,Packaging lines,32,69,90,"5,860","$14,590",7/3/26,7/9/26
+2496,HR-1160 Manifold block,Packaging lines,32,46,47,"2,020","$7,830",6/29/26,6/29/26
+2497,Repair weldment,Walk-in work,12,41,51,"2,700","$7,670",6/30/26,6/27/26
+2498,HR-1188 Coupling hub,Packaging lines,81,44,51,"1,970","$7,360",7/6/26,7/4/26
+2499,HR-1160 Manifold block,Packaging lines,48,59,63,"2,960","$10,690",7/15/26,7/14/26
+2500,Repair weldment,Walk-in work,1,48,49,"2,380","$8,680",7/15/26,7/15/26
+2501,HR-1105 Bearing block,Material handling,78,43,71,"2,200","$7,370",7/18/26,7/16/26
+2502,HR-1131 Drive shaft,Farm equipment,54,38,42,"2,430","$7,210",7/17/26,7/16/26
+2503,HR-1105 Bearing block,Material handling,112,55,83,"3,350","$10,250",7/21/26,7/20/26
+2504,HR-2064 Mounting bracket,Rail,167,30,30,"2,470","$6,250",7/16/26,7/13/26
+2505,HR-1105 Bearing block,Material handling,105,53,64,"2,960","$9,560",7/22/26,7/21/26
+2506,HR-1188 Coupling hub,Packaging lines,92,48,63,"2,470","$8,490",7/21/26,7/28/26
+2507,HR-2166 Tank stand,Farm equipment,14,67,72,"5,670","$14,360",7/25/26,7/25/26
+2508,HR-1077 Gear housing,Farm equipment,28,71,85,"4,890","$14,410",8/1/26,7/31/26
+2509,HR-2038 Machine guard,Packaging lines,42,58,67,"4,810","$12,240",7/30/26,7/30/26
+2510,HR-2166 Tank stand,Farm equipment,11,56,62,"4,300","$11,560",7/29/26,7/27/26
+2511,HR-1131 Drive shaft,Farm equipment,36,30,35,"1,640","$5,210",7/25/26,7/24/26
+2512,HR-1042 Motor mount,Material handling,63,39,41,"2,160","$7,030",7/28/26,7/25/26
+2513,HR-2091 Base frame,Material handling,6,60,70,"4,290","$12,070",8/1/26,8/1/26
+2514,HR-1188 Coupling hub,Packaging lines,51,33,35,"1,330","$5,310",7/30/26,7/29/26
+2515,HR-2064 Mounting bracket,Rail,271,42,44,"4,160","$9,630",7/31/26,7/30/26
+2516,HR-2064 Mounting bracket,Rail,207,35,33,"3,430","$8,000",8/2/26,7/31/26
+2517,HR-1203 Fixture plate,Rail,9,25,27,"1,100","$4,290",8/5/26,8/4/26
+2518,Repair weldment,Walk-in work,9,39,43,"2,870","$7,580",8/9/26,8/6/26
+2519,HR-1188 Coupling hub,Packaging lines,51,33,34,"1,370","$5,330",8/10/26,8/8/26
+2520,HR-2015 Control enclosure,Packaging lines,34,71,91,"5,790","$14,510",8/20/26,8/17/26
+2521,Adapter ring,Walk-in work,5,47,60,"4,030","$9,970",8/15/26,8/12/26
+2522,HR-1203 Fixture plate,Rail,9,25,29,"1,070","$4,380",8/13/26,8/13/26
+2523,HR-2038 Machine guard,Packaging lines,34,50,53,"4,020","$10,420",8/19/26,8/17/26
+2524,HR-2140 Cable tray,Rail,97,29,27,"3,520","$7,440",8/15/26,8/13/26
+2525,HR-1105 Bearing block,Material handling,103,52,67,"2,840","$9,290",8/20/26,8/28/26
+2526,HR-1077 Gear housing,Farm equipment,25,66,78,"4,220","$12,850",8/26/26,8/24/26
+2527,HR-2091 Base frame,Material handling,9,76,80,"6,280","$16,560",8/29/26,8/28/26
+2528,HR-1105 Bearing block,Material handling,69,40,49,"2,030","$7,070",8/28/26,8/28/26
+2529,HR-2140 Cable tray,Rail,101,30,32,"3,720","$7,710",8/27/26,8/24/26
+2530,HR-1042 Motor mount,Material handling,67,41,49,"2,080","$7,120",8/30/26,8/30/26
+2531,HR-2140 Cable tray,Rail,65,23,24,"2,620","$5,710",8/28/26,8/27/26
+2532,HR-1077 Gear housing,Farm equipment,30,74,84,"5,180","$14,640",9/14/26,9/13/26
+2533,HR-2117 Access door,Rail,50,49,65,"4,340","$10,500",9/10/26,9/9/26
+2534,Repair weldment,Walk-in work,2,56,63,"3,350","$10,780",9/11/26,9/11/26
+2535,Repair weldment,Walk-in work,9,33,43,"2,070","$6,040",9/10/26,9/8/26
+2536,HR-1188 Coupling hub,Packaging lines,89,47,56,"2,260","$7,930",9/14/26,9/11/26
+2537,HR-2117 Access door,Rail,33,37,43,"2,810","$7,260",9/14/26,9/12/26
+2538,HR-2117 Access door,Rail,33,37,54,"2,860","$7,490",9/18/26,9/21/26
+2539,HR-2091 Base frame,Material handling,7,66,66,"4,810","$13,190",9/25/26,9/24/26
+2540,HR-1160 Manifold block,Packaging lines,31,44,54,"1,910","$7,390",9/22/26,9/19/26
+2541,Repair weldment,Walk-in work,1,48,58,"2,430","$8,770",9/23/26,9/24/26
+2542,HR-2166 Tank stand,Farm equipment,12,61,60,"4,680","$12,560",9/29/26,9/26/26
+2543,HR-1042 Motor mount,Material handling,49,34,42,"1,660","$5,990",9/25/26,9/22/26
+2544,HR-2038 Machine guard,Packaging lines,28,44,48,"3,320","$8,960",9/27/26,9/26/26
+2545,HR-1042 Motor mount,Material handling,77,45,51,"2,330","$8,050",9/28/26,9/28/26
+2546,HR-2117 Access door,Rail,46,46,59,"3,780","$9,510",9/28/26,9/26/26
+2547,HR-1105 Bearing block,Material handling,94,49,72,"2,620","$8,520",9/30/26,10/8/26
+2548,HR-2117 Access door,Rail,52,50,68,"4,470","$10,630",10/1/26,10/5/26
+2549,HR-2166 Tank stand,Farm equipment,10,55,56,"4,460","$11,590",10/2/26,9/30/26
+2550,HR-1160 Manifold block,Packaging lines,51,61,78,"3,340","$11,380",10/9/26,10/13/26
+2551,HR-2064 Mounting bracket,Rail,169,31,33,"2,800","$6,710",10/4/26,10/4/26
+2552,Prototype part,Walk-in work,2,34,42,"2,240","$6,270",10/5/26,10/4/26
+2553,HR-2015 Control enclosure,Packaging lines,26,59,76,"4,760","$12,000",10/15/26,10/15/26
+2554,HR-2117 Access door,Rail,44,44,54,"3,570","$8,870",10/13/26,10/11/26
+2555,HR-2064 Mounting bracket,Rail,238,38,38,"3,910","$8,820",10/17/26,10/16/26
+2556,HR-1188 Coupling hub,Packaging lines,98,50,66,"2,470","$8,600",10/21/26,10/18/26
+2557,HR-1188 Coupling hub,Packaging lines,63,37,38,"1,620","$6,020",10/19/26,10/18/26
+2558,HR-2166 Tank stand,Farm equipment,10,55,66,"4,400","$11,760",10/23/26,10/23/26
+2559,HR-2015 Control enclosure,Packaging lines,29,64,82,"4,940","$13,080",10/29/26,10/29/26
+2560,HR-2038 Machine guard,Packaging lines,39,55,61,"4,610","$11,790",10/27/26,10/27/26
+2561,HR-1160 Manifold block,Packaging lines,46,57,67,"3,070","$10,350",10/28/26,11/1/26
+2562,Custom plate,Walk-in work,1,29,34,"4,960","$9,710",10/25/26,10/22/26
+2563,HR-1188 Coupling hub,Packaging lines,74,42,47,"1,880","$7,020",11/1/26,10/30/26
+2564,HR-1160 Manifold block,Packaging lines,52,62,73,"3,570","$11,710",11/13/26,11/10/26
+2565,HR-1077 Gear housing,Farm equipment,30,74,92,"5,030","$14,690",11/17/26,11/14/26
+2566,HR-1131 Drive shaft,Farm equipment,41,32,42,"1,660","$5,460",11/8/26,11/8/26
+2567,HR-2064 Mounting bracket,Rail,242,39,37,"3,950","$8,910",11/10/26,11/8/26
+2568,HR-2117 Access door,Rail,52,50,66,"4,430","$10,610",11/12/26,11/12/26
+2569,Custom plate,Walk-in work,13,47,56,"2,810","$9,390",11/15/26,11/12/26
+2570,HR-1077 Gear housing,Farm equipment,33,80,107,"5,390","$16,000",11/23/26,11/20/26
+2571,HR-1105 Bearing block,Material handling,77,43,57,"2,300","$7,620",11/16/26,11/13/26
+2572,HR-1203 Fixture plate,Rail,14,33,41,"1,660","$5,920",11/16/26,11/15/26
+2573,HR-2038 Machine guard,Packaging lines,24,40,44,"2,960","$7,920",11/21/26,11/21/26
+2574,Adapter ring,Walk-in work,11,40,47,"3,390","$9,010",11/22/26,11/22/26
+2575,HR-1105 Bearing block,Material handling,97,50,73,"2,820","$9,090",11/26/26,11/30/26
+2576,One-off bracket,Walk-in work,1,18,18,360,"$2,640",11/25/26,11/24/26
+2577,HR-2117 Access door,Rail,56,53,71,"4,560","$11,080",12/1/26,11/29/26
+2578,Custom plate,Walk-in work,5,54,59,660,"$6,820",12/1/26,11/28/26
+2579,Prototype part,Walk-in work,3,24,29,"1,710","$5,000",11/27/26,11/25/26
+2580,HR-2140 Cable tray,Rail,104,31,33,"3,890","$8,090",11/28/26,11/28/26
+2581,HR-2091 Base frame,Material handling,8,74,86,"5,880","$15,660",12/11/26,12/11/26
+2582,HR-2091 Base frame,Material handling,11,90,104,"8,130","$20,460",12/16/26,12/16/26
+2583,HR-2140 Cable tray,Rail,120,34,35,"4,820","$9,560",12/5/26,12/5/26
+2584,HR-1188 Coupling hub,Packaging lines,71,40,44,"1,910","$6,740",12/12/26,12/9/26
+2585,HR-2038 Machine guard,Packaging lines,37,53,60,"4,730","$11,600",12/17/26,12/14/26
+2586,One-off bracket,Walk-in work,5,38,48,"3,770","$9,320",12/15/26,12/16/26
+2587,One-off bracket,Walk-in work,7,49,55,"5,460","$12,750",12/17/26,12/14/26
+2588,HR-2015 Control enclosure,Packaging lines,20,50,64,"3,570","$9,740",12/20/26,12/18/26
+2589,HR-1042 Motor mount,Material handling,58,37,45,"1,930","$6,550",12/20/26,12/18/26
+2590,HR-2064 Mounting bracket,Rail,259,40,40,"4,200","$9,330",12/21/26,12/19/26
+2591,HR-1105 Bearing block,Material handling,90,48,44,"2,590","$8,510",12/23/26,
+2592,HR-2064 Mounting bracket,Rail,200,34,37,"3,100","$7,450",12/22/26,
+2593,HR-1077 Gear housing,Farm equipment,24,64,57,"3,900","$12,170",12/22/26,
+2594,HR-1188 Coupling hub,Packaging lines,70,40,31,"1,800","$6,670",12/24/26,
+2595,HR-2015 Control enclosure,Packaging lines,20,50,26,"3,440","$9,640",12/30/26,
+2596,HR-1042 Motor mount,Material handling,60,38,12,"1,900","$6,640",12/31/26,
+2597,Adapter ring,Walk-in work,5,30,8,"1,200","$4,940",1/5/27,
+2598,HR-2091 Base frame,Material handling,8,72,21,"5,600","$14,990",1/6/27,
+2599,HR-2117 Access door,Rail,45,45,4,"3,710","$9,280",1/8/27,
+2600,HR-1160 Manifold block,Packaging lines,40,52,5,"2,600","$9,310",1/12/27,
