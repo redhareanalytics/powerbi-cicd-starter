@@ -6,7 +6,7 @@
     "y": 20,
     "z": 4000,
     "width": 130,
-    "height": 90,
+    "height": 82,
     "tabOrder": 4000
   },
   "visual": {
@@ -58,13 +58,6 @@
       "general": [
         {
           "properties": {
-            "responsive": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "filter": {
               "filter": {
                 "Version": 2,

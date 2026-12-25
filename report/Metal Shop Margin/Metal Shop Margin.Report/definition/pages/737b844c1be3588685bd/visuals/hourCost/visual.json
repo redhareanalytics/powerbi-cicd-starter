@@ -3,10 +3,10 @@
   "name": "hourCost",
   "position": {
     "x": 1130,
-    "y": 12,
+    "y": 4,
     "z": 11000,
     "width": 130,
-    "height": 62,
+    "height": 86,
     "tabOrder": 11000
   },
   "visual": {
@@ -58,13 +58,6 @@
       "general": [
         {
           "properties": {
-            "responsive": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "filter": {
               "filter": {
                 "Version": 2,

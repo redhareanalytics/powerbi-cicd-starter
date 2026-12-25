@@ -6,7 +6,7 @@
     "y": 20,
     "z": 3000,
     "width": 130,
-    "height": 62,
+    "height": 78,
     "tabOrder": 3000
   },
   "visual": {
@@ -58,11 +58,40 @@
       "general": [
         {
           "properties": {
-            "responsive": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
+            "filter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "h",
+                    "Entity": "ShopHourCost",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Comparison": {
+                        "ComparisonKind": 0,
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "h"
+                              }
+                            },
+                            "Property": "hour_cost"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "95L"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             }
           }

@@ -6,7 +6,7 @@
     "y": 20,
     "z": 2000,
     "width": 130,
-    "height": 62,
+    "height": 74,
     "tabOrder": 2000
   },
   "visual": {
@@ -44,6 +44,13 @@
                   "Value": "'Single'"
                 }
               }
+            },
+            "numericStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
             }
           }
         }
@@ -51,13 +58,6 @@
       "general": [
         {
           "properties": {
-            "responsive": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "filter": {
               "filter": {
                 "Version": 2,
