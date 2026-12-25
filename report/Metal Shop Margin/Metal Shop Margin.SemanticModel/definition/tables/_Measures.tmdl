@@ -779,7 +779,7 @@ table _Measures
 		lineageTag: 87a571ad-200a-5e7f-8a83-31dea8dfd3d3
 
 	/// Report text: the headline of the week page.
-	measure 'Week Headline' = [Open Jobs to Watch] & " of " & [Open Jobs] & " open jobs are over their quote or heading there."
+	measure 'Week Headline' = [Open Jobs to Watch] & " of " & [Open Jobs] & " open jobs are over their quote or likely to keep little or nothing."
 		isHidden
 		displayFolder: Story
 		lineageTag: aa8dd766-a479-5284-88ca-9d38918087de
@@ -851,19 +851,19 @@ table _Measures
 		lineageTag: b2e8e2df-8c08-5cc8-a2e9-b5f8208d468a
 
 	/// Jobs not shipped yet.
-	measure 'Open Jobs' = COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ), 0 )
+	measure 'Open Jobs' = COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), 0 )
 		formatString: "#,##0"
 		displayFolder: This week
 		lineageTag: 70ccfa5f-5357-5323-8e2f-32b5871a0062
 
 	/// Hours quoted on open jobs.
-	measure 'Open Quoted Hours' = CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) )
+	measure 'Open Quoted Hours' = CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) )
 		formatString: "#,##0"
 		displayFolder: This week
 		lineageTag: 7f24fcdc-2d7b-52ce-81d2-242c1442164a
 
 	/// Hours used so far on open jobs.
-	measure 'Open Hours Used' = CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) )
+	measure 'Open Hours Used' = CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) )
 		formatString: "#,##0"
 		displayFolder: This week
 		lineageTag: 05052a9a-21ca-5fe8-afe9-a099e8991f1b
@@ -877,7 +877,7 @@ table _Measures
 	/// Hours open jobs will likely take: quoted hours at the usual pace of the part, or the hours used if they are already past that.
 	measure 'Likely Hours' =
 			SUMX (
-			    CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ),
+			    CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ),
 			    MAX ( [Open Hours Used], [Open Quoted Hours] * [Usual Pace %] )
 			)
 		formatString: "#,##0"
@@ -885,13 +885,13 @@ table _Measures
 		lineageTag: 2f839e32-c2b5-5685-97ca-ba65fe1661c2
 
 	/// Margin on open jobs at the likely hours, before any scrap.
-	measure 'Likely Margin' = CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ) - [Likely Hours] * [Shop Hour Cost]
+	measure 'Likely Margin' = CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ) - [Likely Hours] * [Shop Hour Cost]
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: This week
 		lineageTag: a3e77ebe-6462-56bd-96be-f102de37a252
 
 	/// Margin open jobs were quoted to make.
-	measure 'Open Quoted Margin' = CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ) - [Open Quoted Hours] * [Shop Hour Cost]
+	measure 'Open Quoted Margin' = CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ) - [Open Quoted Hours] * [Shop Hour Cost]
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: This week
 		lineageTag: 06e65f62-5b81-5287-969a-3e7de441718a
@@ -913,24 +913,25 @@ table _Measures
 			    SWITCH (
 			        TRUE (),
 			        [Open Hours Used] > [Open Quoted Hours], "Over its quote now",
-			        [Likely Hours] >= [Open Quoted Hours] * 1.1, "Likely to run over",
-			        "On pace"
+			        [Likely Margin] < 0, "Likely to lose money",
+			        [Likely Margin] < [Open Quoted Margin] * 0.25, "Little margin left",
+			        "On track"
 			    )
 			)
 		isHidden
 		displayFolder: This week
 		lineageTag: 9a5f3fd1-f70b-5634-8f22-3712d0c596f1
 
-	/// Report formatting helper: red when an open job is over its quote or likely to be.
-	measure 'Job Watch Color' = IF ( [Job Watch] = "On pace", "#1f1712", "#b92b27" )
+	/// Report formatting helper: red when an open job needs a look.
+	measure 'Job Watch Color' = IF ( [Job Watch] = "On track", "#1f1712", "#b92b27" )
 		isHidden
 		displayFolder: This week
 		lineageTag: 5263927e-a9c4-5195-83d8-92efdfb50f98
 
-	/// Open jobs over their quote or likely to run over.
+	/// Open jobs over their quote, or likely to keep under a quarter of the margin quoted.
 	measure 'Open Jobs to Watch' =
 			COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ), [Job Watch] <> "On pace" ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), [Job Watch] <> "On track" ) ),
 			    0
 			)
 		formatString: "#,##0"
@@ -940,7 +941,7 @@ table _Measures
 	/// Open jobs promised within 7 days of the last day of the log.
 	measure 'Open Jobs Due in 7 Days' =
 			COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ), [Days Left] <= 7 ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), [Days Left] <= 7 ) ),
 			    0
 			)
 		formatString: "#,##0"

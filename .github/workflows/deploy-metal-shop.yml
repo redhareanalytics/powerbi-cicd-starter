@@ -1,8 +1,8 @@
 name: Deploy Metal Shop Margin
 
 # Publishes report/Metal Shop Margin (and only that folder) next to the other
-# private demo reports, loads its two sample files, checks its numbers against
-# the approved mockup and takes a picture of every page.
+# private demo reports, loads its two sample files and checks its numbers
+# against the approved mockup.
 #
 # scripts/metal_shop.py finds the workspace by a report it already holds, so no
 # workspace id appears in this file or in the public log. Publish to web is a
@@ -17,7 +17,6 @@ on:
       - 'data/sample/metal-shop/**'
       - '.github/workflows/deploy-metal-shop.yml'
       - 'scripts/metal_shop.py'
-      - 'scripts/look_at_report.mjs'
   workflow_dispatch:
 
 permissions:
@@ -189,41 +188,3 @@ jobs:
 
       - name: Check the numbers against the mockup
         run: python3 -u scripts/metal_shop.py check
-
-  look:
-    name: Look at every page
-    needs: [validate, deploy]
-    if: ${{ !cancelled() && needs.validate.result != 'failure' }}
-    runs-on: windows-latest   # has Segoe UI, the report's font
-    environment: pump-reliability
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Azure login (OIDC)
-        uses: azure/login@v2
-        with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          allow-no-subscriptions: true
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Take a picture of every page
-        shell: bash
-        run: |
-          mkdir -p "$RUNNER_TEMP/look" && cp scripts/look_at_report.mjs "$RUNNER_TEMP/look/" && cd "$RUNNER_TEMP/look"
-          npm init -y > /dev/null && npm install --silent playwright powerbi-client && npx playwright install chromium > /dev/null
-          python -u "$GITHUB_WORKSPACE/scripts/metal_shop.py" embed view.json
-          node look_at_report.mjs view.json pages
-
-      - name: Keep the pictures
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: metal-shop-pages
-          path: ${{ runner.temp }}/look/pages
-          retention-days: 3

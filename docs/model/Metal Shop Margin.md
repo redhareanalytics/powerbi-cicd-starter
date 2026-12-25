@@ -345,8 +345,8 @@ Measures for the metal shop margin report.
 | Open Quoted Margin | _Measures | This week | $#,##0;-$#,##0;$0 | Margin open jobs were quoted to make. |
 | Days Left | _Measures | This week | #,##0 | Days from the last day of the log to the date promised. |
 | Job Watch | _Measures | This week |  | Report text: how an open job stands against its quote. |
-| Job Watch Color | _Measures | This week |  | Report formatting helper: red when an open job is over its quote or likely to be. |
-| Open Jobs to Watch | _Measures | This week | #,##0 | Open jobs over their quote or likely to run over. |
+| Job Watch Color | _Measures | This week |  | Report formatting helper: red when an open job needs a look. |
+| Open Jobs to Watch | _Measures | This week | #,##0 | Open jobs over their quote, or likely to keep under a quarter of the margin quoted. |
 | Open Jobs Due in 7 Days | _Measures | This week | #,##0 | Open jobs promised within 7 days of the last day of the log. |
 
 ## Measure expressions
@@ -1357,7 +1357,7 @@ FORMAT ( [First-Part Check Cost], "$#,##0;-$#,##0;$0" ) & " of shop time"
 Report text: the headline of the week page.
 
 ```dax
-[Open Jobs to Watch] & " of " & [Open Jobs] & " open jobs are over their quote or heading there."
+[Open Jobs to Watch] & " of " & [Open Jobs] & " open jobs are over their quote or likely to keep little or nothing."
 		isHidden
 ```
 
@@ -1460,7 +1460,7 @@ DIVIDE ( [Stopped Hours], 52 )
 Jobs not shipped yet.
 
 ```dax
-COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ), 0 )
+COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), 0 )
 ```
 
 ### Open Quoted Hours
@@ -1468,7 +1468,7 @@ COALESCE ( CALCULATE ( COUNTROWS ( FactJob ), KEEPFILTERS ( FactJob[is_shipped] 
 Hours quoted on open jobs.
 
 ```dax
-CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) )
+CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) )
 ```
 
 ### Open Hours Used
@@ -1476,7 +1476,7 @@ CALCULATE ( SUM ( FactJob[quoted_hours] ), KEEPFILTERS ( FactJob[is_shipped] = F
 Hours used so far on open jobs.
 
 ```dax
-CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) )
+CALCULATE ( SUM ( FactJob[used_hours] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) )
 ```
 
 ### Usual Pace %
@@ -1493,7 +1493,7 @@ Hours open jobs will likely take: quoted hours at the usual pace of the part, or
 
 ```dax
 SUMX (
-			    CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ),
+			    CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ),
 			    MAX ( [Open Hours Used], [Open Quoted Hours] * [Usual Pace %] )
 			)
 ```
@@ -1503,7 +1503,7 @@ SUMX (
 Margin on open jobs at the likely hours, before any scrap.
 
 ```dax
-CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ) - [Likely Hours] * [Shop Hour Cost]
+CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ) - [Likely Hours] * [Shop Hour Cost]
 ```
 
 ### Open Quoted Margin
@@ -1511,7 +1511,7 @@ CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS
 Margin open jobs were quoted to make.
 
 ```dax
-CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ) - [Open Quoted Hours] * [Shop Hour Cost]
+CALCULATE ( SUM ( FactJob[price] ) - SUM ( FactJob[material_cost] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ) - [Open Quoted Hours] * [Shop Hour Cost]
 ```
 
 ### Days Left
@@ -1535,8 +1535,9 @@ IF (
 			    SWITCH (
 			        TRUE (),
 			        [Open Hours Used] > [Open Quoted Hours], "Over its quote now",
-			        [Likely Hours] >= [Open Quoted Hours] * 1.1, "Likely to run over",
-			        "On pace"
+			        [Likely Margin] < 0, "Likely to lose money",
+			        [Likely Margin] < [Open Quoted Margin] * 0.25, "Little margin left",
+			        "On track"
 			    )
 			)
 		isHidden
@@ -1544,20 +1545,20 @@ IF (
 
 ### Job Watch Color
 
-Report formatting helper: red when an open job is over its quote or likely to be.
+Report formatting helper: red when an open job needs a look.
 
 ```dax
-IF ( [Job Watch] = "On pace", "#1f1712", "#b92b27" )
+IF ( [Job Watch] = "On track", "#1f1712", "#b92b27" )
 		isHidden
 ```
 
 ### Open Jobs to Watch
 
-Open jobs over their quote or likely to run over.
+Open jobs over their quote, or likely to keep under a quarter of the margin quoted.
 
 ```dax
 COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ), [Job Watch] <> "On pace" ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), [Job Watch] <> "On track" ) ),
 			    0
 			)
 ```
@@ -1568,7 +1569,7 @@ Open jobs promised within 7 days of the last day of the log.
 
 ```dax
 COALESCE (
-			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] = FALSE () ) ), [Days Left] <= 7 ) ),
+			    COUNTROWS ( FILTER ( CALCULATETABLE ( VALUES ( FactJob[job_id] ), KEEPFILTERS ( FactJob[is_shipped] == FALSE () ) ), [Days Left] <= 7 ) ),
 			    0
 			)
 ```

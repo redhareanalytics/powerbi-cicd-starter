@@ -246,7 +246,8 @@ table FactStop
 				    Clean = (r as record) as record =>
 				        let
 				            Kind = MatchWord(r[Machine], MachineRules),
-				            Unit = Digits(r[Machine]),
+				            // One-of-a-kind machines keep their name even when the crew wrote a code such as LZ-1.
+				            Unit = if List.Contains({"CNC mill", "CNC lathe", "Press brake", "Weld cell"}, Kind) then Digits(r[Machine]) else null,
 				            Said = MatchWord(r[Reason], CauseRules),
 				            Logged = if Kind = "Weld cell" and Text.Contains(r[Reason], "gas") then "Weld wire or gas" else Said,
 				            Started = ReadTime(r[Down]),

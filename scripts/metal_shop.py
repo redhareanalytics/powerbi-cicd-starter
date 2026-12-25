@@ -9,7 +9,6 @@ The staging workspace, which feeds the older public embed, is refused.
   metal_shop.py publish   publish the model and the report
   metal_shop.py refresh   let the model read the two public sample files, then load them
   metal_shop.py check     compare the model's figures with the approved mockup
-  metal_shop.py embed F   write what look_at_report.mjs needs to F (a short-lived view token: never upload it)
 """
 
 from __future__ import annotations
@@ -148,7 +147,7 @@ def check(group: str) -> None:
     for title, dax in (
         ("Next steps", "EVALUATE ADDCOLUMNS(VALUES(NextStep[action_no]), \"What\", [Next Step], \"How\", [Next Step How], \"Worth\", [Next Step Worth], \"Rank\", [Next Step Rank])"),
         ("Repeat parts", "EVALUATE TOPN(8, SUMMARIZECOLUMNS(FactJob[part_name], KEEPFILTERS(TREATAS({TRUE()}, FactJob[is_repeat])), \"Jobs\", [Jobs Shipped], \"Quoted\", [Quoted Margin %], \"KeptPct\", [Margin Kept %], \"Kept\", [Margin Kept], \"Most\", [What Ate the Most], \"Change\", [Price Change Needed %]), [KeptPct], ASC)"),
-        ("Open jobs", "EVALUATE CALCULATETABLE(ADDCOLUMNS(SUMMARIZE(FactJob, FactJob[job_id], FactJob[part_name]), \"Quoted\", [Open Quoted Hours], \"Used\", [Open Hours Used], \"Likely\", [Likely Hours], \"Watch\", [Job Watch], \"Days\", [Days Left]), FactJob[is_shipped] = FALSE())"),
+        ("Open jobs", "EVALUATE CALCULATETABLE(ADDCOLUMNS(SUMMARIZE(FactJob, FactJob[job_id], FactJob[part_name]), \"Quoted\", [Open Quoted Hours], \"Used\", [Open Hours Used], \"Likely\", [Likely Hours], \"LikelyMargin\", [Likely Margin], \"Watch\", [Job Watch], \"Days\", [Days Left]), FactJob[is_shipped] = FALSE())"),
         ("Job 2483 steps", "EVALUATE ADDCOLUMNS(VALUES(MarginStep[step]), \"Amount\", [Picked Step Amount])"),
     ):
         print(title)
@@ -158,22 +157,12 @@ def check(group: str) -> None:
         fail(f"{wrong} figure(s) differ from the mockup")
 
 
-def embed(group: str, path: str) -> None:
-    report = item(group, "reports")
-    made = call("POST", "GenerateToken", {"reports": [{"id": report["id"], "allowEdit": False}], "datasets": [{"id": report["datasetId"]}], "lifetimeInMinutes": 30})
-    print(f"::add-mask::{made['token']}")
-    pages = json.loads((ROOT / f"report/{NAME}/{NAME}.Report/definition/pages/pages.json").read_text(encoding="utf-8"))["pageOrder"]
-    names = [json.loads((ROOT / f"report/{NAME}/{NAME}.Report/definition/pages/{p}/page.json").read_text(encoding="utf-8"))["displayName"] for p in pages]
-    Path(path).write_text(json.dumps({"id": report["id"], "embedUrl": report["embedUrl"], "token": made["token"], "pages": list(zip(pages, names))}), encoding="utf-8")
-    print(f"View token ready for {len(pages)} pages.")
-
-
 if __name__ == "__main__":
     step = sys.argv[1] if len(sys.argv) > 1 else ""
-    if step not in ("publish", "refresh", "check", "embed"):
+    if step not in ("publish", "refresh", "check"):
         raise SystemExit(__doc__)
     TOKEN = token()
     try:
-        {"publish": publish, "refresh": refresh, "check": check}[step](workspace()) if step != "embed" else embed(workspace(), sys.argv[2])
+        {"publish": publish, "refresh": refresh, "check": check}[step](workspace())
     except RuntimeError as error:
         fail(str(error))
