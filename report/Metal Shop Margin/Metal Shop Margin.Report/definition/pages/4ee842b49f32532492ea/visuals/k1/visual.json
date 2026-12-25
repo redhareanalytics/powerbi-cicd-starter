@@ -4,10 +4,10 @@
   "position": {
     "x": 20,
     "y": 220,
-    "z": 4000,
+    "z": 3000,
     "width": 282,
     "height": 76,
-    "tabOrder": 4000
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "18D"
+                  "Value": "17D"
                 }
               }
             },
@@ -140,6 +140,13 @@
                       "Value": "'#5a4b3e'"
                     }
                   }
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
                 }
               }
             }

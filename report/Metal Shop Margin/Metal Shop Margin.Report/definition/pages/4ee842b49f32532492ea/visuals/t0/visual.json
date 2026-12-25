@@ -19,7 +19,24 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mill 4 cost you ",
+                    "value": {
+                      "propertyIdentifier": {
+                        "objectName": "values",
+                        "propertyName": "expr"
+                      },
+                      "selector": {
+                        "id": "a"
+                      }
+                    },
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#1f1712",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": " ",
                     "textStyle": {
                       "fontSize": "15pt",
                       "color": "#1f1712",
@@ -34,7 +51,7 @@
                         "propertyName": "expr"
                       },
                       "selector": {
-                        "id": "amount"
+                        "id": "b"
                       }
                     },
                     "textStyle": {
@@ -45,7 +62,24 @@
                     }
                   },
                   {
-                    "value": " in November.",
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#1f1712",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": {
+                      "propertyIdentifier": {
+                        "objectName": "values",
+                        "propertyName": "expr"
+                      },
+                      "selector": {
+                        "id": "c"
+                      }
+                    },
                     "textStyle": {
                       "fontSize": "15pt",
                       "color": "#1f1712",
@@ -64,19 +98,138 @@
           "properties": {
             "expr": {
               "expr": {
-                "Measure": {
+                "Min": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
+                    "Column": {
+                      "Expression": {
+                        "Subquery": {
+                          "Query": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "m",
+                                "Entity": "_Measures",
+                                "Type": 0
+                              }
+                            ],
+                            "Select": [
+                              {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "m"
+                                    }
+                                  },
+                                  "Property": "Headline Start"
+                                },
+                                "Name": "_Measures.Headline Start"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Property": "_Measures.Headline Start"
                     }
                   },
-                  "Property": "Headline Amount"
+                  "IncludeAllTypes": 1
                 }
               }
             }
           },
           "selector": {
-            "id": "amount"
+            "id": "a"
+          }
+        },
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Min": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "Subquery": {
+                          "Query": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "m",
+                                "Entity": "_Measures",
+                                "Type": 0
+                              }
+                            ],
+                            "Select": [
+                              {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "m"
+                                    }
+                                  },
+                                  "Property": "Headline Amount"
+                                },
+                                "Name": "_Measures.Headline Amount"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Property": "_Measures.Headline Amount"
+                    }
+                  },
+                  "IncludeAllTypes": 1
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "b"
+          }
+        },
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Min": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "Subquery": {
+                          "Query": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "m",
+                                "Entity": "_Measures",
+                                "Type": 0
+                              }
+                            ],
+                            "Select": [
+                              {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "m"
+                                    }
+                                  },
+                                  "Property": "Headline End"
+                                },
+                                "Name": "_Measures.Headline End"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Property": "_Measures.Headline End"
+                    }
+                  },
+                  "IncludeAllTypes": 1
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "c"
           }
         }
       ]

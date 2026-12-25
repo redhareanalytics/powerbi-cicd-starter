@@ -1,0 +1,41 @@
+# Metal Shop Margin
+
+A demo report for small machine and fabrication shops. It answers one question: jobs were quoted to keep 17 cents of every dollar, so why did they keep 6?
+
+Hollin Ridge Metalworks is made up, and so is every number in the report.
+
+## What it reads
+
+Two spreadsheets a small shop already has, saved as CSV in `data/sample/metal-shop/`:
+
+| File | What it is |
+|---|---|
+| `job_list.csv` | One row per job: quoted hours, hours used, material, price, due and shipped dates. |
+| `downtime_log.csv` | One row per stop, typed the way crews type: four date formats, 78 spellings of 16 machines, blanks and shorthand. |
+
+There is no database and no Fabric capacity. The model imports both files, so Power BI Pro is enough.
+
+For a real shop, change `JobList` and `DowntimeLog` in `expressions.tmdl` to read its Excel files in SharePoint. The rules that read machine names and reasons are lists at the top of the `FactStop` query.
+
+## Pages
+
+| Page | What it is for |
+|---|---|
+| Briefing | What the last month's costliest machine cost, where the margin went, and three things to do. |
+| Jobs | What to quote next time for each repeat part, and every shipped job, worst first. |
+| Lost time | Stops and scrap in dollars, by machine, cause and month. |
+| This week | Open jobs that are over their quote or headed for little margin, and what stopped the shop. |
+| The sheets | One job as typed in both spreadsheets, beside what it adds up to. |
+| One job (hidden) | Opens from a job on the Jobs page. |
+
+## How the margin is worked out
+
+- Quoted margin: price, less material, less quoted hours at the cost of a shop hour ($95 until the slider moves).
+- Margin kept: the same with the hours used, less scrap at what each part was quoted to cost.
+- Slower than quoted: hours over the quote that no stop in the log explains.
+- A stop logged as setup counts as waiting when its note says someone had to check the first part.
+- Likely hours of an open job: its quote at the pace that part has run at before.
+
+## Publishing
+
+`.github/workflows/deploy-metal-shop.yml` publishes the report to the private demo workspace, loads the files and checks 23 figures against the approved mockup. Until this is merged, the `DataFolder` parameter points at this branch; change it to `main` afterwards.

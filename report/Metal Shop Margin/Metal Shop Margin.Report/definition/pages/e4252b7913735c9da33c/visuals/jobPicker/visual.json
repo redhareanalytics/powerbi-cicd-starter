@@ -3,10 +3,10 @@
   "name": "jobPicker",
   "position": {
     "x": 930,
-    "y": 14,
+    "y": 10,
     "z": 12000,
     "width": 120,
-    "height": 58,
+    "height": 66,
     "tabOrder": 12000
   },
   "visual": {
@@ -278,7 +278,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "1D"
                 }
               }
             },
@@ -292,7 +292,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "1D"
                 }
               }
             },

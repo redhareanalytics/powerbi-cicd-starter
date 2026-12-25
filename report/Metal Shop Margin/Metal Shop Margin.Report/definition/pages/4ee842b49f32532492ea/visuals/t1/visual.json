@@ -19,7 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "Mill 4 cost you ",
+                    "value": {
+                      "propertyIdentifier": {
+                        "objectName": "values",
+                        "propertyName": "expr"
+                      },
+                      "selector": {
+                        "id": "a"
+                      }
+                    },
                     "textStyle": {
                       "fontSize": "15pt",
                       "color": "#1f1712",
@@ -28,14 +36,22 @@
                     }
                   },
                   {
-                    "value": "",
-                    "expression": {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#1f1712",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": {
                       "propertyIdentifier": {
                         "objectName": "values",
                         "propertyName": "expr"
                       },
                       "selector": {
-                        "id": "amount"
+                        "id": "b"
                       }
                     },
                     "textStyle": {
@@ -46,7 +62,24 @@
                     }
                   },
                   {
-                    "value": " in November.",
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "15pt",
+                      "color": "#1f1712",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": {
+                      "propertyIdentifier": {
+                        "objectName": "values",
+                        "propertyName": "expr"
+                      },
+                      "selector": {
+                        "id": "c"
+                      }
+                    },
                     "textStyle": {
                       "fontSize": "15pt",
                       "color": "#1f1712",
@@ -71,13 +104,51 @@
                       "Entity": "_Measures"
                     }
                   },
+                  "Property": "Headline Start"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "a"
+          }
+        },
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
                   "Property": "Headline Amount"
                 }
               }
             }
           },
           "selector": {
-            "id": "amount"
+            "id": "b"
+          }
+        },
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Headline End"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "c"
           }
         }
       ]

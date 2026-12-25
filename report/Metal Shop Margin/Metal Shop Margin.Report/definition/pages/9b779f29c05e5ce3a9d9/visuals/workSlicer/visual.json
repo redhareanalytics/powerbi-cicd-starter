@@ -3,10 +3,10 @@
   "name": "workSlicer",
   "position": {
     "x": 816,
-    "y": 14,
+    "y": 10,
     "z": 10000,
     "width": 106,
-    "height": 58,
+    "height": 66,
     "tabOrder": 10000
   },
   "visual": {
@@ -211,7 +211,7 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "1D"
                 }
               }
             },
@@ -225,7 +225,7 @@
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "1D"
                 }
               }
             },
