@@ -279,12 +279,14 @@ Measures for the metal shop margin report.
 | Picked Job Detail | _Measures | One job |  | Job Detail, for the job picked on the sheets page. |
 | Picked Step Amount | _Measures | One job | $#,##0;-$#,##0;$0 | Margin Step Amount, for the job picked on the sheets page. |
 | Picked Step Floor | _Measures | One job | $#,##0;-$#,##0;$0 | Step Floor, for the job picked on the sheets page. |
+| Picked Step Ceiling | _Measures | One job | $#,##0;-$#,##0;$0 | Step Ceiling, for the job picked on the sheets page. |
 | Is Near Picked Job | _Measures | One job | 0 | Filter helper: 1 for the picked job and the two rows on each side of it. |
 | Is Picked Stop | _Measures | One job | 0 | Filter helper: 1 for stops on the picked job. |
 | Picked Row Color | _Measures | One job |  | Report formatting helper: light red behind the picked job. |
 | Stop Row Color | _Measures | One job |  | Report formatting helper: light red behind a wait for a first-part check. |
 | Stop Cause Color | _Measures | One job |  | Report formatting helper: red for a wait for a first-part check. |
 | Step Floor | _Measures | One job | $#,##0;-$#,##0;$0 | Report helper: lowest value on the margin chart, with room for the labels. |
+| Step Ceiling | _Measures | One job | $#,##0;-$#,##0;$0 | Report helper: highest value on the margin chart, with room for the labels. |
 | Price Each | _Measures | Requote | $#,##0.00;-$#,##0.00;$0.00 | Average price a piece. |
 | Price Each Needed | _Measures | Requote | $#,##0.00;-$#,##0.00;$0.00 | Price a piece that would have kept the margin quoted, at the hours, material and scrap the jobs really took. |
 | Price Change Needed % | _Measures | Requote | +0%;-0%;0% | How much the price would have to move to keep the margin quoted. |
@@ -937,6 +939,17 @@ VAR __Job = [Picked Job]
 		isHidden
 ```
 
+### Picked Step Ceiling
+
+Step Ceiling, for the job picked on the sheets page.
+
+```dax
+VAR __Job = [Picked Job]
+			RETURN
+			    CALCULATE ( [Step Ceiling], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
+		isHidden
+```
+
 ### Is Near Picked Job
 
 Filter helper: 1 for the picked job and the two rows on each side of it.
@@ -991,6 +1004,18 @@ VAR __Quoted = [Quoted Margin]
 			VAR __Kept = [Margin Kept]
 			RETURN
 			    MIN ( 0, __Kept ) - 0.18 * ( MAX ( __Quoted, 0 ) - MIN ( 0, __Kept ) )
+		isHidden
+```
+
+### Step Ceiling
+
+Report helper: highest value on the margin chart, with room for the labels.
+
+```dax
+VAR __Quoted = [Quoted Margin]
+			VAR __Kept = [Margin Kept]
+			RETURN
+			    MAX ( __Quoted, 0 ) + 0.18 * ( MAX ( __Quoted, 0 ) - MIN ( 0, __Kept ) )
 		isHidden
 ```
 

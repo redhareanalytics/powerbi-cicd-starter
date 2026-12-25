@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 180,
-    "z": 18000,
+    "z": 16000,
     "width": 610,
     "height": 252,
-    "tabOrder": 18000
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "waterfallChart",
@@ -176,6 +176,18 @@
                     }
                   },
                   "Property": "Step Floor"
+                }
+              }
+            },
+            "end": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Step Ceiling"
                 }
               }
             }

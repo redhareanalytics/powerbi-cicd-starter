@@ -178,6 +178,18 @@
                   "Property": "Picked Step Floor"
                 }
               }
+            },
+            "end": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Picked Step Ceiling"
+                }
+              }
             }
           }
         }

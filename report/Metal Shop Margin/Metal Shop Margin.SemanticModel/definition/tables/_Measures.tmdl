@@ -475,6 +475,16 @@ table _Measures
 		displayFolder: One job
 		lineageTag: ba83b434-3b7c-5c7d-9110-9eee0ba128a8
 
+	/// Step Ceiling, for the job picked on the sheets page.
+	measure 'Picked Step Ceiling' =
+			VAR __Job = [Picked Job]
+			RETURN
+			    CALCULATE ( [Step Ceiling], REMOVEFILTERS ( Jobs ), Jobs[Job] = __Job )
+		isHidden
+		formatString: "$#,##0;-$#,##0;$0"
+		displayFolder: One job
+		lineageTag: df4264ff-a9e9-51c4-ba13-665fe3354079
+
 	/// Filter helper: 1 for the picked job and the two rows on each side of it.
 	measure 'Is Near Picked Job' = IF ( ABS ( SELECTEDVALUE ( Jobs[Job] ) - [Picked Job] ) <= 2, 1, 0 )
 		isHidden
@@ -517,6 +527,17 @@ table _Measures
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: One job
 		lineageTag: 424578c3-dfda-5bfb-b05d-570da639511c
+
+	/// Report helper: highest value on the margin chart, with room for the labels.
+	measure 'Step Ceiling' =
+			VAR __Quoted = [Quoted Margin]
+			VAR __Kept = [Margin Kept]
+			RETURN
+			    MAX ( __Quoted, 0 ) + 0.18 * ( MAX ( __Quoted, 0 ) - MIN ( 0, __Kept ) )
+		isHidden
+		formatString: "$#,##0;-$#,##0;$0"
+		displayFolder: One job
+		lineageTag: 0cdfec07-100b-5909-a8ee-b3a8208c0b99
 
 	/// Average price a piece.
 	measure 'Price Each' = DIVIDE ( [Sales], [Pieces Shipped] )
