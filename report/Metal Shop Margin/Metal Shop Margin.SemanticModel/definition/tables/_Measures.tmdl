@@ -737,7 +737,7 @@ table _Measures
 		lineageTag: dac90f73-cc25-566a-a25a-e5996501ad55
 
 	/// Report text under the on-time card.
-	measure 'On Time Note' = [Late Jobs] & " of " & COALESCE ( [Jobs Shipped], 0 ) & " jobs went out late"
+	measure 'On Time Note' = [Late Jobs] & " of " & COALESCE ( [Jobs Shipped], 0 ) & IF ( [Jobs Shipped] = 1, " job", " jobs" ) & " went out late"
 		isHidden
 		displayFolder: Story
 		lineageTag: c69564ee-9154-5342-bb12-fc6fc34b6949
@@ -791,7 +791,7 @@ table _Measures
 		lineageTag: 9e0bf03b-b771-506b-80a6-afb0d69358ff
 
 	/// Report text under the stopped hours card.
-	measure 'Stopped Note' = "in " & FORMAT ( [Stops], "#,##0" ) & " stops, " & FORMAT ( [Minutes per Stop], "0" ) & " minutes each"
+	measure 'Stopped Note' = "in " & FORMAT ( [Stops], "#,##0" ) & IF ( [Stops] = 1, " stop, ", " stops, " ) & FORMAT ( [Minutes per Stop], "0" ) & " minutes each"
 		isHidden
 		displayFolder: Story
 		lineageTag: fd05e328-fedb-5d3c-8569-af4076ceb2ba
@@ -851,7 +851,7 @@ table _Measures
 		lineageTag: 8cd943c8-6e84-55f4-80f9-504547ec2bf0
 
 	/// Report text under the card of this week's cost.
-	measure 'Week Cost Note' = "in " & COALESCE ( [Week Stops], 0 ) & " stops, scrap included"
+	measure 'Week Cost Note' = "in " & COALESCE ( [Week Stops], 0 ) & IF ( [Week Stops] = 1, " stop", " stops" ) & ", scrap included"
 		isHidden
 		displayFolder: Story
 		lineageTag: 8ca6f7c2-937d-55b1-8de0-cc623ed892dc

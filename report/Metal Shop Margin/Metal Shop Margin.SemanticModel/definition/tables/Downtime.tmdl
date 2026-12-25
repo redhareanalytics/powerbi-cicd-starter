@@ -35,7 +35,7 @@ table Downtime
 	column date
 		dataType: dateTime
 		isHidden
-		formatString: "mmm d, yyyy"
+		formatString: "m/d/yyyy"
 		displayFolder: Keys
 		lineageTag: cef91e59-d2c6-5929-a0ce-d09289a3a3e6
 		summarizeBy: none

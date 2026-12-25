@@ -99,9 +99,9 @@ Data category: `Time`
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| Date | dateTime | mmm d, yyyy |  | yes | Calendar date. |
+| Date | dateTime | m/d/yyyy |  | yes | Calendar date. |
 | Month | dateTime | mmm yyyy |  |  | First day of the month. |
-| Week | dateTime | mmm d, yyyy |  |  | Sunday that starts the week. |
+| Week | dateTime | m/d/yyyy |  |  | Sunday that starts the week. |
 | Year | int64 | 0 |  |  | Calendar year. |
 
 ### Downtime
@@ -113,7 +113,7 @@ The downtime log, one row per stop, cleaned and beside what was typed.
 | Log row | int64 | 0 |  | yes | Row of the sheet. |
 | job_id | int64 | 0 | yes |  | Job on the machine, blank when nobody wrote it down. |
 | machine | string |  | yes |  | Machine. |
-| date | dateTime | mmm d, yyyy | yes |  | Day of the stop. |
+| date | dateTime | m/d/yyyy | yes |  | Day of the stop. |
 | Down at | dateTime | h:mm AM/PM |  |  | Time the machine went down. |
 | hour | int64 | 0 | yes |  | Hour the stop began. Sorts hour_label. |
 | Hour of day | string |  |  |  | Hour the stop began. |
@@ -160,8 +160,8 @@ The job list, one row per job: what it was quoted to take, what it took and what
 | used_hours | int64 | #,##0 | yes |  | Shop hours used so far. |
 | material_cost | decimal | $#,##0 | yes |  | Material cost. |
 | price | decimal | $#,##0 | yes |  | Selling price. |
-| Due date | dateTime | mmm d, yyyy |  |  | Date promised. |
-| Ship date | dateTime | mmm d, yyyy |  |  | Date shipped, blank while the job is open. |
+| Due date | dateTime | m/d/yyyy |  |  | Date promised. |
+| Ship date | dateTime | m/d/yyyy |  |  | Date shipped, blank while the job is open. |
 | Ship month | dateTime | mmm yyyy |  |  | Month shipped, for monthly charts. |
 | Shipped | boolean |  |  |  | True once shipped. |
 | Shipped late | boolean |  |  |  | True when it shipped after the date promised. |
@@ -1289,7 +1289,7 @@ FORMAT ( [Hours Over Quote %], "0%" ) & " more than the " & FORMAT ( [Quoted Hou
 Report text under the on-time card.
 
 ```dax
-[Late Jobs] & " of " & COALESCE ( [Jobs Shipped], 0 ) & " jobs went out late"
+[Late Jobs] & " of " & COALESCE ( [Jobs Shipped], 0 ) & IF ( [Jobs Shipped] = 1, " job", " jobs" ) & " went out late"
 		isHidden
 ```
 
@@ -1360,7 +1360,7 @@ FORMAT ( [Setup Hours That Were Waiting], "0" ) & " of the " & FORMAT ( [Setup H
 Report text under the stopped hours card.
 
 ```dax
-"in " & FORMAT ( [Stops], "#,##0" ) & " stops, " & FORMAT ( [Minutes per Stop], "0" ) & " minutes each"
+"in " & FORMAT ( [Stops], "#,##0" ) & IF ( [Stops] = 1, " stop, ", " stops, " ) & FORMAT ( [Minutes per Stop], "0" ) & " minutes each"
 		isHidden
 ```
 
@@ -1450,7 +1450,7 @@ Report text under the card of hours stopped this week.
 Report text under the card of this week's cost.
 
 ```dax
-"in " & COALESCE ( [Week Stops], 0 ) & " stops, scrap included"
+"in " & COALESCE ( [Week Stops], 0 ) & IF ( [Week Stops] = 1, " stop", " stops" ) & ", scrap included"
 		isHidden
 ```
 

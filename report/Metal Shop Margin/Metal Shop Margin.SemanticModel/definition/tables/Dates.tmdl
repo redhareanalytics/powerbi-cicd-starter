@@ -7,7 +7,7 @@ table Dates
 	column Date
 		dataType: dateTime
 		isKey
-		formatString: "mmm d, yyyy"
+		formatString: "m/d/yyyy"
 		displayFolder: Calendar
 		lineageTag: 07052ee0-9500-5d32-b426-1b7020491479
 		summarizeBy: none
@@ -29,7 +29,7 @@ table Dates
 	/// Sunday that starts the week.
 	column Week
 		dataType: dateTime
-		formatString: "mmm d, yyyy"
+		formatString: "m/d/yyyy"
 		displayFolder: Calendar
 		lineageTag: a1988a46-f36b-5044-93a9-5d6d2689edc3
 		summarizeBy: none

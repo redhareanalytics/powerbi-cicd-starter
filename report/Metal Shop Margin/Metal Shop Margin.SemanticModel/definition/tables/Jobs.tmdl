@@ -105,7 +105,7 @@ table Jobs
 	/// Date promised.
 	column 'Due date'
 		dataType: dateTime
-		formatString: "mmm d, yyyy"
+		formatString: "m/d/yyyy"
 		displayFolder: Dates
 		lineageTag: 24b102be-cf81-5f5b-93f1-1060d53535a6
 		summarizeBy: none
@@ -116,7 +116,7 @@ table Jobs
 	/// Date shipped, blank while the job is open.
 	column 'Ship date'
 		dataType: dateTime
-		formatString: "mmm d, yyyy"
+		formatString: "m/d/yyyy"
 		displayFolder: Dates
 		lineageTag: 3710c15e-41a1-5c16-9dce-c5d59b60c54d
 		summarizeBy: none
