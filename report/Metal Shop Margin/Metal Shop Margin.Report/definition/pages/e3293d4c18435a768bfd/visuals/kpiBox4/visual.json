@@ -4,10 +4,10 @@
   "position": {
     "x": 982,
     "y": 156,
-    "z": 27000,
+    "z": 30000,
     "width": 282,
     "height": 76,
-    "tabOrder": 27000
+    "tabOrder": 30000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Hours waiting on first-part checks",
+                    "value": " ",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#5a4b3e",
+                      "fontSize": "8pt",
+                      "color": "#1f1712",
                       "fontFamily": "Segoe UI"
                     }
                   }
@@ -122,28 +122,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "0D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "0D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "0D"
                 }
               }
             }

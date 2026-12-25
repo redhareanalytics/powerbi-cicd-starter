@@ -3,10 +3,10 @@
   "name": "hourCost",
   "position": {
     "x": 1130,
-    "y": 4,
+    "y": 5,
     "z": 11000,
     "width": 130,
-    "height": 86,
+    "height": 90,
     "tabOrder": 11000
   },
   "visual": {
