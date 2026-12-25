@@ -15,6 +15,7 @@ The staging workspace, which feeds the older public embed, is refused.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -61,9 +62,11 @@ def call(method: str, path: str, body: dict | None = None) -> dict:
             return json.loads(text) if text else {}
     except urllib.error.HTTPError as error:
         try:
-            code = json.loads(error.read().decode())["error"]["code"]
-        except (ValueError, KeyError, TypeError):
-            code = "no code"
+            detail = json.loads(error.read().decode())["error"]
+            code = f"{detail.get('code')}: {detail.get('message', '')}"
+        except (ValueError, KeyError, TypeError, AttributeError):
+            code = "no details"
+        code = re.sub(r"[0-9a-fA-F]{8}-[0-9a-fA-F-]{27}", "<id>", code)[:600]
         raise RuntimeError(f"{method} answered HTTP {error.code} ({code})") from None
 
 
@@ -157,7 +160,7 @@ def check(group: str) -> None:
 
 def embed(group: str, path: str) -> None:
     report = item(group, "reports")
-    made = call("POST", f"groups/{group}/reports/{report['id']}/GenerateToken", {"accessLevel": "View"})
+    made = call("POST", "GenerateToken", {"reports": [{"id": report["id"], "allowEdit": False}], "datasets": [{"id": report["datasetId"]}], "lifetimeInMinutes": 30})
     print(f"::add-mask::{made['token']}")
     pages = json.loads((ROOT / f"report/{NAME}/{NAME}.Report/definition/pages/pages.json").read_text(encoding="utf-8"))["pageOrder"]
     names = [json.loads((ROOT / f"report/{NAME}/{NAME}.Report/definition/pages/{p}/page.json").read_text(encoding="utf-8"))["displayName"] for p in pages]
