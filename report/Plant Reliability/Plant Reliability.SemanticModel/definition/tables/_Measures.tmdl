@@ -708,17 +708,27 @@ table _Measures
 	/// Report text: why equipment fails.
 	measure 'Story Why' =
 			VAR __RanToFailure = COALESCE ( [Alerts Ran To Failure], 0 )
-			VAR __Closed = __RanToFailure + COALESCE ( [Alerts Repaired Early], 0 )
+			VAR __Early = COALESCE ( [Alerts Repaired Early], 0 )
+			VAR __Closed = __RanToFailure + __Early
+			VAR __Fewest = FORMAT ( [Min Days of Warning], "0" )
+			VAR __Most = FORMAT ( [Max Days of Warning], "0" )
+			VAR __Days = IF ( __Fewest = __Most, __Fewest, __Fewest & " to " & __Most ) & IF ( __Most = "1", " day", " days" )
+			VAR __Lead = IF ( ISBLANK ( [Max Days of Warning] ), "", "Alerts gave " & __Days & " of warning, yet " )
+			VAR __FailureHours = FORMAT ( [Downtime per Run-to-Failure], "0" )
+			VAR __FailureText = FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and " & __FailureHours & IF ( __FailureHours = "1", " hour", " hours" ) & " down"
+			VAR __EarlyHours = FORMAT ( [Downtime per Early Repair], "0" )
+			VAR __EarlyText = FORMAT ( [Cost per Early Repair], "$#,##0" ) & " and " & __EarlyHours & IF ( __EarlyHours = "1", " hour", " hours" )
 			RETURN
 			    IF (
 			        __Closed = 0,
 			        "No closed alerts in this selection.",
-			        "Alerts gave " & FORMAT ( [Min Days of Warning], "0" ) & " to " & FORMAT ( [Max Days of Warning], "0" )
-			            & " days of warning, yet " & FORMAT ( __RanToFailure, "0" ) & " of " & FORMAT ( __Closed, "0" )
-			            & " closed alerts ended in failure. Each failure cost " & FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and "
-			            & FORMAT ( [Downtime per Run-to-Failure], "0" ) & " hours down, against "
-			            & FORMAT ( [Cost per Early Repair], "$#,##0" ) & " and " & FORMAT ( [Downtime per Early Repair], "0" )
-			            & " hours when repaired early."
+			        __Lead & FORMAT ( __RanToFailure, "0" ) & " of " & FORMAT ( __Closed, "0" ) & " closed alerts ended in failure. "
+			            & SWITCH (
+			                TRUE (),
+			                __Early = 0, "Each failure cost " & __FailureText & ".",
+			                __RanToFailure = 0, "Each early repair cost " & __EarlyText & " down.",
+			                "Each failure cost " & __FailureText & ", against " & __EarlyText & " when repaired early."
+			            )
 			    )
 		isHidden
 		displayFolder: Story
