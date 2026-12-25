@@ -44,6 +44,13 @@
                   "Value": "'Single'"
                 }
               }
+            },
+            "numericStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "95D"
+                }
+              }
             }
           }
         }
@@ -51,6 +58,13 @@
       "general": [
         {
           "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "filter": {
               "filter": {
                 "Version": 2,

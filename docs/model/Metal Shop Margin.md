@@ -812,8 +812,8 @@ VAR __Parts = CALCULATETABLE ( VALUES ( FactJob[part_name] ), KEEPFILTERS ( Fact
 			RETURN
 			    SWITCH (
 			        SELECTEDVALUE ( NextStep[action_no] ),
-			        1, IF ( __Names1 <> "", UPPER ( LEFT ( __Names1, 1 ) ) & MID ( __Names1, 2, 500 ) & ". Price in the hours they really take." ),
-			        2, IF ( __Names2 <> "", UPPER ( LEFT ( __Names2, 1 ) ) & MID ( __Names2, 2, 500 ) & ". Change tools by part count, before they break." ),
+			        1, IF ( __Names1 <> "", UPPER ( LEFT ( __Names1, 1 ) ) & MID ( __Names1, 2, 500 ) & ". Quote the real hours." ),
+			        2, IF ( __Names2 <> "", UPPER ( LEFT ( __Names2, 1 ) ) & MID ( __Names2, 2, 500 ) & ". Change tools on a set part count." ),
 			        3, "Mills and lathes, mostly after 3 PM. Train a second person to sign off."
 			    )
 		isHidden
