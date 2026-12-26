@@ -28,7 +28,7 @@
               },
               "queryRef": "FactAlert.start_date",
               "nativeQueryRef": "start_date",
-              "displayName": "Passed the limit"
+              "displayName": "Passed limit"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Order Day Text",
               "nativeQueryRef": "Order Day Text",
-              "displayName": "Order went in"
+              "displayName": "Order in"
             },
             {
               "field": {
@@ -421,7 +421,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "86D"
+                  "Value": "103D"
                 }
               }
             }
@@ -435,7 +435,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "112D"
+                  "Value": "103D"
                 }
               }
             }
@@ -449,7 +449,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "78D"
+                  "Value": "69D"
                 }
               }
             }

@@ -54,5 +54,187 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "twoPrices",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "endings",
+      "type": "NoFilter"
+    },
+    {
+      "source": "twoPrices",
+      "target": "causes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "twoPrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "endings",
+      "target": "causes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "twoPrices",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "endings",
+      "type": "NoFilter"
+    }
+  ]
 }

@@ -54,5 +54,117 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "byYear",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byYear",
+      "target": "due",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "due",
+      "target": "byYear",
+      "type": "NoFilter"
+    }
+  ]
 }

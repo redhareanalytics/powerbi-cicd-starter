@@ -54,5 +54,377 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "waiting",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiBox4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpi4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "kpiLabel4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "trend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "nextBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "nextTitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "step1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "stepWorth1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "stepLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "rule1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "step2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "stepWorth2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "stepLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "rule2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "step3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "stepWorth3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "waiting",
+      "target": "stepLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiBox4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpi4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "kpiLabel4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "waiting",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "nextBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "nextTitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "step1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "stepWorth1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "stepLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "rule1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "step2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "stepWorth2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "stepLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "rule2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "step3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "stepWorth3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "stepLabel3",
+      "type": "NoFilter"
+    }
+  ]
 }

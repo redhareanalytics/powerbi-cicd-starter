@@ -118,7 +118,7 @@
               },
               "queryRef": "_Measures.Last Failure Text",
               "nativeQueryRef": "Last Failure Text",
-              "displayName": "Its last failure cost"
+              "displayName": "Last failure"
             },
             {
               "field": {
@@ -196,7 +196,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "4D"
                 }
               }
             },
@@ -601,7 +601,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "51D"
                 }
               }
             }
@@ -615,7 +615,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "173D"
+                  "Value": "195D"
                 }
               }
             }
@@ -629,7 +629,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "116D"
+                  "Value": "127D"
                 }
               }
             }
@@ -643,7 +643,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "74D"
+                  "Value": "68D"
                 }
               }
             }
@@ -657,7 +657,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "42D"
                 }
               }
             }
@@ -671,7 +671,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66D"
+                  "Value": "76D"
                 }
               }
             }
@@ -685,7 +685,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "107D"
+                  "Value": "85D"
                 }
               }
             }
