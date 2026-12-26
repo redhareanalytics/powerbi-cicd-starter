@@ -1,0 +1,420 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c9e3a5b7d1f4c6e8a0b2",
+  "displayName": "Work",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#fcfbf7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#fcfbf7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "openOrders",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "needOrder",
+      "type": "NoFilter"
+    },
+    {
+      "source": "openOrders",
+      "target": "crewTime",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "openOrders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "needOrder",
+      "target": "crewTime",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "hourCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "openOrders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "crewTime",
+      "target": "needOrder",
+      "type": "NoFilter"
+    }
+  ]
+}
