@@ -73,11 +73,6 @@
     },
     {
       "source": "byYear",
-      "target": "subtitle",
-      "type": "NoFilter"
-    },
-    {
-      "source": "byYear",
       "target": "hourBox",
       "type": "NoFilter"
     },
@@ -124,11 +119,6 @@
     {
       "source": "due",
       "target": "title",
-      "type": "NoFilter"
-    },
-    {
-      "source": "due",
-      "target": "subtitle",
       "type": "NoFilter"
     },
     {
