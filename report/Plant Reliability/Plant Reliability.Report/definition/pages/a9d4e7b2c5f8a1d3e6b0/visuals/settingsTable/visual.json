@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "settingsTable",
   "position": {
-    "x": 112,
-    "y": 208,
-    "z": 16000,
-    "width": 720,
-    "height": 320,
-    "tabOrder": 16000
+    "x": 100,
+    "y": 84,
+    "z": 12000,
+    "width": 664,
+    "height": 330,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "tableEx",
@@ -38,12 +38,12 @@
                       "Entity": "DimEquipment"
                     }
                   },
-                  "Property": "equipment_class"
+                  "Property": "equipment_name"
                 }
               },
-              "queryRef": "DimEquipment.equipment_class",
-              "nativeQueryRef": "equipment_class",
-              "displayName": "Kind"
+              "queryRef": "DimEquipment.equipment_name",
+              "nativeQueryRef": "equipment_name",
+              "displayName": "Equipment"
             },
             {
               "field": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Risk Score",
               "nativeQueryRef": "Risk Score",
-              "displayName": "Risk score"
+              "displayName": "Risk"
             },
             {
               "field": {
@@ -98,27 +98,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Closest Reading"
+                  "Property": "Alert Limit Text"
                 }
               },
-              "queryRef": "_Measures.Closest Reading",
-              "nativeQueryRef": "Closest Reading",
-              "displayName": "Closest to its limit"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Closest to Limit %"
-                }
-              },
-              "queryRef": "_Measures.Closest to Limit %",
-              "nativeQueryRef": "Closest to Limit %",
-              "displayName": "Drift to limit"
+              "queryRef": "_Measures.Alert Limit Text",
+              "nativeQueryRef": "Alert Limit Text",
+              "displayName": "Alert limit"
             },
             {
               "field": {
@@ -133,7 +118,7 @@
               },
               "queryRef": "_Measures.Downtime Cost per Hour",
               "nativeQueryRef": "Downtime Cost per Hour",
-              "displayName": "Cost of an hour down"
+              "displayName": "Hour down"
             }
           ]
         }
@@ -152,6 +137,19 @@
               }
             },
             "direction": "Descending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimEquipment"
+                  }
+                },
+                "Property": "equipment_code"
+              }
+            },
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -180,7 +178,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#22304A'"
+                      "Value": "'#dcd7cf'"
                     }
                   }
                 }
@@ -196,7 +194,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "3D"
                 }
               }
             },
@@ -205,16 +203,23 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#22304A'"
+                      "Value": "'#dcd7cf'"
                     }
                   }
+                }
+              }
+            },
+            "outlineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
                 }
               }
             },
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             }
@@ -229,7 +234,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#5a4b3e'"
                     }
                   }
                 }
@@ -240,7 +245,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#18243A'"
+                      "Value": "'#ffffff'"
                     }
                   }
                 }
@@ -292,7 +297,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#1f1712'"
                     }
                   }
                 }
@@ -303,7 +308,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#131D2E'"
+                      "Value": "'#ffffff'"
                     }
                   }
                 }
@@ -314,7 +319,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#1f1712'"
                     }
                   }
                 }
@@ -325,7 +330,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#131D2E'"
+                      "Value": "'#ffffff'"
                     }
                   }
                 }
@@ -334,7 +339,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -359,7 +364,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Risk Color"
+                      "Property": "Risk Ink"
                     }
                   }
                 }
@@ -375,36 +380,6 @@
               }
             ],
             "metadata": "_Measures.Risk Score"
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Closest Color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "_Measures.Closest to Limit %"
           }
         }
       ],
@@ -428,13 +403,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "116D"
+                  "Value": "179D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "DimEquipment.equipment_class"
+            "metadata": "DimEquipment.equipment_name"
           }
         },
         {
@@ -442,7 +417,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "53D"
+                  "Value": "45D"
                 }
               }
             }
@@ -456,7 +431,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "53D"
+                  "Value": "45D"
                 }
               }
             }
@@ -470,7 +445,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "74D"
+                  "Value": "63D"
                 }
               }
             }
@@ -484,13 +459,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "168D"
+                  "Value": "152D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Closest Reading"
+            "metadata": "_Measures.Alert Limit Text"
           }
         },
         {
@@ -498,21 +473,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "63D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Closest to Limit %"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "84D"
+                  "Value": "72D"
                 }
               }
             }
@@ -552,7 +513,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#131D2E'"
+                      "Value": "'#ffffff'"
                     }
                   }
                 }
@@ -583,7 +544,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#22304A'"
+                      "Value": "'#dcd7cf'"
                     }
                   }
                 }
@@ -592,7 +553,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "8D"
                 }
               }
             },
@@ -625,28 +586,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "bottom": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "left": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
                 }
               }
             }
@@ -675,7 +636,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#1f1712'"
                     }
                   }
                 }
@@ -684,7 +645,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -695,52 +656,10 @@
                 }
               }
             },
-            "background": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#131D2E'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Click a row to change it. Click it again to go back to the whole plant.'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#94A3B8'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -762,7 +681,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#131D2E'"
+                      "Value": "'#ffffff'"
                     }
                   }
                 }
@@ -773,7 +692,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#22304A'"
+                      "Value": "'#dcd7cf'"
                     }
                   }
                 }
@@ -784,7 +703,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#5a4b3e'"
                     }
                   }
                 }
@@ -808,7 +727,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#18243A'"
+                      "Value": "'#ffffff'"
                     }
                   }
                 }
@@ -819,7 +738,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#5a4b3e'"
                     }
                   }
                 }
@@ -830,7 +749,18 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#1f1712'"
+                    }
+                  }
+                }
+              }
+            },
+            "themedBackground": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ffffff'"
                     }
                   }
                 }
@@ -841,7 +771,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#5a4b3e'"
                     }
                   }
                 }
@@ -852,7 +782,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#1f1712'"
                     }
                   }
                 }
@@ -863,9 +793,54 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#60A5FA'"
+                      "Value": "'#b92b27'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pick a piece to change only that one. Pick none to change the whole plant.'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5a4b3e'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

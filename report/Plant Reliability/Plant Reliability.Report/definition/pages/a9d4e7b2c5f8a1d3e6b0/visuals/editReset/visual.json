@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "editReset",
   "position": {
-    "x": 1064,
-    "y": 492,
-    "z": 24000,
-    "width": 200,
-    "height": 36,
-    "tabOrder": 24000
+    "x": 1026,
+    "y": 356,
+    "z": 20000,
+    "width": 238,
+    "height": 38,
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "actionButton",
@@ -51,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#1f1712'"
                     }
                   }
                 }
@@ -90,7 +90,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#7a6a5c'"
                     }
                   }
                 }
@@ -100,13 +100,6 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }
@@ -135,7 +128,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E2A40'"
+                      "Value": "'#e8e0d3'"
                     }
                   }
                 }
@@ -160,7 +153,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E2A40'"
+                      "Value": "'#e8e0d3'"
                     }
                   }
                 }
@@ -213,6 +206,20 @@
       "visualLink": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Removes the saved values for this piece, or for the whole plant'"
+                }
+              }
+            },
             "type": {
               "expr": {
                 "Literal": {
@@ -263,20 +270,6 @@
                       }
                     }
                   ]
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "tooltip": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Removes the saved values for this piece, or for the whole plant'"
                 }
               }
             }

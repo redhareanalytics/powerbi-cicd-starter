@@ -26,7 +26,7 @@ table FactReadingDay
 	column date
 		dataType: dateTime
 		isHidden
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Keys
 		lineageTag: 9439f016-9ebc-587f-a1c4-c8edb6c0f71d
 		summarizeBy: none

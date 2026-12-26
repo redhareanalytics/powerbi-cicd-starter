@@ -37,7 +37,7 @@ table FactAlert
 	column start_date
 		dataType: dateTime
 		isHidden
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Alert
 		lineageTag: 6ece5cbd-a0e4-5cff-a0ec-de5a205df75a
 		summarizeBy: none
@@ -48,7 +48,7 @@ table FactAlert
 	/// Last day in alert.
 	column last_date
 		dataType: dateTime
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Alert
 		lineageTag: 47dd69f3-b56b-5088-a497-4dd4e61d5f5f
 		summarizeBy: none

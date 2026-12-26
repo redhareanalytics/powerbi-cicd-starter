@@ -189,12 +189,12 @@ Data category: `Time`
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| date | dateTime | yyyy-mm-dd |  | yes | Calendar date and key for the date table. |
+| date | dateTime | mmm d, yyyy |  | yes | Calendar date and key for the date table. |
 | year | int64 | 0 |  |  | Calendar year. |
 | quarter | int64 | 0 |  |  | Calendar quarter, 1 to 4. |
 | month | int64 | 0 | yes |  | Month number. Sorts month_name. |
 | month_name | string |  |  |  | Month name. |
-| week_start | dateTime | yyyy-mm-dd |  |  | Monday that starts the week. |
+| week_start | dateTime | mmm d, yyyy |  |  | Monday that starts the week. |
 | day_name | string |  |  |  | Day of the week. |
 | month_start | dateTime | mmm yyyy |  |  | First day of the month, for monthly charts. |
 
@@ -217,7 +217,7 @@ Every piece of equipment in the plant, one row each.
 | criticality | int64 | 0 |  |  | Consequence of failure, 1 to 5. |
 | manufacturer | string |  |  |  | Manufacturer. |
 | model | string |  |  |  | Model number. |
-| in_service_date | dateTime | yyyy-mm-dd |  |  | Date it went into service. |
+| in_service_date | dateTime | mmm d, yyyy |  |  | Date it went into service. |
 | design_life_years | int64 | 0 |  |  | Design life in years. |
 | purchase_cost | decimal | $#,##0 |  |  | Original purchase cost. |
 | replacement_cost | decimal | $#,##0 |  |  | Cost to replace it today. |
@@ -297,8 +297,8 @@ Condition alerts and what came of them.
 | alert_key | int64 | 0 | yes | yes | Alert key. |
 | equipment_key | int64 | 0 | yes |  | The piece of equipment. |
 | measure_key | int64 | 0 | yes |  | The reading that went past its limit. |
-| start_date | dateTime | yyyy-mm-dd | yes |  | First day in alert. |
-| last_date | dateTime | yyyy-mm-dd |  |  | Last day in alert. |
+| start_date | dateTime | mmm d, yyyy | yes |  | First day in alert. |
+| last_date | dateTime | mmm d, yyyy |  |  | Last day in alert. |
 | is_open | boolean |  |  |  | True while the alert is still open. |
 | days_in_alert | int64 | 0 |  |  | Days the equipment stayed in alert. |
 | limit_value | decimal | #,##0.0## |  |  | The limit it was judged by. |
@@ -318,7 +318,7 @@ Equipment downtime events.
 | equipment_key | int64 | 0 | yes |  | The piece of equipment. |
 | failure_mode_key | int64 | 0 | yes |  | Failure mode. |
 | work_order_id | int64 | 0 |  |  | Work order that explains the downtime. |
-| start_date | dateTime | yyyy-mm-dd | yes |  | Date the downtime started. |
+| start_date | dateTime | mmm d, yyyy | yes |  | Date the downtime started. |
 | downtime_hours | decimal | #,##0.0 |  |  | Hours down. |
 | is_planned | boolean |  |  |  | True when planned work explains it. |
 
@@ -330,7 +330,7 @@ Daily readings: one row per piece of equipment, reading and day.
 | --- | --- | --- | --- | --- | --- |
 | equipment_key | int64 | 0 | yes |  | The piece of equipment. |
 | measure_key | int64 | 0 | yes |  | The reading. |
-| date | dateTime | yyyy-mm-dd | yes |  | Day of the reading. |
+| date | dateTime | mmm d, yyyy | yes |  | Day of the reading. |
 | avg_value | decimal | #,##0.0## |  |  | Average for the day. |
 | worst_value | decimal | #,##0.0## |  |  | Worst value of the day. |
 | limit_value | decimal | #,##0.0## |  |  | Limit the day was judged by. |
@@ -348,9 +348,9 @@ CMMS work orders with labor, parts and other cost.
 | equipment_key | int64 | 0 | yes |  | The piece of equipment. |
 | work_type_key | int64 | 0 | yes |  | Work type and priority. |
 | failure_mode_key | int64 | 0 | yes |  | Failure mode. |
-| created_date | dateTime | yyyy-mm-dd | yes |  | Date created. |
-| due_date | dateTime | yyyy-mm-dd |  |  | Due date. |
-| completed_date | dateTime | yyyy-mm-dd |  |  | Date completed. |
+| created_date | dateTime | mmm d, yyyy | yes |  | Date created. |
+| due_date | dateTime | mmm d, yyyy |  |  | Due date. |
+| completed_date | dateTime | mmm d, yyyy |  |  | Date completed. |
 | is_planned | boolean |  |  |  | True for planned work, false for unplanned failures. |
 | is_complete | boolean |  |  |  | True once complete. |
 | days_late | int64 | 0 |  |  | Days past due when finished. 0 when on time, blank while open. |
@@ -386,7 +386,7 @@ Every change saved from the Settings page: who, when and what.
 
 ### _Measures
 
-Measures for the whole-plant reliability report, grouped by Uptime Elements domain.
+Measures for the whole-plant reliability report.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -422,12 +422,10 @@ Measures for the whole-plant reliability report, grouped by Uptime Elements doma
 | Max Days of Warning | _Measures | Condition | 0 | Most days of warning an alert gave. |
 | Alert Work Order Cost | _Measures | Condition | $#,##0 | Cost of the work orders that answered the alerts in context, whenever they were created. |
 | Alert Downtime Hours | _Measures | Condition | #,##0.0 | Downtime explained by the work orders that answered the alerts in context. |
-| Cost per Run-to-Failure | _Measures | Condition | $#,##0 | Average work order cost when alerted equipment ran to failure. |
-| Cost per Early Repair | _Measures | Condition | $#,##0 | Average work order cost when an alert was repaired before failure. |
-| Downtime per Run-to-Failure | _Measures | Condition | #,##0.0 | Average downtime hours when alerted equipment ran to failure. |
-| Downtime per Early Repair | _Measures | Condition | #,##0.0 | Average downtime hours when an alert was repaired before failure. |
-| Alert Repair Cost | _Measures | Condition | $#,##0 | For alert tables: cost of the work orders that answered the alerts in context, 0 when none is recorded yet. Blank when no alert is in context. |
-| Alert Repair Downtime Hours | _Measures | Condition | #,##0.0 | For alert tables: downtime booked against the work orders that answered the alerts in context. Blank when no alert is in context. |
+| Cost per Run-to-Failure | _Measures | Condition | $#,##0 | Average repair cost when alerted equipment ran to failure. Two alerts can share one repair, so it counts repairs, not alerts. |
+| Cost per Early Repair | _Measures | Condition | $#,##0 | Average repair cost when an alert was repaired before failure. It counts repairs, not alerts. |
+| Downtime per Run-to-Failure | _Measures | Condition | #,##0.0 | Average downtime hours when alerted equipment ran to failure. It counts repairs, not alerts. |
+| Downtime per Early Repair | _Measures | Condition | #,##0.0 | Average downtime hours when an alert was repaired before failure. It counts repairs, not alerts. |
 | Reading | _Measures | Condition | #,##0.0## | Average reading, for one kind of reading at a time. Blank when several are in context, because their units differ. |
 | Normal Reading | _Measures | Condition | #,##0.0## | Normal reading, for one kind of reading at a time. |
 | Drift to Limit % | _Measures | Condition | 0% | How far a reading has moved from normal toward its limit, worst in context: 0% is normal, 100% is the limit. Puts every kind of equipment on one scale, whether high or low is bad. A reading past its limit always shows more than 100%. |
@@ -435,7 +433,7 @@ Measures for the whole-plant reliability report, grouped by Uptime Elements doma
 | Last 7 Days Drift % | _Measures | Condition | 0% | Drift to Limit % over the last 7 days of data, worst in context. |
 | Closest to Limit % | _Measures | Condition | 0% | Last 7 Days Drift % of the reading closest to its limit, whichever reading is picked. |
 | Equipment Past a Limit | _Measures | Condition | #,##0 | Equipment with at least one reading past its limit over the last 7 days of data. Returns 0 when none are. |
-| Work Orders | _Measures | Work Execution | #,##0 | Work orders created in context. |
+| Work Orders | _Measures | Work Execution | #,##0 | Work orders created in context. Leaves out practice orders, whose title starts with Live demo. |
 | Planned Work % | _Measures | Work Execution | 0.0% | Share of work orders that were planned. |
 | Planned Labor % | _Measures | Work Execution | 0.0% | Share of labor hours spent on planned work. |
 | PMs Completed | _Measures | Work Execution | #,##0 | Completed preventive work orders. |
@@ -443,10 +441,7 @@ Measures for the whole-plant reliability report, grouped by Uptime Elements doma
 | Avg PM Days Late | _Measures | Work Execution | 0.0 | Average days past due for completed preventive work. |
 | Open Work Orders | _Measures | Work Execution | #,##0 | Work orders not yet complete. |
 | Overdue Work Orders | _Measures | Work Execution | #,##0 | Open work orders past their due date on the as-of date. Returns 0 when work orders exist but none are overdue. |
-| Days Open | _Measures | Work Execution | 0 | For one open work order: days from creation to the as-of date. |
 | Days Overdue | _Measures | Work Execution | 0 | For one open work order: days past its due date on the as-of date. Blank when not overdue. |
-| WO Cost | _Measures | Work Execution | $#,##0 | For work order tables: cost of the work orders in context, 0 when none is recorded yet. Blank when no work order is in context, so a table row only shows for a real work order. |
-| WO Unplanned Downtime Hours | _Measures | Work Execution | #,##0.0 | For work order tables: unplanned downtime booked against the work orders in context. Blank when no work order is in context. |
 | Equipment Count | _Measures | Asset Management | #,##0 | Pieces of equipment in context. |
 | Equipment Age Years | _Measures | Asset Management | 0.0 | Average equipment age in years on the as-of date. |
 | Design Life Used % | _Measures | Asset Management | 0% | Average share of design life used on the as-of date. |
@@ -460,7 +455,6 @@ Measures for the whole-plant reliability report, grouped by Uptime Elements doma
 | Setting Replace Life % | _Measures | Settings | 0% | Share of design life used at which a piece of equipment should be budgeted for replacement. |
 | Setting Worn Life % | _Measures | Settings | 0% | Share of design life used from which repeat failures point to replacement rather than repair. |
 | Setting Repeat Failures | _Measures | Settings | 0 | Unplanned failures in context that count as repeat failures. |
-| Setting Watch Score | _Measures | Settings | 0 | Risk score that turns equipment amber. |
 | Setting Mid Life % | _Measures | Settings | 0% | Share of design life used that scores 2 for likelihood. |
 | Downtime Cost per Hour | _Measures | Settings | $#,##0 | What an hour down costs, highest in context. Saved for the equipment, or for the whole plant. |
 | Setting Target | _Measures | Settings |  | Sent to the save function: the one piece in context, ALL when nothing is picked, or SEVERAL, which the function refuses. |
@@ -477,53 +471,154 @@ Measures for the whole-plant reliability report, grouped by Uptime Elements doma
 | Prior 12 Months PM On-Time | _Measures | Story | 0.0% | PM On-Time % in the 12 months before that. |
 | Last 12 Months Early Repair | _Measures | Story | 0.0% | Early Repair % in the 12 months up to the as-of date. |
 | Prior 12 Months Early Repair | _Measures | Story | 0.0% | Early Repair % in the 12 months before that. |
-| Unplanned Downtime Change % | _Measures | Story | +0%;-0%;0% | Change in unplanned downtime, last 12 months against the 12 before. |
-| Unplanned Cost Change % | _Measures | Story | +0%;-0%;0% | Change in unplanned cost, last 12 months against the 12 before. |
-| Story Risk | _Measures | Story |  | Report text: what's at risk. |
-| Story Why | _Measures | Story |  | Report text: why equipment fails. |
-| Story Trend | _Measures | Story |  | Report text: what changed in the last 12 months. |
-| Story Next | _Measures | Story |  | Report text: what to do next. |
-| Equipment Summary | _Measures | Story |  | Report text: the equipment in context with its kind, site, role and criticality. Asks for a pick when more than one piece is in context. |
-| Suggested Action | _Measures | Story |  | Report text, one piece of equipment: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch. |
-| Next Step | _Measures | Story |  | Report text, one piece of equipment: the suggested action when it calls for work now. Blank for equipment to watch. |
-| Action Priority | _Measures | Story |  | Risk score for equipment that has a next step, blank otherwise, so the action list shows only that equipment. |
-| Closest Reading | _Measures | Story |  | Report text, one piece of equipment: the reading that is closest to its limit. |
-| Equipment Name | _Measures | Story |  | Report text: the name of the one piece of equipment in context, for tooltips. |
-| Risk Color | _Measures | Formatting |  | Report formatting helper: red at or over its risk limit, amber from the watch score, blue otherwise. |
-| Outcome Color | _Measures | Formatting |  | Report formatting helper: color for an alert outcome. |
-| Priority Color | _Measures | Formatting |  | Report formatting helper: color for a work order priority. |
-| Overdue Color | _Measures | Formatting |  | Report formatting helper: red when a work order is overdue. |
-| Drift Color | _Measures | Formatting |  | Report formatting helper: red past the limit, amber from halfway to it. |
-| Closest Color | _Measures | Formatting |  | Report formatting helper: red when a reading is past its limit, amber from halfway to it. |
-| Card Alerts | _Measures | Cards |  | KPI card display of [Alerts]: the value as text, or a dash when it is blank. |
-| Card Availability % | _Measures | Cards |  | KPI card display of [Availability %]: the value as text, or a dash when it is blank. |
-| Card Avg Days of Warning | _Measures | Cards |  | KPI card display of [Avg Days of Warning]: the value as text, or a dash when it is blank. |
-| Card Avg PM Days Late | _Measures | Cards |  | KPI card display of [Avg PM Days Late]: the value as text, or a dash when it is blank. |
-| Card Closest to Limit % | _Measures | Cards |  | KPI card display of [Closest to Limit %]: the value as text, or a dash when it is blank. |
-| Card Cost per Early Repair | _Measures | Cards |  | KPI card display of [Cost per Early Repair]: the value as text, or a dash when it is blank. |
-| Card Cost per Run-to-Failure | _Measures | Cards |  | KPI card display of [Cost per Run-to-Failure]: the value as text, or a dash when it is blank. |
-| Card Design Life Used % | _Measures | Cards |  | KPI card display of [Design Life Used %]: the value as text, or a dash when it is blank. |
-| Card Downtime Cost per Hour | _Measures | Cards |  | KPI card display of [Downtime Cost per Hour]: the value as text, or a dash when it is blank. |
-| Card Early Repair % | _Measures | Cards |  | KPI card display of [Early Repair %]: the value as text, or a dash when it is blank. |
-| Card Equipment Near End of Life | _Measures | Cards |  | KPI card display of [Equipment Near End of Life]: the value as text, or a dash when it is blank. |
-| Card Equipment Past a Limit | _Measures | Cards |  | KPI card display of [Equipment Past a Limit]: the value as text, or a dash when it is blank. |
-| Card High Risk Equipment | _Measures | Cards |  | KPI card display of [High Risk Equipment]: the value as text, or a dash when it is blank. |
-| Card Last 12 Months Downtime Cost | _Measures | Cards |  | KPI card display of [Last 12 Months Downtime Cost]: the value as text, or a dash when it is blank. |
-| Card MTBF Hours | _Measures | Cards |  | KPI card display of [MTBF Hours]: the value as text, or a dash when it is blank. |
-| Card MTTR Hours | _Measures | Cards |  | KPI card display of [MTTR Hours]: the value as text, or a dash when it is blank. |
-| Card Maintenance Cost | _Measures | Cards |  | KPI card display of [Maintenance Cost]: the value as text, or a dash when it is blank. |
-| Card Open Alerts | _Measures | Cards |  | KPI card display of [Open Alerts]: the value as text, or a dash when it is blank. |
-| Card Open Work Orders | _Measures | Cards |  | KPI card display of [Open Work Orders]: the value as text, or a dash when it is blank. |
-| Card Overdue Work Orders | _Measures | Cards |  | KPI card display of [Overdue Work Orders]: the value as text, or a dash when it is blank. |
-| Card PM On-Time % | _Measures | Cards |  | KPI card display of [PM On-Time %]: the value as text, or a dash when it is blank. |
-| Card Planned Labor % | _Measures | Cards |  | KPI card display of [Planned Labor %]: the value as text, or a dash when it is blank. |
-| Card Planned Work % | _Measures | Cards |  | KPI card display of [Planned Work %]: the value as text, or a dash when it is blank. |
-| Card Reactive Cost % | _Measures | Cards |  | KPI card display of [Reactive Cost %]: the value as text, or a dash when it is blank. |
-| Card Remaining Life Years | _Measures | Cards |  | KPI card display of [Remaining Life Years]: the value as text, or a dash when it is blank. |
-| Card Replacement Value | _Measures | Cards |  | KPI card display of [Replacement Value]: the value as text, or a dash when it is blank. |
-| Card Risk Score | _Measures | Cards |  | KPI card display of [Risk Score]: the value as text, or a dash when it is blank. |
-| Card Unplanned Downtime Hours | _Measures | Cards |  | KPI card display of [Unplanned Downtime Hours]: the value as text, or a dash when it is blank. |
-| Card Unplanned Failures | _Measures | Cards |  | KPI card display of [Unplanned Failures]: the value as text, or a dash when it is blank. |
+| Job Cost | _Measures | Failures | $#,##0 | Repair cost plus hours down, at each piece's cost of an hour down, for the work orders in context. |
+| Failure Hours | _Measures | Failures | #,##0.0 | Hours down booked against the failures in context. |
+| Failure Cost | _Measures | Failures | $#,##0 | What failures cost: their repairs plus their hours down, at each piece's cost of an hour down. |
+| Failures After a Warning | _Measures | Failures | #,##0 | Failures that an alert came before. |
+| Repaired on the Warning | _Measures | Failures | #,##0 | Alerts answered by a repair before the equipment failed, counted by repair. |
+| Cost After a Warning | _Measures | Failures | $#,##0 | Repairs plus hours down of failures that an alert came before. |
+| Cost on the Warning | _Measures | Failures | $#,##0 | Repairs plus hours down of jobs done on the warning. |
+| Failures With No Warning | _Measures | Failures | #,##0 | Failures that no alert came before. |
+| Average Failure Cost | _Measures | Failures | $#,##0 | Average cost of a failure that came after a warning, repair and hours down. |
+| Average Early Cost | _Measures | Failures | $#,##0 | Average cost of a repair done on the warning, repair and hours down. |
+| Last 12 Months Failure Cost | _Measures | Failures | $#,##0 | Failure Cost in the 12 months up to the as-of date. |
+| Prior 12 Months Failure Cost | _Measures | Failures | $#,##0 | Failure Cost in the 12 months before that. |
+| Waiting Alerts | _Measures | Condition | #,##0 | Open alerts with no repair order. A practice order, whose title starts with Live demo, doesn't count as one. |
+| Pieces Waiting | _Measures | Condition | #,##0 | Equipment past a limit with no repair order. Returns 0 when there is none. |
+| Is Waiting | _Measures | Condition | 0 | Report helper: 1 for a piece past a limit with no repair order. |
+| Planned Alerts | _Measures | Condition | #,##0 | Open alerts with a repair order. |
+| Drift Now | _Measures | Condition | 0% | Drift to Limit % on the last day of data, or over the last 7 days when that day has no reading. |
+| Shown Reading Key | _Measures | Condition | 0 | Report helper, one piece of equipment: the reading to show. The one picked, else the open alert furthest past its limit, else the reading closest to its limit. |
+| Shown Reading | _Measures | Condition | #,##0.0## | The reading a page shows for one piece of equipment, averaged over the days in context. |
+| Shown Limit | _Measures | Condition | #,##0.0## | The limit in force for the reading a page shows. |
+| Shown Limit Line | _Measures | Condition | #,##0.0## | Shown Limit on days that have a reading, for the chart. |
+| Shown Normal | _Measures | Condition | #,##0.0## | The normal value of the reading a page shows. |
+| Shown Reading Past Limit | _Measures | Condition | #,##0.0## | Shown Reading on days it is past the limit in force, blank on other days, for the chart. |
+| Reading Now | _Measures | Condition | #,##0.0## | The reading a page shows, on the last day of data. |
+| Reading Name | _Measures | Story |  | Report text: the name of the reading a page shows. |
+| Reading Format | _Measures | Story |  | Report helper: how many decimals the reading needs. |
+| Reading Unit | _Measures | Story |  | Report text: the unit, with its leading space. |
+| Reading Now Text | _Measures | Story |  | Report text: the reading now, with its unit. |
+| Reading Limit Text | _Measures | Story |  | Report text: the limit in force, with no unit. |
+| Days Past Limit | _Measures | Condition | 0 | Days since the reading a page shows went past its limit. 0 on the first day, blank when it isn't past it. |
+| Days Past Text | _Measures | Story |  | Report text: days past the limit, or Today. |
+| Last Failure Cost | _Measures | Failures | $#,##0 | What the most recent failure cost, repair and hours down. |
+| Last Warned Failure Cost | _Measures | Failures | $#,##0 | What the most recent failure after a warning cost, repair and hours down. |
+| Last Warned Failure Order | _Measures | Failures | 0 | Report helper: work order of the most recent failure after a warning. |
+| Last Early Cost | _Measures | Failures | $#,##0 | What the most recent repair on the warning cost, repair and hours down. |
+| Last Warned Failure Year | _Measures | Failures | 0 | Report helper: year of the most recent failure after a warning. |
+| Last Warned Failure Day | _Measures | Failures | 0 | Report helper: days from the alert to that failure. |
+| Last Failure Text | _Measures | Story |  | Report text: what the piece's last failure cost. |
+| Waiting Rank | _Measures | Condition | 0 | Report helper: sorts equipment that waits on a repair order, most critical first, then longest past its limit. |
+| Top Waiting | _Measures | Condition |  | Report helper: the piece to act on first. |
+| Summary Start | _Measures | Story |  | Report text: the headline, before the amount. |
+| Summary Amount | _Measures | Story |  | Report text: the amount in the headline. |
+| Summary End | _Measures | Story |  | Report text: the headline, after the amount. |
+| Data Through | _Measures | Story |  | Report text: the last day of data. |
+| Header Line | _Measures | Story |  | Report text: the plant and the last day of data. |
+| Failure Cost Before | _Measures | Story |  | Report text: last year's cost of failures, for comparison. |
+| Failures Before | _Measures | Story |  | Report text: last year's failures, for comparison. |
+| Failures This Year | _Measures | Failures | #,##0 | Unplanned Failures in the 12 months up to the as-of date. Returns 0 when there are none. |
+| Warnings Repaired Text | _Measures | Story |  | Report text: warnings repaired in time, of all that ended, over the last 12 months. |
+| Warnings Repaired Before | _Measures | Story |  | Report text: the same for the 12 months before. |
+| Waiting Row Color | _Measures | Formatting |  | Report formatting helper: tints the piece to act on first. |
+| Attention Color | _Measures | Formatting |  | Report formatting helper: red, for figures that need someone. |
+| Step One | _Measures | Story |  | Report text: the first action. |
+| Step One Worth | _Measures | Story |  | Report text: what the first action is worth. The gap between the piece's own last failure and early repair, else its last failure, else the plant's average gap. |
+| Step One Label | _Measures | Story |  | Report text: what that amount is. |
+| Step Two | _Measures | Story |  | Report text: the second action, for the costliest cause that no alert came before. |
+| Step Two Worth | _Measures | Story |  | Report text: what that cause cost. |
+| Step Two Label | _Measures | Story |  | Report text: what that amount is. |
+| Step Three | _Measures | Story |  | Report text: the third action. |
+| Step Three Worth | _Measures | Story |  | Report text: what those replacements cost. |
+| Step Three Label | _Measures | Story |  | Report text: when they are due. |
+| Trend Title | _Measures | Story |  | Report text: how the cost of failures moved. |
+| Failure Cost 3 Months | _Measures | Failures | $#,##0 | Failure Cost over three months that end on the as-of day of the month in context. Shows for every third month back from the last day of data, so the bars are whole and the last four make a year. |
+| Trend Color | _Measures | Formatting |  | Report formatting helper: ink for the last year, sand before it. |
+| Year Failed After a Warning | _Measures | Failures | #,##0 | Failures After a Warning in the year ending on the as-of day. |
+| Year Failed With No Warning | _Measures | Failures | #,##0 | Failures With No Warning in the year ending on the as-of day. |
+| Year Repaired on the Warning | _Measures | Failures | #,##0 | Repaired on the Warning in the year ending on the as-of day. |
+| Failure Labor % | _Measures | Work Execution | 0% | Share of labor hours spent on failures. |
+| Year Failure Labor % | _Measures | Work Execution | 0% | Failure Labor % in the year ending on the as-of day. |
+| Year Color | _Measures | Formatting |  | Report formatting helper: ink for the last year, sand before it. |
+| Years Note | _Measures | Story |  | Report text: what a year means on the chart. |
+| Failures Ratio | _Measures | Story |  | Report text: how much more waiting costs. |
+| Failures Start | _Measures | Story |  | Report text: the headline, before the ratio. |
+| Failures End | _Measures | Story |  | Report text: the headline, after the ratio. |
+| Average Warning Days | _Measures | Failures | 0 | Average days from the first alert to the failure, counted by failure. |
+| Failures Detail | _Measures | Story |  | Report text: how much warning the failures gave. |
+| Failures Subtitle | _Measures | Story |  | Report text: failures and what they cost. |
+| Average Repair Part | _Measures | Failures | $#,##0 | Average repair cost of one job, by how the warning ended. |
+| Average Down Part | _Measures | Failures | $#,##0 | Average cost of the hours down on one job, by how the warning ended. |
+| Two Prices Note | _Measures | Story |  | Report text: both averages. |
+| Early Title | _Measures | Story |  | Report text: whether more warnings are being answered in time. |
+| Cause Equipment | _Measures | Story |  | Report text: the kinds of equipment a cause has failed. |
+| Alert Came First | _Measures | Story |  | Report text: how often an alert came before this cause of failure. |
+| No Warning Color | _Measures | Formatting |  | Report formatting helper: red for a cause that no alert has come before. |
+| Failure Cost Bar | _Measures | Failures | $#,##0 | Failure Cost again, for the bar beside it. |
+| Causes Title | _Measures | Story |  | Report text: which causes come with no warning. |
+| Work Start | _Measures | Story |  | Report text: the headline about equipment with no order. |
+| Work End | _Measures | Story |  | Report text: the headline about overdue work. |
+| Work Detail | _Measures | Story |  | Report text: the job that is latest. |
+| Open Orders | _Measures | Work Execution | #,##0 | Work orders not yet complete. Returns 0 when there are none. |
+| Overdue Orders | _Measures | Work Execution | #,##0 | Open work orders past their due date. Returns 0 when there are none. |
+| Open Orders Note | _Measures | Story |  | Report text: what the open orders are. |
+| Overdue Note | _Measures | Story |  | Report text: how urgent the overdue orders are. |
+| PM On Time Before | _Measures | Story |  | Report text: last year's share of preventive work done on time. |
+| PM On Time Now | _Measures | Work Execution | 0% | Share of preventive work done by its due date over the last 12 months. |
+| Order Sort | _Measures | Work Execution | 0 | Report helper: open orders, high priority first, then longest overdue, then soonest due. |
+| Late Text | _Measures | Story |  | Report text: how late an open order is. |
+| Labor Title | _Measures | Story |  | Report text: whether failures take less of the crew's time. |
+| Life End Year | _Measures | Asset Management | 0 | Year the design life of one piece of equipment ends. |
+| Life End Text | _Measures | Story |  | Report text: the month the design life ends. |
+| Is Due | _Measures | Asset Management | 0 | Report helper: 1 when the design life ends by the end of next year. |
+| Pieces Due | _Measures | Asset Management | #,##0 | Equipment whose design life ends by the end of next year. |
+| Cost Due | _Measures | Asset Management | $#,##0 | Cost to replace the equipment whose design life ends by the end of next year. |
+| Replacement Cost by Year | _Measures | Asset Management | $#,##0 | Cost to replace the equipment whose design life ends in the year on the axis. The current year includes everything already past it. |
+| Pieces by Year | _Measures | Asset Management | #,##0 | Pieces of equipment in Replacement Cost by Year. |
+| Peak Title | _Measures | Story |  | Report text: the year with the most to replace. |
+| Peak Color | _Measures | Formatting |  | Report formatting helper: ink for the year with the most to replace. |
+| Replace Note | _Measures | Story |  | Report text: what the first bar holds. |
+| Cause Text | _Measures | Story |  | Report text: why a piece of equipment has failed. |
+| Worse Than New Color | _Measures | Formatting |  | Report formatting helper: red when a piece's failures have cost more than a new one. |
+| Risk Ink | _Measures | Formatting |  | Report formatting helper: red at or over the risk limit. |
+| Replace Pick | _Measures | Asset Management |  | Report helper: the piece due for replacement whose failures cost more than a new one, two or more times for the same cause, costliest first. |
+| Replace Start | _Measures | Story |  | Report text: the headline, before the amount. |
+| Replace Amount | _Measures | Story |  | Report text: the amount in the headline. |
+| Replace End | _Measures | Story |  | Report text: the headline, after the amount. |
+| Replace Detail | _Measures | Story |  | Report text: why a new one alone may not help. |
+| Due Title | _Measures | Story |  | Report text: how many pieces are due. |
+| Due Note | _Measures | Story |  | Report text: their cost and risk. |
+| Equipment Title | _Measures | Story |  | Report text: the name of the piece in context. |
+| Equipment Line | _Measures | Story |  | Report text: code, type, site, role and criticality. |
+| Equipment Headline | _Measures | Story |  | Report text: where one piece of equipment stands. |
+| Equipment Detail | _Measures | Story |  | Report text: what earlier warnings on this piece came to. |
+| Reading Label | _Measures | Story |  | Report text: the label over the reading now. |
+| Reading Note | _Measures | Story |  | Report text: the limit and the normal value. |
+| Reading Color | _Measures | Formatting |  | Report formatting helper: red past the limit. |
+| Drift Now Shown | _Measures | Condition | 0% | Drift Now for the reading a page shows. |
+| Days Past Value | _Measures | Story |  | Report text: days past the limit, or a dash. |
+| Days Past Note | _Measures | Story |  | Report text: how many days it took to fail before. |
+| Order Value | _Measures | Story |  | Report text: whether a repair order is open. |
+| Order Note | _Measures | Story |  | Report text: about that order. |
+| Order Color | _Measures | Formatting |  | Report formatting helper: red when an alert has no order. |
+| Replace Text | _Measures | Story |  | Report text: what a new one costs. |
+| Chart Title | _Measures | Story |  | Report text: what the reading chart shows. |
+| Chart Note | _Measures | Story |  | Report text: the unit of the chart. |
+| Order Day Text | _Measures | Story |  | Report text, one alert: how fast a repair order went in. |
+| What Happened | _Measures | Story |  | Report text, one alert: how it ended. |
+| Warning Cost | _Measures | Failures | $#,##0 | What one warning ended up costing, repair and hours down. Blank while it is open. |
+| Warning Repair | _Measures | Failures | $#,##0 | What the repair for one warning cost. Blank while it is open. |
+| Warning Hours | _Measures | Failures | #,##0.0 | Hours down for one warning. Blank while it is open. |
+| Warning Cost Bar | _Measures | Failures | $#,##0 | Warning Cost again, for the bar beside it. |
+| Warning Color | _Measures | Formatting |  | Report formatting helper: red for a warning that ended in failure or has no order yet. |
+| Hour Down Note | _Measures | Story |  | Report text: the cost of an hour down used on the page. |
+| Order Cost | _Measures | Work Execution | $#,##0 | For work order tables: cost of the work orders in context. Blank for practice orders. |
+| Hour Down Text | _Measures | Story |  | Report text: the cost of an hour down, or a range when pieces differ. |
+| Alert Limit Text | _Measures | Story |  | Report text, one piece of equipment: the reading a page shows and its limit. |
+| Effect Year Note | _Measures | Story |  | Report text: what the last 12 months' cost is made of. |
+| Effect Failure Note | _Measures | Story |  | Report text: what the average failure is made of. |
+| Effect Early Note | _Measures | Story |  | Report text: what the average early repair is made of. |
 
 ## Measure expressions
 
@@ -751,50 +846,34 @@ CALCULATE (
 
 ### Cost per Run-to-Failure
 
-Average work order cost when alerted equipment ran to failure.
+Average repair cost when alerted equipment ran to failure. Two alerts can share one repair, so it counts repairs, not alerts.
 
 ```dax
-DIVIDE ( CALCULATE ( [Alert Work Order Cost], FactAlert[outcome] = "Ran to failure" ), [Alerts Ran To Failure] )
+CALCULATE ( DIVIDE ( [Alert Work Order Cost], DISTINCTCOUNT ( FactAlert[work_order_id] ) ), FactAlert[outcome] = "Ran to failure" )
 ```
 
 ### Cost per Early Repair
 
-Average work order cost when an alert was repaired before failure.
+Average repair cost when an alert was repaired before failure. It counts repairs, not alerts.
 
 ```dax
-DIVIDE ( CALCULATE ( [Alert Work Order Cost], FactAlert[outcome] = "Repaired before failure" ), [Alerts Repaired Early] )
+CALCULATE ( DIVIDE ( [Alert Work Order Cost], DISTINCTCOUNT ( FactAlert[work_order_id] ) ), FactAlert[outcome] = "Repaired before failure" )
 ```
 
 ### Downtime per Run-to-Failure
 
-Average downtime hours when alerted equipment ran to failure.
+Average downtime hours when alerted equipment ran to failure. It counts repairs, not alerts.
 
 ```dax
-DIVIDE ( CALCULATE ( [Alert Downtime Hours], FactAlert[outcome] = "Ran to failure" ), [Alerts Ran To Failure] )
+CALCULATE ( DIVIDE ( [Alert Downtime Hours], DISTINCTCOUNT ( FactAlert[work_order_id] ) ), FactAlert[outcome] = "Ran to failure" )
 ```
 
 ### Downtime per Early Repair
 
-Average downtime hours when an alert was repaired before failure.
+Average downtime hours when an alert was repaired before failure. It counts repairs, not alerts.
 
 ```dax
-DIVIDE ( CALCULATE ( [Alert Downtime Hours], FactAlert[outcome] = "Repaired before failure" ), [Alerts Repaired Early] )
-```
-
-### Alert Repair Cost
-
-For alert tables: cost of the work orders that answered the alerts in context, 0 when none is recorded yet. Blank when no alert is in context.
-
-```dax
-IF ( ISEMPTY ( FactAlert ), BLANK (), COALESCE ( [Alert Work Order Cost], 0 ) )
-```
-
-### Alert Repair Downtime Hours
-
-For alert tables: downtime booked against the work orders that answered the alerts in context. Blank when no alert is in context.
-
-```dax
-IF ( ISEMPTY ( FactAlert ), BLANK (), [Alert Downtime Hours] )
+CALCULATE ( DIVIDE ( [Alert Downtime Hours], DISTINCTCOUNT ( FactAlert[work_order_id] ) ), FactAlert[outcome] = "Repaired before failure" )
 ```
 
 ### Reading
@@ -871,10 +950,10 @@ VAR __Past =
 
 ### Work Orders
 
-Work orders created in context.
+Work orders created in context. Leaves out practice orders, whose title starts with Live demo.
 
 ```dax
-COUNTROWS ( FactWorkOrder )
+CALCULATE ( COUNTROWS ( FactWorkOrder ), KEEPFILTERS ( FILTER ( ALL ( FactWorkOrder[title] ), LEFT ( FactWorkOrder[title], 9 ) <> "Live demo" ) ) )
 ```
 
 ### Planned Work %
@@ -948,21 +1027,6 @@ VAR __AsOf = [As Of Date]
 			    IF ( ISEMPTY ( FactWorkOrder ), BLANK (), COALESCE ( __Overdue, 0 ) )
 ```
 
-### Days Open
-
-For one open work order: days from creation to the as-of date.
-
-```dax
-VAR __AsOf = [As Of Date]
-			RETURN
-			    IF (
-			        NOT ISEMPTY ( FactWorkOrder )
-			            && HASONEVALUE ( FactWorkOrder[work_order_id] )
-			            && NOT SELECTEDVALUE ( FactWorkOrder[is_complete] ),
-			        DATEDIFF ( SELECTEDVALUE ( FactWorkOrder[created_date] ), __AsOf, DAY )
-			    )
-```
-
 ### Days Overdue
 
 For one open work order: days past its due date on the as-of date. Blank when not overdue.
@@ -979,30 +1043,6 @@ VAR __AsOf = [As Of Date]
 			            && __Due < __AsOf,
 			        DATEDIFF ( __Due, __AsOf, DAY )
 			    )
-```
-
-### WO Cost
-
-For work order tables: cost of the work orders in context, 0 when none is recorded yet. Blank when no work order is in context, so a table row only shows for a real work order.
-
-```dax
-IF ( ISEMPTY ( FactWorkOrder ), BLANK (), COALESCE ( [Maintenance Cost], 0 ) )
-```
-
-### WO Unplanned Downtime Hours
-
-For work order tables: unplanned downtime booked against the work orders in context. Blank when no work order is in context.
-
-```dax
-IF (
-			    ISEMPTY ( FactWorkOrder ),
-			    BLANK (),
-			    CALCULATE (
-			        [Unplanned Downtime Hours],
-			        TREATAS ( VALUES ( FactWorkOrder[work_order_id] ), FactDowntime[work_order_id] ),
-			        REMOVEFILTERS ( DimDate )
-			    )
-			)
 ```
 
 ### Equipment Count
@@ -1152,14 +1192,6 @@ Unplanned failures in context that count as repeat failures.
 
 ```dax
 CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "repeat_failures" )
-```
-
-### Setting Watch Score
-
-Risk score that turns equipment amber.
-
-```dax
-CALCULATE ( MAX ( PlantSetting[value] ), PlantSetting[setting] = "watch_level" )
 ```
 
 ### Setting Mid Life %
@@ -1332,523 +1364,1675 @@ VAR __AsOf = [As Of Date]
 			    CALCULATE ( [Early Repair %], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
 ```
 
-### Unplanned Downtime Change %
+### Job Cost
 
-Change in unplanned downtime, last 12 months against the 12 before.
+Repair cost plus hours down, at each piece's cost of an hour down, for the work orders in context.
 
 ```dax
-DIVIDE ( [Last 12 Months Downtime] - [Prior 12 Months Downtime], [Prior 12 Months Downtime] )
+SUMX (
+			    VALUES ( DimEquipment[equipment_code] ),
+			    [Maintenance Cost] + COALESCE ( CALCULATE ( [Downtime Hours], TREATAS ( VALUES ( FactWorkOrder[work_order_id] ), FactDowntime[work_order_id] ), REMOVEFILTERS ( DimDate ) ), 0 ) * [Downtime Cost per Hour]
+			)
 ```
 
-### Unplanned Cost Change %
+### Failure Hours
 
-Change in unplanned cost, last 12 months against the 12 before.
+Hours down booked against the failures in context.
 
 ```dax
-DIVIDE ( [Last 12 Months Unplanned Cost] - [Prior 12 Months Unplanned Cost], [Prior 12 Months Unplanned Cost] )
+CALCULATE ( [Unplanned Downtime Hours], TREATAS ( VALUES ( FactWorkOrder[work_order_id] ), FactDowntime[work_order_id] ), REMOVEFILTERS ( DimDate ) )
 ```
 
-### Story Risk
+### Failure Cost
 
-Report text: what's at risk.
+What failures cost: their repairs plus their hours down, at each piece's cost of an hour down.
 
 ```dax
-VAR __High = [High Risk Equipment]
-			VAR __NearEnd = [Equipment Near End of Life]
-			VAR __OpenA = COALESCE ( [Open Alerts], 0 )
-			RETURN
-			    FORMAT ( __High, "0" ) & IF ( __High = 1, " piece of equipment is", " pieces of equipment are" ) & " at or over the risk limit. "
-			        & FORMAT ( __NearEnd, "0" ) & IF ( __NearEnd = 1, " has", " have" ) & " used " & FORMAT ( [Setting Replace Life %], "0%" ) & " of design life, and "
-			        & FORMAT ( __OpenA, "0" ) & IF ( __OpenA = 1, " alert is", " alerts are" ) & " still open."
-		isHidden
+IF ( [Unplanned Failures] > 0, SUMX ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Cost] + COALESCE ( [Failure Hours], 0 ) * [Downtime Cost per Hour] ) )
 ```
 
-### Story Why
+### Failures After a Warning
 
-Report text: why equipment fails.
+Failures that an alert came before.
 
 ```dax
-VAR __RanToFailure = COALESCE ( [Alerts Ran To Failure], 0 )
-			VAR __Early = COALESCE ( [Alerts Repaired Early], 0 )
-			VAR __Closed = __RanToFailure + __Early
-			VAR __Fewest = FORMAT ( [Min Days of Warning], "0" )
-			VAR __Most = FORMAT ( [Max Days of Warning], "0" )
-			VAR __Days = IF ( __Fewest = __Most, __Fewest, __Fewest & " to " & __Most ) & IF ( __Most = "1", " day", " days" )
-			VAR __Lead = IF ( ISBLANK ( [Max Days of Warning] ), "", "Alerts gave " & __Days & " of warning, yet " )
-			VAR __FailureHours = FORMAT ( [Downtime per Run-to-Failure], "0" )
-			VAR __FailureText = FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " and " & __FailureHours & IF ( __FailureHours = "1", " hour", " hours" ) & " down"
-			VAR __EarlyHours = FORMAT ( [Downtime per Early Repair], "0" )
-			VAR __EarlyText = FORMAT ( [Cost per Early Repair], "$#,##0" ) & " and " & __EarlyHours & IF ( __EarlyHours = "1", " hour", " hours" )
-			RETURN
-			    IF (
-			        __Closed = 0,
-			        "No closed alerts in this selection.",
-			        __Lead & FORMAT ( __RanToFailure, "0" ) & " of " & FORMAT ( __Closed, "0" ) & " closed alerts ended in failure. "
-			            & SWITCH (
-			                TRUE (),
-			                __Early = 0, "Each failure cost " & __FailureText & ".",
-			                __RanToFailure = 0, "Each early repair cost " & __EarlyText & " down.",
-			                "Each failure cost " & __FailureText & ", against " & __EarlyText & " when repaired early."
-			            )
+VAR __Ids =
+			    CALCULATETABLE (
+			        VALUES ( FactAlert[work_order_id] ),
+			        FactAlert[outcome] = "Ran to failure",
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( DimMeasure )
 			    )
-		isHidden
+			RETURN
+			    CALCULATE ( [Work Orders], KEEPFILTERS ( TREATAS ( __Ids, FactWorkOrder[work_order_id] ) ) )
 ```
 
-### Story Trend
+### Repaired on the Warning
 
-Report text: what changed in the last 12 months.
+Alerts answered by a repair before the equipment failed, counted by repair.
 
 ```dax
-VAR __Chg = [Unplanned Downtime Change %]
-			RETURN
-			    IF (
-			        ISBLANK ( __Chg ),
-			        "Not enough history for a 12-month comparison.",
-			        "Unplanned downtime is " & IF ( __Chg <= 0, "down ", "up " ) & FORMAT ( ABS ( __Chg ), "0%" )
-			            & " on the 12 months before (" & FORMAT ( [Last 12 Months Downtime], "#,##0" ) & " h against "
-			            & FORMAT ( [Prior 12 Months Downtime], "#,##0" ) & " h). Alerts repaired early: "
-			            & FORMAT ( [Last 12 Months Early Repair], "0%" ) & " against " & FORMAT ( [Prior 12 Months Early Repair], "0%" ) & " the 12 months before."
+VAR __Ids =
+			    CALCULATETABLE (
+			        VALUES ( FactAlert[work_order_id] ),
+			        FactAlert[outcome] = "Repaired before failure",
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( DimMeasure )
 			    )
-		isHidden
+			RETURN
+			    CALCULATE ( [Work Orders], KEEPFILTERS ( TREATAS ( __Ids, FactWorkOrder[work_order_id] ) ) )
 ```
 
-### Story Next
+### Cost After a Warning
 
-Report text: what to do next.
+Repairs plus hours down of failures that an alert came before.
 
 ```dax
-VAR __OnTimeNow = [Last 12 Months PM On-Time]
-			VAR __OnTimeBefore = [Prior 12 Months PM On-Time]
-			VAR __Overdue = COALESCE ( [Overdue Work Orders], 0 )
+VAR __Ids =
+			    CALCULATETABLE (
+			        VALUES ( FactAlert[work_order_id] ),
+			        FactAlert[outcome] = "Ran to failure",
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( DimMeasure )
+			    )
 			RETURN
-			    "PMs finished on time " & IF ( FORMAT ( __OnTimeNow, "0%" ) = FORMAT ( __OnTimeBefore, "0%" ), "held at " & FORMAT ( __OnTimeNow, "0%" ), IF ( __OnTimeNow < __OnTimeBefore, "slipped to ", "rose to " ) & FORMAT ( __OnTimeNow, "0%" ) & " from " & FORMAT ( __OnTimeBefore, "0%" ) )
-			        & ". Plan work at the first alert, clear the " & FORMAT ( __Overdue, "0" )
-			        & IF ( __Overdue = 1, " overdue order", " overdue orders" ) & ", and plan replacements for equipment near end of life."
-		isHidden
+			    CALCULATE ( [Job Cost], KEEPFILTERS ( TREATAS ( __Ids, FactWorkOrder[work_order_id] ) ) )
 ```
 
-### Equipment Summary
+### Cost on the Warning
 
-Report text: the equipment in context with its kind, site, role and criticality. Asks for a pick when more than one piece is in context.
+Repairs plus hours down of jobs done on the warning.
+
+```dax
+VAR __Ids =
+			    CALCULATETABLE (
+			        VALUES ( FactAlert[work_order_id] ),
+			        FactAlert[outcome] = "Repaired before failure",
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( DimMeasure )
+			    )
+			RETURN
+			    CALCULATE ( [Job Cost], KEEPFILTERS ( TREATAS ( __Ids, FactWorkOrder[work_order_id] ) ) )
+```
+
+### Failures With No Warning
+
+Failures that no alert came before.
+
+```dax
+VAR __Rest = COALESCE ( [Unplanned Failures], 0 ) - COALESCE ( [Failures After a Warning], 0 )
+			RETURN
+			    IF ( __Rest > 0, __Rest )
+```
+
+### Average Failure Cost
+
+Average cost of a failure that came after a warning, repair and hours down.
+
+```dax
+DIVIDE ( [Cost After a Warning], [Failures After a Warning] )
+```
+
+### Average Early Cost
+
+Average cost of a repair done on the warning, repair and hours down.
+
+```dax
+DIVIDE ( [Cost on the Warning], [Repaired on the Warning] )
+```
+
+### Last 12 Months Failure Cost
+
+Failure Cost in the 12 months up to the as-of date.
+
+```dax
+VAR __AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Failure Cost], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
+```
+
+### Prior 12 Months Failure Cost
+
+Failure Cost in the 12 months before that.
+
+```dax
+VAR __AsOf = [As Of Date]
+			RETURN
+			    CALCULATE ( [Failure Cost], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
+```
+
+### Waiting Alerts
+
+Open alerts with no repair order. A practice order, whose title starts with Live demo, doesn't count as one.
+
+```dax
+VAR __Practice =
+			    CALCULATETABLE (
+			        VALUES ( FactWorkOrder[work_order_id] ),
+			        FILTER ( ALL ( FactWorkOrder[title] ), LEFT ( FactWorkOrder[title], 9 ) = "Live demo" ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+			RETURN
+			    CALCULATE (
+			        [Alerts],
+			        FactAlert[is_open] = TRUE (),
+			        FILTER ( VALUES ( FactAlert[work_order_id] ), ISBLANK ( FactAlert[work_order_id] ) || FactAlert[work_order_id] IN __Practice ),
+			        REMOVEFILTERS ( DimDate )
+			    )
+```
+
+### Pieces Waiting
+
+Equipment past a limit with no repair order. Returns 0 when there is none.
+
+```dax
+COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Waiting Alerts] > 0 ) ), 0 )
+```
+
+### Is Waiting
+
+Report helper: 1 for a piece past a limit with no repair order.
+
+```dax
+IF ( [Waiting Alerts] > 0, 1 )
+```
+
+### Planned Alerts
+
+Open alerts with a repair order.
+
+```dax
+VAR __Rest = CALCULATE ( [Open Alerts], REMOVEFILTERS ( DimDate ) ) - COALESCE ( [Waiting Alerts], 0 )
+			RETURN
+			    IF ( __Rest > 0, __Rest )
+```
+
+### Drift Now
+
+Drift to Limit % on the last day of data, or over the last 7 days when that day has no reading.
+
+```dax
+VAR __AsOf = [As Of Date]
+			RETURN
+			    COALESCE (
+			        CALCULATE ( [Drift to Limit %], REMOVEFILTERS ( DimDate ), DimDate[date] = __AsOf ),
+			        CALCULATE ( [Last 7 Days Drift %], REMOVEFILTERS ( DimDate ) )
+			    )
+```
+
+### Shown Reading Key
+
+Report helper, one piece of equipment: the reading to show. The one picked, else the open alert furthest past its limit, else the reading closest to its limit.
 
 ```dax
 IF (
 			    HASONEVALUE ( DimEquipment[equipment_code] ),
-			    VALUES ( DimEquipment[equipment_code] ) & "   ·   " & MAX ( DimEquipment[equipment_name] ) & "   ·   " & MAX ( DimEquipment[equipment_type] )
-			        & "   ·   " & MAX ( DimSite[site_name] ) & "   ·   " & MAX ( DimEquipment[standby_role] ) & "   ·   Criticality " & FORMAT ( [Criticality], "0" ),
-			    "Pick a piece of equipment"
-			)
-		isHidden
-```
-
-### Suggested Action
-
-Report text, one piece of equipment: what to do with it. Open alert: repair now. 90% or more of design life used: budget a replacement. Two or more unplanned failures: budget a replacement when 75% or more of life is used, otherwise find and fix the cause. Overdue work: clear it. Otherwise watch.
-
-```dax
-IF (
-			    HASONEVALUE ( DimEquipment[equipment_code] ) && NOT ISEMPTY ( DimEquipment ),
-			    VAR __LifeUsed = [Design Life Used %]
-			    VAR __LifeText = FORMAT ( __LifeUsed, "0%" ) & " of life used"
-			    VAR __Failures = COALESCE ( [Unplanned Failures], 0 )
-			    VAR __Overdue = COALESCE ( [Overdue Work Orders], 0 )
-			    VAR __OpenA = COALESCE ( [Open Alerts], 0 )
-			    VAR __ReplaceAt = [Setting Replace Life %]
-			    VAR __WornAt = [Setting Worn Life %]
-			    VAR __Repeat = [Setting Repeat Failures]
-			    VAR __Risk = [Risk Score]
-			    VAR __RiskLimit = [Setting High Risk Score]
-			    RETURN
-			        SWITCH (
-			            TRUE (),
-			            __OpenA > 0 && __LifeUsed >= __ReplaceAt, "Repair now, then budget a replacement: " & __LifeText,
-			            __OpenA > 0, "Repair now: a condition alert is open",
-			            __LifeUsed >= __ReplaceAt, "Budget a replacement: " & __LifeText,
-			            __Failures >= __Repeat && __LifeUsed >= __WornAt, "Budget a replacement: " & FORMAT ( __Failures, "0" ) & " failures and " & __LifeText,
-			            __Failures >= __Repeat, "Find and fix the cause: " & FORMAT ( __Failures, "0" ) & " unplanned failures",
-			            __Overdue > 0, "Clear " & FORMAT ( __Overdue, "0" ) & IF ( __Overdue = 1, " overdue work order", " overdue work orders" ),
-			            NOT ISBLANK ( __RiskLimit ) && __Risk >= __RiskLimit, "Plan work to lower its risk: score " & FORMAT ( __Risk, "0" ) & ", limit " & FORMAT ( __RiskLimit, "0" ),
-			            __LifeUsed >= __WornAt, "Watch: " & __LifeText & ", plan its replacement",
-			            "Watch: keep PMs on schedule"
-			        )
-			)
-		isHidden
-```
-
-### Next Step
-
-Report text, one piece of equipment: the suggested action when it calls for work now. Blank for equipment to watch.
-
-```dax
-VAR __Action = [Suggested Action]
-			RETURN
-			    IF ( NOT ISBLANK ( __Action ) && LEFT ( __Action, 6 ) <> "Watch:", __Action )
-		isHidden
-```
-
-### Action Priority
-
-Risk score for equipment that has a next step, blank otherwise, so the action list shows only that equipment.
-
-```dax
-IF ( NOT ISBLANK ( [Next Step] ), [Risk Score] )
-		isHidden
-```
-
-### Closest Reading
-
-Report text, one piece of equipment: the reading that is closest to its limit.
-
-```dax
-IF (
-			    HASONEVALUE ( DimEquipment[equipment_code] ),
-			    VAR __Scored =
+			    VAR __Picked = IF ( ISFILTERED ( DimMeasure[measure_name] ) && HASONEVALUE ( DimMeasure[measure_name] ) && NOT ISEMPTY ( EquipmentMeasure ), MAX ( DimMeasure[measure_key] ) )
+			    VAR __Open =
 			        CALCULATETABLE (
-			            ADDCOLUMNS (
-			                SUMMARIZE ( EquipmentMeasure, DimMeasure[measure_key], DimMeasure[measure_name] ),
-			                "@Score", [Last 7 Days Drift %]
-			            ),
+			            ADDCOLUMNS ( SUMMARIZE ( FactAlert, DimMeasure[measure_key] ), "@Drift", [Drift Now] ),
+			            FactAlert[is_open] = TRUE (),
+			            REMOVEFILTERS ( DimDate ),
+			            REMOVEFILTERS ( DimMeasure )
+			        )
+			    VAR __Any =
+			        CALCULATETABLE (
+			            ADDCOLUMNS ( SUMMARIZE ( EquipmentMeasure, DimMeasure[measure_key] ), "@Drift", [Drift Now] ),
 			            REMOVEFILTERS ( DimMeasure )
 			        )
 			    RETURN
-			        MAXX ( TOPN ( 1, __Scored, [@Score], DESC, DimMeasure[measure_key], ASC ), DimMeasure[measure_name] )
+			        COALESCE (
+			            __Picked,
+			            MAXX ( TOPN ( 1, __Open, [@Drift], DESC, DimMeasure[measure_key], ASC ), DimMeasure[measure_key] ),
+			            MAXX ( TOPN ( 1, __Any, [@Drift], DESC, DimMeasure[measure_key], ASC ), DimMeasure[measure_key] )
+			        )
+			)
+```
+
+### Shown Reading
+
+The reading a page shows for one piece of equipment, averaged over the days in context.
+
+```dax
+VAR __Key = [Shown Reading Key]
+			RETURN
+			    IF ( NOT ISBLANK ( __Key ), CALCULATE ( AVERAGE ( FactReadingDay[avg_value] ), REMOVEFILTERS ( DimMeasure ), DimMeasure[measure_key] = __Key ) )
+```
+
+### Shown Limit
+
+The limit in force for the reading a page shows.
+
+```dax
+VAR __Key = [Shown Reading Key]
+			RETURN
+			    IF ( NOT ISBLANK ( __Key ), CALCULATE ( [Reading Limit Now], REMOVEFILTERS ( DimMeasure ), DimMeasure[measure_key] = __Key ) )
+```
+
+### Shown Limit Line
+
+Shown Limit on days that have a reading, for the chart.
+
+```dax
+IF ( NOT ISBLANK ( [Shown Reading] ), [Shown Limit] )
+```
+
+### Shown Normal
+
+The normal value of the reading a page shows.
+
+```dax
+VAR __Key = [Shown Reading Key]
+			RETURN
+			    IF ( NOT ISBLANK ( __Key ), CALCULATE ( [Normal Reading], REMOVEFILTERS ( DimMeasure ), DimMeasure[measure_key] = __Key ) )
+```
+
+### Shown Reading Past Limit
+
+Shown Reading on days it is past the limit in force, blank on other days, for the chart.
+
+```dax
+VAR __Value = [Shown Reading]
+			VAR __Limit = [Shown Limit]
+			VAR __Key = [Shown Reading Key]
+			VAR __Low = CALCULATE ( MAX ( DimMeasure[bad_side] ), REMOVEFILTERS ( DimMeasure ), DimMeasure[measure_key] = __Key ) = "Low"
+			RETURN
+			    IF ( NOT ISBLANK ( __Value ) && IF ( __Low, __Value < __Limit, __Value > __Limit ), __Value )
+```
+
+### Reading Now
+
+The reading a page shows, on the last day of data.
+
+```dax
+VAR __AsOf = [As Of Date]
+			RETURN
+			    COALESCE (
+			        CALCULATE ( [Shown Reading], REMOVEFILTERS ( DimDate ), DimDate[date] = __AsOf ),
+			        CALCULATE ( [Shown Reading], REMOVEFILTERS ( DimDate ), DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ) )
+			    )
+```
+
+### Reading Name
+
+Report text: the name of the reading a page shows.
+
+```dax
+VAR __Key = [Shown Reading Key]
+			VAR __Name = CALCULATE ( MAX ( DimMeasure[measure_name] ), REMOVEFILTERS ( DimMeasure ), DimMeasure[measure_key] = __Key )
+			VAR __Comma = SEARCH ( ",", __Name, 1, 0 )
+			RETURN
+			    IF ( NOT ISBLANK ( __Key ), IF ( __Comma > 0, LEFT ( __Name, __Comma - 1 ), __Name ) )
+		isHidden
+```
+
+### Reading Format
+
+Report helper: how many decimals the reading needs.
+
+```dax
+IF ( ABS ( [Shown Limit] ) < 1, "#,##0.00", "#,##0.0" )
+		isHidden
+```
+
+### Reading Unit
+
+Report text: the unit, with its leading space.
+
+```dax
+VAR __Key = [Shown Reading Key]
+			VAR __Unit = CALCULATE ( MAX ( DimMeasure[unit] ), REMOVEFILTERS ( DimMeasure ), DimMeasure[measure_key] = __Key )
+			RETURN
+			    IF ( LEFT ( __Unit, 1 ) = "%", "%", IF ( ISBLANK ( __Unit ) || __Unit = "", "", " " & __Unit ) )
+		isHidden
+```
+
+### Reading Now Text
+
+Report text: the reading now, with its unit.
+
+```dax
+IF ( NOT ISBLANK ( [Reading Now] ), FORMAT ( [Reading Now], [Reading Format] ) & [Reading Unit] )
+		isHidden
+```
+
+### Reading Limit Text
+
+Report text: the limit in force, with no unit.
+
+```dax
+IF ( NOT ISBLANK ( [Shown Limit] ), FORMAT ( [Shown Limit], [Reading Format] ) )
+		isHidden
+```
+
+### Days Past Limit
+
+Days since the reading a page shows went past its limit. 0 on the first day, blank when it isn't past it.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __Key = [Shown Reading Key]
+			VAR __Start = CALCULATE ( MIN ( FactAlert[start_date] ), FactAlert[is_open] = TRUE (), REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimMeasure ), DimMeasure[measure_key] = __Key )
+			RETURN
+			    IF ( NOT ISBLANK ( __Start ) && NOT ISBLANK ( __Key ), DATEDIFF ( __Start, __AsOf, DAY ) )
+```
+
+### Days Past Text
+
+Report text: days past the limit, or Today.
+
+```dax
+VAR __Days = [Days Past Limit]
+			RETURN
+			    IF ( NOT ISBLANK ( __Days ), IF ( __Days = 0, "Today", FORMAT ( __Days, "0" ) & IF ( __Days = 1, " day", " days" ) ) )
+		isHidden
+```
+
+### Last Failure Cost
+
+What the most recent failure cost, repair and hours down.
+
+```dax
+VAR __Jobs = CALCULATETABLE ( ADDCOLUMNS ( VALUES ( FactWorkOrder[work_order_id] ), "@Day", CALCULATE ( MAX ( FactWorkOrder[created_date] ) ) ), REMOVEFILTERS ( DimDate ), FactWorkOrder[is_planned] = FALSE () )
+			VAR __Last = MAXX ( TOPN ( 1, __Jobs, [@Day], DESC, FactWorkOrder[work_order_id], DESC ), FactWorkOrder[work_order_id] )
+			RETURN
+			    IF ( NOT ISBLANK ( __Last ), CALCULATE ( [Job Cost], REMOVEFILTERS ( DimDate ), FactWorkOrder[work_order_id] = __Last ) )
+```
+
+### Last Warned Failure Cost
+
+What the most recent failure after a warning cost, repair and hours down.
+
+```dax
+VAR __Jobs = CALCULATETABLE ( ADDCOLUMNS ( VALUES ( FactWorkOrder[work_order_id] ), "@Day", CALCULATE ( MAX ( FactWorkOrder[created_date] ) ) ), REMOVEFILTERS ( DimDate ), TREATAS ( CALCULATETABLE ( VALUES ( FactAlert[work_order_id] ), FactAlert[outcome] = "Ran to failure", REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimMeasure ) ), FactWorkOrder[work_order_id] ) )
+			VAR __Last = MAXX ( TOPN ( 1, __Jobs, [@Day], DESC, FactWorkOrder[work_order_id], DESC ), FactWorkOrder[work_order_id] )
+			RETURN
+			    IF ( NOT ISBLANK ( __Last ), CALCULATE ( [Job Cost], REMOVEFILTERS ( DimDate ), FactWorkOrder[work_order_id] = __Last ) )
+```
+
+### Last Warned Failure Order
+
+Report helper: work order of the most recent failure after a warning.
+
+```dax
+VAR __Jobs = CALCULATETABLE ( ADDCOLUMNS ( VALUES ( FactWorkOrder[work_order_id] ), "@Day", CALCULATE ( MAX ( FactWorkOrder[created_date] ) ) ), REMOVEFILTERS ( DimDate ), TREATAS ( CALCULATETABLE ( VALUES ( FactAlert[work_order_id] ), FactAlert[outcome] = "Ran to failure", REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimMeasure ) ), FactWorkOrder[work_order_id] ) )
+			VAR __Last = MAXX ( TOPN ( 1, __Jobs, [@Day], DESC, FactWorkOrder[work_order_id], DESC ), FactWorkOrder[work_order_id] )
+			RETURN
+			    IF ( NOT ISBLANK ( __Last ), CALCULATE ( MAX ( FactWorkOrder[work_order_id] ), REMOVEFILTERS ( DimDate ), FactWorkOrder[work_order_id] = __Last ) )
+```
+
+### Last Early Cost
+
+What the most recent repair on the warning cost, repair and hours down.
+
+```dax
+VAR __Jobs = CALCULATETABLE ( ADDCOLUMNS ( VALUES ( FactWorkOrder[work_order_id] ), "@Day", CALCULATE ( MAX ( FactWorkOrder[created_date] ) ) ), REMOVEFILTERS ( DimDate ), TREATAS ( CALCULATETABLE ( VALUES ( FactAlert[work_order_id] ), FactAlert[outcome] = "Repaired before failure", REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimMeasure ) ), FactWorkOrder[work_order_id] ) )
+			VAR __Last = MAXX ( TOPN ( 1, __Jobs, [@Day], DESC, FactWorkOrder[work_order_id], DESC ), FactWorkOrder[work_order_id] )
+			RETURN
+			    IF ( NOT ISBLANK ( __Last ), CALCULATE ( [Job Cost], REMOVEFILTERS ( DimDate ), FactWorkOrder[work_order_id] = __Last ) )
+```
+
+### Last Warned Failure Year
+
+Report helper: year of the most recent failure after a warning.
+
+```dax
+VAR __Id = [Last Warned Failure Order]
+			RETURN
+			    IF ( NOT ISBLANK ( __Id ), YEAR ( CALCULATE ( MAX ( FactWorkOrder[created_date] ), REMOVEFILTERS ( DimDate ), FactWorkOrder[work_order_id] = __Id ) ) )
+```
+
+### Last Warned Failure Day
+
+Report helper: days from the alert to that failure.
+
+```dax
+VAR __Id = [Last Warned Failure Order]
+			RETURN
+			    IF ( NOT ISBLANK ( __Id ), CALCULATE ( MAX ( FactAlert[days_of_warning] ), REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimMeasure ), FactAlert[work_order_id] = __Id ) )
+```
+
+### Last Failure Text
+
+Report text: what the piece's last failure cost.
+
+```dax
+IF (
+			    HASONEVALUE ( DimEquipment[equipment_code] ),
+			    IF ( ISBLANK ( [Last Failure Cost] ), "Hasn't failed", FORMAT ( [Last Failure Cost], "$#,##0" ) )
 			)
 		isHidden
 ```
 
-### Equipment Name
+### Waiting Rank
 
-Report text: the name of the one piece of equipment in context, for tooltips.
+Report helper: sorts equipment that waits on a repair order, most critical first, then longest past its limit.
 
 ```dax
-SELECTEDVALUE ( DimEquipment[equipment_name] )
-		isHidden
+IF ( [Waiting Alerts] > 0, [Criticality] * 10000 + COALESCE ( [Days Past Limit], 0 ) )
 ```
 
-### Risk Color
+### Top Waiting
 
-Report formatting helper: red at or over its risk limit, amber from the watch score, blue otherwise.
+Report helper: the piece to act on first.
 
 ```dax
-VAR __Risk = [Risk Score]
+VAR __Waiting = ADDCOLUMNS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Waiting Alerts] > 0 ), "@Rank", [Waiting Rank] )
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( __Risk ), BLANK (), [High Risk Equipment] > 0, "#F87171", __Risk >= [Setting Watch Score], "#FBBF24", "#60A5FA" )
+			    MAXX ( TOPN ( 1, __Waiting, [@Rank], DESC, DimEquipment[equipment_code], ASC ), DimEquipment[equipment_code] )
 		isHidden
 ```
 
-### Outcome Color
+### Summary Start
 
-Report formatting helper: color for an alert outcome.
+Report text: the headline, before the amount.
 
 ```dax
-SWITCH (
-			    SELECTEDVALUE ( FactAlert[outcome] ),
-			    "Ran to failure", "#F87171",
-			    "Repaired before failure", "#60A5FA",
-			    "Repair planned", "#FBBF24",
-			    "Cleared on its own", "#94A3B8",
-			    "#CBD5E1"
+VAR __Top = [Top Waiting]
+			VAR __Cost = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			RETURN
+			    IF (
+			        ISBLANK ( __Top ),
+			        "Nothing is past a limit without a repair order.",
+			        __Top & " is past its " & LOWER ( CALCULATE ( [Reading Name], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ) & " limit with no repair order." & IF ( ISBLANK ( __Cost ), "", " Waiting cost" )
+			    )
+		isHidden
+```
+
+### Summary Amount
+
+Report text: the amount in the headline.
+
+```dax
+VAR __Top = [Top Waiting]
+			VAR __Cost = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			RETURN
+			    IF ( ISBLANK ( __Top ) || ISBLANK ( __Cost ), "", FORMAT ( __Cost, "$#,##0" ) )
+		isHidden
+```
+
+### Summary End
+
+Report text: the headline, after the amount.
+
+```dax
+VAR __Top = [Top Waiting]
+			VAR __Cost = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			RETURN
+			    IF ( ISBLANK ( __Top ) || ISBLANK ( __Cost ), "", "in " & FORMAT ( CALCULATE ( [Last Warned Failure Year], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & "." )
+		isHidden
+```
+
+### Data Through
+
+Report text: the last day of data.
+
+```dax
+FORMAT ( [As Of Date], "mmm d, yyyy" )
+		isHidden
+```
+
+### Header Line
+
+Report text: the plant and the last day of data.
+
+```dax
+"Thistledown Water District  ·  data to " & [Data Through]
+		isHidden
+```
+
+### Failure Cost Before
+
+Report text: last year's cost of failures, for comparison.
+
+```dax
+"was " & FORMAT ( COALESCE ( [Prior 12 Months Failure Cost], 0 ), "$#,##0" ) & " the year before"
+		isHidden
+```
+
+### Failures Before
+
+Report text: last year's failures, for comparison.
+
+```dax
+"was " & FORMAT ( COALESCE ( [Prior 12 Months Failures], 0 ), "0" ) & " the year before"
+		isHidden
+```
+
+### Failures This Year
+
+Unplanned Failures in the 12 months up to the as-of date. Returns 0 when there are none.
+
+```dax
+COALESCE ( [Last 12 Months Failures], 0 )
+```
+
+### Warnings Repaired Text
+
+Report text: warnings repaired in time, of all that ended, over the last 12 months.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __Early = CALCULATE ( [Repaired on the Warning], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
+			VAR __Late = CALCULATE ( [Failures After a Warning], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
+			RETURN
+			    FORMAT ( COALESCE ( __Early, 0 ), "0" ) & " of " & FORMAT ( COALESCE ( __Early, 0 ) + COALESCE ( __Late, 0 ), "0" )
+		isHidden
+```
+
+### Warnings Repaired Before
+
+Report text: the same for the 12 months before.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __Early = CALCULATE ( [Repaired on the Warning], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
+			VAR __Late = CALCULATE ( [Failures After a Warning], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
+			RETURN
+			    "was " & FORMAT ( COALESCE ( __Early, 0 ), "0" ) & " of " & FORMAT ( COALESCE ( __Early, 0 ) + COALESCE ( __Late, 0 ), "0" ) & " the year before"
+		isHidden
+```
+
+### Waiting Row Color
+
+Report formatting helper: tints the piece to act on first.
+
+```dax
+VAR __Top = CALCULATE ( [Top Waiting], ALLSELECTED ( DimEquipment ) )
+			RETURN
+			    IF ( SELECTEDVALUE ( DimEquipment[equipment_code] ) = __Top, "#f6e4df", "#ffffff" )
+		isHidden
+```
+
+### Attention Color
+
+Report formatting helper: red, for figures that need someone.
+
+```dax
+"#b92b27"
+		isHidden
+```
+
+### Step One
+
+Report text: the first action.
+
+```dax
+VAR __Top = [Top Waiting]
+			RETURN
+			    IF ( ISBLANK ( __Top ), "Keep answering warnings early", "Open a repair order on " & __Top )
+		isHidden
+```
+
+### Step One Worth
+
+Report text: what the first action is worth. The gap between the piece's own last failure and early repair, else its last failure, else the plant's average gap.
+
+```dax
+VAR __Top = [Top Waiting]
+			VAR __Late = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			VAR __Early = CALCULATE ( [Last Early Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			RETURN
+			    FORMAT (
+			        IF (
+			            ISBLANK ( __Top ) || ISBLANK ( __Late ),
+			            [Average Failure Cost] - [Average Early Cost],
+			            IF ( ISBLANK ( __Early ), __Late, __Late - __Early )
+			        ),
+			        "$#,##0"
+			    )
+		isHidden
+```
+
+### Step One Label
+
+Report text: what that amount is.
+
+```dax
+VAR __Top = [Top Waiting]
+			VAR __Late = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			VAR __Early = CALCULATE ( [Last Early Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			RETURN
+			    IF ( ISBLANK ( __Top ) || ISBLANK ( __Late ), "average cost of waiting", IF ( ISBLANK ( __Early ), "its last failure", "extra cost of waiting" ) )
+		isHidden
+```
+
+### Step Two
+
+Report text: the second action, for the costliest cause that no alert came before.
+
+```dax
+VAR __Causes =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( DimFailureMode[root_cause] ), "@Cost", [Failure Cost], "@Warned", [Failures After a Warning], "@All", [Unplanned Failures] ),
+			        [@All] > 0 && ISBLANK ( [@Warned] )
+			    )
+			VAR __Pick = TOPN ( 1, __Causes, [@Cost], DESC, DimFailureMode[root_cause], ASC )
+			VAR __Cause = MAXX ( __Pick, DimFailureMode[root_cause] )
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( __Cause ), "Keep the current checks", __Cause = "Seal ran dry", "Check seal water on pump rounds", "Add a check for " & LOWER ( __Cause ) )
+		isHidden
+```
+
+### Step Two Worth
+
+Report text: what that cause cost.
+
+```dax
+VAR __Causes =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( DimFailureMode[root_cause] ), "@Cost", [Failure Cost], "@Warned", [Failures After a Warning], "@All", [Unplanned Failures] ),
+			        [@All] > 0 && ISBLANK ( [@Warned] )
+			    )
+			VAR __Pick = TOPN ( 1, __Causes, [@Cost], DESC, DimFailureMode[root_cause], ASC )
+			RETURN
+			    FORMAT ( COALESCE ( MAXX ( __Pick, [@Cost] ), 0 ), "$#,##0" )
+		isHidden
+```
+
+### Step Two Label
+
+Report text: what that amount is.
+
+```dax
+VAR __Causes =
+			    FILTER (
+			        ADDCOLUMNS ( VALUES ( DimFailureMode[root_cause] ), "@Cost", [Failure Cost], "@Warned", [Failures After a Warning], "@All", [Unplanned Failures] ),
+			        [@All] > 0 && ISBLANK ( [@Warned] )
+			    )
+			VAR __Pick = TOPN ( 1, __Causes, [@Cost], DESC, DimFailureMode[root_cause], ASC )
+			VAR __Cause = MAXX ( __Pick, DimFailureMode[root_cause] )
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( __Cause ), "", __Cause = "Seal ran dry", "lost to dry seals, 3 years", "lost to it, 3 years" )
+		isHidden
+```
+
+### Step Three
+
+Report text: the third action.
+
+```dax
+"Budget for " & FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " replacement", " replacements" )
+		isHidden
+```
+
+### Step Three Worth
+
+Report text: what those replacements cost.
+
+```dax
+FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" )
+		isHidden
+```
+
+### Step Three Label
+
+Report text: when they are due.
+
+```dax
+"due by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
+		isHidden
+```
+
+### Trend Title
+
+Report text: how the cost of failures moved.
+
+```dax
+VAR __Ratio = DIVIDE ( [Last 12 Months Failure Cost], [Prior 12 Months Failure Cost] )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( __Ratio ), "What failures cost, three months at a time",
+			        __Ratio >= 0.45 && __Ratio <= 0.55, "Failures cost half as much as a year ago",
+			        __Ratio < 1, "Failures cost " & FORMAT ( 1 - __Ratio, "0%" ) & " less than a year ago",
+			        "Failures cost " & FORMAT ( __Ratio - 1, "0%" ) & " more than a year ago"
+			    )
+		isHidden
+```
+
+### Failure Cost 3 Months
+
+Failure Cost over three months that end on the as-of day of the month in context. Shows for every third month back from the last day of data, so the bars are whole and the last four make a year.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __Month = SELECTEDVALUE ( DimDate[month_start] )
+			VAR __Back = IF ( NOT ISBLANK ( __Month ), ( YEAR ( __AsOf ) - YEAR ( __Month ) ) * 12 + MONTH ( __AsOf ) - MONTH ( __Month ) )
+			VAR __End = EDATE ( __AsOf, -__Back )
+			VAR __Start = EDATE ( __AsOf, -__Back - 3 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( __Back ) && __Back >= 0 && __Back < 36 && MOD ( __Back, 3 ) = 0,
+			        COALESCE ( CALCULATE ( [Failure Cost], REMOVEFILTERS ( DimDate ), DimDate[date] > __Start && DimDate[date] <= __End ), 0 )
+			    )
+```
+
+### Trend Color
+
+Report formatting helper: ink for the last year, sand before it.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __Month = SELECTEDVALUE ( DimDate[month_start] )
+			RETURN
+			    IF ( ( YEAR ( __AsOf ) - YEAR ( __Month ) ) * 12 + MONTH ( __AsOf ) - MONTH ( __Month ) < 12, "#1f1712", "#d3c7ba" )
+		isHidden
+```
+
+### Year Failed After a Warning
+
+Failures After a Warning in the year ending on the as-of day.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __First = CALCULATE ( MIN ( FactReadingDay[date] ), REMOVEFILTERS () )
+			VAR __Year = SELECTEDVALUE ( DimDate[year] )
+			VAR __End = EDATE ( __AsOf, 12 * ( __Year - YEAR ( __AsOf ) ) )
+			VAR __Start = EDATE ( __End, -12 )
+			RETURN
+			    IF ( NOT ISBLANK ( __Year ) && __End <= __AsOf && __Start >= __First, CALCULATE ( [Failures After a Warning], REMOVEFILTERS ( DimDate ), DimDate[date] > __Start && DimDate[date] <= __End ) )
+```
+
+### Year Failed With No Warning
+
+Failures With No Warning in the year ending on the as-of day.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __First = CALCULATE ( MIN ( FactReadingDay[date] ), REMOVEFILTERS () )
+			VAR __Year = SELECTEDVALUE ( DimDate[year] )
+			VAR __End = EDATE ( __AsOf, 12 * ( __Year - YEAR ( __AsOf ) ) )
+			VAR __Start = EDATE ( __End, -12 )
+			RETURN
+			    IF ( NOT ISBLANK ( __Year ) && __End <= __AsOf && __Start >= __First, CALCULATE ( [Failures With No Warning], REMOVEFILTERS ( DimDate ), DimDate[date] > __Start && DimDate[date] <= __End ) )
+```
+
+### Year Repaired on the Warning
+
+Repaired on the Warning in the year ending on the as-of day.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __First = CALCULATE ( MIN ( FactReadingDay[date] ), REMOVEFILTERS () )
+			VAR __Year = SELECTEDVALUE ( DimDate[year] )
+			VAR __End = EDATE ( __AsOf, 12 * ( __Year - YEAR ( __AsOf ) ) )
+			VAR __Start = EDATE ( __End, -12 )
+			RETURN
+			    IF ( NOT ISBLANK ( __Year ) && __End <= __AsOf && __Start >= __First, CALCULATE ( [Repaired on the Warning], REMOVEFILTERS ( DimDate ), DimDate[date] > __Start && DimDate[date] <= __End ) )
+```
+
+### Failure Labor %
+
+Share of labor hours spent on failures.
+
+```dax
+DIVIDE ( CALCULATE ( SUM ( FactWorkOrder[labor_hours] ), FactWorkOrder[is_planned] = FALSE () ), SUM ( FactWorkOrder[labor_hours] ) )
+```
+
+### Year Failure Labor %
+
+Failure Labor % in the year ending on the as-of day.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __First = CALCULATE ( MIN ( FactReadingDay[date] ), REMOVEFILTERS () )
+			VAR __Year = SELECTEDVALUE ( DimDate[year] )
+			VAR __End = EDATE ( __AsOf, 12 * ( __Year - YEAR ( __AsOf ) ) )
+			VAR __Start = EDATE ( __End, -12 )
+			RETURN
+			    IF ( NOT ISBLANK ( __Year ) && __End <= __AsOf && __Start >= __First, CALCULATE ( [Failure Labor %], REMOVEFILTERS ( DimDate ), DimDate[date] > __Start && DimDate[date] <= __End ) )
+```
+
+### Year Color
+
+Report formatting helper: ink for the last year, sand before it.
+
+```dax
+IF ( SELECTEDVALUE ( DimDate[year] ) = YEAR ( [As Of Date] ), "#1f1712", "#d3c7ba" )
+		isHidden
+```
+
+### Years Note
+
+Report text: what a year means on the chart.
+
+```dax
+"Years ending " & FORMAT ( [As Of Date], "mmmm d" )
+		isHidden
+```
+
+### Failures Ratio
+
+Report text: how much more waiting costs.
+
+```dax
+VAR __X = DIVIDE ( [Average Failure Cost], [Average Early Cost] )
+			RETURN
+			    IF ( ISBLANK ( __X ), "", FORMAT ( __X, "0.0" ) & " times" )
+		isHidden
+```
+
+### Failures Start
+
+Report text: the headline, before the ratio.
+
+```dax
+IF ( [Failures Ratio] = "", "No warning here has both ended in failure and been repaired in time.", "Waiting for a failure costs" )
+		isHidden
+```
+
+### Failures End
+
+Report text: the headline, after the ratio.
+
+```dax
+IF ( [Failures Ratio] = "", "", "as much as repairing on the warning." )
+		isHidden
+```
+
+### Average Warning Days
+
+Average days from the first alert to the failure, counted by failure.
+
+```dax
+VAR __Jobs =
+			    ADDCOLUMNS (
+			        CALCULATETABLE ( VALUES ( FactAlert[work_order_id] ), FactAlert[outcome] = "Ran to failure" ),
+			        "@Days", CALCULATE ( MAX ( FactAlert[days_of_warning] ) )
+			    )
+			RETURN
+			    AVERAGEX ( __Jobs, [@Days] )
+```
+
+### Failures Detail
+
+Report text: how much warning the failures gave.
+
+```dax
+IF ( [Failures After a Warning] > 0, FORMAT ( [Failures After a Warning], "0" ) & IF ( [Failures After a Warning] = 1, " failure", " failures" ) & " came after a warning, with " & FORMAT ( [Average Warning Days], "0" ) & " days to plan the repair on average.", "No failure here came after a warning." )
+		isHidden
+```
+
+### Failures Subtitle
+
+Report text: failures and what they cost.
+
+```dax
+FORMAT ( COALESCE ( [Unplanned Failures], 0 ), "0" ) & IF ( [Unplanned Failures] = 1, " failure", " failures" ) & " in three years, " & FORMAT ( COALESCE ( [Failure Cost], 0 ), "$#,##0" ) & " in repairs and hours down"
+		isHidden
+```
+
+### Average Repair Part
+
+Average repair cost of one job, by how the warning ended.
+
+```dax
+DIVIDE ( [Alert Work Order Cost], DISTINCTCOUNT ( FactAlert[work_order_id] ) )
+```
+
+### Average Down Part
+
+Average cost of the hours down on one job, by how the warning ended.
+
+```dax
+VAR __Cost =
+			    SUMX ( VALUES ( DimEquipment[equipment_code] ), COALESCE ( [Alert Downtime Hours], 0 ) * [Downtime Cost per Hour] )
+			RETURN
+			    DIVIDE ( __Cost, DISTINCTCOUNT ( FactAlert[work_order_id] ) )
+```
+
+### Two Prices Note
+
+Report text: both averages.
+
+```dax
+IF ( ISBLANK ( [Average Failure Cost] ) || ISBLANK ( [Average Early Cost] ), "Average cost of one job", FORMAT ( [Average Failure Cost], "$#,##0" ) & " after a failure, " & FORMAT ( [Average Early Cost], "$#,##0" ) & " on the warning" )
+		isHidden
+```
+
+### Early Title
+
+Report text: whether more warnings are being answered in time.
+
+```dax
+VAR __Now = [Last 12 Months Early Repair]
+			VAR __Before = [Prior 12 Months Early Repair]
+			RETURN
+			    IF ( ISBLANK ( __Now ) || ISBLANK ( __Before ), "How each warning ended", IF ( __Now > __Before, "More warnings are being acted on", "Fewer warnings are being acted on" ) )
+		isHidden
+```
+
+### Cause Equipment
+
+Report text: the kinds of equipment a cause has failed.
+
+```dax
+VAR __Kinds = CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimEquipment[equipment_class] ), FactWorkOrder[is_planned] = FALSE () )
+			RETURN
+			    IF ( [Unplanned Failures] > 0, CONCATENATEX ( __Kinds, DimEquipment[equipment_class], ", ", DimEquipment[equipment_class], ASC ) )
+		isHidden
+```
+
+### Alert Came First
+
+Report text: how often an alert came before this cause of failure.
+
+```dax
+VAR __All = [Unplanned Failures]
+			VAR __Warned = COALESCE ( [Failures After a Warning], 0 )
+			RETURN
+			    IF (
+			        __All > 0,
+			        SWITCH ( TRUE (), __Warned = 0, "No, never", __Warned = __All && __All = 1, "Yes", __Warned = __All, "Yes, every time", FORMAT ( __Warned, "0" ) & " of " & FORMAT ( __All, "0" ) & " times" )
+			    )
+		isHidden
+```
+
+### No Warning Color
+
+Report formatting helper: red for a cause that no alert has come before.
+
+```dax
+IF ( [Unplanned Failures] > 0 && ISBLANK ( [Failures After a Warning] ), "#b92b27", "#1f1712" )
+		isHidden
+```
+
+### Failure Cost Bar
+
+Failure Cost again, for the bar beside it.
+
+```dax
+[Failure Cost]
+```
+
+### Causes Title
+
+Report text: which causes come with no warning.
+
+```dax
+VAR __Cause = [Step Two]
+			VAR __Never = COUNTROWS ( FILTER ( VALUES ( DimFailureMode[root_cause] ), [Unplanned Failures] > 0 && ISBLANK ( [Failures After a Warning] ) ) )
+			RETURN
+			    IF ( __Cause = "Check seal water on pump rounds", "Seals fail without warning. Most other causes don't.", IF ( ISBLANK ( __Never ), "Every cause here gave a warning", "What failures cost, by cause" ) )
+		isHidden
+```
+
+### Work Start
+
+Report text: the headline about equipment with no order.
+
+```dax
+VAR __N = [Pieces Waiting]
+			RETURN
+			    IF ( __N = 0, "", FORMAT ( __N, "0" ) & IF ( __N = 1, " piece is", " pieces are" ) & " past a limit with no repair order." )
+		isHidden
+```
+
+### Work End
+
+Report text: the headline about overdue work.
+
+```dax
+VAR __Late = COALESCE ( [Overdue Work Orders], 0 )
+			VAR __High = COALESCE ( CALCULATE ( [Overdue Work Orders], DimWorkType[priority_name] IN { "High", "Medium" } ), 0 )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        __Late = 0, "No job is overdue.",
+			        __High = 0, IF ( __Late = 1, "The one overdue job is low priority.", "The " & FORMAT ( __Late, "0" ) & " overdue jobs are all low priority." ),
+			        FORMAT ( __High, "0" ) & " of the " & FORMAT ( __Late, "0" ) & " overdue jobs matter more than low priority."
+			    )
+		isHidden
+```
+
+### Work Detail
+
+Report text: the job that is latest.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __Late = CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, FactWorkOrder[title], FactWorkOrder[due_date], DimEquipment[equipment_code] ), FactWorkOrder[is_complete] = FALSE (), FactWorkOrder[due_date] < __AsOf )
+			VAR __Worst = TOPN ( 1, __Late, FactWorkOrder[due_date], ASC, FactWorkOrder[title], ASC )
+			VAR __Title = MAXX ( __Worst, FactWorkOrder[title] )
+			RETURN
+			    IF ( ISBLANK ( __Title ), "", "Longest overdue: " & LOWER ( __Title ) & " on " & MAXX ( __Worst, DimEquipment[equipment_code] ) & ", " & FORMAT ( DATEDIFF ( MAXX ( __Worst, FactWorkOrder[due_date] ), __AsOf, DAY ), "0" ) & " days late." )
+		isHidden
+```
+
+### Open Orders
+
+Work orders not yet complete. Returns 0 when there are none.
+
+```dax
+COALESCE ( [Open Work Orders], 0 )
+```
+
+### Overdue Orders
+
+Open work orders past their due date. Returns 0 when there are none.
+
+```dax
+COALESCE ( [Overdue Work Orders], 0 )
+```
+
+### Open Orders Note
+
+Report text: what the open orders are.
+
+```dax
+VAR __Pm = COALESCE ( CALCULATE ( [Open Work Orders], DimWorkType[work_type] = "Preventive" ), 0 )
+			VAR __Rest = [Open Orders] - __Pm
+			RETURN
+			    FORMAT ( __Pm, "0" ) & " preventive, " & FORMAT ( __Rest, "0" ) & IF ( __Rest = 1, " repair", " repairs" )
+		isHidden
+```
+
+### Overdue Note
+
+Report text: how urgent the overdue orders are.
+
+```dax
+VAR __Late = [Overdue Orders]
+			VAR __High = COALESCE ( CALCULATE ( [Overdue Work Orders], DimWorkType[priority_name] = "High" ), 0 )
+			RETURN
+			    IF ( __Late = 0, "nothing late", IF ( __High = 0, "none high priority", FORMAT ( __High, "0" ) & " high priority" ) )
+		isHidden
+```
+
+### PM On Time Before
+
+Report text: last year's share of preventive work done on time.
+
+```dax
+"was " & FORMAT ( [Prior 12 Months PM On-Time], "0%" ) & " the year before"
+		isHidden
+```
+
+### PM On Time Now
+
+Share of preventive work done by its due date over the last 12 months.
+
+```dax
+[Last 12 Months PM On-Time]
+```
+
+### Order Sort
+
+Report helper: open orders, high priority first, then longest overdue, then soonest due.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __Due = SELECTEDVALUE ( FactWorkOrder[due_date] )
+			RETURN
+			    IF (
+			        [Open Work Orders] > 0,
+			        SWITCH ( SELECTEDVALUE ( DimWorkType[priority_name] ), "High", 20000, "Medium", 10000, 0 ) + 5000
+			            + IF ( ISBLANK ( __Due ), -4000, DATEDIFF ( __Due, __AsOf, DAY ) )
+			    )
+```
+
+### Late Text
+
+Report text: how late an open order is.
+
+```dax
+IF ( [Open Work Orders] > 0 && [Days Overdue] > 0, FORMAT ( [Days Overdue], "0" ) & IF ( [Days Overdue] = 1, " day", " days" ) )
+		isHidden
+```
+
+### Labor Title
+
+Report text: whether failures take less of the crew's time.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __Now = CALCULATE ( [Failure Labor %], DATESINPERIOD ( DimDate[date], __AsOf, -12, MONTH ) )
+			VAR __Before = CALCULATE ( [Failure Labor %], DATESINPERIOD ( DimDate[date], EDATE ( __AsOf, -12 ), -12, MONTH ) )
+			RETURN
+			    IF ( ISBLANK ( __Now ) || ISBLANK ( __Before ), "Crew time spent on failures", IF ( __Now < __Before, "Failures take less of the crew's time", "Failures take more of the crew's time" ) )
+		isHidden
+```
+
+### Life End Year
+
+Year the design life of one piece of equipment ends.
+
+```dax
+IF ( HASONEVALUE ( DimEquipment[equipment_code] ), YEAR ( EDATE ( MAX ( DimEquipment[in_service_date] ), 12 * MAX ( DimEquipment[design_life_years] ) ) ) )
+```
+
+### Life End Text
+
+Report text: the month the design life ends.
+
+```dax
+IF ( HASONEVALUE ( DimEquipment[equipment_code] ), FORMAT ( EDATE ( MAX ( DimEquipment[in_service_date] ), 12 * MAX ( DimEquipment[design_life_years] ) ), "mmm yyyy" ) )
+		isHidden
+```
+
+### Is Due
+
+Report helper: 1 when the design life ends by the end of next year.
+
+```dax
+IF ( NOT ISBLANK ( [Life End Year] ) && [Life End Year] <= YEAR ( [As Of Date] ) + 1, 1 )
+```
+
+### Pieces Due
+
+Equipment whose design life ends by the end of next year.
+
+```dax
+COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 ) ), 0 )
+```
+
+### Cost Due
+
+Cost to replace the equipment whose design life ends by the end of next year.
+
+```dax
+SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 ), [Replacement Value] )
+```
+
+### Replacement Cost by Year
+
+Cost to replace the equipment whose design life ends in the year on the axis. The current year includes everything already past it.
+
+```dax
+VAR __Now = YEAR ( [As Of Date] )
+			VAR __Year = SELECTEDVALUE ( DimDate[year] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( __Year ) && __Year >= __Now,
+			        SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Life End Year] = __Year || ( __Year = __Now && [Life End Year] < __Now ) ), [Replacement Value] )
+			    )
+```
+
+### Pieces by Year
+
+Pieces of equipment in Replacement Cost by Year.
+
+```dax
+VAR __Now = YEAR ( [As Of Date] )
+			VAR __Year = SELECTEDVALUE ( DimDate[year] )
+			RETURN
+			    IF ( NOT ISBLANK ( __Year ) && __Year >= __Now, COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Life End Year] = __Year || ( __Year = __Now && [Life End Year] < __Now ) ) ) )
+```
+
+### Peak Title
+
+Report text: the year with the most to replace.
+
+```dax
+VAR __Years = ADDCOLUMNS ( FILTER ( ALL ( DimDate[year] ), DimDate[year] >= YEAR ( [As Of Date] ) ), "@Cost", [Replacement Cost by Year] )
+			VAR __Pick = TOPN ( 1, __Years, [@Cost], DESC, DimDate[year], ASC )
+			VAR __Peak = MAXX ( __Pick, DimDate[year] )
+			VAR __Cost = MAXX ( __Pick, [@Cost] )
+			RETURN
+			    IF ( ISBLANK ( __Cost ), "Nothing here is due in these years", FORMAT ( __Peak, "0" ) & " is the year to budget for: " & FORMAT ( __Cost, "$#,##0" ) )
+		isHidden
+```
+
+### Peak Color
+
+Report formatting helper: ink for the year with the most to replace.
+
+```dax
+VAR __Years = ADDCOLUMNS ( FILTER ( ALL ( DimDate[year] ), DimDate[year] >= YEAR ( [As Of Date] ) ), "@Cost", [Replacement Cost by Year] )
+			VAR __Pick = TOPN ( 1, __Years, [@Cost], DESC, DimDate[year], ASC )
+			VAR __Peak = MAXX ( __Pick, DimDate[year] )
+			RETURN
+			    IF ( SELECTEDVALUE ( DimDate[year] ) = __Peak, "#1f1712", "#d3c7ba" )
+		isHidden
+```
+
+### Replace Note
+
+Report text: what the first bar holds.
+
+```dax
+"Replacement cost by the year design life ends. " & FORMAT ( YEAR ( [As Of Date] ), "0" ) & " includes what is already past it."
+		isHidden
+```
+
+### Cause Text
+
+Report text: why a piece of equipment has failed.
+
+```dax
+VAR __N = COALESCE ( [Unplanned Failures], 0 )
+			VAR __Causes = CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimFailureMode[root_cause] ), FactWorkOrder[is_planned] = FALSE () )
+			VAR __Kinds = COUNTROWS ( __Causes )
+			RETURN
+			    IF (
+			        HASONEVALUE ( DimEquipment[equipment_code] ),
+			        SWITCH (
+			            TRUE (),
+			            __N = 0, "No failures",
+			            __Kinds > 1, FORMAT ( __Kinds, "0" ) & " different causes",
+			            __N = 1, MAXX ( __Causes, DimFailureMode[root_cause] ),
+			            MAXX ( __Causes, DimFailureMode[root_cause] ) & ", " & FORMAT ( __N, "0" ) & " of " & FORMAT ( __N, "0" )
+			        )
+			    )
+		isHidden
+```
+
+### Worse Than New Color
+
+Report formatting helper: red when a piece's failures have cost more than a new one.
+
+```dax
+IF ( [Failure Cost] > [Replacement Value], "#b92b27", "#1f1712" )
+		isHidden
+```
+
+### Risk Ink
+
+Report formatting helper: red at or over the risk limit.
+
+```dax
+IF ( [High Risk Equipment] > 0, "#b92b27", "#5a4b3e" )
+		isHidden
+```
+
+### Replace Pick
+
+Report helper: the piece due for replacement whose failures cost more than a new one, two or more times for the same cause, costliest first.
+
+```dax
+VAR __Rows =
+			    ADDCOLUMNS (
+			        FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 && [Unplanned Failures] >= 2 && [Failure Cost] > [Replacement Value] && COUNTROWS ( CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimFailureMode[root_cause] ), FactWorkOrder[is_planned] = FALSE () ) ) = 1 ),
+			        "@Cost", [Failure Cost]
+			    )
+			RETURN
+			    MAXX ( TOPN ( 1, __Rows, [@Cost], DESC, DimEquipment[equipment_code], ASC ), DimEquipment[equipment_code] )
+		isHidden
+```
+
+### Replace Start
+
+Report text: the headline, before the amount.
+
+```dax
+VAR __Top = [Replace Pick]
+			RETURN
+			    IF ( ISBLANK ( __Top ), FORMAT ( [Pieces Due], "0" ) & " pieces reach the end of their design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" ) & ". Replacing them costs", __Top & " has cost" )
+		isHidden
+```
+
+### Replace Amount
+
+Report text: the amount in the headline.
+
+```dax
+VAR __Top = [Replace Pick]
+			RETURN
+			    FORMAT ( IF ( ISBLANK ( __Top ), COALESCE ( [Cost Due], 0 ), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ), "$#,##0" )
+		isHidden
+```
+
+### Replace End
+
+Report text: the headline, after the amount.
+
+```dax
+VAR __Top = [Replace Pick]
+			RETURN
+			    IF ( ISBLANK ( __Top ), "in all.", "in failures over three years. A new one costs " & FORMAT ( CALCULATE ( [Replacement Value], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) & "." )
+		isHidden
+```
+
+### Replace Detail
+
+Report text: why a new one alone may not help.
+
+```dax
+VAR __Top = [Replace Pick]
+			VAR __N = CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			VAR __Cause = CALCULATE ( MAXX ( CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimFailureMode[root_cause] ), FactWorkOrder[is_planned] = FALSE () ), DimFailureMode[root_cause] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			RETURN
+			    IF ( ISBLANK ( __Top ), "", IF ( __N = 2, "Both failures", "All " & FORMAT ( __N, "0" ) & " failures" ) & " had one cause: " & LOWER ( __Cause ) & ". Fix that first, or the new one inherits it." )
+		isHidden
+```
+
+### Due Title
+
+Report text: how many pieces are due.
+
+```dax
+FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " piece reaches", " pieces reach" ) & " the end of design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
+		isHidden
+```
+
+### Due Note
+
+Report text: their cost and risk.
+
+```dax
+VAR __High = COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 && [High Risk Equipment] > 0 ) )
+			RETURN
+			    FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" ) & " to replace them all. " & FORMAT ( COALESCE ( __High, 0 ), "0" ) & " of the " & FORMAT ( [Pieces Due], "0" ) & " are at or over the risk limit, in red."
+		isHidden
+```
+
+### Equipment Title
+
+Report text: the name of the piece in context.
+
+```dax
+IF ( HASONEVALUE ( DimEquipment[equipment_code] ), MAX ( DimEquipment[equipment_name] ), "Pick a piece of equipment" )
+		isHidden
+```
+
+### Equipment Line
+
+Report text: code, type, site, role and criticality.
+
+```dax
+IF (
+			    HASONEVALUE ( DimEquipment[equipment_code] ),
+			    MAX ( DimEquipment[equipment_code] ) & "  ·  " & MAX ( DimEquipment[equipment_type] ) & "  ·  " & MAX ( DimSite[site_name] ) & "  ·  " & MAX ( DimEquipment[standby_role] ) & "  ·  Criticality " & FORMAT ( [Criticality], "0" ) & " of 5",
+			    ""
 			)
 		isHidden
 ```
 
-### Priority Color
+### Equipment Headline
 
-Report formatting helper: color for a work order priority.
-
-```dax
-SWITCH ( SELECTEDVALUE ( DimWorkType[priority_name] ), "High", "#F87171", "Medium", "#FBBF24", "#CBD5E1" )
-		isHidden
-```
-
-### Overdue Color
-
-Report formatting helper: red when a work order is overdue.
+Report text: where one piece of equipment stands.
 
 ```dax
-IF ( NOT ISBLANK ( [Days Overdue] ), "#F87171", "#CBD5E1" )
-		isHidden
-```
-
-### Drift Color
-
-Report formatting helper: red past the limit, amber from halfway to it.
-
-```dax
-VAR __Drift = [Last 7 Days Drift %]
+VAR __Failed = COALESCE ( CALCULATE ( [Failures After a Warning], REMOVEFILTERS ( DimDate ) ), 0 )
+			VAR __Early = COALESCE ( CALCULATE ( [Repaired on the Warning], REMOVEFILTERS ( DimDate ) ), 0 )
+			VAR __Nth = SWITCH ( __Failed + __Early + 1, 1, "First", 2, "Second", 3, "Third", 4, "Fourth", 5, "Fifth", 6, "Sixth", "Another" )
+			VAR __Ordered = CALCULATE ( MIN ( FactAlert[days_to_work_order] ), FactAlert[is_open] = TRUE (), REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimMeasure ) )
+			VAR __Ahead = [Last Warned Failure Day] - __Ordered
+			VAR __All = COALESCE ( CALCULATE ( [Unplanned Failures], REMOVEFILTERS ( DimDate ) ), 0 )
 			RETURN
-			    SWITCH ( TRUE (), __Drift > 1, "#F87171", __Drift >= 0.5, "#FBBF24", "#CBD5E1" )
+			    SWITCH (
+			        TRUE (),
+			        NOT HASONEVALUE ( DimEquipment[equipment_code] ), "Pick a piece of equipment at the top.",
+			        [Waiting Alerts] > 0, __Nth & " warning in three years, and no repair order yet.",
+			        [Planned Alerts] > 0 && NOT ISBLANK ( [Last Warned Failure Day] ) && __Ahead > 0, "The repair is planned, " & FORMAT ( __Ahead, "0" ) & IF ( __Ahead = 1, " day", " days" ) & " ahead of when it failed in " & FORMAT ( [Last Warned Failure Year], "0" ) & ".",
+			        [Planned Alerts] > 0, "It is past a limit, and the repair is planned.",
+			        __All = 0, "Nothing is past a limit, and it hasn't failed in three years.",
+			        "Nothing is past a limit. Its " & IF ( __All = 1, "one failure", FORMAT ( __All, "0" ) & " failures" ) & " in three years cost " & FORMAT ( CALCULATE ( [Failure Cost], REMOVEFILTERS ( DimDate ) ), "$#,##0" ) & "."
+			    )
 		isHidden
 ```
 
-### Closest Color
+### Equipment Detail
 
-Report formatting helper: red when a reading is past its limit, amber from halfway to it.
+Report text: what earlier warnings on this piece came to.
 
 ```dax
-VAR __Drift = [Closest to Limit %]
+VAR __Failed = COALESCE ( CALCULATE ( [Failures After a Warning], REMOVEFILTERS ( DimDate ) ), 0 )
+			VAR __Early = COALESCE ( CALCULATE ( [Repaired on the Warning], REMOVEFILTERS ( DimDate ) ), 0 )
+			VAR __Late = [Last Warned Failure Cost]
+			VAR __Soon = [Last Early Cost]
 			RETURN
-			    SWITCH ( TRUE (), __Drift > 1, "#F87171", __Drift >= 0.5, "#FBBF24", "#CBD5E1" )
+			    SWITCH (
+			        TRUE (),
+			        NOT HASONEVALUE ( DimEquipment[equipment_code] ) || __Failed + __Early = 0, "",
+			        __Failed = 1 && __Early = 1, "One warning was left until it failed and cost " & FORMAT ( __Late, "$#,##0" ) & ". One was repaired in time for " & FORMAT ( __Soon, "$#,##0" ) & ".",
+			        __Early = 0 && __Failed = 1, "Its last warning ended in a failure that cost " & FORMAT ( __Late, "$#,##0" ) & ".",
+			        __Failed = 0 && __Early = 1, "Its last warning was repaired in time for " & FORMAT ( __Soon, "$#,##0" ) & ".",
+			        __Early = 0, IF ( __Failed = 2, "Both", "All " & FORMAT ( __Failed, "0" ) ) & " earlier warnings ended in failure.",
+			        __Failed = 0, IF ( __Early = 2, "Both", "All " & FORMAT ( __Early, "0" ) ) & " earlier warnings were repaired in time.",
+			        FORMAT ( __Failed, "0" ) & " earlier" & IF ( __Failed = 1, " warning", " warnings" ) & " ended in failure, " & FORMAT ( __Early, "0" ) & IF ( __Early = 1, " was", " were" ) & " repaired in time."
+			    )
 		isHidden
 ```
 
-### Card Alerts
+### Reading Label
 
-KPI card display of [Alerts]: the value as text, or a dash when it is blank.
+Report text: the label over the reading now.
 
 ```dax
-IF ( ISBLANK ( [Alerts] ), "–", FORMAT ( [Alerts], "#,##0" ) )
+[Reading Name] & " now"
 		isHidden
 ```
 
-### Card Availability %
+### Reading Note
 
-KPI card display of [Availability %]: the value as text, or a dash when it is blank.
+Report text: the limit and the normal value.
 
 ```dax
-IF ( ISBLANK ( [Availability %] ), "–", FORMAT ( [Availability %], "0.0%" ) )
+"Limit " & [Reading Limit Text] & ", normal " & FORMAT ( [Shown Normal], [Reading Format] )
 		isHidden
 ```
 
-### Card Avg Days of Warning
+### Reading Color
 
-KPI card display of [Avg Days of Warning]: the value as text, or a dash when it is blank.
+Report formatting helper: red past the limit.
 
 ```dax
-IF ( ISBLANK ( [Avg Days of Warning] ), "–", FORMAT ( [Avg Days of Warning], "0" ) )
+IF ( [Drift Now Shown] > 1, "#b92b27", "#1f1712" )
 		isHidden
 ```
 
-### Card Avg PM Days Late
+### Drift Now Shown
 
-KPI card display of [Avg PM Days Late]: the value as text, or a dash when it is blank.
+Drift Now for the reading a page shows.
 
 ```dax
-IF ( ISBLANK ( [Avg PM Days Late] ), "–", FORMAT ( [Avg PM Days Late], "0.0" ) )
+VAR __Key = [Shown Reading Key]
+			RETURN
+			    IF ( NOT ISBLANK ( __Key ), CALCULATE ( [Drift Now], REMOVEFILTERS ( DimMeasure ), DimMeasure[measure_key] = __Key ) )
+```
+
+### Days Past Value
+
+Report text: days past the limit, or a dash.
+
+```dax
+VAR __Days = [Days Past Limit]
+			RETURN
+			    IF ( ISBLANK ( __Days ), "–", FORMAT ( __Days, "0" ) )
 		isHidden
 ```
 
-### Card Closest to Limit %
+### Days Past Note
 
-KPI card display of [Closest to Limit %]: the value as text, or a dash when it is blank.
+Report text: how many days it took to fail before.
 
 ```dax
-IF ( ISBLANK ( [Closest to Limit %] ), "–", FORMAT ( [Closest to Limit %], "0%" ) )
+IF ( ISBLANK ( [Days Past Limit] ), "Within its limit", IF ( ISBLANK ( [Last Warned Failure Day] ), "No earlier failure to compare", "It failed on day " & FORMAT ( [Last Warned Failure Day], "0" ) & " in " & FORMAT ( [Last Warned Failure Year], "0" ) ) )
 		isHidden
 ```
 
-### Card Cost per Early Repair
+### Order Value
 
-KPI card display of [Cost per Early Repair]: the value as text, or a dash when it is blank.
+Report text: whether a repair order is open.
 
 ```dax
-IF ( ISBLANK ( [Cost per Early Repair] ), "–", FORMAT ( [Cost per Early Repair], "$#,##0" ) )
+SWITCH ( TRUE (), [Waiting Alerts] > 0, "None", [Planned Alerts] > 0, "Open", "Not needed" )
 		isHidden
 ```
 
-### Card Cost per Run-to-Failure
+### Order Note
 
-KPI card display of [Cost per Run-to-Failure]: the value as text, or a dash when it is blank.
+Report text: about that order.
 
 ```dax
-IF ( ISBLANK ( [Cost per Run-to-Failure] ), "–", FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) )
+SWITCH ( TRUE (), [Waiting Alerts] > 0, "Nobody has answered the alert", [Planned Alerts] > 0, "Opened on day " & FORMAT ( CALCULATE ( MIN ( FactAlert[days_to_work_order] ), FactAlert[is_open] = TRUE (), REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimMeasure ) ), "0" ), "No open alert" )
 		isHidden
 ```
 
-### Card Design Life Used %
+### Order Color
 
-KPI card display of [Design Life Used %]: the value as text, or a dash when it is blank.
+Report formatting helper: red when an alert has no order.
 
 ```dax
-IF ( ISBLANK ( [Design Life Used %] ), "–", FORMAT ( [Design Life Used %], "0%" ) )
+IF ( [Waiting Alerts] > 0, "#b92b27", "#1f1712" )
 		isHidden
 ```
 
-### Card Downtime Cost per Hour
+### Replace Text
 
-KPI card display of [Downtime Cost per Hour]: the value as text, or a dash when it is blank.
+Report text: what a new one costs.
 
 ```dax
-IF ( ISBLANK ( [Downtime Cost per Hour] ), "–", FORMAT ( [Downtime Cost per Hour], "$#,##0" ) )
+IF ( HASONEVALUE ( DimEquipment[equipment_code] ), FORMAT ( [Replacement Value], "$#,##0" ) & " to replace" )
 		isHidden
 ```
 
-### Card Early Repair %
+### Chart Title
 
-KPI card display of [Early Repair %]: the value as text, or a dash when it is blank.
+Report text: what the reading chart shows.
 
 ```dax
-IF ( ISBLANK ( [Early Repair %] ), "–", FORMAT ( [Early Repair %], "0%" ) )
+[Reading Name] & " over three years, red where it passed the limit"
 		isHidden
 ```
 
-### Card Equipment Near End of Life
+### Chart Note
 
-KPI card display of [Equipment Near End of Life]: the value as text, or a dash when it is blank.
+Report text: the unit of the chart.
 
 ```dax
-IF ( ISBLANK ( [Equipment Near End of Life] ), "–", FORMAT ( [Equipment Near End of Life], "#,##0" ) )
+"Daily average," & IF ( [Reading Unit] = "%", " percent", [Reading Unit] )
 		isHidden
 ```
 
-### Card Equipment Past a Limit
+### Order Day Text
 
-KPI card display of [Equipment Past a Limit]: the value as text, or a dash when it is blank.
+Report text, one alert: how fast a repair order went in.
 
 ```dax
-IF ( ISBLANK ( [Equipment Past a Limit] ), "–", FORMAT ( [Equipment Past a Limit], "#,##0" ) )
+IF (
+			    NOT ISEMPTY ( FactAlert ),
+			    IF ( [Waiting Alerts] > 0, "None yet", IF ( ISBLANK ( MAX ( FactAlert[days_to_work_order] ) ), "None", "Day " & FORMAT ( MAX ( FactAlert[days_to_work_order] ), "0" ) ) )
+			)
 		isHidden
 ```
 
-### Card High Risk Equipment
+### What Happened
 
-KPI card display of [High Risk Equipment]: the value as text, or a dash when it is blank.
+Report text, one alert: how it ended.
 
 ```dax
-IF ( ISBLANK ( [High Risk Equipment] ), "–", FORMAT ( [High Risk Equipment], "#,##0" ) )
+VAR __Outcome = MAX ( FactAlert[outcome] )
+			RETURN
+			    IF (
+			        NOT ISEMPTY ( FactAlert ),
+			        IF (
+			            [Waiting Alerts] > 0,
+			            "Still open",
+			            SWITCH ( __Outcome, "Ran to failure", "Failed on day " & FORMAT ( MAX ( FactAlert[days_of_warning] ), "0" ), "Repaired before failure", "Repaired in time", __Outcome )
+			        )
+			    )
 		isHidden
 ```
 
-### Card Last 12 Months Downtime Cost
+### Warning Cost
 
-KPI card display of [Last 12 Months Downtime Cost]: the value as text, or a dash when it is blank.
+What one warning ended up costing, repair and hours down. Blank while it is open.
 
 ```dax
-IF ( ISBLANK ( [Last 12 Months Downtime Cost] ), "–", FORMAT ( [Last 12 Months Downtime Cost], "$#,##0" ) )
+IF (
+			    NOT ISEMPTY ( FactAlert ) && CALCULATE ( [Open Alerts], REMOVEFILTERS ( DimDate ) ) = 0 && NOT ISBLANK ( MAX ( FactAlert[work_order_id] ) ),
+			    COALESCE ( [Alert Work Order Cost], 0 ) + SUMX ( VALUES ( DimEquipment[equipment_code] ), COALESCE ( [Alert Downtime Hours], 0 ) * [Downtime Cost per Hour] )
+			)
+```
+
+### Warning Repair
+
+What the repair for one warning cost. Blank while it is open.
+
+```dax
+IF ( NOT ISBLANK ( [Warning Cost] ), COALESCE ( [Alert Work Order Cost], 0 ) )
+```
+
+### Warning Hours
+
+Hours down for one warning. Blank while it is open.
+
+```dax
+IF ( NOT ISBLANK ( [Warning Cost] ), COALESCE ( [Alert Downtime Hours], 0 ) )
+```
+
+### Warning Cost Bar
+
+Warning Cost again, for the bar beside it.
+
+```dax
+[Warning Cost]
+```
+
+### Warning Color
+
+Report formatting helper: red for a warning that ended in failure or has no order yet.
+
+```dax
+IF ( MAX ( FactAlert[outcome] ) = "Ran to failure" || [Waiting Alerts] > 0, "#b92b27", "#1f1712" )
 		isHidden
 ```
 
-### Card MTBF Hours
+### Hour Down Note
 
-KPI card display of [MTBF Hours]: the value as text, or a dash when it is blank.
+Report text: the cost of an hour down used on the page.
 
 ```dax
-IF ( ISBLANK ( [MTBF Hours] ), "–", FORMAT ( [MTBF Hours], "#,##0" ) )
+"Repair plus hours down at " & [Hour Down Text] & " an hour"
 		isHidden
 ```
 
-### Card MTTR Hours
+### Order Cost
 
-KPI card display of [MTTR Hours]: the value as text, or a dash when it is blank.
+For work order tables: cost of the work orders in context. Blank for practice orders.
 
 ```dax
-IF ( ISBLANK ( [MTTR Hours] ), "–", FORMAT ( [MTTR Hours], "#,##0.0" ) )
+IF ( [Work Orders] > 0, COALESCE ( [Maintenance Cost], 0 ) )
+```
+
+### Hour Down Text
+
+Report text: the cost of an hour down, or a range when pieces differ.
+
+```dax
+VAR __Codes = VALUES ( DimEquipment[equipment_code] )
+			VAR __Low = CALCULATE ( MIN ( EquipmentSetting[downtime_cost_per_hour] ), TREATAS ( __Codes, EquipmentSetting[equipment_code] ) )
+			VAR __High = CALCULATE ( MAX ( EquipmentSetting[downtime_cost_per_hour] ), TREATAS ( __Codes, EquipmentSetting[equipment_code] ) )
+			RETURN
+			    FORMAT ( __Low, "$#,##0" ) & IF ( __Low = __High, "", " to " & FORMAT ( __High, "$#,##0" ) )
 		isHidden
 ```
 
-### Card Maintenance Cost
+### Alert Limit Text
 
-KPI card display of [Maintenance Cost]: the value as text, or a dash when it is blank.
+Report text, one piece of equipment: the reading a page shows and its limit.
 
 ```dax
-IF ( ISBLANK ( [Maintenance Cost] ), "–", FORMAT ( [Maintenance Cost], "$#,##0" ) )
+IF ( HASONEVALUE ( DimEquipment[equipment_code] ), [Reading Name] & ", " & [Reading Limit Text] & [Reading Unit] )
 		isHidden
 ```
 
-### Card Open Alerts
+### Effect Year Note
 
-KPI card display of [Open Alerts]: the value as text, or a dash when it is blank.
+Report text: what the last 12 months' cost is made of.
 
 ```dax
-IF ( ISBLANK ( [Open Alerts] ), "–", FORMAT ( [Open Alerts], "#,##0" ) )
+FORMAT ( COALESCE ( [Last 12 Months Unplanned Cost], 0 ), "$#,##0" ) & " in repairs, the rest is hours down"
 		isHidden
 ```
 
-### Card Open Work Orders
+### Effect Failure Note
 
-KPI card display of [Open Work Orders]: the value as text, or a dash when it is blank.
+Report text: what the average failure is made of.
 
 ```dax
-IF ( ISBLANK ( [Open Work Orders] ), "–", FORMAT ( [Open Work Orders], "#,##0" ) )
+IF ( ISBLANK ( [Average Failure Cost] ), "", FORMAT ( [Cost per Run-to-Failure], "$#,##0" ) & " repair and " & FORMAT ( [Downtime per Run-to-Failure], "0" ) & " hours down" )
 		isHidden
 ```
 
-### Card Overdue Work Orders
+### Effect Early Note
 
-KPI card display of [Overdue Work Orders]: the value as text, or a dash when it is blank.
-
-```dax
-IF ( ISBLANK ( [Overdue Work Orders] ), "–", FORMAT ( [Overdue Work Orders], "#,##0" ) )
-		isHidden
-```
-
-### Card PM On-Time %
-
-KPI card display of [PM On-Time %]: the value as text, or a dash when it is blank.
+Report text: what the average early repair is made of.
 
 ```dax
-IF ( ISBLANK ( [PM On-Time %] ), "–", FORMAT ( [PM On-Time %], "0.0%" ) )
-		isHidden
-```
-
-### Card Planned Labor %
-
-KPI card display of [Planned Labor %]: the value as text, or a dash when it is blank.
-
-```dax
-IF ( ISBLANK ( [Planned Labor %] ), "–", FORMAT ( [Planned Labor %], "0.0%" ) )
-		isHidden
-```
-
-### Card Planned Work %
-
-KPI card display of [Planned Work %]: the value as text, or a dash when it is blank.
-
-```dax
-IF ( ISBLANK ( [Planned Work %] ), "–", FORMAT ( [Planned Work %], "0.0%" ) )
-		isHidden
-```
-
-### Card Reactive Cost %
-
-KPI card display of [Reactive Cost %]: the value as text, or a dash when it is blank.
-
-```dax
-IF ( ISBLANK ( [Reactive Cost %] ), "–", FORMAT ( [Reactive Cost %], "0.0%" ) )
-		isHidden
-```
-
-### Card Remaining Life Years
-
-KPI card display of [Remaining Life Years]: the value as text, or a dash when it is blank.
-
-```dax
-IF ( ISBLANK ( [Remaining Life Years] ), "–", FORMAT ( [Remaining Life Years], "0.0" ) )
-		isHidden
-```
-
-### Card Replacement Value
-
-KPI card display of [Replacement Value]: the value as text, or a dash when it is blank.
-
-```dax
-IF ( ISBLANK ( [Replacement Value] ), "–", FORMAT ( [Replacement Value], "$#,##0" ) )
-		isHidden
-```
-
-### Card Risk Score
-
-KPI card display of [Risk Score]: the value as text, or a dash when it is blank.
-
-```dax
-IF ( ISBLANK ( [Risk Score] ), "–", FORMAT ( [Risk Score], "0" ) )
-		isHidden
-```
-
-### Card Unplanned Downtime Hours
-
-KPI card display of [Unplanned Downtime Hours]: the value as text, or a dash when it is blank.
-
-```dax
-IF ( ISBLANK ( [Unplanned Downtime Hours] ), "–", FORMAT ( [Unplanned Downtime Hours], "#,##0.0" ) )
-		isHidden
-```
-
-### Card Unplanned Failures
-
-KPI card display of [Unplanned Failures]: the value as text, or a dash when it is blank.
-
-```dax
-IF ( ISBLANK ( [Unplanned Failures] ), "–", FORMAT ( [Unplanned Failures], "#,##0" ) )
+IF ( ISBLANK ( [Average Early Cost] ), "", FORMAT ( [Cost per Early Repair], "$#,##0" ) & " repair and " & FORMAT ( [Downtime per Early Repair], "0" ) & " hours down" )
 		isHidden
 ```
