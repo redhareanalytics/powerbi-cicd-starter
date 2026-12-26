@@ -31,7 +31,7 @@ from pathlib import Path
 
 from deploy_report import ITEM_TYPES, PLACEHOLDER, fail, items, report_folder, stage_copy, target_workspace
 
-RELEASE = 4  # raise by one to publish the public copy again
+RELEASE = 5  # raise by one to publish the public copy again
 
 SOURCE = "Plant Reliability"
 PUBLIC = "Plant Reliability Public"
@@ -80,6 +80,10 @@ ALLOWED_SOURCES = {
     "plant.dim_equipment", "plant.dim_failure_mode", "plant.dim_measure", "plant.equipment_measure",
     "plant.fact_alert", "plant.fact_downtime", "plant.fact_reading_day", "plant.fact_work_order",
 }
+# Publish to web can keep showing the pages of the release before for up to an hour. These hidden measures
+# keep those pages working until it switches over. Delete the file once the new pages show.
+PREVIOUS = Path(__file__).with_name("previous_public_measures.tmdl")
+
 PICTURES = {"hare.png"}  # the logo, the only file that isn't text
 # Words that must not appear anywhere in the public copy.
 FORBIDDEN = re.compile(
@@ -124,6 +128,8 @@ def public_model(definition: Path) -> None:
     text = path.read_text(encoding="utf-8")
     for name in DROPPED_MEASURES:
         text = drop_object(text, "measure", name)
+    if PREVIOUS.exists():
+        text = text.replace("\n\n\t", "\n\n" + PREVIOUS.read_text(encoding="utf-8").rstrip("\n") + "\n\n\t", 1)
     path.write_text(text, encoding="utf-8", newline="\n")
 
     # Descriptions that talk about saving make no sense here.
