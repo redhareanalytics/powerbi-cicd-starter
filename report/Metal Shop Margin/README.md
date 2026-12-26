@@ -50,3 +50,7 @@ For a real shop, change `JobList` and `DowntimeLog` in `expressions.tmdl` to rea
 At $95 a shop hour the total row reads $1,685,800 in sales, $279,430 quoted margin, $100,758 kept and 6.0%. The publish check prints the same figures by customer.
 
 Connecting takes Build permission on the model and, in a Pro workspace, a Power BI Pro or Premium Per User license. A new model can take up to a day to show in Excel's pane. Until then, open the report and use **Analyze in Excel**.
+
+## Public copy
+
+"Metal Shop Margin Public" is the copy meant for Publish to web, which lets anyone read the whole model. `scripts/metal_shop_public.py` makes it from this report: it keeps only what the pages use, holds the two sample sheets itself so it connects to nothing, and stops when it finds an address, an id or anything else that must not be public. Raise `RELEASE` in that script to publish it again. A change to this report alone doesn't publish it.
