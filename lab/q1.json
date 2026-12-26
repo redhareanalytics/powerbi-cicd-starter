@@ -1,0 +1,7 @@
+{"alerts open": "EVALUATE SELECTCOLUMNS(FILTER(FactAlert, FactAlert[is_open]), \"code\", RELATED(DimEquipment[equipment_code]), \"m\", RELATED(DimMeasure[measure_name]), \"start\", FactAlert[start_date], \"last\", FactAlert[last_date], \"wo\", FactAlert[work_order_id], \"dto\", FactAlert[days_to_work_order], \"dow\", FactAlert[days_of_warning], \"o\", FactAlert[outcome], \"worst\", FactAlert[worst_value], \"lim\", FactAlert[limit_value])",
+ "hs03": "EVALUATE SELECTCOLUMNS(FILTER(FactAlert, RELATED(DimEquipment[equipment_code])=\"HS-03\"), \"start\", FactAlert[start_date], \"last\", FactAlert[last_date], \"wo\", FactAlert[work_order_id], \"dto\", FactAlert[days_to_work_order], \"dow\", FactAlert[days_of_warning], \"dia\", FactAlert[days_in_alert], \"o\", FactAlert[outcome])",
+ "asof": "EVALUATE ROW(\"asof\", [As Of Date], \"mind\", MIN(DimDate[date]), \"maxd\", MAX(DimDate[date]), \"minr\", MIN(FactReadingDay[date]), \"high\", [High Risk Equipment], \"dq\", [Downtime Cost per Hour], \"failures\", [Unplanned Failures], \"cost\", [Unplanned Cost], \"down\", [Unplanned Downtime Hours])",
+ "test order": "EVALUATE FILTER(FactWorkOrder, LEFT(FactWorkOrder[title], 9) = \"Live demo\")",
+ "settings": "EVALUATE PlantSetting",
+ "quarters": "EVALUATE SUMMARIZE(DimDate, DimDate[year], DimDate[quarter])",
+ "types": "EVALUATE DimWorkType"}
