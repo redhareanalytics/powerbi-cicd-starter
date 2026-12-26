@@ -6,7 +6,7 @@
     "y": 242,
     "z": 33000,
     "width": 380,
-    "height": 260,
+    "height": 458,
     "tabOrder": 33000
   },
   "visual": {
@@ -49,6 +49,85 @@
               "queryRef": "_Measures.Lost Time Cost",
               "nativeQueryRef": "Lost Time Cost",
               "displayName": "Cost"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Stops"
+                }
+              },
+              "queryRef": "_Measures.Stops",
+              "nativeQueryRef": "Stops",
+              "displayName": "Stops"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Stopped Hours"
+                }
+              },
+              "queryRef": "_Measures.Stopped Hours",
+              "nativeQueryRef": "Stopped Hours",
+              "displayName": "Hours stopped"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Days Between Breakdowns"
+                }
+              },
+              "queryRef": "_Measures.Days Between Breakdowns",
+              "nativeQueryRef": "Days Between Breakdowns",
+              "displayName": "Days between breakdowns"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Scrapped Parts"
+                }
+              },
+              "queryRef": "_Measures.Scrapped Parts",
+              "nativeQueryRef": "Scrapped Parts",
+              "displayName": "Parts scrapped"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Costliest Cause"
+                }
+              },
+              "queryRef": "_Measures.Costliest Cause",
+              "nativeQueryRef": "Costliest Cause",
+              "displayName": "What cost the most"
             }
           ]
         }

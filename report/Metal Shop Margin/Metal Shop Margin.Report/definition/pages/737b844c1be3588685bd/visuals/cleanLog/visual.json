@@ -6,7 +6,7 @@
     "y": 180,
     "z": 16000,
     "width": 542,
-    "height": 252,
+    "height": 520,
     "tabOrder": 16000
   },
   "visual": {
@@ -194,7 +194,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "6D"
                 }
               }
             },
@@ -837,7 +837,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'What the log really says'"
+                  "Value": "'Every stop on this job'"
                 }
               }
             },

@@ -3,11 +3,11 @@
   "name": "jobList",
   "position": {
     "x": 100,
-    "y": 434,
-    "z": 31000,
+    "y": 388,
+    "z": 16000,
     "width": 1164,
-    "height": 266,
-    "tabOrder": 31000
+    "height": 312,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "tableEx",

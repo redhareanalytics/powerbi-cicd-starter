@@ -3,11 +3,11 @@
   "name": "requote",
   "position": {
     "x": 100,
-    "y": 172,
-    "z": 29000,
-    "width": 690,
-    "height": 250,
-    "tabOrder": 29000
+    "y": 84,
+    "z": 14000,
+    "width": 760,
+    "height": 292,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "tableEx",
@@ -44,6 +44,21 @@
               "queryRef": "_Measures.Jobs Shipped",
               "nativeQueryRef": "Jobs Shipped",
               "displayName": "Jobs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Margin Kept"
+                }
+              },
+              "queryRef": "_Measures.Margin Kept",
+              "nativeQueryRef": "Margin Kept",
+              "displayName": "Margin kept"
             },
             {
               "field": {
@@ -351,6 +366,36 @@
                           "Entity": "_Measures"
                         }
                       },
+                      "Property": "Margin Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Margin Kept"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
                       "Property": "Price Change Color"
                     }
                   }
@@ -376,7 +421,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "117D"
+                  "Value": "119D"
                 }
               }
             }
@@ -390,7 +435,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "49D"
+                  "Value": "50D"
                 }
               }
             }
@@ -404,7 +449,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "78D"
+                  "Value": "69D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Margin Kept"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "79D"
                 }
               }
             }
@@ -418,7 +477,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "78D"
+                  "Value": "79D"
                 }
               }
             }
@@ -432,7 +491,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "88D"
+                  "Value": "89D"
                 }
               }
             }
@@ -446,7 +505,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "68D"
+                  "Value": "69D"
                 }
               }
             }
@@ -460,7 +519,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "166D"
+                  "Value": "159D"
                 }
               }
             }

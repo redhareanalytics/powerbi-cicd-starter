@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "byMonth",
   "position": {
-    "x": 802,
-    "y": 172,
-    "z": 30000,
-    "width": 462,
-    "height": 250,
-    "tabOrder": 30000
+    "x": 872,
+    "y": 84,
+    "z": 15000,
+    "width": 392,
+    "height": 292,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
