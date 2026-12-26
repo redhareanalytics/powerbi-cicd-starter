@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "nav5",
   "position": {
-    "x": 6,
-    "y": 266,
+    "x": 2,
+    "y": 262,
     "z": 7000,
-    "width": 72,
-    "height": 36,
+    "width": 80,
+    "height": 44,
     "tabOrder": 7000
   },
   "visual": {
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The sheets'"
+                  "Value": "'Your spreadsheets'"
                 }
               }
             },
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The sheets'"
+                  "Value": "'Your spreadsheets'"
                 }
               }
             },
@@ -216,7 +216,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'The sheets'"
+                  "Value": "'Your spreadsheets'"
                 }
               }
             },

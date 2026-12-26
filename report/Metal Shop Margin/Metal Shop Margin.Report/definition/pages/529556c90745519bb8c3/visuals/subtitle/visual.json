@@ -67,15 +67,15 @@
                                       "Source": "m"
                                     }
                                   },
-                                  "Property": "Briefing Subtitle"
+                                  "Property": "Summary Subtitle"
                                 },
-                                "Name": "_Measures.Briefing Subtitle"
+                                "Name": "_Measures.Summary Subtitle"
                               }
                             ]
                           }
                         }
                       },
-                      "Property": "_Measures.Briefing Subtitle"
+                      "Property": "_Measures.Summary Subtitle"
                     }
                   },
                   "IncludeAllTypes": 1

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "nav1",
   "position": {
-    "x": 6,
+    "x": 2,
     "y": 74,
     "z": 3000,
-    "width": 72,
+    "width": 80,
     "height": 36,
     "tabOrder": 3000
   },
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Briefing'"
+                  "Value": "'Summary'"
                 }
               }
             },
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Briefing'"
+                  "Value": "'Summary'"
                 }
               }
             },
@@ -216,7 +216,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Briefing'"
+                  "Value": "'Summary'"
                 }
               }
             },

@@ -1,4 +1,4 @@
-/// The three suggestions on the briefing page.
+/// The three suggestions on the summary page.
 table NextStep
 	isHidden
 	lineageTag: e49bd1e4-4484-5f1d-888e-7d66384878be
