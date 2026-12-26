@@ -73,7 +73,7 @@
               },
               "queryRef": "_Measures.Setting High Risk Score",
               "nativeQueryRef": "Setting High Risk Score",
-              "displayName": "Risk limit"
+              "displayName": "Limit"
             },
             {
               "field": {
@@ -389,7 +389,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "63D"
+                  "Value": "57D"
                 }
               }
             }
@@ -403,7 +403,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "179D"
+                  "Value": "163D"
                 }
               }
             }
@@ -417,7 +417,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "41D"
                 }
               }
             }
@@ -431,7 +431,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "41D"
                 }
               }
             }
@@ -445,7 +445,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "63D"
+                  "Value": "73D"
                 }
               }
             }
@@ -459,7 +459,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "152D"
+                  "Value": "171D"
                 }
               }
             }
@@ -473,7 +473,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "72D"
+                  "Value": "73D"
                 }
               }
             }
