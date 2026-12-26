@@ -265,7 +265,7 @@ table Downtime
 				            // Setup, a bare "waiting" or a blank whose note talks about QC or the first part was really a wait for the check.
 				            WasCheck = List.Contains({"Setup ran over", "Waiting, reason not clear", "No reason given"}, Logged)
 				                and List.AnyTrue(List.Transform(CheckWords, (word) => Text.Contains(Text.Lower(r[Notes]), word))),
-				            Cause = if WasCheck then "Waiting on first-part check" else if Logged = "Waiting, reason not clear" then "No reason given" else Logged,
+				            Cause = if WasCheck then "Waiting on a check" else if Logged = "Waiting, reason not clear" then "No reason given" else Logged,
 				            Hour = Number.IntegerDivide(Started, 60)
 				        in
 				            [

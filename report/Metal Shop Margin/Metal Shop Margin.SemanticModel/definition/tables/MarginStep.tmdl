@@ -39,7 +39,7 @@ table MarginStep
 				    Rows = #table({"step_no", "step", "loss_label"}, {
 				        {1, "Quoted margin", "Quoted margin"},
 				        {2, "Scrapped parts", "Scrapped parts"},
-				        {3, "Breakdowns, broken tools", "Breakdowns, broken tools"},
+				        {3, "Broken machines, tools", "Broken machines, tools"},
 				        {4, "Slower than quoted", "Quote is too short"},
 				        {5, "Waiting on checks, stock", "Waiting on checks, stock"},
 				        {6, "Setup ran over", "Setup ran over"},

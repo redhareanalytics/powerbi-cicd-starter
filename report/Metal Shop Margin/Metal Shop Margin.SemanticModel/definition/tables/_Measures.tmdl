@@ -155,7 +155,7 @@ table _Measures
 		lineageTag: 2ad4535d-59a0-5833-a83c-7dd72af62223
 
 	/// Hours spent waiting for the first part of a job to be checked.
-	measure 'First-Part Check Hours' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( Downtime[Cause] = "Waiting on first-part check" ) )
+	measure 'First-Part Check Hours' = CALCULATE ( [Stopped Hours], KEEPFILTERS ( Downtime[Cause] = "Waiting on a check" ) )
 		formatString: "#,##0.0"
 		displayFolder: Lost time
 		lineageTag: 72efe9aa-e0ba-5280-af00-89bdb818aab6
@@ -316,7 +316,7 @@ table _Measures
 		lineageTag: 15c2050c-245f-56a9-9043-a853a45f9752
 
 	/// Cost of waiting for the first part of a job to be checked.
-	measure 'First-Part Check Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause] = "Waiting on first-part check" ) )
+	measure 'First-Part Check Cost' = CALCULATE ( [Stop Cost], KEEPFILTERS ( Downtime[Cause] = "Waiting on a check" ) )
 		formatString: "$#,##0;-$#,##0;$0"
 		displayFolder: Margin
 		lineageTag: 9d7f6ffd-b5f4-55d4-9bdb-183aa92fa018
@@ -506,13 +506,13 @@ table _Measures
 		lineageTag: 84e3c78b-5c44-5822-9ff0-96ecf3f7ae3e
 
 	/// Report formatting helper: light red behind a wait for a first-part check.
-	measure 'Stop Row Color' = IF ( SELECTEDVALUE ( Downtime[Cause] ) = "Waiting on first-part check", "#f6e4df", "#ffffff" )
+	measure 'Stop Row Color' = IF ( SELECTEDVALUE ( Downtime[Cause] ) = "Waiting on a check", "#f6e4df", "#ffffff" )
 		isHidden
 		displayFolder: One job
 		lineageTag: d1c9d407-c6ff-5984-8a42-96b8396392a0
 
 	/// Report formatting helper: red for a wait for a first-part check.
-	measure 'Stop Cause Color' = IF ( SELECTEDVALUE ( Downtime[Cause] ) = "Waiting on first-part check", "#b92b27", "#1f1712" )
+	measure 'Stop Cause Color' = IF ( SELECTEDVALUE ( Downtime[Cause] ) = "Waiting on a check", "#b92b27", "#1f1712" )
 		isHidden
 		displayFolder: One job
 		lineageTag: 9e6a1d88-43a0-5590-865a-059d9c69f306

@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "cleanLog",
   "position": {
-    "x": 722,
+    "x": 702,
     "y": 180,
     "z": 16000,
-    "width": 542,
+    "width": 562,
     "height": 520,
     "tabOrder": 16000
   },
@@ -599,7 +599,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "75D"
+                  "Value": "77D"
                 }
               }
             }
@@ -613,7 +613,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "61D"
+                  "Value": "71D"
                 }
               }
             }
@@ -627,7 +627,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "59D"
+                  "Value": "65D"
                 }
               }
             }
@@ -641,7 +641,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "154D"
+                  "Value": "136D"
                 }
               }
             }
@@ -655,7 +655,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "61D"
+                  "Value": "65D"
                 }
               }
             }
@@ -669,7 +669,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "44D"
+                  "Value": "53D"
                 }
               }
             }
@@ -683,7 +683,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "45D"
+                  "Value": "49D"
                 }
               }
             }

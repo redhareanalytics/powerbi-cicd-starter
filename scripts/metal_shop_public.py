@@ -29,7 +29,7 @@ from pathlib import Path
 
 import metal_shop as private
 
-RELEASE = 2  # raise by one to publish the public copy again
+RELEASE = 3  # raise by one to publish the public copy again
 
 PUBLIC = "Metal Shop Margin Public"
 ABOUT = "Public website copy of the machine shop demo. All data is made up. Anyone can read everything in it."
