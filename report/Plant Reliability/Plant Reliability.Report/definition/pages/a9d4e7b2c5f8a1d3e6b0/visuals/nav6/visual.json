@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "nav6",
   "position": {
-    "x": 8,
-    "y": 344,
-    "z": 7000,
-    "width": 80,
-    "height": 48,
-    "tabOrder": 7000
+    "x": 4,
+    "y": 314,
+    "z": 8000,
+    "width": 76,
+    "height": 36,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "actionButton",
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Backlog'"
+                  "Value": "'Settings'"
                 }
               }
             },
@@ -51,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#1f1712'"
                     }
                   }
                 }
@@ -67,13 +67,45 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Settings'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7a6a5c'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "disabled"
           }
         }
       ],
@@ -96,7 +128,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#070D18'"
+                      "Value": "'#e8e0d3'"
                     }
                   }
                 }
@@ -112,6 +144,31 @@
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#e8e0d3'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "disabled"
           }
         }
       ],
@@ -149,20 +206,6 @@
       "visualLink": [
         {
           "properties": {
-            "type": {
-              "expr": {
-                "Literal": {
-                  "Value": "'PageNavigation'"
-                }
-              }
-            },
-            "navigationSection": {
-              "expr": {
-                "Literal": {
-                  "Value": "'c9e3a5b7d1f4c6e8a0b2'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
@@ -173,7 +216,21 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Work backlog'"
+                  "Value": "'Settings'"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PageNavigation'"
+                }
+              }
+            },
+            "navigationSection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'a9d4e7b2c5f8a1d3e6b0'"
                 }
               }
             }

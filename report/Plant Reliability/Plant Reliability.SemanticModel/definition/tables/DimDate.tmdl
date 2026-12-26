@@ -7,7 +7,7 @@ table DimDate
 	column date
 		dataType: dateTime
 		isKey
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Calendar
 		lineageTag: f795a1e0-1884-537f-a3d2-4af85ad56229
 		summarizeBy: none
@@ -55,7 +55,7 @@ table DimDate
 	/// Monday that starts the week.
 	column week_start
 		dataType: dateTime
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Calendar
 		lineageTag: 4aa91d9f-84ed-5e63-9297-50be4c9561db
 		summarizeBy: none

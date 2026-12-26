@@ -1,26 +1,25 @@
 # Plant Reliability report
 
-A dark reliability report for every piece of equipment in the made-up Thistledown Water District: 65 pieces, from raw water pumps to filters, chemical feed, analyzers and generators. It reads the `plant` schema of the Fabric warehouse built by the scripts in `warehouse/`, and follows the Uptime® Elements™ domains (Reliabilityweb.com). All data is invented.
+A reliability report for every piece of equipment in the made-up Thistledown Water District: 65 pieces, from raw water pumps to filters, chemical feed, analyzers and generators. It reads the `plant` schema of the Fabric warehouse built by the scripts in `warehouse/`. All data is invented.
 
-| Page | Domain | What it answers |
-| --- | --- | --- |
-| Plant briefing | Asset Management (AM) | What's at risk, why, and what to do next, with a risk map and the downtime trend |
-| Risk register | Asset Management (AM) | Spend by year and work type, and every piece's life, failures, risk and suggested action |
-| Why equipment fails | Reliability Engineering (REM), Asset Condition Management (ACM) | What happened after each alert, and which kinds of equipment and root causes cost the most |
-| Alert log | Asset Condition Management (ACM) | The bad actors and every alert with the warning it gave and what it cost |
-| What to do next | Work Execution Management (WEM) | The plan, PMs on time and the suggested action list |
-| Work backlog | Work Execution Management (WEM) | Open and overdue work orders and how much work is planned |
-| Equipment condition | All | One piece's risk, life left and readings on their way to the limit |
-| Equipment history | All | One piece's alerts and work orders |
-| Settings | Asset Management (AM) | What the plant accepts: risk limit, criticality, alert limits and the cost of an hour down, with a log of who changed what |
+| Page | The question it answers |
+| --- | --- |
+| Summary | What needs a decision this week? |
+| Equipment | What is this piece telling us, and what did its earlier warnings cost? |
+| Failures | What does waiting cost, and what keeps breaking? |
+| Work | Is the crew on the right jobs? |
+| Replace | What should we budget for? |
+| Settings | What are the plant's own rules, and who changed them? |
 
-A hidden **Equipment detail** page opens from the **See detail** button for the row or dot you clicked.
+A hidden **Equipment detail** page opens from the **See this piece** button for the row you clicked.
 
-## How different equipment shares one report
+## How the figures work
 
-- **Drift to limit.** A pump has vibration in mm/s, a filter has turbidity in NTU, a generator has battery voltage. The report puts them on one scale: 0% is that piece's normal reading and 100% is its limit, whether high or low is the bad side.
+- **Cost of failures.** The repairs of unplanned work orders plus their hours down, at the cost of an hour down set on the Settings page.
+- **Averages count repairs, not alerts.** Two alerts can lead to one repair.
+- **A year** runs to the last day of data, so the newest bar is always a full year. The Summary bars cover three months each, the same way.
+- **Past a limit, no repair order.** An open alert that no work order answers. A quarterly PM doesn't count as an answer. A practice order, whose title starts with "Live demo", doesn't either.
 - **Risk.** Demo scoring: criticality (1 to 5) times likelihood (1 to 5), where likelihood comes from design life used, repeat failures and open alerts. Every limit behind it is a setting in the warehouse, not a number in the model.
-- **Availability and MTBF** use calendar hours, because a filter or a valve has no run hours.
 
 ## Open it on your warehouse
 
@@ -37,7 +36,7 @@ The model imports `plant.dim_equipment`, `plant.dim_measure`, `plant.equipment_m
 
 The Settings page uses the same save function as the Pump Reliability report, set up once as described in [its README](../Pump%20Reliability/README.md#change-settings-from-the-report). To change an alert limit, click a piece in the table, pick which limit, type the new value and select **Save**.
 
-A new risk limit, criticality, downtime cost or alert limit changes the report's numbers and its drift to limit. New alerts are different: today the warehouse load uses a saved vibration limit for pumps only, and other equipment keeps the limit from the equipment list for raising alerts.
+A new risk limit, criticality, downtime cost or alert limit changes the report's numbers. New alerts are different: today the warehouse load uses a saved vibration limit for pumps only, and other equipment keeps the limit from the equipment list for raising alerts.
 
 ## Publish from GitHub
 
