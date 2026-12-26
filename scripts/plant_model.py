@@ -115,12 +115,14 @@ def show(group: str, name: str, path: str) -> None:
     bad = 0
     for title, dax in json.load(open(path, encoding="utf-8")).items():
         print(f"\n== {name}: {title}")
+        began = time.time()
         try:
             rows = query(group, model, dax)
         except RuntimeError as error:
             bad += 1
             print("  ERROR", error)
             continue
+        print(f"   ({len(rows)} rows, {time.time() - began:.1f} s)")
         for i, r in enumerate(rows[:80]):
             if i == 0:
                 print("  ", " | ".join(k.split("[")[-1].rstrip("]") for k in r))
