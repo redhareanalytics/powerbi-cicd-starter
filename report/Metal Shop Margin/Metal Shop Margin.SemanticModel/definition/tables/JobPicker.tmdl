@@ -1,4 +1,4 @@
-/// Job numbers for the picker on the spreadsheets page. Not related to the other tables, so the neighbors of the picked job stay in view.
+/// Job numbers for looking up one job in the publish check. Not related to the other tables, so the neighbors of the picked job stay in view.
 table JobPicker
 	isHidden
 	lineageTag: 9608419d-3450-5b6f-bca7-f0f5ff6b764e

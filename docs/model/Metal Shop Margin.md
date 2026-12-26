@@ -137,7 +137,7 @@ The downtime log, one row per stop, cleaned and beside what was typed.
 
 ### JobPicker
 
-Job numbers for the picker on the spreadsheets page. Not related to the other tables, so the neighbors of the picked job stay in view.
+Job numbers for looking up one job in the publish check. Not related to the other tables, so the neighbors of the picked job stay in view.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -273,13 +273,13 @@ Measures for the metal shop margin report.
 | Job Line | _Measures | One job |  | Report text: the one job in context. |
 | Job Headline | _Measures | One job |  | Report text: what the job was quoted to make and what it kept. |
 | Job Detail | _Measures | One job |  | Report text: hours and scrap of the job. |
-| Picked Job | _Measures | One job | 0 | Job picked on the spreadsheets page. |
-| Picked Job Line | _Measures | One job |  | Job Line, for the job picked on the spreadsheets page. |
-| Picked Job Headline | _Measures | One job |  | Job Headline, for the job picked on the spreadsheets page. |
-| Picked Job Detail | _Measures | One job |  | Job Detail, for the job picked on the spreadsheets page. |
-| Picked Step Amount | _Measures | One job | $#,##0;-$#,##0;$0 | Margin Step Amount, for the job picked on the spreadsheets page. |
-| Picked Step Floor | _Measures | One job | $#,##0;-$#,##0;$0 | Step Floor, for the job picked on the spreadsheets page. |
-| Picked Step Ceiling | _Measures | One job | $#,##0;-$#,##0;$0 | Step Ceiling, for the job picked on the spreadsheets page. |
+| Picked Job | _Measures | One job | 0 | Job looked up through JobPicker. |
+| Picked Job Line | _Measures | One job |  | Job Line, for the job in JobPicker. |
+| Picked Job Headline | _Measures | One job |  | Job Headline, for the job in JobPicker. |
+| Picked Job Detail | _Measures | One job |  | Job Detail, for the job in JobPicker. |
+| Picked Step Amount | _Measures | One job | $#,##0;-$#,##0;$0 | Margin Step Amount, for the job in JobPicker. |
+| Picked Step Floor | _Measures | One job | $#,##0;-$#,##0;$0 | Step Floor, for the job in JobPicker. |
+| Picked Step Ceiling | _Measures | One job | $#,##0;-$#,##0;$0 | Step Ceiling, for the job in JobPicker. |
 | Is Near Picked Job | _Measures | One job | 0 | Filter helper: 1 for the picked job and the two rows on each side of it. |
 | Is Picked Stop | _Measures | One job | 0 | Filter helper: 1 for stops on the picked job. |
 | Picked Row Color | _Measures | One job |  | Report formatting helper: light red behind the picked job. |
@@ -292,14 +292,14 @@ Measures for the metal shop margin report.
 | Price Change Needed % | _Measures | Requote | +0%;-0%;0% | How much the price would have to move to keep the margin quoted. |
 | Price Change Color | _Measures | Requote |  | Report formatting helper: red when the price is at least 10% short. |
 | Shop Hour Cost | _Measures | Setting | $#,##0;-$#,##0;$0 | Cost of a shop hour from the slider, $95 until it is moved. |
-| Tile Jobs | _Measures | Sheets |  | Report text: a tile on the spreadsheets page. |
-| Tile Stops | _Measures | Sheets |  | Report text: a tile on the spreadsheets page. |
-| Tile Spellings | _Measures | Sheets |  | Report text: a tile on the spreadsheets page. |
-| Tile Moved | _Measures | Sheets |  | Report text: a tile on the spreadsheets page. |
-| Tile No Reason | _Measures | Sheets |  | Report text: a tile on the spreadsheets page. |
-| Tile Jobs Note | _Measures | Sheets |  | Report text: a tile on the spreadsheets page. |
-| Tile Spellings Note | _Measures | Sheets |  | Report text: a tile on the spreadsheets page. |
-| Tile No Reason Note | _Measures | Sheets |  | Report text: a tile on the spreadsheets page. |
+| Tile Jobs | _Measures | Sheets |  | Report text: a count from the job list or the log. |
+| Tile Stops | _Measures | Sheets |  | Report text: a count from the job list or the log. |
+| Tile Spellings | _Measures | Sheets |  | Report text: a count from the job list or the log. |
+| Tile Moved | _Measures | Sheets |  | Report text: a count from the job list or the log. |
+| Tile No Reason | _Measures | Sheets |  | Report text: a count from the job list or the log. |
+| Tile Jobs Note | _Measures | Sheets |  | Report text: a count from the job list or the log. |
+| Tile Spellings Note | _Measures | Sheets |  | Report text: a count from the job list or the log. |
+| Tile No Reason Note | _Measures | Sheets |  | Report text: a count from the job list or the log. |
 | Headline Machine | _Measures | Story |  | The machine that cost the most in stops and scrap in the last full month. |
 | Headline Cost | _Measures | Story | $#,##0;-$#,##0;$0 | What that machine cost in the last full month. |
 | Headline Hours | _Measures | Story | #,##0.0 | Hours that machine stood still in the last full month. |
@@ -877,7 +877,7 @@ VAR __Scrap = [Scrapped Parts]
 
 ### Picked Job
 
-Job picked on the spreadsheets page.
+Job looked up through JobPicker.
 
 ```dax
 SELECTEDVALUE ( JobPicker[job_id], 2483 )
@@ -886,7 +886,7 @@ SELECTEDVALUE ( JobPicker[job_id], 2483 )
 
 ### Picked Job Line
 
-Job Line, for the job picked on the spreadsheets page.
+Job Line, for the job in JobPicker.
 
 ```dax
 VAR __Job = [Picked Job]
@@ -897,7 +897,7 @@ VAR __Job = [Picked Job]
 
 ### Picked Job Headline
 
-Job Headline, for the job picked on the spreadsheets page.
+Job Headline, for the job in JobPicker.
 
 ```dax
 VAR __Job = [Picked Job]
@@ -908,7 +908,7 @@ VAR __Job = [Picked Job]
 
 ### Picked Job Detail
 
-Job Detail, for the job picked on the spreadsheets page.
+Job Detail, for the job in JobPicker.
 
 ```dax
 VAR __Job = [Picked Job]
@@ -919,7 +919,7 @@ VAR __Job = [Picked Job]
 
 ### Picked Step Amount
 
-Margin Step Amount, for the job picked on the spreadsheets page.
+Margin Step Amount, for the job in JobPicker.
 
 ```dax
 VAR __Job = [Picked Job]
@@ -930,7 +930,7 @@ VAR __Job = [Picked Job]
 
 ### Picked Step Floor
 
-Step Floor, for the job picked on the spreadsheets page.
+Step Floor, for the job in JobPicker.
 
 ```dax
 VAR __Job = [Picked Job]
@@ -941,7 +941,7 @@ VAR __Job = [Picked Job]
 
 ### Picked Step Ceiling
 
-Step Ceiling, for the job picked on the spreadsheets page.
+Step Ceiling, for the job in JobPicker.
 
 ```dax
 VAR __Job = [Picked Job]
@@ -1065,7 +1065,7 @@ SELECTEDVALUE ( 'Shop hour cost'[Cost of a shop hour], 95 )
 
 ### Tile Jobs
 
-Report text: a tile on the spreadsheets page.
+Report text: a count from the job list or the log.
 
 ```dax
 [Jobs Shipped] & " jobs"
@@ -1074,7 +1074,7 @@ Report text: a tile on the spreadsheets page.
 
 ### Tile Stops
 
-Report text: a tile on the spreadsheets page.
+Report text: a count from the job list or the log.
 
 ```dax
 FORMAT ( [Stops], "#,##0" ) & " stops"
@@ -1083,7 +1083,7 @@ FORMAT ( [Stops], "#,##0" ) & " stops"
 
 ### Tile Spellings
 
-Report text: a tile on the spreadsheets page.
+Report text: a count from the job list or the log.
 
 ```dax
 [Machine Spellings] & " spellings"
@@ -1092,7 +1092,7 @@ Report text: a tile on the spreadsheets page.
 
 ### Tile Moved
 
-Report text: a tile on the spreadsheets page.
+Report text: a count from the job list or the log.
 
 ```dax
 FORMAT ( [Setup Hours That Were Waiting], "0" ) & " hours"
@@ -1101,7 +1101,7 @@ FORMAT ( [Setup Hours That Were Waiting], "0" ) & " hours"
 
 ### Tile No Reason
 
-Report text: a tile on the spreadsheets page.
+Report text: a count from the job list or the log.
 
 ```dax
 [Stops With No Reason] & " stops"
@@ -1110,7 +1110,7 @@ Report text: a tile on the spreadsheets page.
 
 ### Tile Jobs Note
 
-Report text: a tile on the spreadsheets page.
+Report text: a count from the job list or the log.
 
 ```dax
 "shipped, and " & [Open Jobs] & " still open"
@@ -1119,7 +1119,7 @@ Report text: a tile on the spreadsheets page.
 
 ### Tile Spellings Note
 
-Report text: a tile on the spreadsheets page.
+Report text: a count from the job list or the log.
 
 ```dax
 "matched to " & [Machines] & " machines"
@@ -1128,7 +1128,7 @@ Report text: a tile on the spreadsheets page.
 
 ### Tile No Reason Note
 
-Report text: a tile on the spreadsheets page.
+Report text: a count from the job list or the log.
 
 ```dax
 "with no reason, and " & [Stops With No Job] & " with no job"

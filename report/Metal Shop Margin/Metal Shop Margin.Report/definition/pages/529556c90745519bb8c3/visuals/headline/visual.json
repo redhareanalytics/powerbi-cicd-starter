@@ -3,11 +3,11 @@
   "name": "headline",
   "position": {
     "x": 116,
-    "y": 88,
-    "z": 16000,
+    "y": 91,
+    "z": 14000,
     "width": 1130,
-    "height": 32,
-    "tabOrder": 16000
+    "height": 38,
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "textbox",
@@ -29,7 +29,7 @@
                       }
                     },
                     "textStyle": {
-                      "fontSize": "15pt",
+                      "fontSize": "19pt",
                       "color": "#1f1712",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
@@ -38,7 +38,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "15pt",
+                      "fontSize": "19pt",
                       "color": "#1f1712",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
@@ -55,7 +55,7 @@
                       }
                     },
                     "textStyle": {
-                      "fontSize": "15pt",
+                      "fontSize": "19pt",
                       "color": "#b92b27",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
@@ -64,7 +64,7 @@
                   {
                     "value": " ",
                     "textStyle": {
-                      "fontSize": "15pt",
+                      "fontSize": "19pt",
                       "color": "#1f1712",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
@@ -81,7 +81,7 @@
                       }
                     },
                     "textStyle": {
-                      "fontSize": "15pt",
+                      "fontSize": "19pt",
                       "color": "#1f1712",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"

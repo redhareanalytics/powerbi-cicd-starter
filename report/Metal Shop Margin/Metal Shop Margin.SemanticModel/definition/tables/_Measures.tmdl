@@ -421,14 +421,14 @@ table _Measures
 		displayFolder: One job
 		lineageTag: fdb942aa-5f3e-5dd7-a368-88564a720a14
 
-	/// Job picked on the spreadsheets page.
+	/// Job looked up through JobPicker.
 	measure 'Picked Job' = SELECTEDVALUE ( JobPicker[job_id], 2483 )
 		isHidden
 		formatString: 0
 		displayFolder: One job
 		lineageTag: 187a3373-f1af-593f-8567-0b44ec19085c
 
-	/// Job Line, for the job picked on the spreadsheets page.
+	/// Job Line, for the job in JobPicker.
 	measure 'Picked Job Line' =
 			VAR __Job = [Picked Job]
 			RETURN
@@ -437,7 +437,7 @@ table _Measures
 		displayFolder: One job
 		lineageTag: c337adfe-7cea-590b-9d85-e77cd9b0c91d
 
-	/// Job Headline, for the job picked on the spreadsheets page.
+	/// Job Headline, for the job in JobPicker.
 	measure 'Picked Job Headline' =
 			VAR __Job = [Picked Job]
 			RETURN
@@ -446,7 +446,7 @@ table _Measures
 		displayFolder: One job
 		lineageTag: bc62183c-3bbb-533d-b4a7-3f05a3ba1baf
 
-	/// Job Detail, for the job picked on the spreadsheets page.
+	/// Job Detail, for the job in JobPicker.
 	measure 'Picked Job Detail' =
 			VAR __Job = [Picked Job]
 			RETURN
@@ -455,7 +455,7 @@ table _Measures
 		displayFolder: One job
 		lineageTag: 046e42d7-57c7-59dd-89cd-4a98fbd49340
 
-	/// Margin Step Amount, for the job picked on the spreadsheets page.
+	/// Margin Step Amount, for the job in JobPicker.
 	measure 'Picked Step Amount' =
 			VAR __Job = [Picked Job]
 			RETURN
@@ -465,7 +465,7 @@ table _Measures
 		displayFolder: One job
 		lineageTag: f4b78f12-1ace-5e4f-a962-821f1df3003b
 
-	/// Step Floor, for the job picked on the spreadsheets page.
+	/// Step Floor, for the job in JobPicker.
 	measure 'Picked Step Floor' =
 			VAR __Job = [Picked Job]
 			RETURN
@@ -475,7 +475,7 @@ table _Measures
 		displayFolder: One job
 		lineageTag: ba83b434-3b7c-5c7d-9110-9eee0ba128a8
 
-	/// Step Ceiling, for the job picked on the spreadsheets page.
+	/// Step Ceiling, for the job in JobPicker.
 	measure 'Picked Step Ceiling' =
 			VAR __Job = [Picked Job]
 			RETURN
@@ -573,49 +573,49 @@ table _Measures
 		displayFolder: Setting
 		lineageTag: 549ce615-0d8e-5402-8d36-1c6734d6f386
 
-	/// Report text: a tile on the spreadsheets page.
+	/// Report text: a count from the job list or the log.
 	measure 'Tile Jobs' = [Jobs Shipped] & " jobs"
 		isHidden
 		displayFolder: Sheets
 		lineageTag: e21dd33e-5784-54b8-9eb2-79bb20ab0eb1
 
-	/// Report text: a tile on the spreadsheets page.
+	/// Report text: a count from the job list or the log.
 	measure 'Tile Stops' = FORMAT ( [Stops], "#,##0" ) & " stops"
 		isHidden
 		displayFolder: Sheets
 		lineageTag: a50282b2-8628-562a-8833-55ea9aa59f93
 
-	/// Report text: a tile on the spreadsheets page.
+	/// Report text: a count from the job list or the log.
 	measure 'Tile Spellings' = [Machine Spellings] & " spellings"
 		isHidden
 		displayFolder: Sheets
 		lineageTag: fab43d02-8139-547c-aa98-7562ec9847bc
 
-	/// Report text: a tile on the spreadsheets page.
+	/// Report text: a count from the job list or the log.
 	measure 'Tile Moved' = FORMAT ( [Setup Hours That Were Waiting], "0" ) & " hours"
 		isHidden
 		displayFolder: Sheets
 		lineageTag: be4973c5-4a56-507c-b490-eba9ba7edec5
 
-	/// Report text: a tile on the spreadsheets page.
+	/// Report text: a count from the job list or the log.
 	measure 'Tile No Reason' = [Stops With No Reason] & " stops"
 		isHidden
 		displayFolder: Sheets
 		lineageTag: b4f0996f-7992-54bb-949e-9278921637d1
 
-	/// Report text: a tile on the spreadsheets page.
+	/// Report text: a count from the job list or the log.
 	measure 'Tile Jobs Note' = "shipped, and " & [Open Jobs] & " still open"
 		isHidden
 		displayFolder: Sheets
 		lineageTag: 5688c097-4bb5-5b31-9103-ebb12e6717c5
 
-	/// Report text: a tile on the spreadsheets page.
+	/// Report text: a count from the job list or the log.
 	measure 'Tile Spellings Note' = "matched to " & [Machines] & " machines"
 		isHidden
 		displayFolder: Sheets
 		lineageTag: aca0c39a-ff78-5a31-ba1b-38fc9e71775b
 
-	/// Report text: a tile on the spreadsheets page.
+	/// Report text: a count from the job list or the log.
 	measure 'Tile No Reason Note' = "with no reason, and " & [Stops With No Job] & " with no job"
 		isHidden
 		displayFolder: Sheets

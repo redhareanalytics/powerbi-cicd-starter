@@ -3,11 +3,11 @@
   "name": "waterfall",
   "position": {
     "x": 100,
-    "y": 242,
-    "z": 34000,
+    "y": 244,
+    "z": 31000,
     "width": 690,
-    "height": 236,
-    "tabOrder": 34000
+    "height": 456,
+    "tabOrder": 31000
   },
   "visual": {
     "visualType": "waterfallChart",
@@ -567,56 +567,6 @@
                       "Value": "'#b92b27'"
                     }
                   }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Waterfall Note"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#5a4b3e'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

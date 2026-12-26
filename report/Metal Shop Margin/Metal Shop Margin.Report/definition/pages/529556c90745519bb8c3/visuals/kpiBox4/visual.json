@@ -3,11 +3,11 @@
   "name": "kpiBox4",
   "position": {
     "x": 982,
-    "y": 156,
-    "z": 30000,
+    "y": 148,
+    "z": 27000,
     "width": 282,
-    "height": 76,
-    "tabOrder": 30000
+    "height": 84,
+    "tabOrder": 27000
   },
   "visual": {
     "visualType": "textbox",

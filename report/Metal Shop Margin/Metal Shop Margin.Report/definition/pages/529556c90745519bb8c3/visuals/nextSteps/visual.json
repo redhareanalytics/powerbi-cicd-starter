@@ -3,11 +3,11 @@
   "name": "nextSteps",
   "position": {
     "x": 802,
-    "y": 242,
-    "z": 35000,
+    "y": 244,
+    "z": 32000,
     "width": 462,
-    "height": 236,
-    "tabOrder": 35000
+    "height": 186,
+    "tabOrder": 32000
   },
   "visual": {
     "visualType": "tableEx",
@@ -53,27 +53,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Next Step How"
-                }
-              },
-              "queryRef": "_Measures.Next Step How",
-              "nativeQueryRef": "Next Step How",
-              "displayName": "Where and how"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "Next Step Worth"
                 }
               },
               "queryRef": "_Measures.Next Step Worth",
               "nativeQueryRef": "Next Step Worth",
-              "displayName": "Worth"
+              "displayName": "Worth a year"
             },
             {
               "field": {
@@ -151,7 +136,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "4D"
+                  "Value": "9D"
                 }
               }
             },
@@ -176,7 +161,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "11D"
                 }
               }
             }
@@ -296,14 +281,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "11D"
                 }
               }
             },
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -330,7 +315,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "122D"
+                  "Value": "294D"
                 }
               }
             }
@@ -344,21 +329,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "208D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Next Step How"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "61D"
+                  "Value": "98D"
                 }
               }
             }
@@ -695,51 +666,6 @@
                       "Value": "'#b92b27'"
                     }
                   }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Worth a year at this shop, if you do it'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#5a4b3e'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "titleWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }

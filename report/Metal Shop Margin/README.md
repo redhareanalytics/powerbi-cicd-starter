@@ -21,11 +21,10 @@ For a real shop, change `JobList` and `DowntimeLog` in `expressions.tmdl` to rea
 
 | Page | What it is for |
 |---|---|
-| Briefing | What the last month's costliest machine cost, where the margin went, and three things to do. |
+| Summary | What the last month's costliest machine cost, where the margin went, and three things to do. Headline in 3 seconds, reasons in 30. |
 | Jobs | What to quote next time for each repeat part, and every shipped job, worst first. |
 | Lost time | Stops and scrap in dollars, by machine, cause and month. |
 | This week | Open jobs that are over their quote or headed for little margin, and what stopped the shop. |
-| The sheets | One job as typed in both spreadsheets, beside what it adds up to. |
 | One job (hidden) | Opens from a job on the Jobs page. |
 
 ## How the margin is worked out
