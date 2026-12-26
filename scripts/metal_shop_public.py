@@ -29,7 +29,7 @@ from pathlib import Path
 
 import metal_shop as private
 
-RELEASE = 1  # raise by one to publish the public copy again
+RELEASE = 2  # raise by one to publish the public copy again
 
 PUBLIC = "Metal Shop Margin Public"
 ABOUT = "Public website copy of the machine shop demo. All data is made up. Anyone can read everything in it."
@@ -188,6 +188,16 @@ def rename(copy: Path) -> None:
             write(public / "definition.pbir", json.dumps(data, indent=2) + "\n")
 
 
+def hide_filter_pane(report: Path) -> None:
+    """The pages have their own pickers, and an embedded report needs the width."""
+    path = report / "definition" / "report.json"
+    data = json.loads(read(path))
+    if "objects" in data:
+        private.fail("report.json already has settings of its own to merge with")
+    data["objects"] = {"outspacePane": [{"properties": {"visible": {"expr": {"Literal": {"Value": "false"}}}}}]}
+    write(path, json.dumps(data, indent=2) + "\n")
+
+
 def inspect(copy: Path) -> None:
     """Stop unless the copy holds only what may be public."""
     problems, partitions, imported = [], 0, 0
@@ -213,6 +223,7 @@ def build() -> Path:
     definition = next(copy.glob("*.SemanticModel")) / "definition"
     public_model(definition, needed(definition, next(copy.glob("*.Report"))))
     rename(copy)
+    hide_filter_pane(next(copy.glob("*.Report")))
     inspect(copy)
     return copy
 
