@@ -1,0 +1,1 @@
+{"saved settings alone": "EVALUATE TOPN(2, EquipmentSetting)", "an older measure": "EVALUATE ROW(\"x\", [Downtime Cost per Hour])", "no settings": "EVALUATE ROW(\"x\", [Unplanned Cost])"}
