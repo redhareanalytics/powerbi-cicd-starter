@@ -31,7 +31,7 @@ from pathlib import Path
 
 from deploy_report import ITEM_TYPES, PLACEHOLDER, fail, items, report_folder, stage_copy, target_workspace
 
-RELEASE = 3  # raise by one to publish the public copy again
+RELEASE = 4  # raise by one to publish the public copy again
 
 SOURCE = "Plant Reliability"
 PUBLIC = "Plant Reliability Public"
