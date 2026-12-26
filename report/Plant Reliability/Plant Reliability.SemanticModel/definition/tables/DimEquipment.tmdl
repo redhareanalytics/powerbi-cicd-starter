@@ -115,7 +115,7 @@ table DimEquipment
 	/// Date it went into service.
 	column in_service_date
 		dataType: dateTime
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Lifecycle
 		lineageTag: 0d5f39de-d444-591e-a281-1019d7926492
 		summarizeBy: none

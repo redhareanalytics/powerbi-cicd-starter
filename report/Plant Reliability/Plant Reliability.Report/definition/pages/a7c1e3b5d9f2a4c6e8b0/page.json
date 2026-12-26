@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "a7c1e3b5d9f2a4c6e8b0",
-  "displayName": "Risk register",
+  "displayName": "Replace",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#0B1220'"
+                    "Value": "'#fcfbf7'"
                   }
                 }
               }
@@ -38,7 +38,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#0B1220'"
+                    "Value": "'#fcfbf7'"
                   }
                 }
               }

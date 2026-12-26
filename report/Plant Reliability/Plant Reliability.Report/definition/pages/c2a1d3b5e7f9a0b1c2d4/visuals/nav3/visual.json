@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "nav3",
   "position": {
-    "x": 8,
-    "y": 176,
-    "z": 4000,
-    "width": 80,
-    "height": 48,
-    "tabOrder": 4000
+    "x": 4,
+    "y": 170,
+    "z": 5000,
+    "width": 76,
+    "height": 36,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "actionButton",
@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Why'"
+                  "Value": "'Failures'"
                 }
               }
             },
@@ -51,7 +51,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F1F5F9'"
+                      "Value": "'#1f1712'"
                     }
                   }
                 }
@@ -75,6 +75,38 @@
           "selector": {
             "id": "default"
           }
+        },
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Failures'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7a6a5c'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "disabled"
+          }
         }
       ],
       "fill": [
@@ -96,7 +128,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1E2A40'"
+                      "Value": "'#e8e0d3'"
                     }
                   }
                 }
@@ -112,6 +144,31 @@
           },
           "selector": {
             "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#e8e0d3'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "disabled"
           }
         }
       ],
@@ -149,6 +206,20 @@
       "visualLink": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Failures'"
+                }
+              }
+            },
             "type": {
               "expr": {
                 "Literal": {
@@ -160,20 +231,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'c2a1d3b5e7f9a0b1c2d4'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "tooltip": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Why equipment fails'"
                 }
               }
             }

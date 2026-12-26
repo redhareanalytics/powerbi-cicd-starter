@@ -46,7 +46,7 @@ table FactDowntime
 	column start_date
 		dataType: dateTime
 		isHidden
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Keys
 		lineageTag: 07d485ae-228c-52be-8af9-704430b90c23
 		summarizeBy: none

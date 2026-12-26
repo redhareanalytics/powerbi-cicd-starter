@@ -62,7 +62,7 @@ table FactWorkOrder
 	column created_date
 		dataType: dateTime
 		isHidden
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Dates
 		lineageTag: 566a9d34-cafd-5008-8059-19335a8c896c
 		summarizeBy: none
@@ -73,7 +73,7 @@ table FactWorkOrder
 	/// Due date.
 	column due_date
 		dataType: dateTime
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Dates
 		lineageTag: 6f10c244-f5be-55e8-89a2-3a3f2f453cd4
 		summarizeBy: none
@@ -84,7 +84,7 @@ table FactWorkOrder
 	/// Date completed.
 	column completed_date
 		dataType: dateTime
-		formatString: "yyyy-mm-dd"
+		formatString: "mmm d, yyyy"
 		displayFolder: Dates
 		lineageTag: df6d4233-6c51-58e0-a457-ffbb52340370
 		summarizeBy: none
