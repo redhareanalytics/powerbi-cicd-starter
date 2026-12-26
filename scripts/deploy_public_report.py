@@ -80,6 +80,7 @@ ALLOWED_SOURCES = {
     "plant.dim_equipment", "plant.dim_failure_mode", "plant.dim_measure", "plant.equipment_measure",
     "plant.fact_alert", "plant.fact_downtime", "plant.fact_reading_day", "plant.fact_work_order",
 }
+PICTURES = {"hare.png"}  # the logo, the only file that isn't text
 # Words that must not appear anywhere in the public copy.
 FORBIDDEN = re.compile(
     r"SettingHistory|setting_history|setting_change|changed_by|v_setting_now|v_plant_setting|v_equipment_setting|v_alert_limit"
@@ -145,8 +146,8 @@ def public_pages(definition: Path) -> None:
         if SETTINGS_PAGE in visual.read_text(encoding="utf-8"):
             shutil.rmtree(visual.parent)
             links += 1
-    if links != len(order["pageOrder"]):
-        fail(f"expected one link to the Settings page on each of {len(order['pageOrder'])} pages, found {links}")
+    if links != 2 * len(order["pageOrder"]):  # the page button and the "Change" beside the cost of an hour down
+        fail(f"expected two links to the Settings page on each of {len(order['pageOrder'])} pages, found {links}")
 
 
 def rename(copy: Path) -> None:
@@ -170,6 +171,8 @@ def check(copy: Path) -> None:
     """Stop unless the copy holds only what may be public."""
     problems = []
     for path in sorted(p for p in copy.rglob("*") if p.is_file()):
+        if path.name in PICTURES:
+            continue
         for match in FORBIDDEN.finditer(path.read_text(encoding="utf-8")):
             problems.append(f"{path.relative_to(copy)}: {match[0]}")
     sources, partitions, imported = set(), 0, 0
