@@ -22,6 +22,7 @@ erDiagram
     DimEquipment ||--o{ FactDowntime : "equipment_key"
     DimDate ||--o{ FactDowntime : "start_date"
     DimFailureMode ||--o{ FactDowntime : "failure_mode_key"
+    EquipmentSetting ||--o{ DimEquipment : "equipment_code"
     AlertLimit {
         string equipment_code
         string reading
@@ -42,7 +43,7 @@ erDiagram
     }
     DimEquipment {
         int64 equipment_key "PK, hidden"
-        string equipment_code
+        string equipment_code "hidden"
         string equipment_name
         string equipment_class
         string equipment_group
@@ -205,7 +206,7 @@ Every piece of equipment in the plant, one row each.
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
 | equipment_key | int64 | 0 | yes | yes | Equipment key. |
-| equipment_code | string |  |  |  | Equipment code, such as HS-03. The same code as the barcode in the CMMS. |
+| equipment_code | string |  | yes |  | Equipment code, such as HS-03. The same code as the barcode in the CMMS. |
 | equipment_name | string |  |  |  | Equipment name. |
 | equipment_class | string |  |  |  | Kind of equipment, such as Pump, Filter or Generator. |
 | equipment_group | string |  |  |  | What the equipment is for: Moving water, Treating water, or Controls and power. |
@@ -278,7 +279,7 @@ Which readings each piece of equipment is judged by, with its normal reading and
 
 ### EquipmentSetting
 
-The risk limit, criticality and downtime cost in force for each piece of equipment. Reads the values saved from the Settings page. No relationship: measures match it on the equipment code, so it can be live or imported.
+The risk limit, criticality and downtime cost in force for each piece of equipment. Reads the values saved from the Settings page. Filters DimEquipment on the equipment code, so a picker on the saved criticality works whether this table is live or imported.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -2491,7 +2492,8 @@ VAR __Late = COALESCE ( [Overdue Work Orders], 0 )
 			        TRUE (),
 			        __Late = 0, "No job is overdue.",
 			        __High = 0, IF ( __Late = 1, "The one overdue job is low priority.", "The " & FORMAT ( __Late, "0" ) & " overdue jobs are all low priority." ),
-			        FORMAT ( __High, "0" ) & " of the " & FORMAT ( __Late, "0" ) & " overdue jobs matter more than low priority."
+			        __Late = 1, "The one overdue job is more than low priority.",
+			        FORMAT ( __High, "0" ) & " of the " & FORMAT ( __Late, "0" ) & IF ( __High = 1, " overdue jobs matters", " overdue jobs matter" ) & " more than low priority."
 			    )
 		isHidden
 ```
@@ -2555,7 +2557,9 @@ VAR __Late = [Overdue Orders]
 Report text: last year's share of preventive work done on time.
 
 ```dax
-"was " & FORMAT ( [Prior 12 Months PM On-Time], "0%" ) & " the year before"
+VAR __Before = [Prior 12 Months PM On-Time]
+			RETURN
+			    IF ( ISBLANK ( __Before ), "none the year before", "was " & FORMAT ( __Before, "0%" ) & " the year before" )
 		isHidden
 ```
 
@@ -2767,8 +2771,16 @@ Report text: the headline, before the amount.
 
 ```dax
 VAR __Top = [Replace Pick]
+			VAR __Due = [Pieces Due]
+			VAR __By = FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
 			RETURN
-			    IF ( ISBLANK ( __Top ), FORMAT ( [Pieces Due], "0" ) & " assets reach the end of their design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" ) & ". Replacing them costs", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has cost" )
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( __Top ), CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has cost",
+			        __Due = 0, "Nothing here reaches the end of its design life by the end of " & __By & ".",
+			        __Due = 1, "One asset reaches the end of its design life by the end of " & __By & ". Replacing it costs",
+			        FORMAT ( __Due, "0" ) & " assets reach the end of their design life by the end of " & __By & ". Replacing them costs"
+			    )
 		isHidden
 ```
 
@@ -2779,7 +2791,7 @@ Report text: the amount in the headline.
 ```dax
 VAR __Top = [Replace Pick]
 			RETURN
-			    FORMAT ( IF ( ISBLANK ( __Top ), COALESCE ( [Cost Due], 0 ), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ), "$#,##0" )
+			    IF ( ISBLANK ( __Top ) && [Pieces Due] = 0, "", FORMAT ( IF ( ISBLANK ( __Top ), COALESCE ( [Cost Due], 0 ), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ), "$#,##0" ) & IF ( ISBLANK ( __Top ) && [Pieces Due] = 1, ".", "" ) )
 		isHidden
 ```
 
@@ -2790,7 +2802,7 @@ Report text: the headline, after the amount.
 ```dax
 VAR __Top = [Replace Pick]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "in all.", "in failures over three years. A new one costs " & FORMAT ( CALCULATE ( [Replacement Value], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) & "." )
+			    IF ( ISBLANK ( __Top ), IF ( [Pieces Due] > 1, "in all.", "" ), "in failures over three years. A new one costs " & FORMAT ( CALCULATE ( [Replacement Value], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) & "." )
 		isHidden
 ```
 
@@ -2812,7 +2824,7 @@ VAR __Top = [Replace Pick]
 Report text: how many assets are due.
 
 ```dax
-FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " asset reaches", " assets reach" ) & " the end of design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
+SWITCH ( [Pieces Due], 0, "Nothing here reaches", 1, "One asset reaches", FORMAT ( [Pieces Due], "0" ) & " assets reach" ) & " the end of design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
 		isHidden
 ```
 
@@ -2821,7 +2833,7 @@ FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " asset reaches", " assets
 Report text: what they cost.
 
 ```dax
-FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" ) & " to replace them all."
+SWITCH ( [Pieces Due], 0, "", 1, FORMAT ( [Cost Due], "$#,##0" ) & " to replace it.", FORMAT ( [Cost Due], "$#,##0" ) & " to replace them all." )
 		isHidden
 ```
 

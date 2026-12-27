@@ -61,3 +61,8 @@ relationship 04871b2b-2bbe-52db-9522-d2e2d8036722
 relationship 649f4c0e-04f3-560f-b434-24382d1c29cc
 	fromColumn: FactDowntime.failure_mode_key
 	toColumn: DimFailureMode.failure_mode_key
+
+relationship adb8d37c-27ae-5aa4-8df9-916462f516d1
+	fromColumn: DimEquipment.equipment_code
+	toColumn: EquipmentSetting.equipment_code
+

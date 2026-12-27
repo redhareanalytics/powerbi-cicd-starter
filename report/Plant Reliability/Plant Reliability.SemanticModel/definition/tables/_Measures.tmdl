@@ -1503,7 +1503,8 @@ table _Measures
 			        TRUE (),
 			        __Late = 0, "No job is overdue.",
 			        __High = 0, IF ( __Late = 1, "The one overdue job is low priority.", "The " & FORMAT ( __Late, "0" ) & " overdue jobs are all low priority." ),
-			        FORMAT ( __High, "0" ) & " of the " & FORMAT ( __Late, "0" ) & " overdue jobs matter more than low priority."
+			        __Late = 1, "The one overdue job is more than low priority.",
+			        FORMAT ( __High, "0" ) & " of the " & FORMAT ( __Late, "0" ) & IF ( __High = 1, " overdue jobs matters", " overdue jobs matter" ) & " more than low priority."
 			    )
 		isHidden
 		displayFolder: Story
@@ -1554,7 +1555,10 @@ table _Measures
 		lineageTag: 6ad57191-779f-5ac0-8176-9c1c0b49bf18
 
 	/// Report text: last year's share of preventive work done on time.
-	measure 'PM On Time Before' = "was " & FORMAT ( [Prior 12 Months PM On-Time], "0%" ) & " the year before"
+	measure 'PM On Time Before' =
+			VAR __Before = [Prior 12 Months PM On-Time]
+			RETURN
+			    IF ( ISBLANK ( __Before ), "none the year before", "was " & FORMAT ( __Before, "0%" ) & " the year before" )
 		isHidden
 		displayFolder: Story
 		lineageTag: 1fbcc284-b459-5aed-87a4-4887ec67eeac
@@ -1728,8 +1732,16 @@ table _Measures
 	/// Report text: the headline, before the amount.
 	measure 'Replace Start' =
 			VAR __Top = [Replace Pick]
+			VAR __Due = [Pieces Due]
+			VAR __By = FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
 			RETURN
-			    IF ( ISBLANK ( __Top ), FORMAT ( [Pieces Due], "0" ) & " assets reach the end of their design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" ) & ". Replacing them costs", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has cost" )
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( __Top ), CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has cost",
+			        __Due = 0, "Nothing here reaches the end of its design life by the end of " & __By & ".",
+			        __Due = 1, "One asset reaches the end of its design life by the end of " & __By & ". Replacing it costs",
+			        FORMAT ( __Due, "0" ) & " assets reach the end of their design life by the end of " & __By & ". Replacing them costs"
+			    )
 		isHidden
 		displayFolder: Story
 		lineageTag: 8e85cdd0-5d1f-58a8-a30e-9d2e310c4639
@@ -1738,7 +1750,7 @@ table _Measures
 	measure 'Replace Amount' =
 			VAR __Top = [Replace Pick]
 			RETURN
-			    FORMAT ( IF ( ISBLANK ( __Top ), COALESCE ( [Cost Due], 0 ), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ), "$#,##0" )
+			    IF ( ISBLANK ( __Top ) && [Pieces Due] = 0, "", FORMAT ( IF ( ISBLANK ( __Top ), COALESCE ( [Cost Due], 0 ), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ), "$#,##0" ) & IF ( ISBLANK ( __Top ) && [Pieces Due] = 1, ".", "" ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: ebcf9efe-edc0-54e0-99ed-f3cdb3364b0b
@@ -1747,7 +1759,7 @@ table _Measures
 	measure 'Replace End' =
 			VAR __Top = [Replace Pick]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "in all.", "in failures over three years. A new one costs " & FORMAT ( CALCULATE ( [Replacement Value], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) & "." )
+			    IF ( ISBLANK ( __Top ), IF ( [Pieces Due] > 1, "in all.", "" ), "in failures over three years. A new one costs " & FORMAT ( CALCULATE ( [Replacement Value], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) & "." )
 		isHidden
 		displayFolder: Story
 		lineageTag: 9464d324-8311-5c0e-859d-ac3010c2bf82
@@ -1764,13 +1776,13 @@ table _Measures
 		lineageTag: 60d3a559-19ed-5caf-932e-c25ce59ddb24
 
 	/// Report text: how many assets are due.
-	measure 'Due Title' = FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " asset reaches", " assets reach" ) & " the end of design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
+	measure 'Due Title' = SWITCH ( [Pieces Due], 0, "Nothing here reaches", 1, "One asset reaches", FORMAT ( [Pieces Due], "0" ) & " assets reach" ) & " the end of design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
 		isHidden
 		displayFolder: Story
 		lineageTag: b7544574-f20f-55b0-8143-31a3b0167cb9
 
 	/// Report text: what they cost.
-	measure 'Due Note' = FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" ) & " to replace them all."
+	measure 'Due Note' = SWITCH ( [Pieces Due], 0, "", 1, FORMAT ( [Cost Due], "$#,##0" ) & " to replace it.", FORMAT ( [Cost Due], "$#,##0" ) & " to replace them all." )
 		isHidden
 		displayFolder: Story
 		lineageTag: d5e938bb-ede3-5c4a-b356-628679a0154c
