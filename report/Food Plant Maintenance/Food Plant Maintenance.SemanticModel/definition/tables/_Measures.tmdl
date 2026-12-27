@@ -342,7 +342,7 @@ table _Measures
 			VAR __Machine = [Top Repeat Machine]
 			VAR __Failure = [Top Repeat Failure]
 			RETURN
-			    CALCULATE ( [Cost Last 90 Days], Breakdowns[Machine] = __Machine, Breakdowns[What failed] = __Failure )
+			    CALCULATE ( COALESCE ( [Cost Last 90 Days], 0 ), Breakdowns[Machine] = __Machine, Breakdowns[What failed] = __Failure )
 		formatString: "$#,##0"
 		displayFolder: Cost of waiting
 		lineageTag: 1fa70266-87e6-5392-85c7-3baa1c618045
@@ -864,7 +864,7 @@ table _Measures
 		lineageTag: 8bf85967-d9f8-5c49-8aa0-8c265434b704
 
 	/// Report text under the healthy machines card.
-	measure 'Healthy Note' = [Machines That Need Action] & " need action, " & [Machines to Watch] & " to watch"
+	measure 'Healthy Note' = [Machines That Need Action] & IF ( [Machines That Need Action] = 1, " needs action, ", " need action, " ) & [Machines to Watch] & " to watch"
 		isHidden
 		displayFolder: Story
 		lineageTag: 2ee71b4e-0bf5-57f3-ad94-a71a77ca4c04
@@ -969,7 +969,7 @@ table _Measures
 			VAR __Machine = [Top Repeat Machine]
 			VAR __Failure = [Top Repeat Failure]
 			RETURN
-			    CALCULATE ( [What To Do], Machines[Machine] = __Machine, Breakdowns[What failed] = __Failure )
+			    IF ( ISBLANK ( __Machine ), "Nothing right now", CALCULATE ( [What To Do], Machines[Machine] = __Machine, Breakdowns[What failed] = __Failure ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 0a3c7d50-e9e0-507c-ad27-be2ab3454f99
@@ -981,13 +981,13 @@ table _Measures
 		lineageTag: debd5f2d-5046-55cf-8e05-420d7569ae0d
 
 	/// Report text: first part of the upkeep headline.
-	measure 'Upkeep Start' = IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to", "Upkeep done on time is at its best:" )
+	measure 'Upkeep Start' = IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to", "Upkeep done on time is at its best" & IF ( [Done on Time Now] < 0.9, ":", ": " & FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "." ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 58dab090-1c23-5740-ab98-a7cdd32a4c26
 
 	/// Report text: the last month's share.
-	measure 'Upkeep Amount' = FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "."
+	measure 'Upkeep Amount' = IF ( [Done on Time Now] < 0.9 || [Done on Time Now] < [Best Month %], FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "." )
 		isHidden
 		displayFolder: Story
 		lineageTag: 2577f12e-6e1c-5968-b51d-55a34a1fe1ff
@@ -1136,15 +1136,15 @@ table _Measures
 		displayFolder: Upkeep
 		lineageTag: 8f10e0ee-77ac-5d51-bdc8-7dd491d3ceef
 
-	/// Upkeep done on time in the months before the last one, for the chart.
-	measure 'Done on Time Earlier' = IF ( MAX ( UpkeepHistory[Month number] ) < CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ), [Done on Time %] )
+	/// Upkeep done on time, without the last month when it is under the goal, for the chart.
+	measure 'Done on Time Earlier' = IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < 0.9, BLANK (), [Done on Time %] )
 		isHidden
 		formatString: "0%"
 		displayFolder: Upkeep
 		lineageTag: 0abce0d3-72ac-58c2-ada0-ea6b4e71c4e8
 
-	/// Upkeep done on time in the last month, for the chart.
-	measure 'Done on Time Latest' = IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ), [Done on Time %] )
+	/// Upkeep done on time in the last month when it is under the goal, for the chart.
+	measure 'Done on Time Latest' = IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < 0.9, [Done on Time %] )
 		isHidden
 		formatString: "0%"
 		displayFolder: Upkeep

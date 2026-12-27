@@ -654,6 +654,21 @@
       "source": "work",
       "target": "noOrder",
       "type": "NoFilter"
+    },
+    {
+      "source": "log",
+      "target": "reading",
+      "type": "DataFilter"
+    },
+    {
+      "source": "parts",
+      "target": "reading",
+      "type": "DataFilter"
+    },
+    {
+      "source": "work",
+      "target": "reading",
+      "type": "DataFilter"
     }
   ],
   "visibility": "HiddenInViewMode"

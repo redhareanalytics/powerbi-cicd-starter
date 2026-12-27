@@ -515,6 +515,36 @@
       "source": "used",
       "target": "kpiNote4",
       "type": "NoFilter"
+    },
+    {
+      "source": "order",
+      "target": "waits",
+      "type": "DataFilter"
+    },
+    {
+      "source": "order",
+      "target": "used",
+      "type": "DataFilter"
+    },
+    {
+      "source": "waits",
+      "target": "used",
+      "type": "DataFilter"
+    },
+    {
+      "source": "idle",
+      "target": "waits",
+      "type": "DataFilter"
+    },
+    {
+      "source": "idle",
+      "target": "used",
+      "type": "DataFilter"
+    },
+    {
+      "source": "used",
+      "target": "waits",
+      "type": "DataFilter"
     }
   ]
 }

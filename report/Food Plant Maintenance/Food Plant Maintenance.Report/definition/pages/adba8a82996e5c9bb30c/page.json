@@ -155,6 +155,21 @@
       "source": "next",
       "target": "headlineDetail",
       "type": "NoFilter"
+    },
+    {
+      "source": "safety",
+      "target": "onTime",
+      "type": "DataFilter"
+    },
+    {
+      "source": "late",
+      "target": "onTime",
+      "type": "DataFilter"
+    },
+    {
+      "source": "next",
+      "target": "onTime",
+      "type": "DataFilter"
     }
   ]
 }

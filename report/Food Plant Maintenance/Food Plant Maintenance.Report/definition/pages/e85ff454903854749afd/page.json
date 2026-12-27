@@ -105,6 +105,11 @@
       "source": "ranked",
       "target": "headlineDetail",
       "type": "NoFilter"
+    },
+    {
+      "source": "ranked",
+      "target": "where",
+      "type": "DataFilter"
     }
   ]
 }

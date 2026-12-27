@@ -635,6 +635,11 @@
       "source": "health",
       "target": "tile16",
       "type": "NoFilter"
+    },
+    {
+      "source": "lineSlicer",
+      "target": "health",
+      "type": "NoFilter"
     }
   ]
 }

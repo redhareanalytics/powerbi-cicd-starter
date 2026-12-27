@@ -130,6 +130,16 @@
       "source": "byLine",
       "target": "headlineDetail",
       "type": "NoFilter"
+    },
+    {
+      "source": "list",
+      "target": "byLine",
+      "type": "DataFilter"
+    },
+    {
+      "source": "matters",
+      "target": "byLine",
+      "type": "DataFilter"
     }
   ]
 }

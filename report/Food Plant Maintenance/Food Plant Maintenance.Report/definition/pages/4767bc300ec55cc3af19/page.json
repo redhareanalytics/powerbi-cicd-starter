@@ -430,6 +430,26 @@
       "source": "again",
       "target": "kpiLink4",
       "type": "NoFilter"
+    },
+    {
+      "source": "byMachine",
+      "target": "byMonth",
+      "type": "DataFilter"
+    },
+    {
+      "source": "byMonth",
+      "target": "byMachine",
+      "type": "DataFilter"
+    },
+    {
+      "source": "again",
+      "target": "byMachine",
+      "type": "DataFilter"
+    },
+    {
+      "source": "again",
+      "target": "byMonth",
+      "type": "DataFilter"
     }
   ]
 }

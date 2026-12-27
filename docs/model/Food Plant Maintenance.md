@@ -458,8 +458,8 @@ Measures for the food plant maintenance report.
 | Done on Time Now | _Measures | Upkeep | 0% | Upkeep done on time in the last month. |
 | Best Month % | _Measures | Upkeep | 0% | Highest monthly share of upkeep done on time. |
 | Best Month | _Measures | Upkeep |  | The month it was highest. |
-| Done on Time Earlier | _Measures | Upkeep | 0% | Upkeep done on time in the months before the last one, for the chart. |
-| Done on Time Latest | _Measures | Upkeep | 0% | Upkeep done on time in the last month, for the chart. |
+| Done on Time Earlier | _Measures | Upkeep | 0% | Upkeep done on time, without the last month when it is under the goal, for the chart. |
+| Done on Time Latest | _Measures | Upkeep | 0% | Upkeep done on time in the last month when it is under the goal, for the chart. |
 | Done on Time Color | _Measures | Upkeep |  | Report formatting helper: red for the last month when it is under the goal. |
 | Late Upkeep Jobs | _Measures | Upkeep | #,##0 | Upkeep jobs past due. |
 | Late Upkeep on Act Now | _Measures | Upkeep | #,##0 | Late upkeep jobs on machines that need action. |
@@ -898,7 +898,7 @@ What that failure costs over the next 90 days.
 VAR __Machine = [Top Repeat Machine]
 			VAR __Failure = [Top Repeat Failure]
 			RETURN
-			    CALCULATE ( [Cost Last 90 Days], Breakdowns[Machine] = __Machine, Breakdowns[What failed] = __Failure )
+			    CALCULATE ( COALESCE ( [Cost Last 90 Days], 0 ), Breakdowns[Machine] = __Machine, Breakdowns[What failed] = __Failure )
 ```
 
 ### Top Repeat 30 Days
@@ -1578,7 +1578,7 @@ Report text: the line under the equipment headline.
 Report text under the healthy machines card.
 
 ```dax
-[Machines That Need Action] & " need action, " & [Machines to Watch] & " to watch"
+[Machines That Need Action] & IF ( [Machines That Need Action] = 1, " needs action, ", " need action, " ) & [Machines to Watch] & " to watch"
 		isHidden
 ```
 
@@ -1719,7 +1719,7 @@ Report text: what to do about it.
 VAR __Machine = [Top Repeat Machine]
 			VAR __Failure = [Top Repeat Failure]
 			RETURN
-			    CALCULATE ( [What To Do], Machines[Machine] = __Machine, Breakdowns[What failed] = __Failure )
+			    IF ( ISBLANK ( __Machine ), "Nothing right now", CALCULATE ( [What To Do], Machines[Machine] = __Machine, Breakdowns[What failed] = __Failure ) )
 		isHidden
 ```
 
@@ -1737,7 +1737,7 @@ IF ( [Done on Time Now] < [Best Month %], "was " & FORMAT ( [Best Month %], "0%"
 Report text: first part of the upkeep headline.
 
 ```dax
-IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to", "Upkeep done on time is at its best:" )
+IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to", "Upkeep done on time is at its best" & IF ( [Done on Time Now] < 0.9, ":", ": " & FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "." ) )
 		isHidden
 ```
 
@@ -1746,7 +1746,7 @@ IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FOR
 Report text: the last month's share.
 
 ```dax
-FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "."
+IF ( [Done on Time Now] < 0.9 || [Done on Time Now] < [Best Month %], FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "." )
 		isHidden
 ```
 
@@ -1955,19 +1955,19 @@ VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepHistory, UpkeepHistory[Month name], 
 
 ### Done on Time Earlier
 
-Upkeep done on time in the months before the last one, for the chart.
+Upkeep done on time, without the last month when it is under the goal, for the chart.
 
 ```dax
-IF ( MAX ( UpkeepHistory[Month number] ) < CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ), [Done on Time %] )
+IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < 0.9, BLANK (), [Done on Time %] )
 		isHidden
 ```
 
 ### Done on Time Latest
 
-Upkeep done on time in the last month, for the chart.
+Upkeep done on time in the last month when it is under the goal, for the chart.
 
 ```dax
-IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ), [Done on Time %] )
+IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < 0.9, [Done on Time %] )
 		isHidden
 ```
 
