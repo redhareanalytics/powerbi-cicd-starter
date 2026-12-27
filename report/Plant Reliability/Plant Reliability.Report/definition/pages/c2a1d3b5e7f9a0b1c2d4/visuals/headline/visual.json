@@ -60,32 +60,6 @@
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
                     }
-                  },
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#1f1712",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": {
-                      "propertyIdentifier": {
-                        "objectName": "values",
-                        "propertyName": "expr"
-                      },
-                      "selector": {
-                        "id": "v2"
-                      }
-                    },
-                    "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#1f1712",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
-                    }
                   }
                 ]
               }
@@ -184,52 +158,6 @@
           },
           "selector": {
             "id": "v1"
-          }
-        },
-        {
-          "properties": {
-            "expr": {
-              "expr": {
-                "Min": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "Subquery": {
-                          "Query": {
-                            "Version": 2,
-                            "From": [
-                              {
-                                "Name": "m",
-                                "Entity": "_Measures",
-                                "Type": 0
-                              }
-                            ],
-                            "Select": [
-                              {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Source": "m"
-                                    }
-                                  },
-                                  "Property": "Failures End"
-                                },
-                                "Name": "_Measures.Failures End"
-                              }
-                            ]
-                          }
-                        }
-                      },
-                      "Property": "_Measures.Failures End"
-                    }
-                  },
-                  "IncludeAllTypes": 1
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "v2"
           }
         }
       ]

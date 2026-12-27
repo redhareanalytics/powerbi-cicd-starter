@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "equipmentSlicer",
   "position": {
-    "x": 678,
+    "x": 856,
     "y": 10,
-    "z": 17000,
+    "z": 16000,
     "width": 242,
     "height": 66,
-    "tabOrder": 17000
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "slicer",
@@ -174,7 +174,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'HS-03 · High service pump 3'"
+                                "Value": "'HS-02 · High service pump 2'"
                               }
                             }
                           ]

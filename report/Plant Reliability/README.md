@@ -4,9 +4,9 @@ A reliability report for every piece of equipment in the made-up Thistledown Wat
 
 | Page | The question it answers |
 | --- | --- |
-| Summary | What needs a decision this week? |
-| Equipment | What is this piece telling us, and what did its earlier warnings cost? |
-| Failures | What does waiting cost, and what keeps breaking? |
+| Summary | What keeps failing, what does it cost, and what happened last week? |
+| Equipment | Why does this piece keep failing? |
+| Failures | Which problems come back, and what causes them? |
 | Work | Is the crew on the right jobs? |
 | Replace | What should we budget for? |
 | Settings | What are the plant's own rules, and who changed them? |
@@ -16,10 +16,12 @@ A hidden **Equipment detail** page opens from the **See this piece** button for 
 ## How the figures work
 
 - **Cost of failures.** The repairs of unplanned work orders plus their hours down, at the cost of an hour down set on the Settings page.
-- **Averages count repairs, not alerts.** Two alerts can lead to one repair.
 - **A year** runs to the last day of data, so the newest bar is always a full year. The Summary bars cover three months each, the same way.
-- **Past a limit, no repair order.** An open alert that no work order answers. A quarterly PM doesn't count as an answer. A practice order, whose title starts with "Live demo", doesn't either.
-- **Risk.** Demo scoring: criticality (1 to 5) times likelihood (1 to 5), where likelihood comes from design life used, repeat failures and open alerts. Every limit behind it is a setting in the warehouse, not a number in the model.
+- **It looks back.** The pages show finished history: failures, repairs, hours down and what they cost. They don't show readings, limits or alarms. The measures for those are still in the model, hidden from the pages.
+- **Failed more than once.** The Summary list shows the six pieces with the most failures, then the highest cost. Each dot is one failure over the last three years.
+- **Last service before it.** The last preventive job finished before a failure, and how many days earlier.
+- **Last week** is the seven days that end on the last day of data.
+- **Risk.** Not on a page now. Demo scoring: criticality (1 to 5) times likelihood (1 to 5), where likelihood comes from design life used, repeat failures and open alerts. Every limit behind it is a setting in the warehouse, not a number in the model.
 
 ## Open it on your warehouse
 
@@ -34,9 +36,7 @@ The model imports `plant.dim_equipment`, `plant.dim_measure`, `plant.equipment_m
 
 ## Change settings from the report
 
-The Settings page uses the same save function as the Pump Reliability report, set up once as described in [its README](../Pump%20Reliability/README.md#change-settings-from-the-report). To change an alert limit, click a piece in the table, pick which limit, type the new value and select **Save**.
-
-A new risk limit, criticality, downtime cost or alert limit changes the report's numbers. New alerts are different: today the warehouse load uses a saved vibration limit for pumps only, and other equipment keeps the limit from the equipment list for raising alerts.
+The Settings page uses the same save function as the Pump Reliability report, set up once as described in [its README](../Pump%20Reliability/README.md#change-settings-from-the-report). This page offers two of its settings: the cost of an hour down, for the whole plant or one piece, and criticality, for one piece. The report's numbers follow a saved change.
 
 ## Publish from GitHub
 

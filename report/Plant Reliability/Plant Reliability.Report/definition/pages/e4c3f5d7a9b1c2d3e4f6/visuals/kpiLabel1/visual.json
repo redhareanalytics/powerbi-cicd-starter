@@ -4,10 +4,10 @@
   "position": {
     "x": 114,
     "y": 161,
-    "z": 23000,
+    "z": 22000,
     "width": 254,
     "height": 20,
-    "tabOrder": 23000
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": {
-                      "propertyIdentifier": {
-                        "objectName": "values",
-                        "propertyName": "expr"
-                      },
-                      "selector": {
-                        "id": "v0"
-                      }
-                    },
+                    "value": "Failures",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#5a4b3e",
@@ -37,54 +29,6 @@
                 ]
               }
             ]
-          }
-        }
-      ],
-      "values": [
-        {
-          "properties": {
-            "expr": {
-              "expr": {
-                "Min": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "Subquery": {
-                          "Query": {
-                            "Version": 2,
-                            "From": [
-                              {
-                                "Name": "m",
-                                "Entity": "_Measures",
-                                "Type": 0
-                              }
-                            ],
-                            "Select": [
-                              {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Source": "m"
-                                    }
-                                  },
-                                  "Property": "Reading Label"
-                                },
-                                "Name": "_Measures.Reading Label"
-                              }
-                            ]
-                          }
-                        }
-                      },
-                      "Property": "_Measures.Reading Label"
-                    }
-                  },
-                  "IncludeAllTypes": 1
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "v0"
           }
         }
       ]

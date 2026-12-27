@@ -3,11 +3,11 @@
   "name": "kpiNote1",
   "position": {
     "x": 114,
-    "y": 481,
-    "z": 23000,
+    "y": 387,
+    "z": 20000,
     "width": 352,
     "height": 20,
-    "tabOrder": 23000
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "textbox",

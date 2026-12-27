@@ -458,7 +458,7 @@ Measures for the whole-plant reliability report.
 | Setting Mid Life % | _Measures | Settings | 0% | Share of design life used that scores 2 for likelihood. |
 | Downtime Cost per Hour | _Measures | Settings | $#,##0 | What an hour down costs, highest in context. Saved for the equipment, or for the whole plant. |
 | Setting Target | _Measures | Settings |  | Sent to the save function: the one piece in context, ALL when nothing is picked, or SEVERAL, which the function refuses. |
-| Setting Target Label | _Measures | Settings |  | Report text: what a save will change. |
+| Setting Target Label | _Measures | Settings |  | Which equipment the Settings page will change. |
 | Reading Limit Now | _Measures | Settings | #,##0.0## | Limit in force today, for one kind of reading at a time, lowest in context. Alerts already raised keep the limit they were judged by. |
 | Setting Reading | _Measures | Settings |  | Sent to the save function: which alert limit to change. Empty until one reading is picked on the Settings page. |
 | Last 12 Months Downtime | _Measures | Story | #,##0.0 | Unplanned Downtime Hours in the 12 months up to the as-of date. |
@@ -523,16 +523,16 @@ Measures for the whole-plant reliability report.
 | Warnings Repaired Before | _Measures | Story |  | Report text: the same for the 12 months before. |
 | Waiting Row Color | _Measures | Formatting |  | Report formatting helper: tints the piece to act on first. |
 | Attention Color | _Measures | Formatting |  | Report formatting helper: red, for figures that need someone. |
-| Step One | _Measures | Story |  | Report text: the first action. |
-| Step One Worth | _Measures | Story |  | Report text: what the first action is worth. The gap between the piece's own last failure and early repair, else its last failure, else the plant's average gap. |
-| Step One Label | _Measures | Story |  | Report text: what that amount is. |
-| Step Two | _Measures | Story |  | Report text: the second action, for the costliest cause that no alert came before. |
-| Step Two Worth | _Measures | Story |  | Report text: what that cause cost. |
-| Step Two Label | _Measures | Story |  | Report text: what that amount is. |
-| Step Three | _Measures | Story |  | Report text: the third action. |
-| Step Three Worth | _Measures | Story |  | Report text: what those replacements cost. |
-| Step Three Label | _Measures | Story |  | Report text: when they are due. |
-| Trend Title | _Measures | Story |  | Report text: how the cost of failures moved. |
+| Step One | _Measures | Story |  | Report text: the first thing to look into, the piece that failed most. |
+| Step One Worth | _Measures | Story |  | Report text: what that piece's failures cost. |
+| Step One Label | _Measures | Story |  | Report text: its failures and whether they share a cause. |
+| Step Two | _Measures | Story |  | Report text: the second thing to look into, the costliest problem that came back. |
+| Step Two Worth | _Measures | Story |  | Report text: what that problem cost. |
+| Step Two Label | _Measures | Story |  | Report text: how often it came back, and on how many pieces. |
+| Step Three | _Measures | Story |  | Report text: the third thing to look into, another piece that keeps failing for one cause. |
+| Step Three Worth | _Measures | Story |  | Report text: what that piece's failures cost. |
+| Step Three Label | _Measures | Story |  | Report text: its cause, and how often it came back. |
+| Trend Title | _Measures | Story |  | Report text: what failures cost in a year, against the year before. |
 | Failure Cost 3 Months | _Measures | Failures | $#,##0 | Failure Cost over three months that end on the as-of day of the month in context. Shows for every third month back from the last day of data, so the bars are whole and the last four make a year. |
 | Trend Color | _Measures | Formatting |  | Report formatting helper: ink for the last year, sand before it. |
 | Year Failed After a Warning | _Measures | Failures | #,##0 | Failures After a Warning in the year ending on the as-of day. |
@@ -542,9 +542,9 @@ Measures for the whole-plant reliability report.
 | Year Failure Labor % | _Measures | Work Execution | 0% | Failure Labor % in the year ending on the as-of day. |
 | Year Color | _Measures | Formatting |  | Report formatting helper: ink for the last year, sand before it. |
 | Years Note | _Measures | Story |  | Report text: what a year means on the chart. |
-| Failures Ratio | _Measures | Story |  | Report text: how much more waiting costs. |
-| Failures Start | _Measures | Story |  | Report text: the headline, before the ratio. |
-| Failures End | _Measures | Story |  | Report text: the headline, after the ratio. |
+| Failures Ratio | _Measures | Story |  | Report text: the amount in the headline. |
+| Failures Start | _Measures | Story |  | Report text: the headline, before the amount. |
+| Failures End | _Measures | Story |  | Report text: the causes behind that problem. |
 | Average Warning Days | _Measures | Failures | 0 | Average days from the first alert to the failure, counted by failure. |
 | Failures Detail | _Measures | Story |  | Report text: how much warning the failures gave. |
 | Failures Subtitle | _Measures | Story |  | Report text: failures and what they cost. |
@@ -557,7 +557,7 @@ Measures for the whole-plant reliability report.
 | No Warning Color | _Measures | Formatting |  | Report formatting helper: red for a cause that no alert has come before. |
 | Failure Cost Bar | _Measures | Failures | $#,##0 | Failure Cost again, for the bar beside it. |
 | Causes Title | _Measures | Story |  | Report text: which causes come with no warning. |
-| Work Start | _Measures | Story |  | Report text: the headline about equipment with no order. |
+| Work Start | _Measures | Story |  | Report text: repairs opened last week. |
 | Work End | _Measures | Story |  | Report text: the headline about overdue work. |
 | Work Detail | _Measures | Story |  | Report text: the job that is latest. |
 | Open Orders | _Measures | Work Execution | #,##0 | Work orders not yet complete. Returns 0 when there are none. |
@@ -588,11 +588,11 @@ Measures for the whole-plant reliability report.
 | Replace End | _Measures | Story |  | Report text: the headline, after the amount. |
 | Replace Detail | _Measures | Story |  | Report text: why a new one alone may not help. |
 | Due Title | _Measures | Story |  | Report text: how many pieces are due. |
-| Due Note | _Measures | Story |  | Report text: their cost and risk. |
+| Due Note | _Measures | Story |  | Report text: what they cost. |
 | Equipment Title | _Measures | Story |  | Report text: the name of the piece in context. |
 | Equipment Line | _Measures | Story |  | Report text: code, type, site, role and criticality. |
-| Equipment Headline | _Measures | Story |  | Report text: where one piece of equipment stands. |
-| Equipment Detail | _Measures | Story |  | Report text: what earlier warnings on this piece came to. |
+| Equipment Headline | _Measures | Story |  | Report text: how often one piece failed, and what it cost. |
+| Equipment Detail | _Measures | Story |  | Report text: whether its failures share a cause, and whether one came soon after a service. |
 | Reading Label | _Measures | Story |  | Report text: the label over the reading now. |
 | Reading Note | _Measures | Story |  | Report text: the limit and the normal value. |
 | Reading Color | _Measures | Formatting |  | Report formatting helper: red past the limit. |
@@ -620,6 +620,45 @@ Measures for the whole-plant reliability report.
 | Effect Failure Note | _Measures | Story |  | Report text: what the average failure is made of. |
 | Effect Early Note | _Measures | Story |  | Report text: what the average early repair is made of. |
 | Order Number | _Measures | Story |  | Report text: the order number, written as Atlas writes it for orders that came from there. The load adds 1,000,000 to those, so they can't clash with the sample orders. |
+| Failure Causes | _Measures | Failures | #,##0 | Different causes behind the failures in context. |
+| Failed Pieces | _Measures | Failures | #,##0 | Pieces of equipment with at least one failure in context. |
+| Repeat Pieces | _Measures | Failures | #,##0 | Pieces of equipment that failed more than once. Returns 0 when there is none. |
+| Repeat Cost | _Measures | Failures | $#,##0 | What the pieces that failed more than once cost in failures. |
+| Repeat Share | _Measures | Failures | 0% | Share of the cost of failures that comes from pieces that failed more than once. |
+| Repeat Score | _Measures | Failures | 0 | Report helper: sorts pieces that failed more than once, most failures first, then the highest cost. |
+| Top Repeat | _Measures | Failures |  | Report helper: the piece that failed most, and among those the costliest. |
+| Is Top Repeat | _Measures | Failures | 0 | Report helper: 1 for the six pieces at the top of the repeat list. |
+| Repeat Row Color | _Measures | Formatting |  | Report formatting helper: tints the piece that failed most. |
+| Repeat Cost Color | _Measures | Formatting |  | Report formatting helper: red for the piece that failed most. |
+| Repeat Title | _Measures | Story |  | Report text: how many pieces failed more than once. |
+| Failure Dots | _Measures | Story |  | Report picture: one dot for each failure over the three years that end on the last day of data. |
+| Week Label | _Measures | Story |  | Report text: the seven days that end on the last day of data. |
+| Week Failures | _Measures | Failures | #,##0 | Failures in the last seven days of data. Returns 0 when there are none. |
+| Week Failures Note | _Measures | Story |  | Report text: the day of the last failure. |
+| Week Repairs | _Measures | Work Execution | #,##0 | Repair orders opened in the last seven days of data. Leaves out preventive work. |
+| Week Repairs Note | _Measures | Story |  | Report text: the repair opened last week, when there is one. |
+| Week Opened | _Measures | Work Execution | #,##0 | Work orders opened in the last seven days of data. |
+| Week Closed | _Measures | Work Execution | #,##0 | Work orders finished in the last seven days of data. |
+| Week Closed Note | _Measures | Story |  | Report text: work orders opened in the same week. |
+| Cause Pattern | _Measures | Story |  | Report text: whether the failures in context share a cause. |
+| Failure Count | _Measures | Failures | #,##0 | Unplanned Failures, with 0 when there are none. |
+| Failure Count Note | _Measures | Story |  | Report text: the day of the last failure. |
+| Failure Cost Shown | _Measures | Failures | $#,##0 | Failure Cost, with 0 when there are no failures. |
+| Repair Part Note | _Measures | Story |  | Report text: how much of the cost of failures is repairs. |
+| Failure Hours Shown | _Measures | Failures | #,##0.0 | Failure Hours, with 0 when there are none. |
+| Failure Hours Note | _Measures | Story |  | Report text: what an hour down costs here. |
+| Service Before | _Measures | Work Execution | mmm d, yyyy | For one failure: the day the last preventive job before it was finished. |
+| Service Gap | _Measures | Work Execution | 0 | For one failure: days from the last preventive job to the failure. |
+| Service Text | _Measures | Story |  | Report text, one failure: the last service before it, and how long before. |
+| Failure Cost 3 Months Label | _Measures | Failures | $#,##0;; | Failure Cost 3 Months, with no label on a bar that is 0. |
+| Year Failures | _Measures | Failures | #,##0 | Failures in the year ending on the as-of day. |
+| Week Change | _Measures | Story |  | Report text, one repair order: whether it was opened or closed last week. |
+| Setting Not Offered | _Measures | Settings |  | Report helper: an empty value for the settings this page no longer shows, so a save leaves them as they are. |
+| Cost per Failure | _Measures | Failures | $#,##0 | Average cost of a failure, repair and hours down. |
+| Cost per Failure Note | _Measures | Story |  | Report text: what the average is made of. |
+| Top Repeat Label | _Measures | Story |  | Report text: the piece that failed most. |
+| Top Repeat Cost | _Measures | Failures | $#,##0 | What the failures of the piece that failed most cost. |
+| Top Repeat Note | _Measures | Story |  | Report text: how much of that is repairs. |
 
 ## Measure expressions
 
@@ -1225,18 +1264,16 @@ VAR __InView = DISTINCTCOUNT ( DimEquipment[equipment_code] )
 
 ### Setting Target Label
 
-Report text: what a save will change.
+Which equipment the Settings page will change.
 
 ```dax
 VAR __Target = [Setting Target]
-			VAR __PickedReading = IF ( HASONEFILTER ( DimMeasure[measure_name] ), SELECTEDVALUE ( DimMeasure[measure_name] ) )
 			RETURN
 			    SWITCH (
 			        __Target,
 			        "ALL", "Changing the whole plant. Click a row to change just that piece.",
 			        "SEVERAL", "Pick one piece of equipment, or clear the selection.",
-			        "Changing " & __Target & " only. "
-			            & IF ( ISBLANK ( __PickedReading ), "Pick a reading to change its limit.", "Alert limit: " & __PickedReading & "." )
+			        "Changing " & __Target & " only."
 			    )
 		isHidden
 ```
@@ -1829,13 +1866,13 @@ VAR __Waiting = ADDCOLUMNS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [
 Report text: the headline, before the amount.
 
 ```dax
-VAR __Top = [Top Waiting]
-			VAR __Cost = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+VAR __Top = [Top Repeat]
+			VAR __First = CALCULATE ( MIN ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE (), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
 			RETURN
 			    IF (
 			        ISBLANK ( __Top ),
-			        "Nothing is past a limit without a repair order.",
-			        __Top & " is past its " & LOWER ( CALCULATE ( [Reading Name], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ) & " limit with no repair order." & IF ( ISBLANK ( __Cost ), "", " Waiting cost" )
+			        "Nothing here has failed more than once.",
+			        CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has failed " & FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & " times since " & FORMAT ( YEAR ( __First ), "0" ) & ", for"
 			    )
 		isHidden
 ```
@@ -1845,10 +1882,9 @@ VAR __Top = [Top Waiting]
 Report text: the amount in the headline.
 
 ```dax
-VAR __Top = [Top Waiting]
-			VAR __Cost = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ) || ISBLANK ( __Cost ), "", FORMAT ( __Cost, "$#,##0" ) )
+			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) & "." )
 		isHidden
 ```
 
@@ -1857,10 +1893,7 @@ VAR __Top = [Top Waiting]
 Report text: the headline, after the amount.
 
 ```dax
-VAR __Top = [Top Waiting]
-			VAR __Cost = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
-			RETURN
-			    IF ( ISBLANK ( __Top ) || ISBLANK ( __Cost ), "", "in " & FORMAT ( CALCULATE ( [Last Warned Failure Year], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & "." )
+IF ( ISBLANK ( [Top Repeat] ), "", "It needs a closer look." )
 		isHidden
 ```
 
@@ -1956,139 +1989,135 @@ Report formatting helper: red, for figures that need someone.
 
 ### Step One
 
-Report text: the first action.
+Report text: the first thing to look into, the piece that failed most.
 
 ```dax
-VAR __Top = [Top Waiting]
+VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "Keep answering warnings early", "Open a repair order on " & __Top )
+			    IF ( ISBLANK ( __Top ), "No piece has failed twice", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 ```
 
 ### Step One Worth
 
-Report text: what the first action is worth. The gap between the piece's own last failure and early repair, else its last failure, else the plant's average gap.
+Report text: what that piece's failures cost.
 
 ```dax
-VAR __Top = [Top Waiting]
-			VAR __Late = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
-			VAR __Early = CALCULATE ( [Last Early Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+VAR __Top = [Top Repeat]
 			RETURN
-			    FORMAT (
-			        IF (
-			            ISBLANK ( __Top ) || ISBLANK ( __Late ),
-			            [Average Failure Cost] - [Average Early Cost],
-			            IF ( ISBLANK ( __Early ), __Late, __Late - __Early )
-			        ),
-			        "$#,##0"
-			    )
+			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) )
 		isHidden
 ```
 
 ### Step One Label
 
-Report text: what that amount is.
+Report text: its failures and whether they share a cause.
 
 ```dax
-VAR __Top = [Top Waiting]
-			VAR __Late = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
-			VAR __Early = CALCULATE ( [Last Early Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ) || ISBLANK ( __Late ), "average cost of waiting", IF ( ISBLANK ( __Early ), "its last failure", "extra cost of waiting" ) )
+			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & " failures, " & CALCULATE ( [Cause Pattern], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 ```
 
 ### Step Two
 
-Report text: the second action, for the costliest cause that no alert came before.
+Report text: the second thing to look into, the costliest problem that came back.
 
 ```dax
-VAR __Causes =
-			    FILTER (
-			        ADDCOLUMNS ( VALUES ( DimFailureMode[root_cause] ), "@Cost", [Failure Cost], "@Warned", [Failures After a Warning], "@All", [Unplanned Failures] ),
-			        [@All] > 0 && ISBLANK ( [@Warned] )
-			    )
-			VAR __Pick = TOPN ( 1, __Causes, [@Cost], DESC, DimFailureMode[root_cause], ASC )
-			VAR __Cause = MAXX ( __Pick, DimFailureMode[root_cause] )
+VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( __Cause ), "Keep the current checks", __Cause = "Seal ran dry", "Check seal water on pump rounds", "Add a check for " & LOWER ( __Cause ) )
+			    IF ( ISBLANK ( __Mode ), "No problem has come back", __Mode )
 		isHidden
 ```
 
 ### Step Two Worth
 
-Report text: what that cause cost.
+Report text: what that problem cost.
 
 ```dax
-VAR __Causes =
-			    FILTER (
-			        ADDCOLUMNS ( VALUES ( DimFailureMode[root_cause] ), "@Cost", [Failure Cost], "@Warned", [Failures After a Warning], "@All", [Unplanned Failures] ),
-			        [@All] > 0 && ISBLANK ( [@Warned] )
-			    )
-			VAR __Pick = TOPN ( 1, __Causes, [@Cost], DESC, DimFailureMode[root_cause], ASC )
+VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
 			RETURN
-			    FORMAT ( COALESCE ( MAXX ( __Pick, [@Cost] ), 0 ), "$#,##0" )
+			    IF ( ISBLANK ( __Mode ), "", FORMAT ( MAXX ( __Pick, [@Cost] ), "$#,##0" ) )
 		isHidden
 ```
 
 ### Step Two Label
 
-Report text: what that amount is.
+Report text: how often it came back, and on how many pieces.
 
 ```dax
-VAR __Causes =
-			    FILTER (
-			        ADDCOLUMNS ( VALUES ( DimFailureMode[root_cause] ), "@Cost", [Failure Cost], "@Warned", [Failures After a Warning], "@All", [Unplanned Failures] ),
-			        [@All] > 0 && ISBLANK ( [@Warned] )
-			    )
-			VAR __Pick = TOPN ( 1, __Causes, [@Cost], DESC, DimFailureMode[root_cause], ASC )
-			VAR __Cause = MAXX ( __Pick, DimFailureMode[root_cause] )
+VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
+			VAR __Pieces = CALCULATE ( [Failed Pieces], KEEPFILTERS ( DimFailureMode[failure_mode] = __Mode ) )
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( __Cause ), "", __Cause = "Seal ran dry", "lost to dry seals, 3 years", "lost to it, 3 years" )
+			    IF ( ISBLANK ( __Mode ), "", FORMAT ( MAXX ( __Pick, [@All] ), "0" ) & " failures on " & IF ( __Pieces = 1, "one piece of equipment", FORMAT ( __Pieces, "0" ) & " pieces of equipment" ) )
 		isHidden
 ```
 
 ### Step Three
 
-Report text: the third action.
+Report text: the third thing to look into, another piece that keeps failing for one cause.
 
 ```dax
-"Budget for " & FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " replacement", " replacements" )
+VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] > 1 && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
+			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
+			RETURN
+			    IF ( ISBLANK ( __Piece ), "No other cause has come back", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Piece ) ) )
 		isHidden
 ```
 
 ### Step Three Worth
 
-Report text: what those replacements cost.
+Report text: what that piece's failures cost.
 
 ```dax
-FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" )
+VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] > 1 && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
+			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
+			RETURN
+			    IF ( ISBLANK ( __Piece ), "", FORMAT ( MAXX ( __Pick, [@Cost] ), "$#,##0" ) )
 		isHidden
 ```
 
 ### Step Three Label
 
-Report text: when they are due.
+Report text: its cause, and how often it came back.
 
 ```dax
-"due by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
+VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] > 1 && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
+			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
+			RETURN
+			    IF ( ISBLANK ( __Piece ), "", CALCULATE ( [Cause Text], KEEPFILTERS ( DimEquipment[equipment_code] = __Piece ) ) )
 		isHidden
 ```
 
 ### Trend Title
 
-Report text: how the cost of failures moved.
+Report text: what failures cost in a year, against the year before.
 
 ```dax
-VAR __Ratio = DIVIDE ( [Last 12 Months Failure Cost], [Prior 12 Months Failure Cost] )
+VAR __Now = COALESCE ( [Last 12 Months Failure Cost], 0 )
+			VAR __Ratio = DIVIDE ( __Now, [Prior 12 Months Failure Cost] )
 			RETURN
-			    SWITCH (
-			        TRUE (),
-			        ISBLANK ( __Ratio ), "What failures cost, three months at a time",
-			        __Ratio >= 0.45 && __Ratio <= 0.55, "Failures cost half as much as a year ago",
-			        __Ratio < 1, "Failures cost " & FORMAT ( 1 - __Ratio, "0%" ) & " less than a year ago",
-			        "Failures cost " & FORMAT ( __Ratio - 1, "0%" ) & " more than a year ago"
-			    )
+			    "Failures cost " & FORMAT ( __Now, "$#,##0" ) & " in 12 months"
+			        & SWITCH (
+			            TRUE (),
+			            ISBLANK ( __Ratio ), "",
+			            __Ratio >= 0.45 && __Ratio <= 0.55, ", half of the year before",
+			            __Ratio < 1, ", " & FORMAT ( 1 - __Ratio, "0%" ) & " less than the year before",
+			            ", " & FORMAT ( __Ratio - 1, "0%" ) & " more than the year before"
+			        )
 		isHidden
 ```
 
@@ -2205,30 +2234,51 @@ Report text: what a year means on the chart.
 
 ### Failures Ratio
 
-Report text: how much more waiting costs.
+Report text: the amount in the headline.
 
 ```dax
-VAR __X = DIVIDE ( [Average Failure Cost], [Average Early Cost] )
+VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
 			RETURN
-			    IF ( ISBLANK ( __X ), "", FORMAT ( __X, "0.0" ) & " times" )
+			    IF ( ISBLANK ( __Mode ), "", FORMAT ( MAXX ( __Pick, [@Cost] ), "$#,##0" ) & "." )
 		isHidden
 ```
 
 ### Failures Start
 
-Report text: the headline, before the ratio.
+Report text: the headline, before the amount.
 
 ```dax
-IF ( [Failures Ratio] = "", "No warning here has both ended in failure and been repaired in time.", "Waiting for a failure costs" )
+VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
+			VAR __Pieces = CALCULATE ( [Failed Pieces], KEEPFILTERS ( DimFailureMode[failure_mode] = __Mode ) )
+			RETURN
+			    IF ( ISBLANK ( __Mode ), "No problem here has come back.", __Mode & " caused " & FORMAT ( MAXX ( __Pick, [@All] ), "0" ) & " failures on " & IF ( __Pieces = 1, "one piece of equipment", FORMAT ( __Pieces, "0" ) & " pieces of equipment" ) & ", for" )
 		isHidden
 ```
 
 ### Failures End
 
-Report text: the headline, after the ratio.
+Report text: the causes behind that problem.
 
 ```dax
-IF ( [Failures Ratio] = "", "", "as much as repairing on the warning." )
+VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
+			RETURN
+			    IF (
+			        ISBLANK ( __Mode ),
+			        "",
+			        "Causes: "
+			            & CONCATENATEX (
+			                CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimFailureMode[root_cause] ), FactWorkOrder[is_planned] = FALSE (), KEEPFILTERS ( DimFailureMode[failure_mode] = __Mode ) ),
+			                LOWER ( DimFailureMode[root_cause] ),
+			                ", ",
+			                DimFailureMode[root_cause], ASC
+			            ) & "."
+			    )
 		isHidden
 ```
 
@@ -2361,12 +2411,12 @@ VAR __Cause = [Step Two]
 
 ### Work Start
 
-Report text: the headline about equipment with no order.
+Report text: repairs opened last week.
 
 ```dax
-VAR __N = [Pieces Waiting]
+VAR __N = [Week Repairs]
 			RETURN
-			    IF ( __N = 0, "", FORMAT ( __N, "0" ) & IF ( __N = 1, " piece is", " pieces are" ) & " past a limit with no repair order." )
+			    SWITCH ( __N, 0, "No repair was opened last week.", 1, "One repair was opened last week: " & [Week Repairs Note] & ".", FORMAT ( __N, "0" ) & " repairs were opened last week." )
 		isHidden
 ```
 
@@ -2709,12 +2759,10 @@ FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " piece reaches", " pieces
 
 ### Due Note
 
-Report text: their cost and risk.
+Report text: what they cost.
 
 ```dax
-VAR __High = COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 && [High Risk Equipment] > 0 ) )
-			RETURN
-			    FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" ) & " to replace them all. " & FORMAT ( COALESCE ( __High, 0 ), "0" ) & " of the " & FORMAT ( [Pieces Due], "0" ) & " are at or over the risk limit, in red."
+FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" ) & " to replace them all."
 		isHidden
 ```
 
@@ -2742,47 +2790,36 @@ IF (
 
 ### Equipment Headline
 
-Report text: where one piece of equipment stands.
+Report text: how often one piece failed, and what it cost.
 
 ```dax
-VAR __Failed = COALESCE ( CALCULATE ( [Failures After a Warning], REMOVEFILTERS ( DimDate ) ), 0 )
-			VAR __Early = COALESCE ( CALCULATE ( [Repaired on the Warning], REMOVEFILTERS ( DimDate ) ), 0 )
-			VAR __Nth = SWITCH ( __Failed + __Early + 1, 1, "First", 2, "Second", 3, "Third", 4, "Fourth", 5, "Fifth", 6, "Sixth", "Another" )
-			VAR __Ordered = CALCULATE ( MIN ( FactAlert[days_to_work_order] ), FactAlert[is_open] = TRUE (), REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimMeasure ) )
-			VAR __Ahead = [Last Warned Failure Day] - __Ordered
-			VAR __All = COALESCE ( CALCULATE ( [Unplanned Failures], REMOVEFILTERS ( DimDate ) ), 0 )
+VAR __N = [Failure Count]
+			VAR __First = CALCULATE ( MIN ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
 			RETURN
 			    SWITCH (
 			        TRUE (),
 			        NOT HASONEVALUE ( DimEquipment[equipment_code] ), "Pick a piece of equipment at the top.",
-			        [Waiting Alerts] > 0, __Nth & " warning in three years, and no repair order yet.",
-			        [Planned Alerts] > 0 && NOT ISBLANK ( [Last Warned Failure Day] ) && __Ahead > 0, "The repair is planned, " & FORMAT ( __Ahead, "0" ) & IF ( __Ahead = 1, " day", " days" ) & " ahead of when it failed in " & FORMAT ( [Last Warned Failure Year], "0" ) & ".",
-			        [Planned Alerts] > 0, "It is past a limit, and the repair is planned.",
-			        __All = 0, "Nothing is past a limit, and it hasn't failed in three years.",
-			        "Nothing is past a limit. Its " & IF ( __All = 1, "one failure", FORMAT ( __All, "0" ) & " failures" ) & " in three years cost " & FORMAT ( CALCULATE ( [Failure Cost], REMOVEFILTERS ( DimDate ) ), "$#,##0" ) & "."
+			        __N = 0, "It hasn't failed in three years.",
+			        __N = 1, "One failure in three years, for " & FORMAT ( [Failure Cost], "$#,##0" ) & ".",
+			        "Failed " & FORMAT ( __N, "0" ) & " times since " & FORMAT ( YEAR ( __First ), "0" ) & ", for " & FORMAT ( [Failure Cost], "$#,##0" ) & "."
 			    )
 		isHidden
 ```
 
 ### Equipment Detail
 
-Report text: what earlier warnings on this piece came to.
+Report text: whether its failures share a cause, and whether one came soon after a service.
 
 ```dax
-VAR __Failed = COALESCE ( CALCULATE ( [Failures After a Warning], REMOVEFILTERS ( DimDate ) ), 0 )
-			VAR __Early = COALESCE ( CALCULATE ( [Repaired on the Warning], REMOVEFILTERS ( DimDate ) ), 0 )
-			VAR __Late = [Last Warned Failure Cost]
-			VAR __Soon = [Last Early Cost]
+VAR __Pattern = [Cause Pattern]
+			VAR __Jobs = CALCULATETABLE ( VALUES ( FactWorkOrder[work_order_id] ), FactWorkOrder[is_planned] = FALSE () )
+			VAR __Gap = MINX ( __Jobs, [Service Gap] )
 			RETURN
-			    SWITCH (
-			        TRUE (),
-			        NOT HASONEVALUE ( DimEquipment[equipment_code] ) || __Failed + __Early = 0, "",
-			        __Failed = 1 && __Early = 1, "One warning was left until it failed and cost " & FORMAT ( __Late, "$#,##0" ) & ". One was repaired in time for " & FORMAT ( __Soon, "$#,##0" ) & ".",
-			        __Early = 0 && __Failed = 1, "Its last warning ended in a failure that cost " & FORMAT ( __Late, "$#,##0" ) & ".",
-			        __Failed = 0 && __Early = 1, "Its last warning was repaired in time for " & FORMAT ( __Soon, "$#,##0" ) & ".",
-			        __Early = 0, IF ( __Failed = 2, "Both", "All " & FORMAT ( __Failed, "0" ) ) & " earlier warnings ended in failure.",
-			        __Failed = 0, IF ( __Early = 2, "Both", "All " & FORMAT ( __Early, "0" ) ) & " earlier warnings were repaired in time.",
-			        FORMAT ( __Failed, "0" ) & " earlier" & IF ( __Failed = 1, " warning", " warnings" ) & " ended in failure, " & FORMAT ( __Early, "0" ) & IF ( __Early = 1, " was", " were" ) & " repaired in time."
+			    IF (
+			        HASONEVALUE ( DimEquipment[equipment_code] ) && [Failure Count] > 0,
+			        IF ( __Pattern = "", "", UPPER ( LEFT ( __Pattern, 1 ) ) & MID ( __Pattern, 2, 60 ) & ". " )
+			            & IF ( NOT ISBLANK ( __Gap ) && __Gap <= 30, IF ( [Failure Count] = 1, "It", "One" ) & " came " & FORMAT ( __Gap, "0" ) & IF ( __Gap = 1, " day", " days" ) & " after a service.", "" ),
+			        ""
 			    )
 		isHidden
 ```
@@ -3049,5 +3086,419 @@ VAR __Id = SELECTEDVALUE ( FactWorkOrder[work_order_id] )
 			        [Work Orders] > 0 && NOT ISBLANK ( __Id ),
 			        IF ( __Id >= 1000000, "WO" & FORMAT ( __Id - 1000000, "000000" ), FORMAT ( __Id, "0" ) )
 			    )
+		isHidden
+```
+
+### Failure Causes
+
+Different causes behind the failures in context.
+
+```dax
+COUNTROWS ( CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimFailureMode[root_cause] ), FactWorkOrder[is_planned] = FALSE () ) )
+```
+
+### Failed Pieces
+
+Pieces of equipment with at least one failure in context.
+
+```dax
+COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 0 ) )
+```
+
+### Repeat Pieces
+
+Pieces of equipment that failed more than once. Returns 0 when there is none.
+
+```dax
+COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 1 ) ), 0 )
+```
+
+### Repeat Cost
+
+What the pieces that failed more than once cost in failures.
+
+```dax
+SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 1 ), [Failure Cost] )
+```
+
+### Repeat Share
+
+Share of the cost of failures that comes from pieces that failed more than once.
+
+```dax
+DIVIDE ( [Repeat Cost], [Failure Cost] )
+```
+
+### Repeat Score
+
+Report helper: sorts pieces that failed more than once, most failures first, then the highest cost.
+
+```dax
+IF ( [Unplanned Failures] > 1, [Unplanned Failures] * 100000000 + [Failure Cost] )
+```
+
+### Top Repeat
+
+Report helper: the piece that failed most, and among those the costliest.
+
+```dax
+VAR __Rows = ADDCOLUMNS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 1 ), "@Score", [Repeat Score] )
+			RETURN
+			    MAXX ( TOPN ( 1, __Rows, [@Score], DESC, DimEquipment[equipment_code], ASC ), DimEquipment[equipment_code] )
+		isHidden
+```
+
+### Is Top Repeat
+
+Report helper: 1 for the six pieces at the top of the repeat list.
+
+```dax
+VAR __Mine = [Repeat Score]
+			RETURN
+			    IF ( NOT ISBLANK ( __Mine ) && COUNTROWS ( FILTER ( ALLSELECTED ( DimEquipment ), [Repeat Score] > __Mine ) ) < 6, 1 )
+```
+
+### Repeat Row Color
+
+Report formatting helper: tints the piece that failed most.
+
+```dax
+VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
+			RETURN
+			    IF ( SELECTEDVALUE ( DimEquipment[equipment_code] ) = __Top, "#f6e4df", "#ffffff" )
+		isHidden
+```
+
+### Repeat Cost Color
+
+Report formatting helper: red for the piece that failed most.
+
+```dax
+VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
+			RETURN
+			    IF ( SELECTEDVALUE ( DimEquipment[equipment_code] ) = __Top, "#b92b27", "#1f1712" )
+		isHidden
+```
+
+### Repeat Title
+
+Report text: how many pieces failed more than once.
+
+```dax
+SWITCH ( [Repeat Pieces], 0, "Nothing here has failed more than once", 1, "One piece has failed more than once", FORMAT ( [Repeat Pieces], "0" ) & " pieces have failed more than once" )
+		isHidden
+```
+
+### Failure Dots
+
+Report picture: one dot for each failure over the three years that end on the last day of data.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __From = EDATE ( __AsOf, -36 )
+			VAR __Span = DATEDIFF ( __From, __AsOf, DAY )
+			VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
+			VAR __Color = IF ( SELECTEDVALUE ( DimEquipment[equipment_code] ) = __Top, "%23b92b27", "%231f1712" )
+			VAR __Days = CALCULATETABLE ( VALUES ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE (), REMOVEFILTERS ( DimDate ) )
+			VAR __Dots =
+			    CONCATENATEX (
+			        __Days,
+			        "<circle cx='" & FORMAT ( 8 + 174 * DIVIDE ( DATEDIFF ( __From, FactWorkOrder[created_date], DAY ), __Span ), "0" ) & "' cy='12' r='5' fill='" & __Color & "'/>",
+			        "",
+			        FactWorkOrder[created_date], ASC
+			    )
+			RETURN
+			    IF (
+			        [Unplanned Failures] > 0,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='190' height='24' viewBox='0 0 190 24'><line x1='1' y1='12' x2='189' y2='12' stroke='%23d3c7ba' stroke-width='1.5'/>" & __Dots & "</svg>"
+			    )
+		isHidden
+		dataCategory: ImageUrl
+```
+
+### Week Label
+
+Report text: the seven days that end on the last day of data.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __From = __AsOf - 6
+			RETURN
+			    "Last week, " & FORMAT ( __From, "mmm d" ) & " to " & IF ( MONTH ( __From ) = MONTH ( __AsOf ), FORMAT ( DAY ( __AsOf ), "0" ), FORMAT ( __AsOf, "mmm d" ) )
+		isHidden
+```
+
+### Week Failures
+
+Failures in the last seven days of data. Returns 0 when there are none.
+
+```dax
+VAR __AsOf = [As Of Date]
+			RETURN
+			    COALESCE ( CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ) ), 0 )
+```
+
+### Week Failures Note
+
+Report text: the day of the last failure.
+
+```dax
+VAR __Last = CALCULATE ( MAX ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
+			RETURN
+			    IF ( ISBLANK ( __Last ), "none in three years", "last one " & FORMAT ( __Last, "mmm d" ) )
+		isHidden
+```
+
+### Week Repairs
+
+Repair orders opened in the last seven days of data. Leaves out preventive work.
+
+```dax
+VAR __AsOf = [As Of Date]
+			RETURN
+			    COALESCE ( CALCULATE ( [Work Orders], DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ), DimWorkType[work_type] <> "Preventive" ), 0 )
+```
+
+### Week Repairs Note
+
+Report text: the repair opened last week, when there is one.
+
+```dax
+VAR __AsOf = [As Of Date]
+			RETURN
+			    SWITCH (
+			        [Week Repairs],
+			        0, "none opened",
+			        1, CALCULATE ( MAX ( FactWorkOrder[title] ), DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ), DimWorkType[work_type] <> "Preventive", LEFT ( FactWorkOrder[title], 9 ) <> "Live demo" ),
+			        "opened last week"
+			    )
+		isHidden
+```
+
+### Week Opened
+
+Work orders opened in the last seven days of data.
+
+```dax
+VAR __AsOf = [As Of Date]
+			RETURN
+			    COALESCE ( CALCULATE ( [Work Orders], DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ) ), 0 )
+```
+
+### Week Closed
+
+Work orders finished in the last seven days of data.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __From = __AsOf - 6
+			RETURN
+			    COALESCE ( CALCULATE ( [Work Orders], REMOVEFILTERS ( DimDate ), FactWorkOrder[completed_date] >= __From && FactWorkOrder[completed_date] <= __AsOf ), 0 )
+```
+
+### Week Closed Note
+
+Report text: work orders opened in the same week.
+
+```dax
+FORMAT ( [Week Opened], "0" ) & " opened"
+		isHidden
+```
+
+### Cause Pattern
+
+Report text: whether the failures in context share a cause.
+
+```dax
+VAR __N = [Unplanned Failures]
+			VAR __Kinds = [Failure Causes]
+			RETURN
+			    SWITCH ( TRUE (), __N < 2, "", __Kinds = 1, "the same cause every time", __Kinds = __N, "a different cause each time", FORMAT ( __Kinds, "0" ) & " different causes" )
+		isHidden
+```
+
+### Failure Count
+
+Unplanned Failures, with 0 when there are none.
+
+```dax
+COALESCE ( [Unplanned Failures], 0 )
+```
+
+### Failure Count Note
+
+Report text: the day of the last failure.
+
+```dax
+VAR __Last = CALCULATE ( MAX ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
+			RETURN
+			    IF ( ISBLANK ( __Last ), "in three years", "last one " & FORMAT ( __Last, "mmm d, yyyy" ) )
+		isHidden
+```
+
+### Failure Cost Shown
+
+Failure Cost, with 0 when there are no failures.
+
+```dax
+COALESCE ( [Failure Cost], 0 )
+```
+
+### Repair Part Note
+
+Report text: how much of the cost of failures is repairs.
+
+```dax
+FORMAT ( COALESCE ( [Unplanned Cost], 0 ), "$#,##0" ) & " in repairs, the rest is hours down"
+		isHidden
+```
+
+### Failure Hours Shown
+
+Failure Hours, with 0 when there are none.
+
+```dax
+COALESCE ( [Failure Hours], 0 )
+```
+
+### Failure Hours Note
+
+Report text: what an hour down costs here.
+
+```dax
+"at " & [Hour Down Text] & " an hour"
+		isHidden
+```
+
+### Service Before
+
+For one failure: the day the last preventive job before it was finished.
+
+```dax
+VAR __Failed = CALCULATE ( MAX ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
+			VAR __Service =
+			    CALCULATE (
+			        MAX ( FactWorkOrder[completed_date] ),
+			        REMOVEFILTERS ( FactWorkOrder ),
+			        REMOVEFILTERS ( DimDate ),
+			        VALUES ( DimEquipment[equipment_code] ),
+			        DimWorkType[work_type] = "Preventive",
+			        FactWorkOrder[completed_date] <= __Failed
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( __Failed ), __Service )
+```
+
+### Service Gap
+
+For one failure: days from the last preventive job to the failure.
+
+```dax
+VAR __Failed = CALCULATE ( MAX ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
+			VAR __Service = [Service Before]
+			RETURN
+			    IF ( NOT ISBLANK ( __Service ), DATEDIFF ( __Service, __Failed, DAY ) )
+```
+
+### Service Text
+
+Report text, one failure: the last service before it, and how long before.
+
+```dax
+VAR __Gap = [Service Gap]
+			RETURN
+			    IF ( [Unplanned Failures] > 0, IF ( ISBLANK ( __Gap ), "None on record", FORMAT ( [Service Before], "mmm d, yyyy" ) & ", " & FORMAT ( __Gap, "0" ) & IF ( __Gap = 1, " day before", " days before" ) ) )
+		isHidden
+```
+
+### Failure Cost 3 Months Label
+
+Failure Cost 3 Months, with no label on a bar that is 0.
+
+```dax
+[Failure Cost 3 Months]
+```
+
+### Year Failures
+
+Failures in the year ending on the as-of day.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __First = CALCULATE ( MIN ( FactReadingDay[date] ), REMOVEFILTERS () )
+			VAR __Year = SELECTEDVALUE ( DimDate[year] )
+			VAR __End = EDATE ( __AsOf, 12 * ( __Year - YEAR ( __AsOf ) ) )
+			VAR __Start = EDATE ( __End, -12 )
+			RETURN
+			    IF ( NOT ISBLANK ( __Year ) && __End <= __AsOf && __Start >= __First, CALCULATE ( [Unplanned Failures], REMOVEFILTERS ( DimDate ), DimDate[date] > __Start && DimDate[date] <= __End ) )
+```
+
+### Week Change
+
+Report text, one repair order: whether it was opened or closed last week.
+
+```dax
+VAR __AsOf = [As Of Date]
+			VAR __From = __AsOf - 6
+			VAR __Closed = CALCULATE ( [Work Orders], DimWorkType[work_type] <> "Preventive", FactWorkOrder[completed_date] >= __From && FactWorkOrder[completed_date] <= __AsOf )
+			VAR __Opened = CALCULATE ( [Work Orders], DimWorkType[work_type] <> "Preventive", FactWorkOrder[created_date] >= __From && FactWorkOrder[created_date] <= __AsOf )
+			RETURN
+			    SWITCH ( TRUE (), __Closed > 0, "Closed", __Opened > 0, "Opened" )
+		isHidden
+```
+
+### Setting Not Offered
+
+Report helper: an empty value for the settings this page no longer shows, so a save leaves them as they are.
+
+```dax
+""
+		isHidden
+```
+
+### Cost per Failure
+
+Average cost of a failure, repair and hours down.
+
+```dax
+DIVIDE ( [Failure Cost], [Unplanned Failures] )
+```
+
+### Cost per Failure Note
+
+Report text: what the average is made of.
+
+```dax
+IF ( [Unplanned Failures] > 0, FORMAT ( DIVIDE ( [Unplanned Cost], [Unplanned Failures] ), "$#,##0" ) & " repair and " & FORMAT ( DIVIDE ( [Failure Hours], [Unplanned Failures] ), "0" ) & " hours down", "" )
+		isHidden
+```
+
+### Top Repeat Label
+
+Report text: the piece that failed most.
+
+```dax
+IF ( ISBLANK ( [Top Repeat] ), "No repeat failures", [Step One] & ", all failures" )
+		isHidden
+```
+
+### Top Repeat Cost
+
+What the failures of the piece that failed most cost.
+
+```dax
+VAR __Top = [Top Repeat]
+			RETURN
+			    IF ( ISBLANK ( __Top ), 0, CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
+```
+
+### Top Repeat Note
+
+Report text: how much of that is repairs.
+
+```dax
+VAR __Top = [Top Repeat]
+			RETURN
+			    IF ( ISBLANK ( __Top ), "", CALCULATE ( [Repair Part Note], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 ```

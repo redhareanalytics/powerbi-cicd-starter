@@ -67,15 +67,15 @@
                                       "Source": "m"
                                     }
                                   },
-                                  "Property": "Failures Detail"
+                                  "Property": "Failures End"
                                 },
-                                "Name": "_Measures.Failures Detail"
+                                "Name": "_Measures.Failures End"
                               }
                             ]
                           }
                         }
                       },
-                      "Property": "_Measures.Failures Detail"
+                      "Property": "_Measures.Failures End"
                     }
                   },
                   "IncludeAllTypes": 1

@@ -67,15 +67,15 @@
                                       "Source": "m"
                                     }
                                   },
-                                  "Property": "Order Note"
+                                  "Property": "Failure Hours Note"
                                 },
-                                "Name": "_Measures.Order Note"
+                                "Name": "_Measures.Failure Hours Note"
                               }
                             ]
                           }
                         }
                       },
-                      "Property": "_Measures.Order Note"
+                      "Property": "_Measures.Failure Hours Note"
                     }
                   },
                   "IncludeAllTypes": 1

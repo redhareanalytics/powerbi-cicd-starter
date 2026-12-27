@@ -4,10 +4,10 @@
   "position": {
     "x": 408,
     "y": 161,
-    "z": 27000,
+    "z": 26000,
     "width": 254,
     "height": 20,
-    "tabOrder": 27000
+    "tabOrder": 26000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Days past the limit",
+                    "value": "Cost of failures",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#5a4b3e",

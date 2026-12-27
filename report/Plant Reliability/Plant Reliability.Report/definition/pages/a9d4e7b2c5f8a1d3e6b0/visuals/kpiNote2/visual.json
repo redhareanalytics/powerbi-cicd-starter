@@ -3,11 +3,11 @@
   "name": "kpiNote2",
   "position": {
     "x": 506,
-    "y": 481,
-    "z": 27000,
+    "y": 387,
+    "z": 24000,
     "width": 352,
     "height": 20,
-    "tabOrder": 27000
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "textbox",
@@ -67,15 +67,15 @@
                                       "Source": "m"
                                     }
                                   },
-                                  "Property": "Effect Failure Note"
+                                  "Property": "Top Repeat Note"
                                 },
-                                "Name": "_Measures.Effect Failure Note"
+                                "Name": "_Measures.Top Repeat Note"
                               }
                             ]
                           }
                         }
                       },
-                      "Property": "_Measures.Effect Failure Note"
+                      "Property": "_Measures.Top Repeat Note"
                     }
                   },
                   "IncludeAllTypes": 1

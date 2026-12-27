@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Order Value"
+                  "Property": "Failure Hours Shown"
                 }
               },
-              "queryRef": "_Measures.Order Value",
-              "nativeQueryRef": "Order Value"
+              "queryRef": "_Measures.Failure Hours Shown",
+              "nativeQueryRef": "Failure Hours Shown"
             }
           ]
         }
@@ -48,13 +48,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Order Color"
+                    "Literal": {
+                      "Value": "'#1f1712'"
                     }
                   }
                 }

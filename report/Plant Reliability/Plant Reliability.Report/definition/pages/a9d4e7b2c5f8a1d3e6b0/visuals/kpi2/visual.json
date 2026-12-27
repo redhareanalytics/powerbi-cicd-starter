@@ -3,11 +3,11 @@
   "name": "kpi2",
   "position": {
     "x": 506,
-    "y": 438,
-    "z": 25000,
+    "y": 344,
+    "z": 22000,
     "width": 352,
     "height": 42,
-    "tabOrder": 25000
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Average Failure Cost"
+                  "Property": "Top Repeat Cost"
                 }
               },
-              "queryRef": "_Measures.Average Failure Cost",
-              "nativeQueryRef": "Average Failure Cost"
+              "queryRef": "_Measures.Top Repeat Cost",
+              "nativeQueryRef": "Top Repeat Cost"
             }
           ]
         }

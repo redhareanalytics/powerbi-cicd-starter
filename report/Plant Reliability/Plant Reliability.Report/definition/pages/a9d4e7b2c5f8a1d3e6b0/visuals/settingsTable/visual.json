@@ -6,7 +6,7 @@
     "y": 84,
     "z": 11000,
     "width": 664,
-    "height": 330,
+    "height": 236,
     "tabOrder": 11000
   },
   "visual": {
@@ -53,57 +53,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Risk Score"
-                }
-              },
-              "queryRef": "_Measures.Risk Score",
-              "nativeQueryRef": "Risk Score",
-              "displayName": "Risk"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Setting High Risk Score"
-                }
-              },
-              "queryRef": "_Measures.Setting High Risk Score",
-              "nativeQueryRef": "Setting High Risk Score",
-              "displayName": "Limit"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "Criticality"
                 }
               },
               "queryRef": "_Measures.Criticality",
               "nativeQueryRef": "Criticality",
               "displayName": "Criticality"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Alert Limit Text"
-                }
-              },
-              "queryRef": "_Measures.Alert Limit Text",
-              "nativeQueryRef": "Alert Limit Text",
-              "displayName": "Alert limit"
             },
             {
               "field": {
@@ -133,7 +88,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Risk Score"
+                "Property": "Criticality"
               }
             },
             "direction": "Descending"
@@ -351,36 +306,6 @@
               }
             }
           }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Risk Ink"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "_Measures.Risk Score"
-          }
         }
       ],
       "columnWidth": [
@@ -389,7 +314,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "57D"
+                  "Value": "92D"
                 }
               }
             }
@@ -403,7 +328,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "163D"
+                  "Value": "298D"
                 }
               }
             }
@@ -417,35 +342,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "41D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Risk Score"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "41D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Setting High Risk Score"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "73D"
+                  "Value": "114D"
                 }
               }
             }
@@ -459,21 +356,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "171D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Alert Limit Text"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "73D"
+                  "Value": "114D"
                 }
               }
             }

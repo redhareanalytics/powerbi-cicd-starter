@@ -3,11 +3,11 @@
   "name": "kpiLabel2",
   "position": {
     "x": 506,
-    "y": 429,
-    "z": 26000,
+    "y": 335,
+    "z": 23000,
     "width": 352,
     "height": 20,
-    "tabOrder": 26000
+    "tabOrder": 23000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,15 @@
               {
                 "textRuns": [
                   {
-                    "value": "A failure after a warning, on average",
+                    "value": {
+                      "propertyIdentifier": {
+                        "objectName": "values",
+                        "propertyName": "expr"
+                      },
+                      "selector": {
+                        "id": "v0"
+                      }
+                    },
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#5a4b3e",
@@ -29,6 +37,54 @@
                 ]
               }
             ]
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "expr": {
+              "expr": {
+                "Min": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "Subquery": {
+                          "Query": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "m",
+                                "Entity": "_Measures",
+                                "Type": 0
+                              }
+                            ],
+                            "Select": [
+                              {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Source": "m"
+                                    }
+                                  },
+                                  "Property": "Top Repeat Label"
+                                },
+                                "Name": "_Measures.Top Repeat Label"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      "Property": "_Measures.Top Repeat Label"
+                    }
+                  },
+                  "IncludeAllTypes": 1
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "v0"
           }
         }
       ]

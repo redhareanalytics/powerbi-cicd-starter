@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Days past the limit",
+                    "value": "Cost of failures",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#5a4b3e",

@@ -67,15 +67,15 @@
                                       "Source": "m"
                                     }
                                   },
-                                  "Property": "Reading Note"
+                                  "Property": "Failure Count Note"
                                 },
-                                "Name": "_Measures.Reading Note"
+                                "Name": "_Measures.Failure Count Note"
                               }
                             ]
                           }
                         }
                       },
-                      "Property": "_Measures.Reading Note"
+                      "Property": "_Measures.Failure Count Note"
                     }
                   },
                   "IncludeAllTypes": 1

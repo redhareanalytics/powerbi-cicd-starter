@@ -3,11 +3,11 @@
   "name": "kpiLabel3",
   "position": {
     "x": 898,
-    "y": 429,
-    "z": 30000,
+    "y": 335,
+    "z": 27000,
     "width": 352,
     "height": 20,
-    "tabOrder": 30000
+    "tabOrder": 27000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "A repair on the warning, on average",
+                    "value": "One failure, on average",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#5a4b3e",

@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Days Past Value"
+                  "Property": "Failure Cost Shown"
                 }
               },
-              "queryRef": "_Measures.Days Past Value",
-              "nativeQueryRef": "Days Past Value"
+              "queryRef": "_Measures.Failure Cost Shown",
+              "nativeQueryRef": "Failure Cost Shown"
             }
           ]
         }

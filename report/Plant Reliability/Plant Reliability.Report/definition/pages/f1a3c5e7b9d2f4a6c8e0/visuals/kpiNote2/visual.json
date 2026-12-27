@@ -67,15 +67,15 @@
                                       "Source": "m"
                                     }
                                   },
-                                  "Property": "Days Past Note"
+                                  "Property": "Repair Part Note"
                                 },
-                                "Name": "_Measures.Days Past Note"
+                                "Name": "_Measures.Repair Part Note"
                               }
                             ]
                           }
                         }
                       },
-                      "Property": "_Measures.Days Past Note"
+                      "Property": "_Measures.Repair Part Note"
                     }
                   },
                   "IncludeAllTypes": 1

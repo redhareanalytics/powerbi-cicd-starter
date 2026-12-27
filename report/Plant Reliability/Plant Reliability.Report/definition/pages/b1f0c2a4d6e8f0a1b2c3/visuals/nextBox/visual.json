@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "nextBox",
   "position": {
-    "x": 836,
-    "y": 222,
-    "z": 37000,
-    "width": 428,
-    "height": 482,
-    "tabOrder": 37000
+    "x": 872,
+    "y": 224,
+    "z": 39000,
+    "width": 392,
+    "height": 480,
+    "tabOrder": 39000
   },
   "visual": {
     "visualType": "textbox",
