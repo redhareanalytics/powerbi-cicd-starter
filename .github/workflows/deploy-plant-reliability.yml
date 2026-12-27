@@ -222,4 +222,6 @@ jobs:
         run: |
           python3 -m pip install --upgrade pip
           python3 -m pip install "fabric-cicd==1.6.0"
+          python3 -u scripts/model_connections.py before "${REPORT}" "${RUNNER_TEMP}/connections.json" || true
           python3 -u scripts/deploy_report.py "${REPORT}"
+          python3 -u scripts/model_connections.py after "${REPORT}" "${RUNNER_TEMP}/connections.json" || true

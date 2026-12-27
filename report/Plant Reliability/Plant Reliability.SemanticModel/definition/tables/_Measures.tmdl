@@ -2092,8 +2092,16 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: fafe0835-67de-566a-aef6-5fb70611f7f9
 
-	/// Report text: how many pieces failed more than once.
-	measure 'Repeat Title' = SWITCH ( [Repeat Pieces], 0, "Nothing here has failed more than once", 1, "One piece has failed more than once", FORMAT ( [Repeat Pieces], "0" ) & " pieces have failed more than once" )
+	/// Report text: how many pieces failed more than once, and how many of them the list shows. Counts past the list's own six-row filter.
+	measure 'Repeat Title' =
+			VAR __All = CALCULATE ( [Repeat Pieces], REMOVEFILTERS ( DimEquipment[equipment_code] ), REMOVEFILTERS ( DimEquipment[equipment_name] ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        __All = 0, "Nothing here has failed more than once",
+			        __All = 1, "One piece has failed more than once",
+			        FORMAT ( __All, "0" ) & " pieces have failed more than once" & IF ( __All > 6, ". Here are the top 6." )
+			    )
 		isHidden
 		displayFolder: Story
 		lineageTag: 1ab45446-7d8b-5a82-9d64-31a317457262
@@ -2357,6 +2365,19 @@ table _Measures
 		isHidden
 		displayFolder: Story
 		lineageTag: 1df86a4c-19da-540b-9284-68f53aaa82c2
+
+	/// Report text, one saved change: who saved it, as a first name. The page never shows an email address.
+	measure 'Changed By Name' =
+			VAR __Email = SELECTEDVALUE ( SettingHistory[changed_by] )
+			VAR __At = SEARCH ( "@", __Email, 1, 0 )
+			VAR __User = SUBSTITUTE ( IF ( __At > 0, LEFT ( __Email, __At - 1 ), __Email ), ".", " " )
+			VAR __Space = SEARCH ( " ", __User, 1, 0 )
+			VAR __First = IF ( __Space > 0, LEFT ( __User, __Space - 1 ), __User )
+			RETURN
+			    IF ( NOT ISBLANK ( __Email ), UPPER ( LEFT ( __First, 1 ) ) & MID ( __First, 2, 100 ) )
+		isHidden
+		displayFolder: Story
+		lineageTag: 6150790c-25fb-59d9-b1a9-96791f66692e
 
 	column Value
 		dataType: int64

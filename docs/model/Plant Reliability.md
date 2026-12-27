@@ -630,7 +630,7 @@ Measures for the whole-plant reliability report.
 | Is Top Repeat | _Measures | Failures | 0 | Report helper: 1 for the six pieces at the top of the repeat list. |
 | Repeat Row Color | _Measures | Formatting |  | Report formatting helper: tints the piece that failed most. |
 | Repeat Cost Color | _Measures | Formatting |  | Report formatting helper: red for the piece that failed most. |
-| Repeat Title | _Measures | Story |  | Report text: how many pieces failed more than once. |
+| Repeat Title | _Measures | Story |  | Report text: how many pieces failed more than once, and how many of them the list shows. Counts past the list's own six-row filter. |
 | Failure Dots | _Measures | Story |  | Report picture: one dot for each failure over the three years that end on the last day of data. |
 | Week Label | _Measures | Story |  | Report text: the seven days that end on the last day of data. |
 | Week Failures | _Measures | Failures | #,##0 | Failures in the last seven days of data. Returns 0 when there are none. |
@@ -659,6 +659,7 @@ Measures for the whole-plant reliability report.
 | Top Repeat Label | _Measures | Story |  | Report text: the piece that failed most. |
 | Top Repeat Cost | _Measures | Failures | $#,##0 | What the failures of the piece that failed most cost. |
 | Top Repeat Note | _Measures | Story |  | Report text: how much of that is repairs. |
+| Changed By Name | _Measures | Story |  | Report text, one saved change: who saved it, as a first name. The page never shows an email address. |
 
 ## Measure expressions
 
@@ -3182,10 +3183,17 @@ VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
 
 ### Repeat Title
 
-Report text: how many pieces failed more than once.
+Report text: how many pieces failed more than once, and how many of them the list shows. Counts past the list's own six-row filter.
 
 ```dax
-SWITCH ( [Repeat Pieces], 0, "Nothing here has failed more than once", 1, "One piece has failed more than once", FORMAT ( [Repeat Pieces], "0" ) & " pieces have failed more than once" )
+VAR __All = CALCULATE ( [Repeat Pieces], REMOVEFILTERS ( DimEquipment[equipment_code] ), REMOVEFILTERS ( DimEquipment[equipment_name] ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        __All = 0, "Nothing here has failed more than once",
+			        __All = 1, "One piece has failed more than once",
+			        FORMAT ( __All, "0" ) & " pieces have failed more than once" & IF ( __All > 6, ". Here are the top 6." )
+			    )
 		isHidden
 ```
 
@@ -3500,5 +3508,20 @@ Report text: how much of that is repairs.
 VAR __Top = [Top Repeat]
 			RETURN
 			    IF ( ISBLANK ( __Top ), "", CALCULATE ( [Repair Part Note], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
+		isHidden
+```
+
+### Changed By Name
+
+Report text, one saved change: who saved it, as a first name. The page never shows an email address.
+
+```dax
+VAR __Email = SELECTEDVALUE ( SettingHistory[changed_by] )
+			VAR __At = SEARCH ( "@", __Email, 1, 0 )
+			VAR __User = SUBSTITUTE ( IF ( __At > 0, LEFT ( __Email, __At - 1 ), __Email ), ".", " " )
+			VAR __Space = SEARCH ( " ", __User, 1, 0 )
+			VAR __First = IF ( __Space > 0, LEFT ( __User, __Space - 1 ), __User )
+			RETURN
+			    IF ( NOT ISBLANK ( __Email ), UPPER ( LEFT ( __First, 1 ) ) & MID ( __First, 2, 100 ) )
 		isHidden
 ```
