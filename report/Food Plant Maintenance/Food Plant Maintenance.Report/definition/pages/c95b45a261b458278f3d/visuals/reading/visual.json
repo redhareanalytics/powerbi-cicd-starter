@@ -611,6 +611,13 @@
                   "Property": "Reading Title"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

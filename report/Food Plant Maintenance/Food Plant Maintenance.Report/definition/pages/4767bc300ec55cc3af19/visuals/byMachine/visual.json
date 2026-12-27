@@ -740,6 +740,13 @@
                   "Value": "'What each machine cost'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

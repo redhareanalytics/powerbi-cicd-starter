@@ -506,6 +506,13 @@
                   "Value": "'Breakdown cost by line, 12 months'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

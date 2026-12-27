@@ -701,6 +701,13 @@
                   "Value": "'Done on time, by month'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

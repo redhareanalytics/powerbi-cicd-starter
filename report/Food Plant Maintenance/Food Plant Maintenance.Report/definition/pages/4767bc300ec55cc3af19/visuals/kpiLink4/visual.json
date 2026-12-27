@@ -201,6 +201,13 @@
                   "Value": "'Open Spare parts'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

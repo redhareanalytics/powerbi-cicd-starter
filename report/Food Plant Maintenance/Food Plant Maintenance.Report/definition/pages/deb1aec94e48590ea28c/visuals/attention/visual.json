@@ -987,6 +987,13 @@
                   "Value": "'Needs your attention first'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

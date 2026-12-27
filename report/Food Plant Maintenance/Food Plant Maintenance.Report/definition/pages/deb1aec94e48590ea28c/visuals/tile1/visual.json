@@ -201,6 +201,13 @@
                   "Value": "'Open Roll mixer'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

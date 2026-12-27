@@ -740,6 +740,13 @@
                   "Value": "'The same failures keep coming back'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

@@ -201,6 +201,13 @@
                   "Value": "'Open Breakdowns'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

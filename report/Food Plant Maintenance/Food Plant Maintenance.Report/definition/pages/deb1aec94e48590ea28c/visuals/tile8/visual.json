@@ -201,6 +201,13 @@
                   "Value": "'Open Cookie mixer'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

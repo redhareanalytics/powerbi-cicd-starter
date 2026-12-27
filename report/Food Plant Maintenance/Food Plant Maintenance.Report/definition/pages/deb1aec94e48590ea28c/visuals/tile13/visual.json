@@ -201,6 +201,13 @@
                   "Value": "'Open Metal detector 2'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

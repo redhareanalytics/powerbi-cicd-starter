@@ -727,6 +727,13 @@
                   "Value": "'Money sitting on the shelf'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

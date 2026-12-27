@@ -276,6 +276,13 @@
                   "Value": "'Red Hare Analytics'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

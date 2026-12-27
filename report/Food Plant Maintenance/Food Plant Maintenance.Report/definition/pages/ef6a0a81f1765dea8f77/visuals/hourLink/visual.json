@@ -201,6 +201,13 @@
                   "Value": "'Change what a line hour costs'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

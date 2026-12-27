@@ -201,6 +201,13 @@
                   "Value": "'Open Steam boiler'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

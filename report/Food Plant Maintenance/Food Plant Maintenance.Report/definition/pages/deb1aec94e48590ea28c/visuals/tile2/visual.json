@@ -201,6 +201,13 @@
                   "Value": "'Open Dough divider'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

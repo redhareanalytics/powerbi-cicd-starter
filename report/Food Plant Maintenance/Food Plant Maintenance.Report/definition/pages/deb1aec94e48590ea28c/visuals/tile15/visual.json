@@ -201,6 +201,13 @@
                   "Value": "'Open Air compressor'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

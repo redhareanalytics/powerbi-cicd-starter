@@ -580,6 +580,13 @@
                   "Value": "'Used most in 12 months'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

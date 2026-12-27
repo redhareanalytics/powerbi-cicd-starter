@@ -913,6 +913,13 @@
                   "Value": "'Every machine, by health'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

@@ -201,6 +201,13 @@
                   "Value": "'Open Upkeep'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

@@ -201,6 +201,13 @@
                   "Value": "'Open Cookie oven'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

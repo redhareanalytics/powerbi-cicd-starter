@@ -757,6 +757,13 @@
                   "Value": "'Spare parts for it'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

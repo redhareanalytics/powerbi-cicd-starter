@@ -201,6 +201,13 @@
                   "Value": "'Open Cookie wrapper'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }

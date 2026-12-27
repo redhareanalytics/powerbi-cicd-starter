@@ -677,6 +677,13 @@
                   "Value": "'Due in the next two weeks'"
                 }
               }
+            },
+            "keepLayerOrder": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
