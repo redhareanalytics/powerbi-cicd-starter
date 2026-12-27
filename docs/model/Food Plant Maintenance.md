@@ -1818,7 +1818,7 @@ SWITCH ( [Machines Without an Order], 0, "Every machine that needs action has a 
 Report text: the line under the work orders headline.
 
 ```dax
-[Late Orders] & " of the " & [Open Orders] & " open orders " & IF ( [Late Orders] = 1, "is", "are" ) & " late, and " & SWITCH ( [Late Orders Waiting on a Part], 0, "none of those is", 1, "1 of those is", [Late Orders Waiting on a Part] & " of those are" ) & " waiting on a part."
+[Late Orders] & " of the " & [Open Orders] & " open orders " & IF ( [Late Orders] = 1, "is", "are" ) & " late, and " & SWITCH ( TRUE (), [Late Orders] = 1, IF ( [Late Orders Waiting on a Part] = 1, "it is", "it is not" ), [Late Orders Waiting on a Part] = 0, "none of them is", [Late Orders Waiting on a Part] = 1, "1 of those is", [Late Orders Waiting on a Part] & " of those are" ) & " waiting on a part."
 		isHidden
 ```
 

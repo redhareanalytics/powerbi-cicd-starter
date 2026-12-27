@@ -1035,7 +1035,7 @@ table _Measures
 		lineageTag: 6e177bff-aa32-5833-b04e-a1625cf523a7
 
 	/// Report text: the line under the work orders headline.
-	measure 'Orders Detail' = [Late Orders] & " of the " & [Open Orders] & " open orders " & IF ( [Late Orders] = 1, "is", "are" ) & " late, and " & SWITCH ( [Late Orders Waiting on a Part], 0, "none of those is", 1, "1 of those is", [Late Orders Waiting on a Part] & " of those are" ) & " waiting on a part."
+	measure 'Orders Detail' = [Late Orders] & " of the " & [Open Orders] & " open orders " & IF ( [Late Orders] = 1, "is", "are" ) & " late, and " & SWITCH ( TRUE (), [Late Orders] = 1, IF ( [Late Orders Waiting on a Part] = 1, "it is", "it is not" ), [Late Orders Waiting on a Part] = 0, "none of them is", [Late Orders Waiting on a Part] = 1, "1 of those is", [Late Orders Waiting on a Part] & " of those are" ) & " waiting on a part."
 		isHidden
 		displayFolder: Story
 		lineageTag: ae2a567b-83fd-5344-91c0-4e84c5652b62
