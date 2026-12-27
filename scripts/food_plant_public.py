@@ -27,7 +27,7 @@ import food_plant as private
 import metal_shop as shared
 import metal_shop_public as tools
 
-RELEASE = 2  # raise by one to publish the public copy again
+RELEASE = 3  # raise by one to publish the public copy again
 
 SOURCE = "Food Plant Maintenance"
 PUBLIC = "Food Plant Maintenance Public"
