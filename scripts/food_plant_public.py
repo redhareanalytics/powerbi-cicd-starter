@@ -6,8 +6,8 @@ So this copy holds the made-up sample files itself and connects to nothing: ther
 is no address or sign-in in it. The build stops when it finds anything else that
 must not be public. All of its data is already in data/sample/food-plant.
 
-Nothing here is edited by hand: change report/Food Plant Maintenance and build again.
-No workflow runs the publish steps yet.
+Nothing here is edited by hand: change report/Food Plant Maintenance, then raise
+RELEASE below to publish the public copy again.
 
   food_plant_public.py build out   write the copy to out/
   food_plant_public.py publish     publish it next to the private report (this doesn't make a public link)
@@ -26,6 +26,8 @@ from pathlib import Path
 import food_plant as private
 import metal_shop as shared
 import metal_shop_public as tools
+
+RELEASE = 1  # raise by one to publish the public copy again
 
 SOURCE = "Food Plant Maintenance"
 PUBLIC = "Food Plant Maintenance Public"
@@ -83,7 +85,7 @@ def publish(group: str) -> None:
                                           token_credential=AzureCliCredential(), environment="food-plant"))
     finally:
         shutil.rmtree(copy.parent, ignore_errors=True)
-    print(f"Published {PUBLIC}.")
+    print(f"Published {PUBLIC}, release {RELEASE}.")
 
 
 def check(group: str) -> None:
