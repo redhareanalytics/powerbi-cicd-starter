@@ -763,7 +763,7 @@ table _Measures
 			VAR __Rolls = [Roll Line Hour]
 			VAR __Cookies = [Cookie Line Hour]
 			RETURN
-			    IF ( __Rolls = __Cookies, FORMAT ( __Rolls, "$#,##0" ), "Rolls " & FORMAT ( __Rolls, "$#,##0" ) & ", cookies " & FORMAT ( __Cookies, "$#,##0" ) )
+			    IF ( __Rolls = __Cookies, FORMAT ( __Rolls, "$#,##0" ), FORMAT ( MIN ( __Rolls, __Cookies ), "$#,##0" ) & " to " & FORMAT ( MAX ( __Rolls, __Cookies ), "$#,##0" ) )
 		isHidden
 		displayFolder: Settings
 		lineageTag: 4c923ffd-7f79-5225-8525-b1b6400f0aa7

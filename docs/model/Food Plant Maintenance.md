@@ -1485,7 +1485,7 @@ Report text: what a line hour costs.
 VAR __Rolls = [Roll Line Hour]
 			VAR __Cookies = [Cookie Line Hour]
 			RETURN
-			    IF ( __Rolls = __Cookies, FORMAT ( __Rolls, "$#,##0" ), "Rolls " & FORMAT ( __Rolls, "$#,##0" ) & ", cookies " & FORMAT ( __Cookies, "$#,##0" ) )
+			    IF ( __Rolls = __Cookies, FORMAT ( __Rolls, "$#,##0" ), FORMAT ( MIN ( __Rolls, __Cookies ), "$#,##0" ) & " to " & FORMAT ( MAX ( __Rolls, __Cookies ), "$#,##0" ) )
 		isHidden
 ```
 
