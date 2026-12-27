@@ -4,13 +4,13 @@
   "position": {
     "x": 100,
     "y": 160,
-    "z": 25000,
+    "z": 27000,
     "width": 690,
     "height": 262,
-    "tabOrder": 25000
+    "tabOrder": 27000
   },
   "visual": {
-    "visualType": "lineClusteredColumnComboChart",
+    "visualType": "lineStackedColumnComboChart",
     "query": {
       "queryState": {
         "Category": {
@@ -43,12 +43,27 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Done on Time %"
+                  "Property": "Done on Time Earlier"
                 }
               },
-              "queryRef": "_Measures.Done on Time %",
-              "nativeQueryRef": "Done on Time %",
+              "queryRef": "_Measures.Done on Time Earlier",
+              "nativeQueryRef": "Done on Time Earlier",
               "displayName": "Done on time"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Done on Time Latest"
+                }
+              },
+              "queryRef": "_Measures.Done on Time Latest",
+              "nativeQueryRef": "Done on Time Latest",
+              "displayName": "Latest month"
             }
           ]
         },
@@ -106,6 +121,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Done on Time Earlier"
           }
         },
         {
@@ -114,13 +132,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Done on Time Color"
+                    "Literal": {
+                      "Value": "'#b92b27'"
                     }
                   }
                 }
@@ -128,14 +141,7 @@
             }
           },
           "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "_Measures.Done on Time %"
+            "metadata": "_Measures.Done on Time Latest"
           }
         },
         {
@@ -370,7 +376,32 @@
                   "Value": "0L"
                 }
               }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'InsideCenter'"
+                }
+              }
             }
+          }
+        },
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#ffffff'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Done on Time Latest"
           }
         },
         {
@@ -564,47 +595,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "background": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#ffffff'"
-                    }
-                  }
-                }
-              }
-            },
-            "border": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#dcd7cf'"
-                    }
-                  }
-                }
-              }
-            },
-            "foreground": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#5a4b3e'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }

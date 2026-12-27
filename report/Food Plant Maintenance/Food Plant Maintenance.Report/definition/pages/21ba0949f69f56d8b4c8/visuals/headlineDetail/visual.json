@@ -4,10 +4,10 @@
   "position": {
     "x": 116,
     "y": 121,
-    "z": 24000,
+    "z": 26000,
     "width": 1130,
     "height": 24,
-    "tabOrder": 24000
+    "tabOrder": 26000
   },
   "visual": {
     "visualType": "textbox",
@@ -67,15 +67,15 @@
                                       "Source": "m"
                                     }
                                   },
-                                  "Property": "Healthy Note"
+                                  "Property": "Equipment Detail"
                                 },
-                                "Name": "_Measures.Healthy Note"
+                                "Name": "_Measures.Equipment Detail"
                               }
                             ]
                           }
                         }
                       },
-                      "Property": "_Measures.Healthy Note"
+                      "Property": "_Measures.Equipment Detail"
                     }
                   },
                   "IncludeAllTypes": 1

@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cost of waiting'"
+                  "Value": "' '"
                 }
               }
             },
@@ -95,7 +95,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cost of waiting'"
+                  "Value": "' '"
                 }
               }
             },

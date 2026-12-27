@@ -20,7 +20,7 @@ table RollHour
 		mode: import
 		source =
 				let
-				    Steps = List.Transform({0..56}, each 100 + _ * 25),
+				    Steps = List.Transform({0..28}, each 100 + _ * 50),
 				    Rows = Table.FromList(Steps, Splitter.SplitByNothing(), {"Roll line hour"}),
 				    Typed = Table.TransformColumnTypes(Rows, {{"Roll line hour", Int64.Type}}, "en-US")
 				in

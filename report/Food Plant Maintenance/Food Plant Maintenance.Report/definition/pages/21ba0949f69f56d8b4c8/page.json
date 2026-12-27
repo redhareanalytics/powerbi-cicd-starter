@@ -54,5 +54,82 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "list",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "list",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "list",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "list",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "list",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "matters",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "matters",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "matters",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "matters",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "matters",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byLine",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byLine",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byLine",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byLine",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "byLine",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    }
+  ]
 }

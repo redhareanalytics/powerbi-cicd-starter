@@ -4,10 +4,10 @@
   "position": {
     "x": 888,
     "y": 160,
-    "z": 27000,
+    "z": 29000,
     "width": 376,
     "height": 302,
-    "tabOrder": 27000
+    "tabOrder": 29000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -446,7 +446,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "74D"
+                  "Value": "92D"
                 }
               }
             }
@@ -460,7 +460,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "86D"
+                  "Value": "82D"
                 }
               }
             }
@@ -666,47 +666,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "background": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#ffffff'"
-                    }
-                  }
-                }
-              }
-            },
-            "border": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#dcd7cf'"
-                    }
-                  }
-                }
-              }
-            },
-            "foreground": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#5a4b3e'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }

@@ -4,10 +4,10 @@
   "position": {
     "x": 592,
     "y": 258,
-    "z": 46000,
+    "z": 48000,
     "width": 132,
     "height": 28,
-    "tabOrder": 46000
+    "tabOrder": 48000
   },
   "visual": {
     "visualType": "actionButton",
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See this machine'"
+                  "Value": "'Click a machine'"
                 }
               }
             },

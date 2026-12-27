@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "tile13",
   "position": {
-    "x": 946,
-    "y": 570,
-    "z": 71000,
+    "x": 947,
+    "y": 597,
+    "z": 75000,
     "width": 144,
-    "height": 54,
-    "tabOrder": 71000
+    "height": 46,
+    "tabOrder": 75000
   },
   "visual": {
     "visualType": "actionButton",

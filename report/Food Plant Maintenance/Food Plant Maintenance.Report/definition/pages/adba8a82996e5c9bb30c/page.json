@@ -54,5 +54,107 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "onTime",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "onTime",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "onTime",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "onTime",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "onTime",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "safety",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "safety",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "safety",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "safety",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "safety",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "late",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "late",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "late",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "late",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "late",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "next",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "next",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "next",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "next",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "next",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    }
+  ]
 }

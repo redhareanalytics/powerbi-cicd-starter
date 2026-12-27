@@ -20,7 +20,7 @@ table CookieHour
 		mode: import
 		source =
 				let
-				    Steps = List.Transform({0..56}, each 100 + _ * 25),
+				    Steps = List.Transform({0..28}, each 100 + _ * 50),
 				    Rows = Table.FromList(Steps, Splitter.SplitByNothing(), {"Cookie line hour"}),
 				    Typed = Table.TransformColumnTypes(Rows, {{"Cookie line hour", Int64.Type}}, "en-US")
 				in

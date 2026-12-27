@@ -54,5 +54,82 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "open",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "open",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "open",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "open",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "open",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "need",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "need",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "need",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "need",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "need",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "who",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "who",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "who",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "who",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "who",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    }
+  ]
 }

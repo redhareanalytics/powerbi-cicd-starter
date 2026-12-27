@@ -24,7 +24,7 @@ START = {
     "Open Orders": 11, "Late Orders": 5, "Late Orders Waiting on a Part": 2, "Machines Without an Order": 3, "Critical Parts": 8, "Critical Parts Missing": 3, "Restock Cost": 1020, "Shelf Value": 13119, "Idle Value": 8776, "Part Kinds": 26,
 }
 CHANGED = {"Breakdown Cost": 192364, "Breakdown Cost Year Before": 200134, "Restart and Cleanup Cost": 56960, "Line Hours Lost": 278, "Top Repeat 90 Days": 10553, "Waiting on Parts Cost": 51065}
-STORY = ["Summary Start", "Summary Amount", "Summary End", "Summary Detail", "Healthy Value", "Healthy Note", "Upkeep Note", "Late Orders Note", "Restock Note", "Equipment Start", "Equipment End", "Breakdowns Start", "Breakdowns Amount", "Breakdowns Detail", "Cost Before Note", "Restart Note", "Hours Lost Note",
+STORY = ["Summary Start", "Summary Amount", "Summary End", "Summary Detail", "Healthy Value", "Healthy Note", "Upkeep Note", "Late Orders Note", "Restock Note", "Equipment Start", "Equipment End", "Equipment Detail", "Breakdowns Start", "Breakdowns Amount", "Breakdowns Detail", "Cost Before Note", "Restart Note", "Hours Lost Note",
          "Waiting Start", "Waiting Amount", "Waiting Detail", "Waiting Title", "Waiting Do", "Upkeep Start", "Upkeep Amount", "Upkeep Detail", "Orders Start", "Orders End", "Orders Detail", "Parts Amount", "Parts Detail", "Critical Note", "Wait Hours Note", "Shelf Note", "Idle Note", "Line Hour Text", "Eyebrow"]
 SETTINGS = "TREATAS({700}, CookieHour[Cookie line hour]), TREATAS({60}, RestartTime[Restart minutes])"
 MACHINE = ["Machine Eyebrow", "Machine Amount", "Machine Pace Text", "Machine Count Note", "Next Upkeep", "Next Upkeep Note", "Machine Parts", "Machine Parts Note", "Reading Now", "Reading Note", "No Order Warning"]

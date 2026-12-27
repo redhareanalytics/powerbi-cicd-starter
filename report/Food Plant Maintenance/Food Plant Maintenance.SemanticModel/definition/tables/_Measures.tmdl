@@ -735,7 +735,7 @@ table _Measures
 			        SWITCH (
 			            TRUE (),
 			            __Recent >= 3, __Failure & " " & __Recent & " times in 90 days",
-			            __Year > 1, __Failure & " " & __Year & " times",
+			            __Year > 1, __Failure & " " & __Year & " times in 12 months",
 			            __Failure & " on " & FORMAT ( __Day, "mmm d" )
 			        )
 			    )
@@ -856,6 +856,12 @@ table _Measures
 		isHidden
 		displayFolder: Story
 		lineageTag: 0a55a747-801f-5a49-8c04-5a46c2fb7030
+
+	/// Report text: the line under the equipment headline.
+	measure 'Equipment Detail' = [Machines to Watch] & " more to watch, and " & [Healthy Machines] & " in good health."
+		isHidden
+		displayFolder: Story
+		lineageTag: 8bf85967-d9f8-5c49-8aa0-8c265434b704
 
 	/// Report text under the healthy machines card.
 	measure 'Healthy Note' = [Machines That Need Action] & " need action, " & [Machines to Watch] & " to watch"
@@ -1065,7 +1071,7 @@ table _Measures
 		lineageTag: c692396a-f900-56a6-ba26-92b763dcfa70
 
 	/// Report text under the missing parts card on the summary.
-	measure 'Restock Note' = FORMAT ( [Restock Cost], "$#,##0" ) & " to restock"
+	measure 'Restock Note' = IF ( [Critical Parts Missing] = 0, "all on the shelf", FORMAT ( [Restock Cost], "$#,##0" ) & " to restock" )
 		isHidden
 		displayFolder: Story
 		lineageTag: b95d7271-fbb4-5214-8bde-bcca251a31dc
@@ -1130,6 +1136,20 @@ table _Measures
 		displayFolder: Upkeep
 		lineageTag: 8f10e0ee-77ac-5d51-bdc8-7dd491d3ceef
 
+	/// Upkeep done on time in the months before the last one, for the chart.
+	measure 'Done on Time Earlier' = IF ( MAX ( UpkeepHistory[Month number] ) < CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ), [Done on Time %] )
+		isHidden
+		formatString: "0%"
+		displayFolder: Upkeep
+		lineageTag: 0abce0d3-72ac-58c2-ada0-ea6b4e71c4e8
+
+	/// Upkeep done on time in the last month, for the chart.
+	measure 'Done on Time Latest' = IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ), [Done on Time %] )
+		isHidden
+		formatString: "0%"
+		displayFolder: Upkeep
+		lineageTag: 68ea250c-5bc8-5c9e-a6e1-22fbb83ca66d
+
 	/// Report formatting helper: red for the last month when it is under the goal.
 	measure 'Done on Time Color' = IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < 0.9, "#b92b27", "#d3c7ba" )
 		isHidden
@@ -1174,6 +1194,21 @@ table _Measures
 		isHidden
 		displayFolder: Work
 		lineageTag: 5f627cae-9000-5f82-a983-7e1ba8db534c
+
+	/// Report text: days past due, or On time.
+	measure 'Late By' =
+			VAR __Late = [Days Late]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( __Late ), BLANK (), __Late > 0, __Late & IF ( __Late = 1, " day", " days" ), "On time" )
+		isHidden
+		displayFolder: Work
+		lineageTag: 2c1061f1-1d10-5ccf-b787-893aa98e9ed6
+
+	/// Report formatting helper: red when it is late.
+	measure 'Late By Color' = IF ( [Days Late] > 0, "#b92b27", "#5a4b3e" )
+		isHidden
+		displayFolder: Work
+		lineageTag: e5835b63-a181-5e8e-88be-e5b13f6dbe86
 
 	/// Open work orders.
 	measure 'Open Orders' = COALESCE ( COUNTROWS ( FILTER ( Jobs, Jobs[Kind] = "Work order" ) ), 0 )

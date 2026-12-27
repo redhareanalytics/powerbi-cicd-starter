@@ -417,6 +417,7 @@ Measures for the food plant maintenance report.
 | Summary Detail | _Measures | Story |  | Report text: the line under the summary headline. |
 | Cost Note | _Measures | Story |  | Report text under the cost card. |
 | Healthy Value | _Measures | Story |  | Report text: healthy machines, out of all. |
+| Equipment Detail | _Measures | Story |  | Report text: the line under the equipment headline. |
 | Healthy Note | _Measures | Story |  | Report text under the healthy machines card. |
 | Equipment Start | _Measures | Story |  | Report text: first part of the equipment headline. |
 | Equipment End | _Measures | Story |  | Report text: last part of the equipment headline. |
@@ -457,12 +458,16 @@ Measures for the food plant maintenance report.
 | Done on Time Now | _Measures | Upkeep | 0% | Upkeep done on time in the last month. |
 | Best Month % | _Measures | Upkeep | 0% | Highest monthly share of upkeep done on time. |
 | Best Month | _Measures | Upkeep |  | The month it was highest. |
+| Done on Time Earlier | _Measures | Upkeep | 0% | Upkeep done on time in the months before the last one, for the chart. |
+| Done on Time Latest | _Measures | Upkeep | 0% | Upkeep done on time in the last month, for the chart. |
 | Done on Time Color | _Measures | Upkeep |  | Report formatting helper: red for the last month when it is under the goal. |
 | Late Upkeep Jobs | _Measures | Upkeep | #,##0 | Upkeep jobs past due. |
 | Late Upkeep on Act Now | _Measures | Upkeep | #,##0 | Late upkeep jobs on machines that need action. |
 | Days Late | _Measures | Work | 0;-0;0 | Days past due, for one job. Zero or less means it is not late. |
 | Job Status | _Measures | Work |  | Report text: how late a job is, or when it is due. |
 | Job Status Color | _Measures | Work |  | Report formatting helper: red when a job is late. |
+| Late By | _Measures | Work |  | Report text: days past due, or On time. |
+| Late By Color | _Measures | Work |  | Report formatting helper: red when it is late. |
 | Open Orders | _Measures | Work | #,##0 | Open work orders. |
 | Late Orders | _Measures | Work | #,##0 | Open work orders past due. |
 | Orders on Time | _Measures | Work | #,##0 | Open work orders not past due. |
@@ -1413,7 +1418,7 @@ VAR __Failure = [Worst Failure]
 			        SWITCH (
 			            TRUE (),
 			            __Recent >= 3, __Failure & " " & __Recent & " times in 90 days",
-			            __Year > 1, __Failure & " " & __Year & " times",
+			            __Year > 1, __Failure & " " & __Year & " times in 12 months",
 			            __Failure & " on " & FORMAT ( __Day, "mmm d" )
 			        )
 			    )
@@ -1556,6 +1561,15 @@ Report text: healthy machines, out of all.
 
 ```dax
 [Healthy Machines] & " of " & [Machine Count]
+		isHidden
+```
+
+### Equipment Detail
+
+Report text: the line under the equipment headline.
+
+```dax
+[Machines to Watch] & " more to watch, and " & [Healthy Machines] & " in good health."
 		isHidden
 ```
 
@@ -1858,7 +1872,7 @@ Report text under the missing parts card.
 Report text under the missing parts card on the summary.
 
 ```dax
-FORMAT ( [Restock Cost], "$#,##0" ) & " to restock"
+IF ( [Critical Parts Missing] = 0, "all on the shelf", FORMAT ( [Restock Cost], "$#,##0" ) & " to restock" )
 		isHidden
 ```
 
@@ -1939,6 +1953,24 @@ VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepHistory, UpkeepHistory[Month name], 
 		isHidden
 ```
 
+### Done on Time Earlier
+
+Upkeep done on time in the months before the last one, for the chart.
+
+```dax
+IF ( MAX ( UpkeepHistory[Month number] ) < CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ), [Done on Time %] )
+		isHidden
+```
+
+### Done on Time Latest
+
+Upkeep done on time in the last month, for the chart.
+
+```dax
+IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ), [Done on Time %] )
+		isHidden
+```
+
 ### Done on Time Color
 
 Report formatting helper: red for the last month when it is under the goal.
@@ -1993,6 +2025,26 @@ Report formatting helper: red when a job is late.
 
 ```dax
 IF ( [Days Late] > 0, "#b92b27", "#1f1712" )
+		isHidden
+```
+
+### Late By
+
+Report text: days past due, or On time.
+
+```dax
+VAR __Late = [Days Late]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( __Late ), BLANK (), __Late > 0, __Late & IF ( __Late = 1, " day", " days" ), "On time" )
+		isHidden
+```
+
+### Late By Color
+
+Report formatting helper: red when it is late.
+
+```dax
+IF ( [Days Late] > 0, "#b92b27", "#5a4b3e" )
 		isHidden
 ```
 

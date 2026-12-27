@@ -4,10 +4,10 @@
   "position": {
     "x": 802,
     "y": 476,
-    "z": 46000,
+    "z": 48000,
     "width": 462,
     "height": 224,
-    "tabOrder": 46000
+    "tabOrder": 48000
   },
   "visual": {
     "visualType": "tableEx",
@@ -47,18 +47,33 @@
             },
             {
               "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Jobs"
+                    }
+                  },
+                  "Property": "Due"
+                }
+              },
+              "queryRef": "Jobs.Due",
+              "nativeQueryRef": "Due",
+              "displayName": "Due"
+            },
+            {
+              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Job Status"
+                  "Property": "Late By"
                 }
               },
-              "queryRef": "_Measures.Job Status",
-              "nativeQueryRef": "Job Status",
-              "displayName": "Status"
+              "queryRef": "_Measures.Late By",
+              "nativeQueryRef": "Late By",
+              "displayName": "Late"
             }
           ]
         }
@@ -67,16 +82,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Measures"
+                    "Entity": "Jobs"
                   }
                 },
-                "Property": "Days Late"
+                "Property": "Due"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ],
         "isDefaultSort": false
@@ -291,7 +306,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Job Status Color"
+                      "Property": "Late By Color"
                     }
                   }
                 }
@@ -306,7 +321,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Job Status"
+            "metadata": "_Measures.Late By"
           }
         }
       ],
@@ -316,7 +331,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "203D"
+                  "Value": "189D"
                 }
               }
             }
@@ -330,7 +345,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "101D"
+                  "Value": "85D"
                 }
               }
             }
@@ -344,13 +359,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "112D"
+                  "Value": "66D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Job Status"
+            "metadata": "Jobs.Due"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Late By"
           }
         }
       ],
@@ -364,6 +393,92 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Jobs.Job"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Jobs.Assigned to"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Jobs.Due"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Late By"
           }
         }
       ]
@@ -543,47 +658,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "background": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#ffffff'"
-                    }
-                  }
-                }
-              }
-            },
-            "border": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#dcd7cf'"
-                    }
-                  }
-                }
-              }
-            },
-            "foreground": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#5a4b3e'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }

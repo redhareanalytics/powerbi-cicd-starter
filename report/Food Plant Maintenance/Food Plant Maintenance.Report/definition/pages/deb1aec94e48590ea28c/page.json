@@ -54,5 +54,587 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "attention",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiArrow1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLink1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiArrow2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLink2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiArrow3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLink3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiBox4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLabel4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpi4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiNote4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiArrow4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLink4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiBox5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLabel5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpi5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiNote5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiArrow5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "kpiLink5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "headlineLink",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "healthBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "health",
+      "type": "NoFilter"
+    },
+    {
+      "source": "attention",
+      "target": "healthTitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "logo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "nav1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "nav2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "nav3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "nav4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "navText4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "navLink4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "nav5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "nav6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "nav7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "eyebrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "lineSlicer",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "hourBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "hourLabel",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "hourText",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "hourLink",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "set1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "set2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "set3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "set4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "sampleNote",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiArrow1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLink1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiArrow2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLink2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiArrow3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLink3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiBox4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLabel4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpi4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiNote4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiArrow4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLink4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiBox5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLabel5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpi5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiNote5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiArrow5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "kpiLink5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "attention",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "seeMachine",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "headlineLink",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "healthBox",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "healthTitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile10",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile11",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile12",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile13",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile14",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile15",
+      "type": "NoFilter"
+    },
+    {
+      "source": "health",
+      "target": "tile16",
+      "type": "NoFilter"
+    }
+  ]
 }
