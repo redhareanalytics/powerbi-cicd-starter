@@ -319,8 +319,8 @@ table _Measures
 		displayFolder: Cost of waiting
 		lineageTag: 9ef06e4e-2c1d-53c7-ba55-688ff40fd7f6
 
-	/// What failures that came back cost over the next 90 days, if they keep the pace of the last 90.
-	measure 'Next 90 Days' =
+	/// What failures that came back cost in the last 90 days.
+	measure 'Repeat Cost 90 Days' =
 			SUMX (
 			    FILTER (
 			        ADDCOLUMNS ( SUMMARIZE ( Breakdowns, Breakdowns[Machine], Breakdowns[What failed] ), "@Times", [Breakdowns in 90 Days], "@Cost", [Cost Last 90 Days] ),
@@ -330,22 +330,22 @@ table _Measures
 			)
 		formatString: "$#,##0"
 		displayFolder: Cost of waiting
-		lineageTag: e59b2df2-14c6-5919-8137-e392a2d860a6
+		lineageTag: a941fa14-7c58-5128-8642-38a8ed4d9eb1
 
-	/// What failures that came back cost over the next 30 days, if they keep the pace of the last 90.
-	measure 'Next 30 Days' = DIVIDE ( [Next 90 Days], 3 )
+	/// What failures that came back cost per 30 days, on average over the last 90.
+	measure 'Repeat Cost 30 Days' = DIVIDE ( [Repeat Cost 90 Days], 3 )
 		formatString: "$#,##0"
 		displayFolder: Cost of waiting
-		lineageTag: da88ef15-d6da-5e07-a71f-94c32257cbba
+		lineageTag: 699838e4-01ce-5992-9544-a907198dc62f
 
 	/// Report helper: the same figure again, for the bars.
-	measure 'Next 90 Days Bar' = [Next 90 Days]
+	measure 'Repeat Cost 90 Days Bar' = [Repeat Cost 90 Days]
 		isHidden
 		formatString: "$#,##0"
 		displayFolder: Cost of waiting
-		lineageTag: 7535a19b-86d5-5507-b235-16d13ec7ec0b
+		lineageTag: fa00b499-8b68-5dfe-91a5-3d255e60030f
 
-	/// Machine of the failure that costs the most to leave alone.
+	/// Machine of the costliest failure that came back in the last 90 days.
 	measure 'Top Repeat Machine' =
 			VAR __Rows =
 			    FILTER (
@@ -358,7 +358,7 @@ table _Measures
 		displayFolder: Cost of waiting
 		lineageTag: ea530f20-8caa-50f7-9a33-d5dee1efeefa
 
-	/// The failure that costs the most to leave alone.
+	/// The costliest failure that came back in the last 90 days.
 	measure 'Top Repeat Failure' =
 			VAR __Rows =
 			    FILTER (
@@ -371,7 +371,7 @@ table _Measures
 		displayFolder: Cost of waiting
 		lineageTag: 9145e539-fb10-5228-adc3-ba517e3afad2
 
-	/// What that failure costs over the next 90 days.
+	/// What that failure cost in the last 90 days.
 	measure 'Top Repeat 90 Days' =
 			VAR __Machine = [Top Repeat Machine]
 			VAR __Failure = [Top Repeat Failure]
@@ -381,7 +381,7 @@ table _Measures
 		displayFolder: Cost of waiting
 		lineageTag: 1fa70266-87e6-5392-85c7-3baa1c618045
 
-	/// What that failure costs over the next 30 days.
+	/// What that failure cost per 30 days, on average over the last 90.
 	measure 'Top Repeat 30 Days' = DIVIDE ( [Top Repeat 90 Days], 3 )
 		formatString: "$#,##0"
 		displayFolder: Cost of waiting
@@ -409,10 +409,10 @@ table _Measures
 		lineageTag: 131e33b6-29c9-557a-b4b7-0ca2a43b0eb0
 
 	/// Report formatting helper: red for the costliest.
-	measure 'Next 90 Days Color' = IF ( [Next 90 Days] >= [Top Repeat 90 Days Overall] - 0.5, "#b92b27", "#1f1712" )
+	measure 'Repeat Cost 90 Days Color' = IF ( [Repeat Cost 90 Days] >= [Top Repeat 90 Days Overall] - 0.5, "#b92b27", "#1f1712" )
 		isHidden
 		displayFolder: Cost of waiting
-		lineageTag: 1c229d2e-f1ae-5fb9-adfa-c88d21509eb1
+		lineageTag: e63bf550-eeae-5d65-9e66-5081dba8a92c
 
 	/// Cost of the costliest failure that came back, for the picked line.
 	measure 'Top Repeat 90 Days Overall' = CALCULATE ( [Top Repeat 90 Days], ALLSELECTED () )
@@ -874,18 +874,19 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 7c64af58-a032-5f1d-be95-384aba8fbb35
 
-	/// Report text: the machine's worst failure and what waiting costs.
+	/// Report text: the machine's worst failure and what it cost.
 	measure 'Machine Pace Text' =
 			VAR __Failure = [Worst Failure]
-			VAR __Next = CALCULATE ( [Next 90 Days], Breakdowns[What failed] = __Failure )
+			VAR __Text = [Worst Failure Text]
+			VAR __Recent = CALCULATE ( [Repeat Cost 90 Days], Breakdowns[What failed] = __Failure )
 			VAR __Cost = CALCULATE ( [Breakdown Cost], Breakdowns[What failed] = __Failure )
 			RETURN
-			    [Worst Failure Text]
-			        & IF (
-			            __Next > 0,
-			            ". At that pace, waiting costs " & FORMAT ( __Next, "$#,##0" ) & " more in the next 90 days.",
-			            ", for " & FORMAT ( __Cost, "$#,##0" ) & "."
-			        )
+			    IF (
+			        CONTAINSSTRING ( __Text, "90 days" ),
+			        __Text & ", for " & FORMAT ( __Recent, "$#,##0" ) & ".",
+			        __Text & ", for " & FORMAT ( __Cost, "$#,##0" ) & "."
+			            & IF ( __Recent > 0, " The last 90 days cost " & FORMAT ( __Recent, "$#,##0" ) & " of that." )
+			    )
 		isHidden
 		displayFolder: Story
 		lineageTag: dab6f1d3-46c2-57ad-8248-86e0934cd581
@@ -999,10 +1000,7 @@ table _Measures
 		lineageTag: 92adba0e-8dc3-577e-802a-e92b4ce52903
 
 	/// Report text: first part of the waiting headline.
-	measure 'Waiting Start' =
-			VAR __Words = LOOKUPVALUE ( Fixes[If it keeps happening], Fixes[Machine], [Top Repeat Machine], Fixes[What failed], [Top Repeat Failure] )
-			RETURN
-			    IF ( ISBLANK ( __Words ), "No failure came back in the last 90 days.", "If " & __Words & ", the next 90 days cost" )
+	measure 'Waiting Start' = IF ( [Top Repeat 90 Days] > 0, [Top Repeat Failure] & " " & [Top Repeat Times] & " times in the last 90 days and cost", "No failure came back in the last 90 days." )
 		isHidden
 		displayFolder: Story
 		lineageTag: e011a10f-a42d-519d-a113-a3eafcc8ee26
@@ -1014,7 +1012,7 @@ table _Measures
 		lineageTag: 61fdd3c1-651b-5498-bae7-3e68707939fa
 
 	/// Report text: the line under the waiting headline.
-	measure 'Waiting Detail' = IF ( [Top Repeat 90 Days] > 0, [Top Repeat Machine] & ": " & [Top Repeat Times] & " times in the last 90 days, about " & FORMAT ( DIVIDE ( [Top Repeat 90 Days], [Top Repeat Times] ), "$#,##0" ) & " each time." )
+	measure 'Waiting Detail' = IF ( [Top Repeat 90 Days] > 0, [Top Repeat Machine] & ": about " & FORMAT ( DIVIDE ( [Top Repeat 90 Days], [Top Repeat Times] ), "$#,##0" ) & " each time." )
 		isHidden
 		displayFolder: Story
 		lineageTag: e7b38f9d-c425-56d3-a81e-b3ed1cf21ea2

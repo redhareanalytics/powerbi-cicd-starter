@@ -145,7 +145,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'See what waiting costs'"
+                  "Value": "'See the failures that came back'"
                 }
               }
             },
@@ -198,7 +198,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'See what waiting costs'"
+                  "Value": "'See the failures that came back'"
                 }
               }
             },

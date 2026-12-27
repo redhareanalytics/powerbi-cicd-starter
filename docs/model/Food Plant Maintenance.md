@@ -197,7 +197,7 @@ What to do about each failure, from the mechanics.
 | What to do | string |  |  |  | First thing to do. |
 | Part to order | string |  |  |  | Part to order, if that is the fix. |
 | Upkeep job | string |  |  |  | Upkeep job that prevents it. |
-| If it keeps happening | string |  |  |  | Words for the cost of waiting. |
+| If it keeps happening | string |  |  |  | The failure as words. Not used by the report now. |
 
 ### Jobs
 
@@ -373,16 +373,16 @@ Measures for the food plant maintenance report.
 | Breakdowns in 90 Days | _Measures | Cost of waiting | #,##0 | Breakdowns in the last 90 days. |
 | Cost Last 90 Days | _Measures | Cost of waiting | $#,##0 | What breakdowns cost in the last 90 days. |
 | Cost Part Last 90 Days | _Measures | Cost of waiting | $#,##0 | One part of the last 90 days' cost. |
-| Next 90 Days | _Measures | Cost of waiting | $#,##0 | What failures that came back cost over the next 90 days, if they keep the pace of the last 90. |
-| Next 30 Days | _Measures | Cost of waiting | $#,##0 | What failures that came back cost over the next 30 days, if they keep the pace of the last 90. |
-| Next 90 Days Bar | _Measures | Cost of waiting | $#,##0 | Report helper: the same figure again, for the bars. |
-| Top Repeat Machine | _Measures | Cost of waiting |  | Machine of the failure that costs the most to leave alone. |
-| Top Repeat Failure | _Measures | Cost of waiting |  | The failure that costs the most to leave alone. |
-| Top Repeat 90 Days | _Measures | Cost of waiting | $#,##0 | What that failure costs over the next 90 days. |
-| Top Repeat 30 Days | _Measures | Cost of waiting | $#,##0 | What that failure costs over the next 30 days. |
+| Repeat Cost 90 Days | _Measures | Cost of waiting | $#,##0 | What failures that came back cost in the last 90 days. |
+| Repeat Cost 30 Days | _Measures | Cost of waiting | $#,##0 | What failures that came back cost per 30 days, on average over the last 90. |
+| Repeat Cost 90 Days Bar | _Measures | Cost of waiting | $#,##0 | Report helper: the same figure again, for the bars. |
+| Top Repeat Machine | _Measures | Cost of waiting |  | Machine of the costliest failure that came back in the last 90 days. |
+| Top Repeat Failure | _Measures | Cost of waiting |  | The costliest failure that came back in the last 90 days. |
+| Top Repeat 90 Days | _Measures | Cost of waiting | $#,##0 | What that failure cost in the last 90 days. |
+| Top Repeat 30 Days | _Measures | Cost of waiting | $#,##0 | What that failure cost per 30 days, on average over the last 90. |
 | Top Repeat Part | _Measures | Cost of waiting | $#,##0 | Where that money goes, by part of the cost. |
 | Top Repeat Times | _Measures | Cost of waiting | #,##0 | Times that failure came back in the last 90 days. |
-| Next 90 Days Color | _Measures | Cost of waiting |  | Report formatting helper: red for the costliest. |
+| Repeat Cost 90 Days Color | _Measures | Cost of waiting |  | Report formatting helper: red for the costliest. |
 | Top Repeat 90 Days Overall | _Measures | Cost of waiting | $#,##0 | Cost of the costliest failure that came back, for the picked line. |
 | Last Day | _Measures | Dates | mmm d, yyyy | Last round in the data. The report counts from it, not from today, because the data is a sample. |
 | Eyebrow | _Measures | Dates |  | Report text above the page title. |
@@ -443,7 +443,7 @@ Measures for the food plant maintenance report.
 | Summary Start | _Measures | Story |  | Report text: first part of the summary headline. |
 | Summary Amount | _Measures | Story |  | Report text: the amount in the summary headline. |
 | Summary End | _Measures | Story |  | Report text: last part of the summary headline. |
-| Machine Pace Text | _Measures | Story |  | Report text: the machine's worst failure and what waiting costs. |
+| Machine Pace Text | _Measures | Story |  | Report text: the machine's worst failure and what it cost. |
 | Summary Detail | _Measures | Story |  | Report text: the line under the summary headline. |
 | Cost Note | _Measures | Story |  | Report text under the cost card. |
 | Healthy Value | _Measures | Story |  | Report text: healthy machines, out of all. |
@@ -902,9 +902,9 @@ VAR __From = [Last Day] - 90
 		isHidden
 ```
 
-### Next 90 Days
+### Repeat Cost 90 Days
 
-What failures that came back cost over the next 90 days, if they keep the pace of the last 90.
+What failures that came back cost in the last 90 days.
 
 ```dax
 SUMX (
@@ -916,26 +916,26 @@ SUMX (
 			)
 ```
 
-### Next 30 Days
+### Repeat Cost 30 Days
 
-What failures that came back cost over the next 30 days, if they keep the pace of the last 90.
+What failures that came back cost per 30 days, on average over the last 90.
 
 ```dax
-DIVIDE ( [Next 90 Days], 3 )
+DIVIDE ( [Repeat Cost 90 Days], 3 )
 ```
 
-### Next 90 Days Bar
+### Repeat Cost 90 Days Bar
 
 Report helper: the same figure again, for the bars.
 
 ```dax
-[Next 90 Days]
+[Repeat Cost 90 Days]
 		isHidden
 ```
 
 ### Top Repeat Machine
 
-Machine of the failure that costs the most to leave alone.
+Machine of the costliest failure that came back in the last 90 days.
 
 ```dax
 VAR __Rows =
@@ -950,7 +950,7 @@ VAR __Rows =
 
 ### Top Repeat Failure
 
-The failure that costs the most to leave alone.
+The costliest failure that came back in the last 90 days.
 
 ```dax
 VAR __Rows =
@@ -965,7 +965,7 @@ VAR __Rows =
 
 ### Top Repeat 90 Days
 
-What that failure costs over the next 90 days.
+What that failure cost in the last 90 days.
 
 ```dax
 VAR __Machine = [Top Repeat Machine]
@@ -976,7 +976,7 @@ VAR __Machine = [Top Repeat Machine]
 
 ### Top Repeat 30 Days
 
-What that failure costs over the next 30 days.
+What that failure cost per 30 days, on average over the last 90.
 
 ```dax
 DIVIDE ( [Top Repeat 90 Days], 3 )
@@ -1005,12 +1005,12 @@ VAR __Machine = [Top Repeat Machine]
 			    CALCULATE ( [Breakdowns in 90 Days], Breakdowns[Machine] = __Machine, Breakdowns[What failed] = __Failure )
 ```
 
-### Next 90 Days Color
+### Repeat Cost 90 Days Color
 
 Report formatting helper: red for the costliest.
 
 ```dax
-IF ( [Next 90 Days] >= [Top Repeat 90 Days Overall] - 0.5, "#b92b27", "#1f1712" )
+IF ( [Repeat Cost 90 Days] >= [Top Repeat 90 Days Overall] - 0.5, "#b92b27", "#1f1712" )
 		isHidden
 ```
 
@@ -1616,19 +1616,20 @@ Report text: last part of the summary headline.
 
 ### Machine Pace Text
 
-Report text: the machine's worst failure and what waiting costs.
+Report text: the machine's worst failure and what it cost.
 
 ```dax
 VAR __Failure = [Worst Failure]
-			VAR __Next = CALCULATE ( [Next 90 Days], Breakdowns[What failed] = __Failure )
+			VAR __Text = [Worst Failure Text]
+			VAR __Recent = CALCULATE ( [Repeat Cost 90 Days], Breakdowns[What failed] = __Failure )
 			VAR __Cost = CALCULATE ( [Breakdown Cost], Breakdowns[What failed] = __Failure )
 			RETURN
-			    [Worst Failure Text]
-			        & IF (
-			            __Next > 0,
-			            ". At that pace, waiting costs " & FORMAT ( __Next, "$#,##0" ) & " more in the next 90 days.",
-			            ", for " & FORMAT ( __Cost, "$#,##0" ) & "."
-			        )
+			    IF (
+			        CONTAINSSTRING ( __Text, "90 days" ),
+			        __Text & ", for " & FORMAT ( __Recent, "$#,##0" ) & ".",
+			        __Text & ", for " & FORMAT ( __Cost, "$#,##0" ) & "."
+			            & IF ( __Recent > 0, " The last 90 days cost " & FORMAT ( __Recent, "$#,##0" ) & " of that." )
+			    )
 		isHidden
 ```
 
@@ -1782,9 +1783,7 @@ FORMAT ( [Hours Waiting], "0" ) & " of them waiting on parts"
 Report text: first part of the waiting headline.
 
 ```dax
-VAR __Words = LOOKUPVALUE ( Fixes[If it keeps happening], Fixes[Machine], [Top Repeat Machine], Fixes[What failed], [Top Repeat Failure] )
-			RETURN
-			    IF ( ISBLANK ( __Words ), "No failure came back in the last 90 days.", "If " & __Words & ", the next 90 days cost" )
+IF ( [Top Repeat 90 Days] > 0, [Top Repeat Failure] & " " & [Top Repeat Times] & " times in the last 90 days and cost", "No failure came back in the last 90 days." )
 		isHidden
 ```
 
@@ -1802,7 +1801,7 @@ IF ( [Top Repeat 90 Days] > 0, FORMAT ( [Top Repeat 90 Days], "$#,##0" ) & "." )
 Report text: the line under the waiting headline.
 
 ```dax
-IF ( [Top Repeat 90 Days] > 0, [Top Repeat Machine] & ": " & [Top Repeat Times] & " times in the last 90 days, about " & FORMAT ( DIVIDE ( [Top Repeat 90 Days], [Top Repeat Times] ), "$#,##0" ) & " each time." )
+IF ( [Top Repeat 90 Days] > 0, [Top Repeat Machine] & ": about " & FORMAT ( DIVIDE ( [Top Repeat 90 Days], [Top Repeat Times] ), "$#,##0" ) & " each time." )
 		isHidden
 ```
 

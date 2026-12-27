@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Next 90 days",
+                    "value": "Last 90 days",
                     "textStyle": {
                       "fontSize": "9.5pt",
                       "color": "#5a4b3e",

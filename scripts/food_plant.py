@@ -109,7 +109,7 @@ def expected(line: str | None = None, **change: int) -> dict:
         "Breakdown Cost": total(year, "cost"), "Breakdown Cost Year Before": total(before, "cost"), "Breakdown Count": len(year), "Breakdown Count Year Before": len(before),
         "Restart and Cleanup Cost": sum(b["parts of cost"][1] + b["parts of cost"][2] for b in year), "Hours Waiting": total(year, "wait"), "Hours Stopped": total(year, "wait") + total(year, "fix"),
         "Line Hours Lost": total(year, "wait") + total(year, "fix") + total(year, "after"), "Waiting on Parts Cost": total(year, "waited"),
-        "Next 90 Days": sum(back.values()), "Top Repeat 90 Days": top, "Top Repeat 30 Days": top / 3,
+        "Repeat Cost 90 Days": sum(back.values()), "Top Repeat 90 Days": top, "Top Repeat 30 Days": top / 3,
         "Healthy Machines": sum(v["Health"] == "Good" for v in each.values()), "Machines to Watch": sum(v["Health"] == "Watch" for v in each.values()), "Machines That Need Action": len(act),
         "Late Upkeep Jobs": sum(u["due"] < last for u in upkeep), "Late Upkeep on Act Now": sum(u["due"] < last and u["machine"] in act for u in upkeep), "Done on Time Now": months[last.month][1] / months[last.month][0], "Best Month %": max(b / a for a, b in months.values()),
         "Open Orders": len(orders), "Late Orders": len(late), "Late Orders Waiting on a Part": sum(bool(o["Part"]) and parts[o["Part"]]["On the shelf"] == "0" for o in late), "Machines Without an Order": sum(name not in {o["Machine"] for o in orders} for name in act),
@@ -167,17 +167,17 @@ def check(group: str) -> None:
             same(f"upkeep in month {r['[Month]']}, {label}", r["[Share]"], want["months"][r["[Month]"]])
         for r in ask(inside('SELECTCOLUMNS(CostParts, "Part", CostParts[Part no], "Cost", [Cost Part])')):
             same(f"part {r['[Part]']} of the cost, {label}", r["[Cost]"], want["cost"][r["[Part]"] - 1])
-        came = ask(inside('SELECTCOLUMNS(FILTER(SUMMARIZE(Breakdowns, Machines[Machine], Breakdowns[What failed]), [Next 90 Days] > 0), "Machine", Machines[Machine], "Failure", Breakdowns[What failed], "Cost", [Next 90 Days])'))
+        came = ask(inside('SELECTCOLUMNS(FILTER(SUMMARIZE(Breakdowns, Machines[Machine], Breakdowns[What failed]), [Repeat Cost 90 Days] > 0), "Machine", Machines[Machine], "Failure", Breakdowns[What failed], "Cost", [Repeat Cost 90 Days])'))
         same(f"failures that came back, {label}", len(came), len(want["back"]))
         for r in came:
-            same(f"next 90 days, {r['[Failure]']}, {label}", r["[Cost]"], want["back"].get((r["[Machine]"], r["[Failure]"]), -1))
+            same(f"last 90 days, {r['[Failure]']}, {label}", r["[Cost]"], want["back"].get((r["[Machine]"], r["[Failure]"]), -1))
     print(f"{compared} figures compared, {wrong} differ")
     for name, value in ask(row(STORY))[0].items():
         print(f"{name}: {value}")
     show("After the change", ask(f"CALCULATETABLE({row(['Summary Start', 'Summary Amount', 'Summary Detail', 'Waiting Start', 'Waiting Amount', 'Waiting Do'])}, {SETTINGS})"))
     show("Attention", ask('FILTER(ADDCOLUMNS(VALUES(Machines[Machine]), "Order", [Attention Order], "Cost", [Attention Cost], "What", [Attention What], "Do", [Attention Do]), [Order] > 0) ORDER BY [Order]'))
     show("Machines", ask('SELECTCOLUMNS(Machines, "Machine", Machines[Machine], "Health", Machines[Health], "Why", Machines[Why], "Importance", Machines[Importance], "Cost", [Breakdown Cost], "Tile", [Health Tile]) ORDER BY [Cost] DESC'))
-    show("Came back", ask('FILTER(SUMMARIZECOLUMNS(Machines[Machine], Breakdowns[What failed], "Times", [Breakdowns in 90 Days], "Next30", [Next 30 Days], "Next90", [Next 90 Days], "Do", [What To Do], "Color", [Next 90 Days Color]), [Next90] > 0) ORDER BY [Next90] DESC'))
+    show("Came back", ask('FILTER(SUMMARIZECOLUMNS(Machines[Machine], Breakdowns[What failed], "Times", [Breakdowns in 90 Days], "Per30", [Repeat Cost 30 Days], "Last90", [Repeat Cost 90 Days], "Do", [What To Do], "Color", [Repeat Cost 90 Days Color]), [Last90] > 0) ORDER BY [Last90] DESC'))
     show("Where the money goes", ask('ADDCOLUMNS(VALUES(CostParts[Part of the cost]), "Top", [Top Repeat Part], "Year", [Cost Part])'))
     show("Upkeep by month", ask('SUMMARIZECOLUMNS(UpkeepLog[Month number], UpkeepLog[Month name], "Jobs", COUNTROWS(UpkeepLog), "Share", [Done on Time %], "Color", [Done on Time Color])'))
     show("Parts to order", ask('FILTER(ADDCOLUMNS(VALUES(Parts[Part]), "Stops", [Part Stops], "Cost", [Order Cost]), [Cost] > 0)'))

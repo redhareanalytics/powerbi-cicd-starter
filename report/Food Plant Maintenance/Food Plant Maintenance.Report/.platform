@@ -3,7 +3,7 @@
   "metadata": {
     "type": "Report",
     "displayName": "Food Plant Maintenance",
-    "description": "Maintenance and reliability report for a made-up bakery: what breakdowns cost, what waiting costs, and what to do first."
+    "description": "Maintenance and reliability report for a made-up bakery: what breakdowns cost, which failures come back, and what to do first."
   },
   "config": {
     "version": "2.0",

@@ -68,12 +68,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Next 30 Days"
+                  "Property": "Repeat Cost 30 Days"
                 }
               },
-              "queryRef": "_Measures.Next 30 Days",
-              "nativeQueryRef": "Next 30 Days",
-              "displayName": "Next 30 days"
+              "queryRef": "_Measures.Repeat Cost 30 Days",
+              "nativeQueryRef": "Repeat Cost 30 Days",
+              "displayName": "Avg 30 days"
             },
             {
               "field": {
@@ -83,12 +83,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Next 90 Days"
+                  "Property": "Repeat Cost 90 Days"
                 }
               },
-              "queryRef": "_Measures.Next 90 Days",
-              "nativeQueryRef": "Next 90 Days",
-              "displayName": "Next 90 days"
+              "queryRef": "_Measures.Repeat Cost 90 Days",
+              "nativeQueryRef": "Repeat Cost 90 Days",
+              "displayName": "Last 90 days"
             },
             {
               "field": {
@@ -98,11 +98,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Next 90 Days Bar"
+                  "Property": "Repeat Cost 90 Days Bar"
                 }
               },
-              "queryRef": "_Measures.Next 90 Days Bar",
-              "nativeQueryRef": "Next 90 Days Bar",
+              "queryRef": "_Measures.Repeat Cost 90 Days Bar",
+              "nativeQueryRef": "Repeat Cost 90 Days Bar",
               "displayName": " "
             },
             {
@@ -133,7 +133,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Next 90 Days"
+                "Property": "Repeat Cost 90 Days"
               }
             },
             "direction": "Descending"
@@ -351,7 +351,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Next 90 Days Color"
+                      "Property": "Repeat Cost 90 Days Color"
                     }
                   }
                 }
@@ -366,7 +366,7 @@
                 }
               }
             ],
-            "metadata": "_Measures.Next 90 Days"
+            "metadata": "_Measures.Repeat Cost 90 Days"
           }
         }
       ],
@@ -424,7 +424,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Next 30 Days"
+            "metadata": "_Measures.Repeat Cost 30 Days"
           }
         },
         {
@@ -438,7 +438,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Next 90 Days"
+            "metadata": "_Measures.Repeat Cost 90 Days"
           }
         },
         {
@@ -452,7 +452,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Next 90 Days Bar"
+            "metadata": "_Measures.Repeat Cost 90 Days Bar"
           }
         },
         {
@@ -565,7 +565,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Next 30 Days"
+            "metadata": "_Measures.Repeat Cost 30 Days"
           }
         },
         {
@@ -586,7 +586,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Next 90 Days"
+            "metadata": "_Measures.Repeat Cost 90 Days"
           }
         },
         {
@@ -663,7 +663,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Next 90 Days Bar"
+            "metadata": "_Measures.Repeat Cost 90 Days Bar"
           }
         }
       ]
@@ -798,7 +798,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Every failure that came back in the last 90 days, by what waiting costs'"
+                  "Value": "'Every failure that came back in the last 90 days, by cost'"
                 }
               }
             },
@@ -984,7 +984,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Every failure that came back in the last 90 days, by what waiting costs'"
+                  "Value": "'Every failure that came back in the last 90 days, by cost'"
                 }
               }
             },
@@ -1004,7 +1004,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "65fcc09128f25ba8b846",
+        "name": "8b02b1b0036e53ff93a2",
         "field": {
           "Measure": {
             "Expression": {
@@ -1012,7 +1012,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Next 90 Days"
+            "Property": "Repeat Cost 90 Days"
           }
         },
         "type": "Advanced",
@@ -1037,7 +1037,7 @@
                           "Source": "m"
                         }
                       },
-                      "Property": "Next 90 Days"
+                      "Property": "Repeat Cost 90 Days"
                     }
                   },
                   "Right": {

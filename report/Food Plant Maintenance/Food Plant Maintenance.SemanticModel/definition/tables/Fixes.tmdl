@@ -38,7 +38,7 @@ table Fixes
 		summarizeBy: none
 		sourceColumn: Upkeep job
 
-	/// Words for the cost of waiting.
+	/// The failure as words. Not used by the report now.
 	column 'If it keeps happening'
 		dataType: string
 		lineageTag: d75a9501-4074-5045-96f0-abe229022004
