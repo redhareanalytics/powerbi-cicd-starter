@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keep each model's cloud connection across a publish.
 
-"before" writes down which connection each model uses, "after" puts back one that the publish cleared. It never picks a
+"before" writes down which connection each model uses, "after" puts back one that the publish cleared, which works only when the deploy app owns the model. It never picks a
 new connection, and it never fails the deploy. Its output says what kind of connection a model has, not which: the log is public.
 
 Usage: python3 scripts/model_connections.py before|after "<report name>" <file to remember in>
@@ -18,6 +18,9 @@ import urllib.request
 from pathlib import Path
 
 
+KEY = "errorCode"
+
+
 def call(credential, method: str, url: str, body: dict | None = None):
     """(status, answer) from Fabric or Power BI. Never raises: these calls only support a deploy, they don't decide it."""
     scope = "https://analysis.windows.net/powerbi/api/.default" if "api.powerbi.com" in url else "https://api.fabric.microsoft.com/.default"
@@ -28,7 +31,11 @@ def call(credential, method: str, url: str, body: dict | None = None):
             text = response.read()
             return response.status, json.loads(text) if text else {}
     except urllib.error.HTTPError as error:
-        return error.code, {}
+        try:
+            code = str(json.loads(error.read()).get("errorCode", ""))
+        except Exception:  # noqa: BLE001
+            code = ""
+        return error.code, {"errorCode": code if code.isalnum() else ""}
     except Exception:  # noqa: BLE001  the public log gets no details
         return 0, {}
 
@@ -64,8 +71,8 @@ def restore_connections(target: str, before: dict[str, dict], after: dict[str, d
             continue
         for row in (r for r in old["rows"] if r.get("id")):
             body = {"connectionBinding": {"id": row["id"], "connectivityType": row.get("connectivityType"), "connectionDetails": row.get("connectionDetails", {})}}
-            status, _ = call(credential, "POST", f"https://api.fabric.microsoft.com/v1/workspaces/{target}/semanticModels/{now['model']}/bindConnection", body)
-            print(f"Connections: {name} lost its connection in this publish; putting it back {'worked' if status == 200 else f'failed (HTTP {status})'}.")
+            status, answer = call(credential, "POST", f"https://api.fabric.microsoft.com/v1/workspaces/{target}/semanticModels/{now['model']}/bindConnection", body)
+            print(f"Connections: {name} lost its connection in this publish; putting it back {'worked' if status == 200 else f'failed (HTTP {status} {answer.get(KEY, KEY)})'}.")
 
 
 def main() -> None:

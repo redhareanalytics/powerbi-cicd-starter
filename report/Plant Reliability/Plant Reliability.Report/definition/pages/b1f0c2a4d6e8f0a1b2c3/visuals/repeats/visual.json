@@ -88,7 +88,7 @@
               },
               "queryRef": "_Measures.Failure Cost",
               "nativeQueryRef": "Failure Cost",
-              "displayName": "Cost of failures"
+              "displayName": "Cost"
             },
             {
               "field": {
@@ -213,7 +213,7 @@
             "imageWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "190D"
+                  "Value": "172D"
                 }
               }
             },
@@ -540,7 +540,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "179D"
+                  "Value": "206D"
                 }
               }
             }
@@ -554,7 +554,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "202D"
+                  "Value": "186D"
                 }
               }
             }
@@ -568,7 +568,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "175D"
+                  "Value": "190D"
                 }
               }
             }
@@ -582,7 +582,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "67D"
+                  "Value": "66D"
                 }
               }
             }
@@ -596,7 +596,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "103D"
+                  "Value": "78D"
                 }
               }
             }

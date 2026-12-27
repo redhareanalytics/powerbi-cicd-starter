@@ -221,7 +221,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             }
@@ -341,7 +341,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -571,7 +571,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "199D"
+                  "Value": "195D"
                 }
               }
             }
@@ -585,7 +585,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "63D"
+                  "Value": "62D"
                 }
               }
             }
@@ -599,7 +599,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "70D"
+                  "Value": "68D"
                 }
               }
             }
@@ -613,7 +613,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "54D"
+                  "Value": "52D"
                 }
               }
             }
@@ -627,7 +627,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "159D"
+                  "Value": "184D"
                 }
               }
             }
@@ -641,7 +641,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "72D"
+                  "Value": "69D"
                 }
               }
             }
