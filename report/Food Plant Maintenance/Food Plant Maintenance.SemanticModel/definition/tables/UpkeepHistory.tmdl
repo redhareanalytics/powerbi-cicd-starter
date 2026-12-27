@@ -60,7 +60,7 @@ table UpkeepHistory
 		mode: import
 		source =
 				let
-				    Source = Table.TransformColumnTypes(ReadTable("upkeep_history"), {{"Month", type date}}, "en-US"),
+				    Source = Table.TransformColumnTypes(ReadTable(Web.Contents(DataFolder & "/upkeep_history.csv")), {{"Month", type date}}, "en-US"),
 				    Number = Table.AddColumn(Source, "Month number", each Date.Month([Month])),
 				    Name = Table.AddColumn(Number, "Month name", each Date.ToText([Month], [Format = "MMM", Culture = "en-US"])),
 				    Typed = Table.TransformColumnTypes(Name, {{"Month", type date}, {"Line", type text}, {"Jobs due", Int64.Type}, {"Done on time", Int64.Type}, {"Month number", Int64.Type}, {"Month name", type text}}, "en-US")

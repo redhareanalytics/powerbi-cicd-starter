@@ -60,7 +60,7 @@ table Parts
 		mode: import
 		source =
 				let
-				    Source = Table.TransformColumns(ReadTable("parts"), {{"Critical", each _ = "1", type logical}}),
+				    Source = Table.TransformColumns(ReadTable(Web.Contents(DataFolder & "/parts.csv")), {{"Critical", each _ = "1", type logical}}),
 				    Typed = Table.TransformColumnTypes(Source, {{"Part", type text}, {"On the shelf", Int64.Type}, {"Keep", Int64.Type}, {"Days to arrive", Int64.Type}, {"Price", Int64.Type}, {"Critical", type logical}, {"Why it sits", type text}}, "en-US")
 				in
 				    Typed

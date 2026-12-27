@@ -93,8 +93,8 @@ table Jobs
 		mode: import
 		source =
 				let
-				    Orders = Table.AddColumn(ReadTable("work_orders"), "Kind", each "Work order"),
-				    Upkeep = Table.AddColumn(Table.TransformColumns(ReadTable("upkeep"), {{"Food safety", each _ = "1", type logical}}), "Kind", each "Upkeep"),
+				    Orders = Table.AddColumn(ReadTable(Web.Contents(DataFolder & "/work_orders.csv")), "Kind", each "Work order"),
+				    Upkeep = Table.AddColumn(Table.TransformColumns(ReadTable(Web.Contents(DataFolder & "/upkeep.csv")), {{"Food safety", each _ = "1", type logical}}), "Kind", each "Upkeep"),
 				    Both = Table.Combine({Orders, Upkeep}),
 				    Checks = Table.ReplaceValue(Both, null, false, Replacer.ReplaceValue, {"Food safety"}),
 				    Numbered = Table.AddIndexColumn(Checks, "Job no", 1, 1, Int64.Type),

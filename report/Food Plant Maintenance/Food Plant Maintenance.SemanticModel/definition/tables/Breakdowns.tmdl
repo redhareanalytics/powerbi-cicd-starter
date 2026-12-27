@@ -116,7 +116,7 @@ table Breakdowns
 		mode: import
 		source =
 				let
-				    Source = Table.TransformColumnTypes(ReadTable("breakdowns"), {{"Date", type date}}, "en-US"),
+				    Source = Table.TransformColumnTypes(ReadTable(Web.Contents(DataFolder & "/breakdowns.csv")), {{"Date", type date}}, "en-US"),
 				    LastDay = List.Max(Readings[Week]),
 				    Period = Table.AddColumn(Source, "Period", each if [Date] >= Date.AddDays(LastDay, -364) then "Last 12 months" else "Year before"),
 				    Label = Table.AddColumn(Period, "Label", each [Machine] & ", " & Date.ToText([Date], [Format = "MMM d", Culture = "en-US"]) & (if [Period] = "Last 12 months" then "" else Date.ToText([Date], [Format = ", yyyy", Culture = "en-US"]))),

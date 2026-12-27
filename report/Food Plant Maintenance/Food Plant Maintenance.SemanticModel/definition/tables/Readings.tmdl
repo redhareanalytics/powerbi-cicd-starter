@@ -33,7 +33,7 @@ table Readings
 		mode: import
 		source =
 				let
-				    Source = ReadTable("readings"),
+				    Source = ReadTable(Web.Contents(DataFolder & "/readings.csv")),
 				    Typed = Table.TransformColumnTypes(Source, {{"Machine", type text}, {"Week", type date}, {"Value", Currency.Type}}, "en-US")
 				in
 				    Typed

@@ -23,7 +23,7 @@ table PartUse
 		mode: import
 		source =
 				let
-				    Source = ReadTable("part_use"),
+				    Source = ReadTable(Web.Contents(DataFolder & "/part_use.csv")),
 				    Typed = Table.TransformColumnTypes(Source, {{"Part", type text}, {"Machine", type text}}, "en-US")
 				in
 				    Typed

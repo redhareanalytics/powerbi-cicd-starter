@@ -177,7 +177,7 @@ table Machines
 		mode: import
 		source =
 				let
-				    Source = ReadTable("machines"),
+				    Source = ReadTable(Web.Contents(DataFolder & "/machines.csv")),
 				    Typed = Table.TransformColumnTypes(Source, {{"Machine", type text}, {"Line", type text}, {"Place on line", Int64.Type}, {"Lines it stops", Int64.Type}, {"Matters", Int64.Type}, {"Reading", type text}, {"Unit", type text}, {"Limit", Int64.Type}}, "en-US")
 				in
 				    Typed
