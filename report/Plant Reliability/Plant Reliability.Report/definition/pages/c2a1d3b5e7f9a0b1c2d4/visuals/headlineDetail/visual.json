@@ -4,10 +4,10 @@
   "position": {
     "x": 116,
     "y": 120,
-    "z": 20000,
+    "z": 17000,
     "width": 1130,
     "height": 22,
-    "tabOrder": 20000
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "textbox",
@@ -67,15 +67,15 @@
                                       "Source": "m"
                                     }
                                   },
-                                  "Property": "Failures Detail"
+                                  "Property": "Failures End"
                                 },
-                                "Name": "_Measures.Failures Detail"
+                                "Name": "_Measures.Failures End"
                               }
                             ]
                           }
                         }
                       },
-                      "Property": "_Measures.Failures Detail"
+                      "Property": "_Measures.Failures End"
                     }
                   },
                   "IncludeAllTypes": 1

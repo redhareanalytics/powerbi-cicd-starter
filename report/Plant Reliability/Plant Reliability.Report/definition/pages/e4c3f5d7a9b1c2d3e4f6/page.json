@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "e4c3f5d7a9b1c2d3e4f6",
-  "displayName": "Equipment",
+  "displayName": "Assets",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
@@ -57,282 +57,252 @@
   },
   "visualInteractions": [
     {
-      "source": "reading",
+      "source": "failed",
       "target": "rail",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "plant",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "title",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "subtitle",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "reading",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "reading",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "reading",
+      "source": "failed",
       "target": "band",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "headline",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "headlineDetail",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiBox1",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpi1",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiLabel1",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiNote1",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiBox2",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpi2",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiLabel2",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiNote2",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiBox3",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpi3",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiLabel3",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiNote3",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiBox4",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpi4",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiLabel4",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "kpiNote4",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
-      "target": "warnings",
+      "source": "failed",
+      "target": "costTrend",
       "type": "NoFilter"
     },
     {
-      "source": "reading",
+      "source": "failed",
       "target": "orders",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "rail",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "plant",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "title",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "subtitle",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "warnings",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "warnings",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "band",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "headline",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "headlineDetail",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiBox1",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpi1",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiLabel1",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiNote1",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiBox2",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpi2",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiLabel2",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiNote2",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiBox3",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpi3",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiLabel3",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiNote3",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiBox4",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpi4",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiLabel4",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "kpiNote4",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
-      "target": "reading",
+      "source": "costTrend",
+      "target": "failed",
       "type": "NoFilter"
     },
     {
-      "source": "warnings",
+      "source": "costTrend",
       "target": "orders",
       "type": "NoFilter"
     },
@@ -358,21 +328,6 @@
     },
     {
       "source": "orders",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "orders",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "orders",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "orders",
       "target": "band",
       "type": "NoFilter"
     },
@@ -468,12 +423,12 @@
     },
     {
       "source": "orders",
-      "target": "reading",
+      "target": "failed",
       "type": "NoFilter"
     },
     {
       "source": "orders",
-      "target": "warnings",
+      "target": "costTrend",
       "type": "NoFilter"
     }
   ]

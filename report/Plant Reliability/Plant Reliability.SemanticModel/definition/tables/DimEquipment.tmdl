@@ -16,6 +16,7 @@ table DimEquipment
 	/// Equipment code, such as HS-03. The same code as the barcode in the CMMS.
 	column equipment_code
 		dataType: string
+		isHidden
 		displayFolder: Equipment
 		lineageTag: 0e4b6a34-fdbb-56c5-b3bc-365aff09bc71
 		summarizeBy: none

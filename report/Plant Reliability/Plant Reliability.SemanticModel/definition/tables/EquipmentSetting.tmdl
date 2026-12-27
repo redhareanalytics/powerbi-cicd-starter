@@ -1,4 +1,4 @@
-/// The risk limit, criticality and downtime cost in force for each piece of equipment. Reads the values saved from the Settings page. No relationship: measures match it on the equipment code, so it can be live or imported.
+/// The risk limit, criticality and downtime cost in force for each piece of equipment. Reads the values saved from the Settings page. Filters DimEquipment on the equipment code, so a picker on the saved criticality works whether this table is live or imported.
 table EquipmentSetting
 	lineageTag: d9f3c615-6a32-510e-9ead-e46f04ed47e0
 

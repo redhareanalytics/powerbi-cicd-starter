@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d4c6a8b0e2f3a5c7b9d1",
+  "displayName": "Problem to look into",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#fcfbf7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#fcfbf7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "problemFailures",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "problemFailures",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "problemFailures",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "problemFailures",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "problemFailures",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "problemFailures",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "problemFailures",
+      "target": "causes",
+      "type": "NoFilter"
+    },
+    {
+      "source": "problemFailures",
+      "target": "years",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "problemFailures",
+      "type": "NoFilter"
+    },
+    {
+      "source": "causes",
+      "target": "years",
+      "type": "NoFilter"
+    },
+    {
+      "source": "years",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "years",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "years",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "years",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "years",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "years",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "years",
+      "target": "problemFailures",
+      "type": "NoFilter"
+    },
+    {
+      "source": "years",
+      "target": "causes",
+      "type": "NoFilter"
+    }
+  ]
+}

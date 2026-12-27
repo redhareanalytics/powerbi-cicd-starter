@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 156,
-    "z": 21000,
+    "z": 18000,
     "width": 1164,
     "height": 206,
-    "tabOrder": 21000
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -67,7 +67,7 @@
               },
               "queryRef": "_Measures.Pieces by Year",
               "nativeQueryRef": "Pieces by Year",
-              "displayName": "Pieces"
+              "displayName": "Assets"
             }
           ]
         }

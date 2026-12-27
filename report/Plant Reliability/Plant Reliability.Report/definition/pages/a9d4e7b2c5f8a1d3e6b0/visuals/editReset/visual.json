@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "editReset",
   "position": {
-    "x": 1026,
-    "y": 356,
-    "z": 19000,
-    "width": 238,
-    "height": 38,
-    "tabOrder": 19000
+    "x": 1032,
+    "y": 206,
+    "z": 17000,
+    "width": 218,
+    "height": 36,
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "actionButton",
@@ -216,7 +216,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Removes the saved values for this piece, or for the whole plant'"
+                  "Value": "'Removes the saved values for this asset'"
                 }
               }
             },
@@ -264,7 +264,7 @@
                                 "Entity": "_Measures"
                               }
                             },
-                            "Property": "Setting Target"
+                            "Property": "Piece Target"
                           }
                         }
                       }

@@ -4,10 +4,10 @@
   "position": {
     "x": 114,
     "y": 170,
-    "z": 21000,
+    "z": 17000,
     "width": 254,
     "height": 42,
-    "tabOrder": 21000
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Reading Now Text"
+                  "Property": "Failure Count"
                 }
               },
-              "queryRef": "_Measures.Reading Now Text",
-              "nativeQueryRef": "Reading Now Text"
+              "queryRef": "_Measures.Failure Count",
+              "nativeQueryRef": "Failure Count"
             }
           ]
         }
@@ -48,13 +48,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Reading Color"
+                    "Literal": {
+                      "Value": "'#1f1712'"
                     }
                   }
                 }

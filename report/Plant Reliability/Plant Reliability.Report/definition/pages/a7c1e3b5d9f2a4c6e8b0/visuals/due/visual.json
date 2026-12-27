@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 372,
-    "z": 22000,
+    "z": 19000,
     "width": 1164,
     "height": 332,
-    "tabOrder": 22000
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "tableEx",
@@ -43,7 +43,7 @@
               },
               "queryRef": "DimEquipment.equipment_name",
               "nativeQueryRef": "equipment_name",
-              "displayName": "Equipment"
+              "displayName": "Asset"
             },
             {
               "field": {
@@ -59,21 +59,6 @@
               "queryRef": "_Measures.Life End Year",
               "nativeQueryRef": "Life End Year",
               "displayName": "Life ends"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Risk Score"
-                }
-              },
-              "queryRef": "_Measures.Risk Score",
-              "nativeQueryRef": "Risk Score",
-              "displayName": "Risk"
             },
             {
               "field": {
@@ -366,36 +351,6 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Risk Ink"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "_Measures.Risk Score"
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
                       "Property": "Worse Than New Color"
                     }
                   }
@@ -421,7 +376,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "75D"
+                  "Value": "79D"
                 }
               }
             }
@@ -435,7 +390,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "251D"
+                  "Value": "263D"
                 }
               }
             }
@@ -449,7 +404,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "75D"
+                  "Value": "92D"
                 }
               }
             }
@@ -463,21 +418,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "63D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Risk Score"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "251D"
+                  "Value": "263D"
                 }
               }
             }
@@ -491,7 +432,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "126D"
+                  "Value": "132D"
                 }
               }
             }
@@ -505,7 +446,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "176D"
+                  "Value": "184D"
                 }
               }
             }
@@ -519,7 +460,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "105D"
                 }
               }
             }

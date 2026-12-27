@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "editDowntimeCost",
   "position": {
-    "x": 776,
-    "y": 122,
-    "z": 13000,
-    "width": 238,
-    "height": 84,
-    "tabOrder": 13000
+    "x": 790,
+    "y": 382,
+    "z": 22000,
+    "width": 312,
+    "height": 80,
+    "tabOrder": 22000
   },
   "visual": {
     "visualType": "textSlicer",
@@ -140,8 +140,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Cost of an hour down ($)'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Hour Cost Label"
                 }
               }
             },

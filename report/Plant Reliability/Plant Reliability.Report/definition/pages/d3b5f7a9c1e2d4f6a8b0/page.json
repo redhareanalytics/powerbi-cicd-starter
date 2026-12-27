@@ -1,0 +1,436 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "d3b5f7a9c1e2d4f6a8b0",
+  "displayName": "First asset to look into",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#fcfbf7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#fcfbf7'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "failed",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiBox4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpi4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiLabel4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "kpiNote4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "costTrend",
+      "type": "NoFilter"
+    },
+    {
+      "source": "failed",
+      "target": "orders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiBox4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpi4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiLabel4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "kpiNote4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "failed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "costTrend",
+      "target": "orders",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "subtitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "band",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "headline",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "headlineDetail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiBox1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpi1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiLabel1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiNote1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiBox2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpi2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiLabel2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiBox3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpi3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiNote3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiBox4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpi4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiLabel4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "kpiNote4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "failed",
+      "type": "NoFilter"
+    },
+    {
+      "source": "orders",
+      "target": "costTrend",
+      "type": "NoFilter"
+    }
+  ]
+}

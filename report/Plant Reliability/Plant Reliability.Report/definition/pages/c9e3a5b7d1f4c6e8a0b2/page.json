@@ -73,21 +73,6 @@
     },
     {
       "source": "openOrders",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "openOrders",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "openOrders",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "openOrders",
       "target": "band",
       "type": "NoFilter"
     },
@@ -163,7 +148,7 @@
     },
     {
       "source": "openOrders",
-      "target": "needOrder",
+      "target": "weekOrders",
       "type": "NoFilter"
     },
     {
@@ -172,117 +157,102 @@
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "rail",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "plant",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "title",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "needOrder",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "needOrder",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "band",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "headline",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "headlineDetail",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpiBox1",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpi1",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpiLabel1",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpiNote1",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpiBox2",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpi2",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpiLabel2",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpiNote2",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpiBox3",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpi3",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpiLabel3",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "kpiNote3",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "openOrders",
       "type": "NoFilter"
     },
     {
-      "source": "needOrder",
+      "source": "weekOrders",
       "target": "crewTime",
       "type": "NoFilter"
     },
@@ -299,21 +269,6 @@
     {
       "source": "crewTime",
       "target": "title",
-      "type": "NoFilter"
-    },
-    {
-      "source": "crewTime",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "crewTime",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "crewTime",
-      "target": "hourCost",
       "type": "NoFilter"
     },
     {
@@ -398,7 +353,7 @@
     },
     {
       "source": "crewTime",
-      "target": "needOrder",
+      "target": "weekOrders",
       "type": "NoFilter"
     }
   ]

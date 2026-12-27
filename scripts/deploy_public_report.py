@@ -31,14 +31,17 @@ from pathlib import Path
 
 from deploy_report import ITEM_TYPES, PLACEHOLDER, fail, items, report_folder, stage_copy, target_workspace
 
-RELEASE = 10  # raise by one to publish the public copy again
+RELEASE = 11  # raise by one to publish the public copy again
+# Publish to web can keep showing the pages of the release before for up to an hour, on the new model. So never drop
+# or rename a measure that those pages use: release 11 was checked against 10, and nothing they use is missing.
 
 SOURCE = "Plant Reliability"
 PUBLIC = "Plant Reliability Public"
 SETTINGS_PAGE = "a9d4e7b2c5f8a1d3e6b0"
 DROPPED_TABLES = ("SettingHistory",)
 DROPPED_COLUMNS = {"EquipmentSetting": "saved_settings", "AlertLimit": "is_saved"}
-DROPPED_MEASURES = ("Setting Target", "Setting Target Label", "Setting Reading")  # only the Settings page used them
+DROPPED_MEASURES = ("Setting Target", "Setting Target Label", "Setting Reading", "Setting Not Offered", "Piece Target", "Plant Target",
+                    "Changed By Name", "Criticality Label", "Repeat Rule Label", "Hour Cost Label")  # only the Settings page used them
 
 # The starting values, straight from the lists. The views the private reports use put saved values first.
 STARTING_VALUES = {
@@ -80,10 +83,6 @@ ALLOWED_SOURCES = {
     "plant.dim_equipment", "plant.dim_failure_mode", "plant.dim_measure", "plant.equipment_measure",
     "plant.fact_alert", "plant.fact_downtime", "plant.fact_reading_day", "plant.fact_work_order",
 }
-# Publish to web can keep showing the pages of the release before for up to an hour. These hidden measures
-# keep those pages working until it switches over. Delete the file once the new pages show.
-PREVIOUS = Path(__file__).with_name("previous_public_measures.tmdl")
-
 PICTURES = {"hare.png"}  # the logo, the only file that isn't text
 # Words that must not appear anywhere in the public copy.
 FORBIDDEN = re.compile(
@@ -114,6 +113,11 @@ def public_model(definition: Path) -> None:
         model = once(model, rf"^ref table {name}\n", "", f"table {name} in model.tmdl")
         model = once(model, rf',"{name}"', "", f"{name} in the query order")
     (definition / "model.tmdl").write_text(model, encoding="utf-8", newline="\n")
+    layout = definition.parent / "diagramLayout.json"
+    data = json.loads(layout.read_text(encoding="utf-8"))
+    for diagram in data["diagrams"]:
+        diagram["nodes"] = [n for n in diagram["nodes"] if n["nodeIndex"] not in DROPPED_TABLES]
+    layout.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
     for name, column in DROPPED_COLUMNS.items():
         path = tables / f"{name}.tmdl"
@@ -128,8 +132,6 @@ def public_model(definition: Path) -> None:
     text = path.read_text(encoding="utf-8")
     for name in DROPPED_MEASURES:
         text = drop_object(text, "measure", name)
-    if PREVIOUS.exists():
-        text = text.replace("\n\n\t", "\n\n" + PREVIOUS.read_text(encoding="utf-8").rstrip("\n") + "\n\n\t", 1)
     path.write_text(text, encoding="utf-8", newline="\n")
 
     # Descriptions that talk about saving make no sense here.
@@ -152,8 +154,8 @@ def public_pages(definition: Path) -> None:
         if SETTINGS_PAGE in visual.read_text(encoding="utf-8"):
             shutil.rmtree(visual.parent)
             links += 1
-    if links != 2 * len(order["pageOrder"]):  # the page button and the "Change" beside the cost of an hour down
-        fail(f"expected two links to the Settings page on each of {len(order['pageOrder'])} pages, found {links}")
+    if links != len(order["pageOrder"]):  # the page button on the left
+        fail(f"expected one link to the Settings page on each of {len(order['pageOrder'])} pages, found {links}")
 
 
 def rename(copy: Path) -> None:

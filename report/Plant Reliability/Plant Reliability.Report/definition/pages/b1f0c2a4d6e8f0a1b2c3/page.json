@@ -57,188 +57,218 @@
   },
   "visualInteractions": [
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "rail",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "plant",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "title",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "waiting",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "waiting",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "waiting",
+      "source": "repeats",
       "target": "band",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "headline",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiBox1",
+      "source": "repeats",
+      "target": "weekLabel",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpi1",
+      "source": "repeats",
+      "target": "tileBox1",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiLabel1",
+      "source": "repeats",
+      "target": "tile1",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiNote1",
+      "source": "repeats",
+      "target": "tileLabel1",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiBox2",
+      "source": "repeats",
+      "target": "tileNote1",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpi2",
+      "source": "repeats",
+      "target": "tileOpen1Arrow",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiLabel2",
+      "source": "repeats",
+      "target": "tileBox2",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiNote2",
+      "source": "repeats",
+      "target": "tile2",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiBox3",
+      "source": "repeats",
+      "target": "tileLabel2",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpi3",
+      "source": "repeats",
+      "target": "tileNote2",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiLabel3",
+      "source": "repeats",
+      "target": "tileOpen2Arrow",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiNote3",
+      "source": "repeats",
+      "target": "tileBox3",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiBox4",
+      "source": "repeats",
+      "target": "tile3",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpi4",
+      "source": "repeats",
+      "target": "tileLabel3",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
-      "target": "kpiLabel4",
+      "source": "repeats",
+      "target": "tileNote3",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
+      "target": "tileOpen3Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
+      "target": "tileBox4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
+      "target": "tile4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
+      "target": "tileLabel4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
+      "target": "tileNote4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
+      "target": "tileOpen4Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
       "target": "trend",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "nextBox",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "nextTitle",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "step1",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "stepWorth1",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "stepLabel1",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
+      "target": "stepOpen1Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
       "target": "rule1",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "step2",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "stepWorth2",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "stepLabel2",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
+      "target": "stepOpen2Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
       "target": "rule2",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "step3",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "stepWorth3",
       "type": "NoFilter"
     },
     {
-      "source": "waiting",
+      "source": "repeats",
       "target": "stepLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
+      "target": "stepOpen3Arrow",
       "type": "NoFilter"
     },
     {
@@ -258,21 +288,6 @@
     },
     {
       "source": "trend",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "trend",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "trend",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "trend",
       "target": "band",
       "type": "NoFilter"
     },
@@ -283,82 +298,112 @@
     },
     {
       "source": "trend",
-      "target": "kpiBox1",
+      "target": "weekLabel",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpi1",
+      "target": "tileBox1",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiLabel1",
+      "target": "tile1",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiNote1",
+      "target": "tileLabel1",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiBox2",
+      "target": "tileNote1",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpi2",
+      "target": "tileOpen1Arrow",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiLabel2",
+      "target": "tileBox2",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiNote2",
+      "target": "tile2",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiBox3",
+      "target": "tileLabel2",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpi3",
+      "target": "tileNote2",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiLabel3",
+      "target": "tileOpen2Arrow",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiNote3",
+      "target": "tileBox3",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiBox4",
+      "target": "tile3",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpi4",
+      "target": "tileLabel3",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "kpiLabel4",
+      "target": "tileNote3",
       "type": "NoFilter"
     },
     {
       "source": "trend",
-      "target": "waiting",
+      "target": "tileOpen3Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "tileBox4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "tile4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "tileLabel4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "tileNote4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "tileOpen4Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "repeats",
       "type": "NoFilter"
     },
     {
@@ -388,6 +433,11 @@
     },
     {
       "source": "trend",
+      "target": "stepOpen1Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
       "target": "rule1",
       "type": "NoFilter"
     },
@@ -408,6 +458,11 @@
     },
     {
       "source": "trend",
+      "target": "stepOpen2Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
       "target": "rule2",
       "type": "NoFilter"
     },
@@ -424,6 +479,11 @@
     {
       "source": "trend",
       "target": "stepLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "stepOpen3Arrow",
       "type": "NoFilter"
     }
   ]

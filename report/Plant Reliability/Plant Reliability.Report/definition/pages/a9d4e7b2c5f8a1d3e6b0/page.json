@@ -54,5 +54,267 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "editPiece",
+      "target": "ranking",
+      "type": "NoFilter"
+    },
+    {
+      "source": "editPiece",
+      "target": "settingsLog",
+      "type": "NoFilter"
+    },
+    {
+      "source": "editPiece",
+      "target": "editDowntimeCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "editPiece",
+      "target": "editRepeatRule",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "logo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "nav1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "nav2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "nav3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "nav4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "nav5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "nav6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editPieceCard",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editPieceTitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editPiece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editCriticality",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editSave",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editReset",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editPlantCard",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editPlantTitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editRepeatRule",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editSaveRule",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editDowntimeCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editSaveCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "editResetPlant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "ranking",
+      "target": "settingsLog",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "rail",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "logo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "nav1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "nav2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "nav3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "nav4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "nav5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "nav6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "plant",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "title",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "ranking",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editPieceCard",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editPieceTitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editPiece",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editCriticality",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editSave",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editReset",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editPlantCard",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editPlantTitle",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editRepeatRule",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editSaveRule",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editDowntimeCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editSaveCost",
+      "type": "NoFilter"
+    },
+    {
+      "source": "settingsLog",
+      "target": "editResetPlant",
+      "type": "NoFilter"
+    }
+  ]
 }

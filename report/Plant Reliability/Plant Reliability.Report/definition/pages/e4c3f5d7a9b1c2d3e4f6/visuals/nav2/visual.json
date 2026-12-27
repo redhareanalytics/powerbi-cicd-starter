@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Equipment'"
+                  "Value": "'Assets'"
                 }
               }
             },
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Equipment'"
+                  "Value": "'Assets'"
                 }
               }
             },
@@ -216,7 +216,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Equipment'"
+                  "Value": "'Assets'"
                 }
               }
             },

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "nextTitle",
   "position": {
-    "x": 818,
-    "y": 232,
-    "z": 38000,
-    "width": 430,
+    "x": 888,
+    "y": 234,
+    "z": 45000,
+    "width": 360,
     "height": 24,
-    "tabOrder": 38000
+    "tabOrder": 45000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "What to do next",
+                    "value": "What to look into",
                     "textStyle": {
                       "fontSize": "11pt",
                       "color": "#1f1712",

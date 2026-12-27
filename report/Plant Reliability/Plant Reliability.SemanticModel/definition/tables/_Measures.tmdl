@@ -176,7 +176,7 @@ table _Measures
 		displayFolder: Condition
 		lineageTag: 67062ec2-11e4-5556-8cce-a0193bbab4f0
 
-	/// Average repair cost when alerted equipment ran to failure. Two alerts can share one repair, so it counts repairs, not alerts.
+	/// Average repair cost when alerted assets ran to failure. Two alerts can share one repair, so it counts repairs, not alerts.
 	measure 'Cost per Run-to-Failure' = CALCULATE ( DIVIDE ( [Alert Work Order Cost], DISTINCTCOUNT ( FactAlert[work_order_id] ) ), FactAlert[outcome] = "Ran to failure" )
 		formatString: "$#,##0"
 		displayFolder: Condition
@@ -188,7 +188,7 @@ table _Measures
 		displayFolder: Condition
 		lineageTag: 029b8f0a-5e13-5e7f-9679-3eeb354e27f0
 
-	/// Average downtime hours when alerted equipment ran to failure. It counts repairs, not alerts.
+	/// Average downtime hours when alerted assets ran to failure. It counts repairs, not alerts.
 	measure 'Downtime per Run-to-Failure' = CALCULATE ( DIVIDE ( [Alert Downtime Hours], DISTINCTCOUNT ( FactAlert[work_order_id] ) ), FactAlert[outcome] = "Ran to failure" )
 		formatString: "#,##0.0"
 		displayFolder: Condition
@@ -501,17 +501,15 @@ table _Measures
 		displayFolder: Settings
 		lineageTag: 631ec454-83c0-595f-b42e-6ae76f7fcd9a
 
-	/// Report text: what a save will change.
+	/// Which asset the Settings page will change.
 	measure 'Setting Target Label' =
 			VAR __Target = [Setting Target]
-			VAR __PickedReading = IF ( HASONEFILTER ( DimMeasure[measure_name] ), SELECTEDVALUE ( DimMeasure[measure_name] ) )
 			RETURN
 			    SWITCH (
 			        __Target,
-			        "ALL", "Changing the whole plant. Click a row to change just that piece.",
-			        "SEVERAL", "Pick one piece of equipment, or clear the selection.",
-			        "Changing " & __Target & " only. "
-			            & IF ( ISBLANK ( __PickedReading ), "Pick a reading to change its limit.", "Alert limit: " & __PickedReading & "." )
+			        "ALL", "Changing the whole plant. Click a row to change just that asset.",
+			        "SEVERAL", "Pick one asset, or clear the selection.",
+			        "Changing " & __Target & " only."
 			    )
 		isHidden
 		displayFolder: Settings
@@ -627,7 +625,7 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 9ac41c0d-60e0-5fc4-8053-9cfcc5a5eda8
 
-	/// Repair cost plus hours down, at each piece's cost of an hour down, for the work orders in context.
+	/// Repair cost plus hours down, at each asset's cost of an hour down, for the work orders in context.
 	measure 'Job Cost' =
 			SUMX (
 			    VALUES ( DimEquipment[equipment_code] ),
@@ -643,7 +641,7 @@ table _Measures
 		displayFolder: Failures
 		lineageTag: d8bdcee0-85b7-5418-838a-bd0d038db247
 
-	/// What failures cost: their repairs plus their hours down, at each piece's cost of an hour down.
+	/// What failures cost: their repairs plus their hours down, at each asset's cost of an hour down.
 	measure 'Failure Cost' = IF ( [Unplanned Failures] > 0, SUMX ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Cost] + COALESCE ( [Failure Hours], 0 ) * [Downtime Cost per Hour] ) )
 		formatString: "$#,##0"
 		displayFolder: Failures
@@ -664,7 +662,7 @@ table _Measures
 		displayFolder: Failures
 		lineageTag: 15048d1b-9d64-549d-8729-5d15e7113212
 
-	/// Alerts answered by a repair before the equipment failed, counted by repair.
+	/// Alerts answered by a repair before the asset failed, counted by repair.
 	measure 'Repaired on the Warning' =
 			VAR __Ids =
 			    CALCULATETABLE (
@@ -767,13 +765,13 @@ table _Measures
 		displayFolder: Condition
 		lineageTag: 347ddd77-480a-5f65-86c1-c6fedb41b716
 
-	/// Equipment past a limit with no repair order. Returns 0 when there is none.
+	/// Assets past a limit with no repair order. Returns 0 when there is none.
 	measure 'Pieces Waiting' = COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Waiting Alerts] > 0 ) ), 0 )
 		formatString: "#,##0"
 		displayFolder: Condition
 		lineageTag: ba977b5e-1076-5cdf-bd18-d3bd921bfac6
 
-	/// Report helper: 1 for a piece past a limit with no repair order.
+	/// Report helper: 1 for an asset past a limit with no repair order.
 	measure 'Is Waiting' = IF ( [Waiting Alerts] > 0, 1 )
 		formatString: 0
 		isHidden
@@ -801,7 +799,7 @@ table _Measures
 		displayFolder: Condition
 		lineageTag: 436f0028-0cb2-5305-8780-5bcd8d689273
 
-	/// Report helper, one piece of equipment: the reading to show. The one picked, else the open alert furthest past its limit, else the reading closest to its limit.
+	/// Report helper, one asset: the reading to show. The one picked, else the open alert furthest past its limit, else the reading closest to its limit.
 	measure 'Shown Reading Key' =
 			IF (
 			    HASONEVALUE ( DimEquipment[equipment_code] ),
@@ -830,7 +828,7 @@ table _Measures
 		displayFolder: Condition
 		lineageTag: 01cea1ce-91a6-5beb-abc6-fee4898ea8ec
 
-	/// The reading a page shows for one piece of equipment, averaged over the days in context.
+	/// The reading a page shows for one asset, averaged over the days in context.
 	measure 'Shown Reading' =
 			VAR __Key = [Shown Reading Key]
 			RETURN
@@ -1007,7 +1005,7 @@ table _Measures
 		displayFolder: Failures
 		lineageTag: 3883881b-aab8-528e-86ab-af32b9a73fc0
 
-	/// Report text: what the piece's last failure cost.
+	/// Report text: what the asset's last failure cost.
 	measure 'Last Failure Text' =
 			IF (
 			    HASONEVALUE ( DimEquipment[equipment_code] ),
@@ -1017,14 +1015,14 @@ table _Measures
 		displayFolder: Story
 		lineageTag: ec6fac02-351d-56c3-a69c-f85766aee9ee
 
-	/// Report helper: sorts equipment that waits on a repair order, most critical first, then longest past its limit.
+	/// Report helper: sorts assets that wait on a repair order, most critical first, then longest past its limit.
 	measure 'Waiting Rank' = IF ( [Waiting Alerts] > 0, [Criticality] * 10000 + COALESCE ( [Days Past Limit], 0 ) )
 		formatString: 0
 		isHidden
 		displayFolder: Condition
 		lineageTag: 41add477-b19e-510f-916a-f667fc4e3a03
 
-	/// Report helper: the piece to act on first.
+	/// Report helper: the asset to act on first.
 	measure 'Top Waiting' =
 			VAR __Waiting = ADDCOLUMNS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Waiting Alerts] > 0 ), "@Rank", [Waiting Rank] )
 			RETURN
@@ -1035,13 +1033,13 @@ table _Measures
 
 	/// Report text: the headline, before the amount.
 	measure 'Summary Start' =
-			VAR __Top = [Top Waiting]
-			VAR __Cost = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			VAR __Top = [Top Repeat]
+			VAR __First = CALCULATE ( MIN ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE (), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
 			RETURN
 			    IF (
 			        ISBLANK ( __Top ),
-			        "Nothing is past a limit without a repair order.",
-			        __Top & " is past its " & LOWER ( CALCULATE ( [Reading Name], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ) & " limit with no repair order." & IF ( ISBLANK ( __Cost ), "", " Waiting cost" )
+			        "Nothing here has failed " & [Repeat Rule Text] & ".",
+			        CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has failed " & FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & IF ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) = 1, " time since ", " times since " ) & FORMAT ( YEAR ( __First ), "0" ) & ", for"
 			    )
 		isHidden
 		displayFolder: Story
@@ -1049,20 +1047,15 @@ table _Measures
 
 	/// Report text: the amount in the headline.
 	measure 'Summary Amount' =
-			VAR __Top = [Top Waiting]
-			VAR __Cost = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ) || ISBLANK ( __Cost ), "", FORMAT ( __Cost, "$#,##0" ) )
+			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) & "." )
 		isHidden
 		displayFolder: Story
 		lineageTag: 3c293610-f9c6-551b-9ff0-6979906a4898
 
 	/// Report text: the headline, after the amount.
-	measure 'Summary End' =
-			VAR __Top = [Top Waiting]
-			VAR __Cost = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
-			RETURN
-			    IF ( ISBLANK ( __Top ) || ISBLANK ( __Cost ), "", "in " & FORMAT ( CALCULATE ( [Last Warned Failure Year], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & "." )
+	measure 'Summary End' = IF ( ISBLANK ( [Top Repeat] ), "", "It needs a closer look." )
 		isHidden
 		displayFolder: Story
 		lineageTag: 3f4e0b08-c25e-58aa-8e82-d0b12d4ae9db
@@ -1119,7 +1112,7 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 70e7f2e5-3415-555b-9800-ecdd566b619e
 
-	/// Report formatting helper: tints the piece to act on first.
+	/// Report formatting helper: tints the asset to act on first.
 	measure 'Waiting Row Color' =
 			VAR __Top = CALCULATE ( [Top Waiting], ALLSELECTED ( DimEquipment ) )
 			RETURN
@@ -1134,117 +1127,119 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: e221ab01-1717-50dd-b239-aa7337d3d0b6
 
-	/// Report text: the first action.
+	/// Report text: the first thing to look into, the asset at the top of the list.
 	measure 'Step One' =
-			VAR __Top = [Top Waiting]
+			VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "Keep answering warnings early", "Open a repair order on " & __Top )
+			    IF ( ISBLANK ( __Top ), "No asset is flagged", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 4de846d1-c2cb-587b-ad5f-77d2688256d3
 
-	/// Report text: what the first action is worth. The gap between the piece's own last failure and early repair, else its last failure, else the plant's average gap.
+	/// Report text: what that asset's failures cost.
 	measure 'Step One Worth' =
-			VAR __Top = [Top Waiting]
-			VAR __Late = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
-			VAR __Early = CALCULATE ( [Last Early Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			VAR __Top = [Top Repeat]
 			RETURN
-			    FORMAT (
-			        IF (
-			            ISBLANK ( __Top ) || ISBLANK ( __Late ),
-			            [Average Failure Cost] - [Average Early Cost],
-			            IF ( ISBLANK ( __Early ), __Late, __Late - __Early )
-			        ),
-			        "$#,##0"
-			    )
+			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 48ea626f-5940-5a4a-9003-1bf8ec1584ef
 
-	/// Report text: what that amount is.
+	/// Report text: its failures and whether they share a cause.
 	measure 'Step One Label' =
-			VAR __Top = [Top Waiting]
-			VAR __Late = CALCULATE ( [Last Warned Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
-			VAR __Early = CALCULATE ( [Last Early Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) )
+			VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ) || ISBLANK ( __Late ), "average cost of waiting", IF ( ISBLANK ( __Early ), "its last failure", "extra cost of waiting" ) )
+			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & IF ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) = 1, " failure", " failures, " ) & CALCULATE ( [Cause Pattern], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 0fdeae6d-4043-51ef-b2ee-7b16fe10e7fe
 
-	/// Report text: the second action, for the costliest cause that no alert came before.
+	/// Report text: the second thing to look into, the costliest problem that came back.
 	measure 'Step Two' =
-			VAR __Causes =
-			    FILTER (
-			        ADDCOLUMNS ( VALUES ( DimFailureMode[root_cause] ), "@Cost", [Failure Cost], "@Warned", [Failures After a Warning], "@All", [Unplanned Failures] ),
-			        [@All] > 0 && ISBLANK ( [@Warned] )
-			    )
-			VAR __Pick = TOPN ( 1, __Causes, [@Cost], DESC, DimFailureMode[root_cause], ASC )
-			VAR __Cause = MAXX ( __Pick, DimFailureMode[root_cause] )
+			VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( __Cause ), "Keep the current checks", __Cause = "Seal ran dry", "Check seal water on pump rounds", "Add a check for " & LOWER ( __Cause ) )
+			    IF ( ISBLANK ( __Mode ), "No problem has come back", __Mode )
 		isHidden
 		displayFolder: Story
 		lineageTag: d98e60ee-b0e1-58ff-978e-35e035d2a455
 
-	/// Report text: what that cause cost.
+	/// Report text: what that problem cost.
 	measure 'Step Two Worth' =
-			VAR __Causes =
-			    FILTER (
-			        ADDCOLUMNS ( VALUES ( DimFailureMode[root_cause] ), "@Cost", [Failure Cost], "@Warned", [Failures After a Warning], "@All", [Unplanned Failures] ),
-			        [@All] > 0 && ISBLANK ( [@Warned] )
-			    )
-			VAR __Pick = TOPN ( 1, __Causes, [@Cost], DESC, DimFailureMode[root_cause], ASC )
+			VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
 			RETURN
-			    FORMAT ( COALESCE ( MAXX ( __Pick, [@Cost] ), 0 ), "$#,##0" )
+			    IF ( ISBLANK ( __Mode ), "", FORMAT ( MAXX ( __Pick, [@Cost] ), "$#,##0" ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: f3f73549-7b7f-5d10-82e8-a9048bba8eb1
 
-	/// Report text: what that amount is.
+	/// Report text: how often it came back, and on how many assets.
 	measure 'Step Two Label' =
-			VAR __Causes =
-			    FILTER (
-			        ADDCOLUMNS ( VALUES ( DimFailureMode[root_cause] ), "@Cost", [Failure Cost], "@Warned", [Failures After a Warning], "@All", [Unplanned Failures] ),
-			        [@All] > 0 && ISBLANK ( [@Warned] )
-			    )
-			VAR __Pick = TOPN ( 1, __Causes, [@Cost], DESC, DimFailureMode[root_cause], ASC )
-			VAR __Cause = MAXX ( __Pick, DimFailureMode[root_cause] )
+			VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
+			VAR __Pieces = CALCULATE ( [Failed Pieces], KEEPFILTERS ( DimFailureMode[failure_mode] = __Mode ) )
 			RETURN
-			    SWITCH ( TRUE (), ISBLANK ( __Cause ), "", __Cause = "Seal ran dry", "lost to dry seals, 3 years", "lost to it, 3 years" )
+			    IF ( ISBLANK ( __Mode ), "", FORMAT ( MAXX ( __Pick, [@All] ), "0" ) & " failures on " & IF ( __Pieces = 1, "one asset", FORMAT ( __Pieces, "0" ) & " assets" ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 132a85f3-1b8c-52ff-a965-5f289d782684
 
-	/// Report text: the third action.
-	measure 'Step Three' = "Budget for " & FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " replacement", " replacements" )
+	/// Report text: the third thing to look into, another asset that keeps failing for one cause.
+	measure 'Step Three' =
+			VAR __Rule = MAX ( 2, [Repeat Rule] )
+			VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
+			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
+			RETURN
+			    IF ( ISBLANK ( __Piece ), "No other cause has come back", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Piece ) ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 15d07bee-b368-5c0c-9dd2-ffc0d33724ab
 
-	/// Report text: what those replacements cost.
-	measure 'Step Three Worth' = FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" )
+	/// Report text: what that asset's failures cost.
+	measure 'Step Three Worth' =
+			VAR __Rule = MAX ( 2, [Repeat Rule] )
+			VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
+			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
+			RETURN
+			    IF ( ISBLANK ( __Piece ), "", FORMAT ( MAXX ( __Pick, [@Cost] ), "$#,##0" ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 1e279ecc-bb33-5c6f-aca6-6bd7a20aeae0
 
-	/// Report text: when they are due.
-	measure 'Step Three Label' = "due by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
+	/// Report text: its cause, and how often it came back.
+	measure 'Step Three Label' =
+			VAR __Rule = MAX ( 2, [Repeat Rule] )
+			VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
+			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
+			RETURN
+			    IF ( ISBLANK ( __Piece ), "", CALCULATE ( [Cause Text], KEEPFILTERS ( DimEquipment[equipment_code] = __Piece ) ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 3c023166-9bfa-5849-a527-1c47b05f45b6
 
-	/// Report text: how the cost of failures moved.
+	/// Report text: what failures cost in a year, against the year before.
 	measure 'Trend Title' =
-			VAR __Ratio = DIVIDE ( [Last 12 Months Failure Cost], [Prior 12 Months Failure Cost] )
+			VAR __Now = COALESCE ( [Last 12 Months Failure Cost], 0 )
+			VAR __Ratio = DIVIDE ( __Now, [Prior 12 Months Failure Cost] )
 			RETURN
-			    SWITCH (
-			        TRUE (),
-			        ISBLANK ( __Ratio ), "What failures cost, three months at a time",
-			        __Ratio >= 0.45 && __Ratio <= 0.55, "Failures cost half as much as a year ago",
-			        __Ratio < 1, "Failures cost " & FORMAT ( 1 - __Ratio, "0%" ) & " less than a year ago",
-			        "Failures cost " & FORMAT ( __Ratio - 1, "0%" ) & " more than a year ago"
-			    )
+			    "Failures cost " & FORMAT ( __Now, "$#,##0" ) & " in 12 months"
+			        & SWITCH (
+			            TRUE (),
+			            ISBLANK ( __Ratio ), "",
+			            __Ratio >= 0.45 && __Ratio <= 0.55, ", half of the year before",
+			            __Ratio < 1, ", " & FORMAT ( 1 - __Ratio, "0%" ) & " less than the year before",
+			            ", " & FORMAT ( __Ratio - 1, "0%" ) & " more than the year before"
+			        )
 		isHidden
 		displayFolder: Story
 		lineageTag: 758c7b2c-a5fd-5a28-a663-7a84ed3a88a6
@@ -1345,23 +1340,46 @@ table _Measures
 		displayFolder: Story
 		lineageTag: ec6afaad-7bc2-545d-959c-e804bdb11581
 
-	/// Report text: how much more waiting costs.
+	/// Report text: the amount in the headline.
 	measure 'Failures Ratio' =
-			VAR __X = DIVIDE ( [Average Failure Cost], [Average Early Cost] )
+			VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
 			RETURN
-			    IF ( ISBLANK ( __X ), "", FORMAT ( __X, "0.0" ) & " times" )
+			    IF ( ISBLANK ( __Mode ), "", FORMAT ( MAXX ( __Pick, [@Cost] ), "$#,##0" ) & "." )
 		isHidden
 		displayFolder: Story
 		lineageTag: d2a88ac0-f92e-5353-b85b-16fd8f489819
 
-	/// Report text: the headline, before the ratio.
-	measure 'Failures Start' = IF ( [Failures Ratio] = "", "No warning here has both ended in failure and been repaired in time.", "Waiting for a failure costs" )
+	/// Report text: the headline, before the amount.
+	measure 'Failures Start' =
+			VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
+			VAR __Pieces = CALCULATE ( [Failed Pieces], KEEPFILTERS ( DimFailureMode[failure_mode] = __Mode ) )
+			RETURN
+			    IF ( ISBLANK ( __Mode ), "No problem here has come back.", __Mode & " caused " & FORMAT ( MAXX ( __Pick, [@All] ), "0" ) & " failures on " & IF ( __Pieces = 1, "one asset", FORMAT ( __Pieces, "0" ) & " assets" ) & ", for" )
 		isHidden
 		displayFolder: Story
 		lineageTag: 79e13412-fcf1-5de8-bad3-06663a46ba5d
 
-	/// Report text: the headline, after the ratio.
-	measure 'Failures End' = IF ( [Failures Ratio] = "", "", "as much as repairing on the warning." )
+	/// Report text: the causes behind that problem.
+	measure 'Failures End' =
+			VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
+			RETURN
+			    IF (
+			        ISBLANK ( __Mode ),
+			        "",
+			        "Causes: "
+			            & CONCATENATEX (
+			                CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimFailureMode[root_cause] ), FactWorkOrder[is_planned] = FALSE (), KEEPFILTERS ( DimFailureMode[failure_mode] = __Mode ) ),
+			                LOWER ( DimFailureMode[root_cause] ),
+			                ", ",
+			                DimFailureMode[root_cause], ASC
+			            ) & "."
+			    )
 		isHidden
 		displayFolder: Story
 		lineageTag: ea943a5c-57c2-5899-9aa4-1d425d3d6e69
@@ -1423,7 +1441,7 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 555d99b0-eb77-5fb0-8f1f-2ead84e029e6
 
-	/// Report text: the kinds of equipment a cause has failed.
+	/// Report text: the kinds of asset a cause has failed.
 	measure 'Cause Equipment' =
 			VAR __Kinds = CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimEquipment[equipment_class] ), FactWorkOrder[is_planned] = FALSE () )
 			RETURN
@@ -1467,11 +1485,11 @@ table _Measures
 		displayFolder: Story
 		lineageTag: fd5ecc6f-d42c-5d02-9c1d-74caaf1cbcdf
 
-	/// Report text: the headline about equipment with no order.
+	/// Report text: repairs opened last week.
 	measure 'Work Start' =
-			VAR __N = [Pieces Waiting]
+			VAR __N = [Week Repairs]
 			RETURN
-			    IF ( __N = 0, "", FORMAT ( __N, "0" ) & IF ( __N = 1, " piece is", " pieces are" ) & " past a limit with no repair order." )
+			    SWITCH ( __N, 0, "No repair was opened last week.", 1, "One repair was opened last week: " & [Week Repairs Note] & ".", FORMAT ( __N, "0" ) & " repairs were opened last week." )
 		isHidden
 		displayFolder: Story
 		lineageTag: 12ff4209-1f78-5a54-aaca-8e7bec135225
@@ -1485,7 +1503,8 @@ table _Measures
 			        TRUE (),
 			        __Late = 0, "No job is overdue.",
 			        __High = 0, IF ( __Late = 1, "The one overdue job is low priority.", "The " & FORMAT ( __Late, "0" ) & " overdue jobs are all low priority." ),
-			        FORMAT ( __High, "0" ) & " of the " & FORMAT ( __Late, "0" ) & " overdue jobs matter more than low priority."
+			        __Late = 1, "The one overdue job is more than low priority.",
+			        FORMAT ( __High, "0" ) & " of the " & FORMAT ( __Late, "0" ) & IF ( __High = 1, " overdue jobs matters", " overdue jobs matter" ) & " more than low priority."
 			    )
 		isHidden
 		displayFolder: Story
@@ -1536,7 +1555,10 @@ table _Measures
 		lineageTag: 6ad57191-779f-5ac0-8176-9c1c0b49bf18
 
 	/// Report text: last year's share of preventive work done on time.
-	measure 'PM On Time Before' = "was " & FORMAT ( [Prior 12 Months PM On-Time], "0%" ) & " the year before"
+	measure 'PM On Time Before' =
+			VAR __Before = [Prior 12 Months PM On-Time]
+			RETURN
+			    IF ( ISBLANK ( __Before ), "none the year before", "was " & FORMAT ( __Before, "0%" ) & " the year before" )
 		isHidden
 		displayFolder: Story
 		lineageTag: 1fbcc284-b459-5aed-87a4-4887ec67eeac
@@ -1579,7 +1601,7 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 1f8d50ef-30d3-5cbf-a2b7-a7cf254cb210
 
-	/// Year the design life of one piece of equipment ends.
+	/// Year the design life of one asset ends.
 	measure 'Life End Year' = IF ( HASONEVALUE ( DimEquipment[equipment_code] ), YEAR ( EDATE ( MAX ( DimEquipment[in_service_date] ), 12 * MAX ( DimEquipment[design_life_years] ) ) ) )
 		formatString: 0
 		displayFolder: Asset Management
@@ -1598,19 +1620,19 @@ table _Measures
 		displayFolder: Asset Management
 		lineageTag: 4b77529d-006f-559d-aa10-67cf1dde64d2
 
-	/// Equipment whose design life ends by the end of next year.
+	/// Assets whose design life ends by the end of next year.
 	measure 'Pieces Due' = COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 ) ), 0 )
 		formatString: "#,##0"
 		displayFolder: Asset Management
 		lineageTag: b9a3d552-b0c5-5417-af11-7e202e54f055
 
-	/// Cost to replace the equipment whose design life ends by the end of next year.
+	/// Cost to replace the assets whose design life ends by the end of next year.
 	measure 'Cost Due' = SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 ), [Replacement Value] )
 		formatString: "$#,##0"
 		displayFolder: Asset Management
 		lineageTag: f56986a6-543d-5d8f-a85a-426d8ef21d8e
 
-	/// Cost to replace the equipment whose design life ends in the year on the axis. The current year includes everything already past it.
+	/// Cost to replace the assets whose design life ends in the year on the axis. The current year includes everything already past it.
 	measure 'Replacement Cost by Year' =
 			VAR __Now = YEAR ( [As Of Date] )
 			VAR __Year = SELECTEDVALUE ( DimDate[year] )
@@ -1623,7 +1645,7 @@ table _Measures
 		displayFolder: Asset Management
 		lineageTag: dbbb5df7-3b8c-5e06-88dc-f650d771dfdc
 
-	/// Pieces of equipment in Replacement Cost by Year.
+	/// Assets in Replacement Cost by Year.
 	measure 'Pieces by Year' =
 			VAR __Now = YEAR ( [As Of Date] )
 			VAR __Year = SELECTEDVALUE ( DimDate[year] )
@@ -1662,7 +1684,7 @@ table _Measures
 		displayFolder: Story
 		lineageTag: a9f18d6d-e56c-53b0-a7f2-e5f8dfc5cbb7
 
-	/// Report text: why a piece of equipment has failed.
+	/// Report text: why an asset has failed.
 	measure 'Cause Text' =
 			VAR __N = COALESCE ( [Unplanned Failures], 0 )
 			VAR __Causes = CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimFailureMode[root_cause] ), FactWorkOrder[is_planned] = FALSE () )
@@ -1682,7 +1704,7 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 177685bf-5100-5c95-9268-1303d8c757e2
 
-	/// Report formatting helper: red when a piece's failures have cost more than a new one.
+	/// Report formatting helper: red when an asset's failures have cost more than a new one.
 	measure 'Worse Than New Color' = IF ( [Failure Cost] > [Replacement Value], "#b92b27", "#1f1712" )
 		isHidden
 		displayFolder: Formatting
@@ -1694,7 +1716,7 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: e4b032c8-3fb1-5018-af0b-26ac5e9f2d40
 
-	/// Report helper: the piece due for replacement whose failures cost more than a new one, two or more times for the same cause, costliest first.
+	/// Report helper: the asset due for replacement whose failures cost more than a new one, two or more times for the same cause, costliest first.
 	measure 'Replace Pick' =
 			VAR __Rows =
 			    ADDCOLUMNS (
@@ -1710,8 +1732,16 @@ table _Measures
 	/// Report text: the headline, before the amount.
 	measure 'Replace Start' =
 			VAR __Top = [Replace Pick]
+			VAR __Due = [Pieces Due]
+			VAR __By = FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
 			RETURN
-			    IF ( ISBLANK ( __Top ), FORMAT ( [Pieces Due], "0" ) & " pieces reach the end of their design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" ) & ". Replacing them costs", __Top & " has cost" )
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( __Top ), CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has cost",
+			        __Due = 0, "Nothing here reaches the end of its design life by the end of " & __By & ".",
+			        __Due = 1, "One asset reaches the end of its design life by the end of " & __By & ". Replacing it costs",
+			        FORMAT ( __Due, "0" ) & " assets reach the end of their design life by the end of " & __By & ". Replacing them costs"
+			    )
 		isHidden
 		displayFolder: Story
 		lineageTag: 8e85cdd0-5d1f-58a8-a30e-9d2e310c4639
@@ -1720,7 +1750,7 @@ table _Measures
 	measure 'Replace Amount' =
 			VAR __Top = [Replace Pick]
 			RETURN
-			    FORMAT ( IF ( ISBLANK ( __Top ), COALESCE ( [Cost Due], 0 ), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ), "$#,##0" )
+			    IF ( ISBLANK ( __Top ) && [Pieces Due] = 0, "", FORMAT ( IF ( ISBLANK ( __Top ), COALESCE ( [Cost Due], 0 ), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) ), "$#,##0" ) & IF ( ISBLANK ( __Top ) && [Pieces Due] = 1, ".", "" ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: ebcf9efe-edc0-54e0-99ed-f3cdb3364b0b
@@ -1729,7 +1759,7 @@ table _Measures
 	measure 'Replace End' =
 			VAR __Top = [Replace Pick]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "in all.", "in failures over three years. A new one costs " & FORMAT ( CALCULATE ( [Replacement Value], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) & "." )
+			    IF ( ISBLANK ( __Top ), IF ( [Pieces Due] > 1, "in all.", "" ), "in failures over three years. A new one costs " & FORMAT ( CALCULATE ( [Replacement Value], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "$#,##0" ) & "." )
 		isHidden
 		displayFolder: Story
 		lineageTag: 9464d324-8311-5c0e-859d-ac3010c2bf82
@@ -1745,23 +1775,20 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 60d3a559-19ed-5caf-932e-c25ce59ddb24
 
-	/// Report text: how many pieces are due.
-	measure 'Due Title' = FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " piece reaches", " pieces reach" ) & " the end of design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
+	/// Report text: how many assets are due.
+	measure 'Due Title' = SWITCH ( [Pieces Due], 0, "Nothing here reaches", 1, "One asset reaches", FORMAT ( [Pieces Due], "0" ) & " assets reach" ) & " the end of design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
 		isHidden
 		displayFolder: Story
 		lineageTag: b7544574-f20f-55b0-8143-31a3b0167cb9
 
-	/// Report text: their cost and risk.
-	measure 'Due Note' =
-			VAR __High = COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 && [High Risk Equipment] > 0 ) )
-			RETURN
-			    FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" ) & " to replace them all. " & FORMAT ( COALESCE ( __High, 0 ), "0" ) & " of the " & FORMAT ( [Pieces Due], "0" ) & " are at or over the risk limit, in red."
+	/// Report text: what they cost.
+	measure 'Due Note' = SWITCH ( [Pieces Due], 0, "", 1, FORMAT ( [Cost Due], "$#,##0" ) & " to replace it.", FORMAT ( [Cost Due], "$#,##0" ) & " to replace them all." )
 		isHidden
 		displayFolder: Story
 		lineageTag: d5e938bb-ede3-5c4a-b356-628679a0154c
 
-	/// Report text: the name of the piece in context.
-	measure 'Equipment Title' = IF ( HASONEVALUE ( DimEquipment[equipment_code] ), MAX ( DimEquipment[equipment_name] ), "Pick a piece of equipment" )
+	/// Report text: the name of the asset in context.
+	measure 'Equipment Title' = IF ( HASONEVALUE ( DimEquipment[equipment_code] ), MAX ( DimEquipment[equipment_name] ), "Pick an asset" )
 		isHidden
 		displayFolder: Story
 		lineageTag: 3f1240aa-09ef-5e31-9d6a-536b67d3f253
@@ -1770,51 +1797,40 @@ table _Measures
 	measure 'Equipment Line' =
 			IF (
 			    HASONEVALUE ( DimEquipment[equipment_code] ),
-			    MAX ( DimEquipment[equipment_code] ) & "  ·  " & MAX ( DimEquipment[equipment_type] ) & "  ·  " & MAX ( DimSite[site_name] ) & "  ·  " & MAX ( DimEquipment[standby_role] ) & "  ·  Criticality " & FORMAT ( [Criticality], "0" ) & " of 5",
+			    MAX ( DimEquipment[equipment_code] ) & "  ·  " & MAX ( DimEquipment[equipment_type] ) & "  ·  " & CALCULATE ( MAX ( DimSite[site_name] ), DimEquipment ) & "  ·  " & MAX ( DimEquipment[standby_role] ) & "  ·  Criticality " & FORMAT ( [Criticality], "0" ) & " of 5",
 			    ""
 			)
 		isHidden
 		displayFolder: Story
 		lineageTag: 41a2e984-94e3-5b2f-94e3-579e05771377
 
-	/// Report text: where one piece of equipment stands.
+	/// Report text: how often one asset failed, and what it cost.
 	measure 'Equipment Headline' =
-			VAR __Failed = COALESCE ( CALCULATE ( [Failures After a Warning], REMOVEFILTERS ( DimDate ) ), 0 )
-			VAR __Early = COALESCE ( CALCULATE ( [Repaired on the Warning], REMOVEFILTERS ( DimDate ) ), 0 )
-			VAR __Nth = SWITCH ( __Failed + __Early + 1, 1, "First", 2, "Second", 3, "Third", 4, "Fourth", 5, "Fifth", 6, "Sixth", "Another" )
-			VAR __Ordered = CALCULATE ( MIN ( FactAlert[days_to_work_order] ), FactAlert[is_open] = TRUE (), REMOVEFILTERS ( DimDate ), REMOVEFILTERS ( DimMeasure ) )
-			VAR __Ahead = [Last Warned Failure Day] - __Ordered
-			VAR __All = COALESCE ( CALCULATE ( [Unplanned Failures], REMOVEFILTERS ( DimDate ) ), 0 )
+			VAR __N = [Failure Count]
+			VAR __First = CALCULATE ( MIN ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        NOT HASONEVALUE ( DimEquipment[equipment_code] ), "Pick a piece of equipment at the top.",
-			        [Waiting Alerts] > 0, __Nth & " warning in three years, and no repair order yet.",
-			        [Planned Alerts] > 0 && NOT ISBLANK ( [Last Warned Failure Day] ) && __Ahead > 0, "The repair is planned, " & FORMAT ( __Ahead, "0" ) & IF ( __Ahead = 1, " day", " days" ) & " ahead of when it failed in " & FORMAT ( [Last Warned Failure Year], "0" ) & ".",
-			        [Planned Alerts] > 0, "It is past a limit, and the repair is planned.",
-			        __All = 0, "Nothing is past a limit, and it hasn't failed in three years.",
-			        "Nothing is past a limit. Its " & IF ( __All = 1, "one failure", FORMAT ( __All, "0" ) & " failures" ) & " in three years cost " & FORMAT ( CALCULATE ( [Failure Cost], REMOVEFILTERS ( DimDate ) ), "$#,##0" ) & "."
+			        NOT HASONEVALUE ( DimEquipment[equipment_code] ), "Pick an asset at the top.",
+			        __N = 0, "It hasn't failed in three years.",
+			        __N = 1, "One failure in three years, for " & FORMAT ( [Failure Cost], "$#,##0" ) & ".",
+			        "Failed " & FORMAT ( __N, "0" ) & " times since " & FORMAT ( YEAR ( __First ), "0" ) & ", for " & FORMAT ( [Failure Cost], "$#,##0" ) & "."
 			    )
 		isHidden
 		displayFolder: Story
 		lineageTag: 7c99d652-8e16-519a-baed-832760b1f829
 
-	/// Report text: what earlier warnings on this piece came to.
+	/// Report text: whether its failures share a cause, and whether one came soon after a service.
 	measure 'Equipment Detail' =
-			VAR __Failed = COALESCE ( CALCULATE ( [Failures After a Warning], REMOVEFILTERS ( DimDate ) ), 0 )
-			VAR __Early = COALESCE ( CALCULATE ( [Repaired on the Warning], REMOVEFILTERS ( DimDate ) ), 0 )
-			VAR __Late = [Last Warned Failure Cost]
-			VAR __Soon = [Last Early Cost]
+			VAR __Pattern = [Cause Pattern]
+			VAR __Jobs = CALCULATETABLE ( VALUES ( FactWorkOrder[work_order_id] ), FactWorkOrder[is_planned] = FALSE () )
+			VAR __Gap = MINX ( __Jobs, [Service Gap] )
 			RETURN
-			    SWITCH (
-			        TRUE (),
-			        NOT HASONEVALUE ( DimEquipment[equipment_code] ) || __Failed + __Early = 0, "",
-			        __Failed = 1 && __Early = 1, "One warning was left until it failed and cost " & FORMAT ( __Late, "$#,##0" ) & ". One was repaired in time for " & FORMAT ( __Soon, "$#,##0" ) & ".",
-			        __Early = 0 && __Failed = 1, "Its last warning ended in a failure that cost " & FORMAT ( __Late, "$#,##0" ) & ".",
-			        __Failed = 0 && __Early = 1, "Its last warning was repaired in time for " & FORMAT ( __Soon, "$#,##0" ) & ".",
-			        __Early = 0, IF ( __Failed = 2, "Both", "All " & FORMAT ( __Failed, "0" ) ) & " earlier warnings ended in failure.",
-			        __Failed = 0, IF ( __Early = 2, "Both", "All " & FORMAT ( __Early, "0" ) ) & " earlier warnings were repaired in time.",
-			        FORMAT ( __Failed, "0" ) & " earlier" & IF ( __Failed = 1, " warning", " warnings" ) & " ended in failure, " & FORMAT ( __Early, "0" ) & IF ( __Early = 1, " was", " were" ) & " repaired in time."
+			    IF (
+			        HASONEVALUE ( DimEquipment[equipment_code] ) && [Failure Count] > 0,
+			        IF ( __Pattern = "", "", UPPER ( LEFT ( __Pattern, 1 ) ) & MID ( __Pattern, 2, 60 ) & ". " )
+			            & IF ( NOT ISBLANK ( __Gap ) && __Gap <= 30, IF ( [Failure Count] = 1, "It", "One" ) & " came " & FORMAT ( __Gap, "0" ) & IF ( __Gap = 1, " day", " days" ) & " after a service.", "" ),
+			        ""
 			    )
 		isHidden
 		displayFolder: Story
@@ -1970,7 +1986,7 @@ table _Measures
 		displayFolder: Work Execution
 		lineageTag: 797cc0e9-8eca-52b7-a34a-f8c419100ed9
 
-	/// Report text: the cost of an hour down, or a range when pieces differ.
+	/// Report text: the cost of an hour down, or a range when assets differ.
 	measure 'Hour Down Text' =
 			VAR __Codes = VALUES ( DimEquipment[equipment_code] )
 			VAR __Low = CALCULATE ( MIN ( EquipmentSetting[downtime_cost_per_hour] ), TREATAS ( __Codes, EquipmentSetting[equipment_code] ) )
@@ -1981,7 +1997,7 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 2d373a45-f4e4-5a11-80d2-0426ff14ad4a
 
-	/// Report text, one piece of equipment: the reading a page shows and its limit.
+	/// Report text, one asset: the reading a page shows and its limit.
 	measure 'Alert Limit Text' = IF ( HASONEVALUE ( DimEquipment[equipment_code] ), [Reading Name] & ", " & [Reading Limit Text] & [Reading Unit] )
 		isHidden
 		displayFolder: Story
@@ -2004,6 +2020,1208 @@ table _Measures
 		isHidden
 		displayFolder: Story
 		lineageTag: 14154f3f-5ba0-5d96-ac85-dec533c0364c
+
+	/// Report text: the order number, written as Atlas writes it for orders that came from there. The load adds 1,000,000 to those, so they can't clash with the sample orders.
+	measure 'Order Number' =
+			VAR __Id = SELECTEDVALUE ( FactWorkOrder[work_order_id] )
+			RETURN
+			    IF (
+			        [Work Orders] > 0 && NOT ISBLANK ( __Id ),
+			        IF ( __Id >= 1000000, "WO" & FORMAT ( __Id - 1000000, "000000" ), FORMAT ( __Id, "0" ) )
+			    )
+		isHidden
+		displayFolder: Story
+		lineageTag: e78e9cce-e64a-5db7-a9bc-0ff4cdc3e9fe
+
+	/// Different causes behind the failures in context.
+	measure 'Failure Causes' = COUNTROWS ( CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimFailureMode[root_cause] ), FactWorkOrder[is_planned] = FALSE () ) )
+		formatString: "#,##0"
+		displayFolder: Failures
+		lineageTag: ef756db4-1ec9-5455-9ad9-8d2d50c4a951
+
+	/// Assets with at least one failure in context.
+	measure 'Failed Pieces' = COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 0 ) )
+		formatString: "#,##0"
+		displayFolder: Failures
+		lineageTag: 069ca48c-b972-5c2e-a7d7-2d49620689bb
+
+	/// Assets flagged by the repeat rule. Returns 0 when there is none.
+	measure 'Repeat Pieces' =
+			VAR __Rule = [Repeat Rule]
+			RETURN
+			    COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] >= __Rule ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Failures
+		lineageTag: 7dca71c9-ebdb-5648-87ef-333e7c3ac663
+
+	/// What the assets flagged by the repeat rule cost in failures.
+	measure 'Repeat Cost' =
+			VAR __Rule = [Repeat Rule]
+			RETURN
+			    SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] >= __Rule ), [Failure Cost] )
+		formatString: "$#,##0"
+		displayFolder: Failures
+		lineageTag: 87c048af-dfcd-5a74-8733-dc472e0357c6
+
+	/// Share of the cost of failures that comes from assets flagged by the repeat rule.
+	measure 'Repeat Share' = DIVIDE ( [Repeat Cost], [Failure Cost] )
+		formatString: "0%"
+		displayFolder: Failures
+		lineageTag: d43497b2-b3cc-52c4-a916-c1ed2cccf463
+
+	/// Report helper: sorts flagged assets by failures times criticality, and by the higher cost in a tie.
+	measure 'Repeat Score' =
+			VAR __Score = [Attention Score]
+			RETURN
+			    IF ( NOT ISBLANK ( __Score ), __Score * 100000000 + [Failure Cost] )
+		formatString: 0
+		isHidden
+		displayFolder: Failures
+		lineageTag: 308b167d-2001-5dc5-a03e-65b8a0693e91
+
+	/// Report helper: the flagged asset that comes first.
+	measure 'Top Repeat' =
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@Score", [Repeat Score] ), NOT ISBLANK ( [@Score] ) )
+			RETURN
+			    MAXX ( TOPN ( 1, __Rows, [@Score], DESC, DimEquipment[equipment_code], ASC ), DimEquipment[equipment_code] )
+		isHidden
+		displayFolder: Failures
+		lineageTag: ebc6a72c-38ba-5fb7-9ff3-6b0cf6634229
+
+	/// Report helper: 1 for the six assets at the top of the repeat list.
+	measure 'Is Top Repeat' =
+			VAR __Mine = [Repeat Score]
+			RETURN
+			    IF ( NOT ISBLANK ( __Mine ) && COUNTROWS ( FILTER ( ALLSELECTED ( DimEquipment ), [Repeat Score] > __Mine ) ) < 6, 1 )
+		formatString: 0
+		isHidden
+		displayFolder: Failures
+		lineageTag: 32d7de67-294f-5f08-9c48-857224758f62
+
+	/// Report formatting helper: tints the asset that comes first.
+	measure 'Repeat Row Color' =
+			VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
+			RETURN
+			    IF ( SELECTEDVALUE ( DimEquipment[equipment_code] ) = __Top, "#f6e4df", "#ffffff" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: 8cad71ed-29c1-553e-b0a3-dd7575fc9762
+
+	/// Report formatting helper: red for the asset that comes first.
+	measure 'Repeat Cost Color' =
+			VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
+			RETURN
+			    IF ( SELECTEDVALUE ( DimEquipment[equipment_code] ) = __Top, "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: Formatting
+		lineageTag: fafe0835-67de-566a-aef6-5fb70611f7f9
+
+	/// Report text: how many assets the repeat rule flags, and how many of them the list shows. Counts past the list's own six-row filter.
+	measure 'Repeat Title' =
+			VAR __All = CALCULATE ( [Repeat Pieces], REMOVEFILTERS ( DimEquipment[equipment_code] ), REMOVEFILTERS ( DimEquipment[equipment_name] ) )
+			VAR __How = [Repeat Rule Text]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        __All = 0, "Nothing here has failed " & __How,
+			        __All = 1, "One asset has failed " & __How,
+			        FORMAT ( __All, "0" ) & " assets have failed " & __How & IF ( __All > 6, ". Here are the top 6." )
+			    )
+		isHidden
+		displayFolder: Story
+		lineageTag: 1ab45446-7d8b-5a82-9d64-31a317457262
+
+	/// Report picture: one dot for each failure over the three years that end on the last day of data.
+	measure 'Failure Dots' =
+			VAR __AsOf = [As Of Date]
+			VAR __From = EDATE ( __AsOf, -36 )
+			VAR __Span = DATEDIFF ( __From, __AsOf, DAY )
+			VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
+			VAR __Color = IF ( SELECTEDVALUE ( DimEquipment[equipment_code] ) = __Top, "%23b92b27", "%231f1712" )
+			VAR __Days = CALCULATETABLE ( VALUES ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE (), REMOVEFILTERS ( DimDate ) )
+			VAR __Dots =
+			    CONCATENATEX (
+			        __Days,
+			        "<circle cx='" & FORMAT ( 8 + 174 * DIVIDE ( DATEDIFF ( __From, FactWorkOrder[created_date], DAY ), __Span ), "0" ) & "' cy='12' r='5' fill='" & __Color & "'/>",
+			        "",
+			        FactWorkOrder[created_date], ASC
+			    )
+			RETURN
+			    IF (
+			        [Unplanned Failures] > 0,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='190' height='24' viewBox='0 0 190 24'><line x1='1' y1='12' x2='189' y2='12' stroke='%23d3c7ba' stroke-width='1.5'/>" & __Dots & "</svg>"
+			    )
+		isHidden
+		dataCategory: ImageUrl
+		displayFolder: Story
+		lineageTag: 7242c6d5-6eaa-5d9c-8998-45d513d30366
+
+	/// Report text: the seven days that end on the last day of data.
+	measure 'Week Label' =
+			VAR __AsOf = [As Of Date]
+			VAR __From = __AsOf - 6
+			RETURN
+			    "Last week, " & FORMAT ( __From, "mmm d" ) & " to " & IF ( MONTH ( __From ) = MONTH ( __AsOf ), FORMAT ( DAY ( __AsOf ), "0" ), FORMAT ( __AsOf, "mmm d" ) )
+		isHidden
+		displayFolder: Story
+		lineageTag: 963c4246-d1d4-59c3-ab7d-539399b8576d
+
+	/// Failures in the last seven days of data. Returns 0 when there are none.
+	measure 'Week Failures' =
+			VAR __AsOf = [As Of Date]
+			RETURN
+			    COALESCE ( CALCULATE ( [Unplanned Failures], DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Failures
+		lineageTag: b0bb589a-66ed-5329-b73a-96a0e30d76af
+
+	/// Report text: the day of the last failure.
+	measure 'Week Failures Note' =
+			VAR __Last = CALCULATE ( MAX ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
+			RETURN
+			    IF ( ISBLANK ( __Last ), "none in three years", "last one " & FORMAT ( __Last, "mmm d" ) )
+		isHidden
+		displayFolder: Story
+		lineageTag: c27dcc59-b5de-5e86-a4f8-52451a6de92e
+
+	/// Repair orders opened in the last seven days of data. Leaves out preventive work.
+	measure 'Week Repairs' =
+			VAR __AsOf = [As Of Date]
+			RETURN
+			    COALESCE ( CALCULATE ( [Work Orders], DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ), DimWorkType[work_type] <> "Preventive" ), 0 )
+		formatString: "#,##0"
+		displayFolder: Work Execution
+		lineageTag: 6d7b1524-17f5-53b2-9f5f-47469a42415c
+
+	/// Report text: the repair opened last week, when there is one.
+	measure 'Week Repairs Note' =
+			VAR __AsOf = [As Of Date]
+			RETURN
+			    SWITCH (
+			        [Week Repairs],
+			        0, "none opened",
+			        1, CALCULATE ( MAX ( FactWorkOrder[title] ), DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ), DimWorkType[work_type] <> "Preventive", LEFT ( FactWorkOrder[title], 9 ) <> "Live demo" ),
+			        "opened last week"
+			    )
+		isHidden
+		displayFolder: Story
+		lineageTag: 42f74f4e-c007-555f-bde0-d2cd54acc764
+
+	/// Work orders opened in the last seven days of data.
+	measure 'Week Opened' =
+			VAR __AsOf = [As Of Date]
+			RETURN
+			    COALESCE ( CALCULATE ( [Work Orders], DATESINPERIOD ( DimDate[date], __AsOf, -7, DAY ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Work Execution
+		lineageTag: 7aff6004-7054-5d9c-9898-5e8139913afb
+
+	/// Work orders finished in the last seven days of data.
+	measure 'Week Closed' =
+			VAR __AsOf = [As Of Date]
+			VAR __From = __AsOf - 6
+			RETURN
+			    COALESCE ( CALCULATE ( [Work Orders], REMOVEFILTERS ( DimDate ), FactWorkOrder[completed_date] >= __From && FactWorkOrder[completed_date] <= __AsOf ), 0 )
+		formatString: "#,##0"
+		displayFolder: Work Execution
+		lineageTag: 9e8ff724-f967-5f17-b556-71f5c5f6d05a
+
+	/// Report text: work orders opened in the same week.
+	measure 'Week Closed Note' = FORMAT ( [Week Opened], "0" ) & " opened"
+		isHidden
+		displayFolder: Story
+		lineageTag: 75a48c18-c528-5438-95d3-9a8ac78e04a9
+
+	/// Report text: whether the failures in context share a cause.
+	measure 'Cause Pattern' =
+			VAR __N = [Unplanned Failures]
+			VAR __Kinds = [Failure Causes]
+			RETURN
+			    SWITCH ( TRUE (), __N < 2, "", __Kinds = 1, "the same cause every time", __Kinds = __N, "a different cause each time", FORMAT ( __Kinds, "0" ) & " different causes" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 2b74ee5d-76ad-55db-8d7c-793f86e6ccac
+
+	/// Unplanned Failures, with 0 when there are none.
+	measure 'Failure Count' = COALESCE ( [Unplanned Failures], 0 )
+		formatString: "#,##0"
+		displayFolder: Failures
+		lineageTag: 97379ff8-28fd-54df-b469-4d0e26f1557f
+
+	/// Report text: the day of the last failure.
+	measure 'Failure Count Note' =
+			VAR __Last = CALCULATE ( MAX ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
+			RETURN
+			    IF ( ISBLANK ( __Last ), "in three years", "last one " & FORMAT ( __Last, "mmm d, yyyy" ) )
+		isHidden
+		displayFolder: Story
+		lineageTag: 908431a7-0c18-5d32-ad48-814a0a070fe6
+
+	/// Failure Cost, with 0 when there are no failures.
+	measure 'Failure Cost Shown' = COALESCE ( [Failure Cost], 0 )
+		formatString: "$#,##0"
+		displayFolder: Failures
+		lineageTag: bfcff9f7-304c-5e6b-ad6d-fa70cca1b241
+
+	/// Report text: how much of the cost of failures is repairs.
+	measure 'Repair Part Note' = FORMAT ( COALESCE ( [Unplanned Cost], 0 ), "$#,##0" ) & " in repairs, the rest is hours down"
+		isHidden
+		displayFolder: Story
+		lineageTag: 8d63ab7a-aeac-5518-89b7-77263805f213
+
+	/// Failure Hours, with 0 when there are none.
+	measure 'Failure Hours Shown' = COALESCE ( [Failure Hours], 0 )
+		formatString: "#,##0.0"
+		displayFolder: Failures
+		lineageTag: f08e6519-2198-53cd-8edd-579c0b807817
+
+	/// Report text: what an hour down costs here.
+	measure 'Failure Hours Note' = "at " & [Hour Down Text] & " an hour"
+		isHidden
+		displayFolder: Story
+		lineageTag: e1a70a72-11ca-50bc-b575-e61359368fdc
+
+	/// For one failure: the day the last preventive job before it was finished.
+	measure 'Service Before' =
+			VAR __Failed = CALCULATE ( MAX ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
+			VAR __Service =
+			    CALCULATE (
+			        MAX ( FactWorkOrder[completed_date] ),
+			        REMOVEFILTERS ( FactWorkOrder ),
+			        REMOVEFILTERS ( DimDate ),
+			        VALUES ( DimEquipment[equipment_code] ),
+			        DimWorkType[work_type] = "Preventive",
+			        FactWorkOrder[completed_date] <= __Failed
+			    )
+			RETURN
+			    IF ( NOT ISBLANK ( __Failed ), __Service )
+		formatString: "mmm d, yyyy"
+		displayFolder: Work Execution
+		lineageTag: 7e99d631-2092-5969-9eb0-f5e590b17935
+
+	/// For one failure: days from the last preventive job to the failure.
+	measure 'Service Gap' =
+			VAR __Failed = CALCULATE ( MAX ( FactWorkOrder[created_date] ), FactWorkOrder[is_planned] = FALSE () )
+			VAR __Service = [Service Before]
+			RETURN
+			    IF ( NOT ISBLANK ( __Service ), DATEDIFF ( __Service, __Failed, DAY ) )
+		formatString: 0
+		displayFolder: Work Execution
+		lineageTag: f0f9f466-007b-585a-9f47-377ff95a5c95
+
+	/// Report text, one failure: the last service before it, and how long before.
+	measure 'Service Text' =
+			VAR __Gap = [Service Gap]
+			RETURN
+			    IF ( [Unplanned Failures] > 0, IF ( ISBLANK ( __Gap ), "None on record", FORMAT ( [Service Before], "mmm d, yyyy" ) & ", " & FORMAT ( __Gap, "0" ) & IF ( __Gap = 1, " day before", " days before" ) ) )
+		isHidden
+		displayFolder: Story
+		lineageTag: 6c85ae43-60e0-5d2f-823f-3ce77eaf014f
+
+	/// Failure Cost 3 Months, with no label on a bar that is 0.
+	measure 'Failure Cost 3 Months Label' = [Failure Cost 3 Months]
+		formatString: "$#,##0;;"
+		displayFolder: Failures
+		lineageTag: 7a2e1fb5-4aaa-5c9a-8090-f29c4cb619d0
+
+	/// Failures in the year ending on the as-of day.
+	measure 'Year Failures' =
+			VAR __AsOf = [As Of Date]
+			VAR __First = CALCULATE ( MIN ( FactReadingDay[date] ), REMOVEFILTERS () )
+			VAR __Year = SELECTEDVALUE ( DimDate[year] )
+			VAR __End = EDATE ( __AsOf, 12 * ( __Year - YEAR ( __AsOf ) ) )
+			VAR __Start = EDATE ( __End, -12 )
+			RETURN
+			    IF ( NOT ISBLANK ( __Year ) && __End <= __AsOf && __Start >= __First, CALCULATE ( [Unplanned Failures], REMOVEFILTERS ( DimDate ), DimDate[date] > __Start && DimDate[date] <= __End ) )
+		formatString: "#,##0"
+		displayFolder: Failures
+		lineageTag: 477f6c87-9e53-5ec0-9767-6bef34c9a4a6
+
+	/// Report text, one repair order: whether it was opened or closed last week.
+	measure 'Week Change' =
+			VAR __AsOf = [As Of Date]
+			VAR __From = __AsOf - 6
+			VAR __Closed = CALCULATE ( [Work Orders], DimWorkType[work_type] <> "Preventive", FactWorkOrder[completed_date] >= __From && FactWorkOrder[completed_date] <= __AsOf )
+			VAR __Opened = CALCULATE ( [Work Orders], DimWorkType[work_type] <> "Preventive", FactWorkOrder[created_date] >= __From && FactWorkOrder[created_date] <= __AsOf )
+			RETURN
+			    SWITCH ( TRUE (), __Closed > 0, "Closed", __Opened > 0, "Opened" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 9ab66721-fcf5-5944-8dea-e286790d3e90
+
+	/// Report helper: an empty value for the settings this page no longer shows, so a save leaves them as they are.
+	measure 'Setting Not Offered' = ""
+		isHidden
+		displayFolder: Settings
+		lineageTag: aa94714e-6094-5be7-b67d-90180b6d82e8
+
+	/// Average cost of a failure, repair and hours down.
+	measure 'Cost per Failure' = DIVIDE ( [Failure Cost], [Unplanned Failures] )
+		formatString: "$#,##0"
+		displayFolder: Failures
+		lineageTag: 3e4d2242-3120-55ab-b51b-715391c031bc
+
+	/// Report text: what the average is made of.
+	measure 'Cost per Failure Note' = IF ( [Unplanned Failures] > 0, FORMAT ( DIVIDE ( [Unplanned Cost], [Unplanned Failures] ), "$#,##0" ) & " repair and " & FORMAT ( DIVIDE ( [Failure Hours], [Unplanned Failures] ), "0" ) & " hours down", "" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 77ed73ff-8d05-5f11-91c5-f8fed2f9753c
+
+	/// Report text: the asset that failed most.
+	measure 'Top Repeat Label' = IF ( ISBLANK ( [Top Repeat] ), "No repeat failures", [Step One] & ", all failures" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 1064d373-cb07-5dc6-8e37-d38ab31ad2c6
+
+	/// What the failures of the asset that failed most cost.
+	measure 'Top Repeat Cost' =
+			VAR __Top = [Top Repeat]
+			RETURN
+			    IF ( ISBLANK ( __Top ), 0, CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
+		formatString: "$#,##0"
+		displayFolder: Failures
+		lineageTag: 10e173b4-44e0-59c5-8202-a152a8368300
+
+	/// Report text: how much of that is repairs.
+	measure 'Top Repeat Note' =
+			VAR __Top = [Top Repeat]
+			RETURN
+			    IF ( ISBLANK ( __Top ), "", CALCULATE ( [Repair Part Note], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
+		isHidden
+		displayFolder: Story
+		lineageTag: 1df86a4c-19da-540b-9284-68f53aaa82c2
+
+	/// Report text, one saved change: who saved it, as a first name. The page never shows an email address.
+	measure 'Changed By Name' =
+			VAR __Email = SELECTEDVALUE ( SettingHistory[changed_by] )
+			VAR __At = SEARCH ( "@", __Email, 1, 0 )
+			VAR __User = SUBSTITUTE ( IF ( __At > 0, LEFT ( __Email, __At - 1 ), __Email ), ".", " " )
+			VAR __Space = SEARCH ( " ", __User, 1, 0 )
+			VAR __First = IF ( __Space > 0, LEFT ( __User, __Space - 1 ), __User )
+			RETURN
+			    IF ( NOT ISBLANK ( __Email ), UPPER ( LEFT ( __First, 1 ) ) & MID ( __First, 2, 100 ) )
+		isHidden
+		displayFolder: Story
+		lineageTag: 6150790c-25fb-59d9-b1a9-96791f66692e
+
+	/// Failures it takes before an asset is flagged. Saved on the Settings page; 2 to start with.
+	measure 'Repeat Rule' = COALESCE ( [Setting Repeat Failures], 2 )
+		formatString: 0
+		displayFolder: Failures
+		lineageTag: 7357eb72-c7d5-514d-ba8a-6b5ee0f3475b
+
+	/// Report text: the repeat rule in words.
+	measure 'Repeat Rule Text' = SWITCH ( [Repeat Rule], 1, "at least once", 2, "more than once", "at least " & FORMAT ( [Repeat Rule], "0" ) & " times" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 5d52e19e-6b44-5e10-8320-4222a42f1e03
+
+	/// Failures times criticality, for an asset flagged by the repeat rule. The list is in this order.
+	measure 'Attention Score' =
+			VAR __Rule = [Repeat Rule]
+			VAR __N = [Unplanned Failures]
+			RETURN
+			    IF ( __N >= __Rule, __N * [Criticality] )
+		formatString: 0
+		displayFolder: Failures
+		lineageTag: 32b8d38d-713b-5034-a679-2474f191226e
+
+	/// The asset the Settings page will change. NONE makes the save ask for one.
+	measure 'Piece Target' = SELECTEDVALUE ( DimEquipment[equipment_code], "NONE" )
+		isHidden
+		displayFolder: Settings
+		lineageTag: 22160555-d45a-54af-afe0-c15c748694f7
+
+	/// Report helper: the code the save uses for the whole plant.
+	measure 'Plant Target' = "ALL"
+		isHidden
+		displayFolder: Settings
+		lineageTag: 0ed2533b-4ce8-5567-b86e-24b4ca0a57ed
+
+	/// Report text: the box for criticality, with the value in force.
+	measure 'Criticality Label' = "Criticality, 1 to 5" & IF ( HASONEVALUE ( DimEquipment[equipment_code] ), " (now " & FORMAT ( [Criticality], "0" ) & ")" )
+		isHidden
+		displayFolder: Settings
+		lineageTag: a9b590c0-2952-5417-a8d4-c282cb3d95ba
+
+	/// Report text: the box for the repeat rule, with the value in force.
+	measure 'Repeat Rule Label' = "Failures before an asset is flagged (now " & FORMAT ( [Repeat Rule], "0" ) & ")"
+		isHidden
+		displayFolder: Settings
+		lineageTag: acc4d41e-61a5-5037-90fd-9ea10cce4494
+
+	/// Report text: the box for the cost of an hour down, with the value in force.
+	measure 'Hour Cost Label' = "Cost of an hour down (now " & [Hour Down Text] & ")"
+		isHidden
+		displayFolder: Settings
+		lineageTag: ed3a8ad9-2643-58b1-9427-c6b9ff3d61f9
+
+	/// Report helper: the asset behind Step Three.
+	measure 'Third Asset' =
+			VAR __Rule = MAX ( 2, [Repeat Rule] )
+			VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
+			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
+			RETURN
+			    __Piece
+		isHidden
+		displayFolder: Story
+		lineageTag: d6fbe929-3818-588e-a0a9-21b542c0c40a
+
+	/// Report helper: the problem behind Step Two.
+	measure 'Top Problem' =
+			VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
+			RETURN
+			    __Mode
+		isHidden
+		displayFolder: Story
+		lineageTag: 9c9a989f-59da-56b3-b07d-c0e520714069
+
+	/// Report helper: Equipment Title for item 1 under What to look into.
+	measure 'Look 1 Equipment Title' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), "Nothing to look into", CALCULATE ( [Equipment Title], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: b5278025-5857-5157-accd-e0cf85b5dd64
+
+	/// Report helper: Equipment Line for item 1 under What to look into.
+	measure 'Look 1 Equipment Line' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Line], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: d292112f-f657-5791-90f7-0a8c52f704d5
+
+	/// Report helper: Equipment Headline for item 1 under What to look into.
+	measure 'Look 1 Equipment Headline' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Headline], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: fb7655b2-b4c8-56a8-ab49-a78ddffd978f
+
+	/// Report helper: Equipment Detail for item 1 under What to look into.
+	measure 'Look 1 Equipment Detail' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Detail], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 9d793c7d-5e96-5711-9b33-bcfe0e05c519
+
+	/// Report helper: Failure Count for item 1 under What to look into.
+	measure 'Look 1 Failure Count' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Count], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: aa82b516-3b06-57ba-9f1b-b84c739a5de5
+
+	/// Report helper: Failure Count Note for item 1 under What to look into.
+	measure 'Look 1 Failure Count Note' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Count Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 2bfba632-1d2a-5a6b-b850-4484ecddf6e8
+
+	/// Report helper: Failure Cost Shown for item 1 under What to look into.
+	measure 'Look 1 Failure Cost Shown' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Shown], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 0a5dde44-08b6-52c6-82ef-986a703d70e9
+
+	/// Report helper: Repair Part Note for item 1 under What to look into.
+	measure 'Look 1 Repair Part Note' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Repair Part Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 920bc88e-6db6-5762-8cc7-fc18bb0c62bb
+
+	/// Report helper: Failure Hours Shown for item 1 under What to look into.
+	measure 'Look 1 Failure Hours Shown' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours Shown], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "#,##0.0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 7bb48328-dac6-568f-9b53-6ebade989b84
+
+	/// Report helper: Failure Hours Note for item 1 under What to look into.
+	measure 'Look 1 Failure Hours Note' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 701bd218-213f-5e60-ba65-7d1cf55cf01a
+
+	/// Report helper: Life End Text for item 1 under What to look into.
+	measure 'Look 1 Life End Text' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Life End Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: ddcc121f-6f34-5767-954a-0ad7e740ee85
+
+	/// Report helper: Replace Text for item 1 under What to look into.
+	measure 'Look 1 Replace Text' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Replace Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: a319e71f-39ba-506e-b469-9f512d1b1545
+
+	/// Report helper: Service Text for item 1 under What to look into.
+	measure 'Look 1 Service Text' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Service Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: fccb01c8-0fe4-5d3d-9e3d-3bae182f6366
+
+	/// Report helper: Failure Hours for item 1 under What to look into.
+	measure 'Look 1 Failure Hours' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "#,##0.0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 77180d27-dbbb-59b5-8ea1-ae395d89c293
+
+	/// Report helper: Failure Cost for item 1 under What to look into.
+	measure 'Look 1 Failure Cost' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 03f5169b-67ce-5f06-9676-90b8c03345b1
+
+	/// Report helper: Failure Cost Bar for item 1 under What to look into.
+	measure 'Look 1 Failure Cost Bar' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Bar], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: f184a2a2-12e7-524b-9f89-e6af9b97d7ab
+
+	/// Report helper: Unplanned Failures for item 1 under What to look into.
+	measure 'Look 1 Unplanned Failures' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: af2b0fb6-191f-5651-ba41-c7d0e1bc8df8
+
+	/// Report helper: Failure Cost 3 Months Label for item 1 under What to look into.
+	measure 'Look 1 Failure Cost 3 Months Label' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost 3 Months Label], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0;;"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 15ab5fdc-cdf7-5f69-afff-38f1425714a1
+
+	/// Report helper: Order Number for item 1 under What to look into.
+	measure 'Look 1 Order Number' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Order Number], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 9f0737ad-9588-530d-92d3-2af9481cf4e6
+
+	/// Report helper: Order Cost for item 1 under What to look into.
+	measure 'Look 1 Order Cost' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Order Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: b47a88f1-9e77-5658-83ae-3235d41529d6
+
+	/// Report helper: Unplanned Failures for item 2 under What to look into.
+	measure 'Look 2 Unplanned Failures' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+		formatString: "#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 447e0537-e08d-53e6-8bb1-a5fbe81fa2ff
+
+	/// Report helper: Failure Hours for item 2 under What to look into.
+	measure 'Look 2 Failure Hours' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+		formatString: "#,##0.0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 936684aa-98b5-5e56-b438-ba7de277838f
+
+	/// Report helper: Failure Cost for item 2 under What to look into.
+	measure 'Look 2 Failure Cost' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 4a85c50a-0d77-5ab2-8223-7b3307c1b896
+
+	/// Report helper: Failure Cost Bar for item 2 under What to look into.
+	measure 'Look 2 Failure Cost Bar' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Bar], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 663c94e7-034f-53a7-8c1e-5771340c8218
+
+	/// Report helper: Year Failures for item 2 under What to look into.
+	measure 'Look 2 Year Failures' =
+			VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Year Failures], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+		formatString: "#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 8026b3cb-c312-5fbf-b7ff-9def420f07d8
+
+	/// Report helper: Equipment Title for item 3 under What to look into.
+	measure 'Look 3 Equipment Title' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), "Nothing to look into", CALCULATE ( [Equipment Title], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: d0c2a627-e3aa-5d4f-9b72-20540a6c866c
+
+	/// Report helper: Equipment Line for item 3 under What to look into.
+	measure 'Look 3 Equipment Line' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Line], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: bf155986-2454-597f-9c15-9c4cd287485f
+
+	/// Report helper: Equipment Headline for item 3 under What to look into.
+	measure 'Look 3 Equipment Headline' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Headline], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: eb1c80d5-4f7e-56c7-a7ad-94ba51470576
+
+	/// Report helper: Equipment Detail for item 3 under What to look into.
+	measure 'Look 3 Equipment Detail' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Detail], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 7e4ed183-9ab1-5796-811b-6b86c39d3d16
+
+	/// Report helper: Failure Count for item 3 under What to look into.
+	measure 'Look 3 Failure Count' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Count], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 41b85953-b385-54a0-8dda-e64a25a7c0c4
+
+	/// Report helper: Failure Count Note for item 3 under What to look into.
+	measure 'Look 3 Failure Count Note' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Count Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: f758542e-a883-571a-b163-30ec68112231
+
+	/// Report helper: Failure Cost Shown for item 3 under What to look into.
+	measure 'Look 3 Failure Cost Shown' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Shown], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 374c9a84-1338-5681-aafe-27d687ffaf41
+
+	/// Report helper: Repair Part Note for item 3 under What to look into.
+	measure 'Look 3 Repair Part Note' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Repair Part Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: e3ee0a59-6ad8-5b76-b15d-ebcca331f395
+
+	/// Report helper: Failure Hours Shown for item 3 under What to look into.
+	measure 'Look 3 Failure Hours Shown' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours Shown], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "#,##0.0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 1930f372-850a-527f-a459-f2348d79ca7c
+
+	/// Report helper: Failure Hours Note for item 3 under What to look into.
+	measure 'Look 3 Failure Hours Note' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: c78dbd52-31df-534c-a971-543acf4e9df6
+
+	/// Report helper: Life End Text for item 3 under What to look into.
+	measure 'Look 3 Life End Text' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Life End Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 24e4ae0f-3d5d-5212-8258-ba315cebc42b
+
+	/// Report helper: Replace Text for item 3 under What to look into.
+	measure 'Look 3 Replace Text' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Replace Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 06990bfb-dad8-52a0-8172-9eef393d5622
+
+	/// Report helper: Service Text for item 3 under What to look into.
+	measure 'Look 3 Service Text' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Service Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 6838a8cc-8564-5419-a755-b48563a7982d
+
+	/// Report helper: Failure Hours for item 3 under What to look into.
+	measure 'Look 3 Failure Hours' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "#,##0.0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: c8413321-f332-51d3-97ea-9939302f50cf
+
+	/// Report helper: Failure Cost for item 3 under What to look into.
+	measure 'Look 3 Failure Cost' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 37c0aae8-e6f2-541e-87e6-4cd824b1bb99
+
+	/// Report helper: Failure Cost Bar for item 3 under What to look into.
+	measure 'Look 3 Failure Cost Bar' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Bar], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 4b67029e-519c-5738-9a03-d7dbf40312c2
+
+	/// Report helper: Unplanned Failures for item 3 under What to look into.
+	measure 'Look 3 Unplanned Failures' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 8ee76c36-1a1c-57ca-bbed-ea451154b723
+
+	/// Report helper: Failure Cost 3 Months Label for item 3 under What to look into.
+	measure 'Look 3 Failure Cost 3 Months Label' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost 3 Months Label], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0;;"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 23527038-24af-51b3-b3fd-d1ac1ea08310
+
+	/// Report helper: Order Number for item 3 under What to look into.
+	measure 'Look 3 Order Number' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Order Number], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 70c987b5-468a-5da2-b3da-f1638f605fd6
+
+	/// Report helper: Order Cost for item 3 under What to look into.
+	measure 'Look 3 Order Cost' =
+			VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Order Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		formatString: "$#,##0"
+		isHidden
+		displayFolder: Summary links
+		lineageTag: 128e308e-0ff1-5440-8823-472de7050476
 
 	column Value
 		dataType: int64

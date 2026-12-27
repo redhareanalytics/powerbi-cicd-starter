@@ -4,10 +4,10 @@
   "position": {
     "x": 116,
     "y": 89,
-    "z": 19000,
+    "z": 16000,
     "width": 1130,
     "height": 32,
-    "tabOrder": 19000
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "textbox",
@@ -57,32 +57,6 @@
                     "textStyle": {
                       "fontSize": "15pt",
                       "color": "#b92b27",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": " ",
-                    "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#1f1712",
-                      "fontFamily": "Segoe UI",
-                      "fontWeight": "bold"
-                    }
-                  },
-                  {
-                    "value": {
-                      "propertyIdentifier": {
-                        "objectName": "values",
-                        "propertyName": "expr"
-                      },
-                      "selector": {
-                        "id": "v2"
-                      }
-                    },
-                    "textStyle": {
-                      "fontSize": "15pt",
-                      "color": "#1f1712",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
                     }
@@ -184,52 +158,6 @@
           },
           "selector": {
             "id": "v1"
-          }
-        },
-        {
-          "properties": {
-            "expr": {
-              "expr": {
-                "Min": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "Subquery": {
-                          "Query": {
-                            "Version": 2,
-                            "From": [
-                              {
-                                "Name": "m",
-                                "Entity": "_Measures",
-                                "Type": 0
-                              }
-                            ],
-                            "Select": [
-                              {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Source": "m"
-                                    }
-                                  },
-                                  "Property": "Failures End"
-                                },
-                                "Name": "_Measures.Failures End"
-                              }
-                            ]
-                          }
-                        }
-                      },
-                      "Property": "_Measures.Failures End"
-                    }
-                  },
-                  "IncludeAllTypes": 1
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "v2"
           }
         }
       ]

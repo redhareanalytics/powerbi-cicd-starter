@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "stepWorth3",
   "position": {
-    "x": 818,
-    "y": 602,
-    "z": 48000,
-    "width": 150,
+    "x": 888,
+    "y": 600,
+    "z": 59000,
+    "width": 360,
     "height": 42,
-    "tabOrder": 48000
+    "tabOrder": 59000
   },
   "visual": {
     "visualType": "textbox",
@@ -29,7 +29,7 @@
                       }
                     },
                     "textStyle": {
-                      "fontSize": "20pt",
+                      "fontSize": "22pt",
                       "color": "#1f1712",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"

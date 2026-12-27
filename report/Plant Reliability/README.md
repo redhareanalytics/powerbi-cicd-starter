@@ -1,25 +1,27 @@
 # Plant Reliability report
 
-A reliability report for every piece of equipment in the made-up Thistledown Water District: 65 pieces, from raw water pumps to filters, chemical feed, analyzers and generators. It reads the `plant` schema of the Fabric warehouse built by the scripts in `warehouse/`. All data is invented.
+A reliability report for every asset in the made-up Thistledown Water District: 65 assets, from raw water pumps to filters, chemical feed, analyzers and generators. It reads the `plant` schema of the Fabric warehouse built by the scripts in `warehouse/`. All data is invented.
 
 | Page | The question it answers |
 | --- | --- |
-| Summary | What needs a decision this week? |
-| Equipment | What is this piece telling us, and what did its earlier warnings cost? |
-| Failures | What does waiting cost, and what keeps breaking? |
+| Summary | What keeps failing, what does it cost, and what happened last week? |
+| Assets | Why does this asset keep failing? |
+| Failures | Which problems come back, and what causes them? |
 | Work | Is the crew on the right jobs? |
 | Replace | What should we budget for? |
 | Settings | What are the plant's own rules, and who changed them? |
 
-A hidden **Equipment detail** page opens from the **See this piece** button for the row you clicked.
+A hidden **Asset detail** page opens from the **See this asset** button for the row you clicked. On the Summary, each card opens its page, and each item under What to look into opens a hidden page of its own. Those pages work out the asset or the problem with the same rule as the Summary, so they follow the list.
 
 ## How the figures work
 
 - **Cost of failures.** The repairs of unplanned work orders plus their hours down, at the cost of an hour down set on the Settings page.
-- **Averages count repairs, not alerts.** Two alerts can lead to one repair.
 - **A year** runs to the last day of data, so the newest bar is always a full year. The Summary bars cover three months each, the same way.
-- **Past a limit, no repair order.** An open alert that no work order answers. A quarterly PM doesn't count as an answer. A practice order, whose title starts with "Live demo", doesn't either.
-- **Risk.** Demo scoring: criticality (1 to 5) times likelihood (1 to 5), where likelihood comes from design life used, repeat failures and open alerts. Every limit behind it is a setting in the warehouse, not a number in the model.
+- **It looks back.** The pages show finished history: failures, repairs, hours down and what they cost. They don't show readings, limits or alarms. The measures for those are still in the model, hidden from the pages.
+- **Failed more than once.** The Summary list shows the six assets that come first by failures times criticality; the higher cost breaks a tie. The repeat rule on the Settings page sets how many failures it takes, 2 to start with. Each dot is one failure over the last three years.
+- **Last service before it.** The last preventive job finished before a failure, and how many days earlier.
+- **Last week** is the seven days that end on the last day of data.
+- **Risk.** Not on a page now. Demo scoring: criticality (1 to 5) times likelihood (1 to 5), where likelihood comes from design life used, repeat failures and open alerts. Every limit behind it is a setting in the warehouse, not a number in the model.
 
 ## Open it on your warehouse
 
@@ -34,9 +36,7 @@ The model imports `plant.dim_equipment`, `plant.dim_measure`, `plant.equipment_m
 
 ## Change settings from the report
 
-The Settings page uses the same save function as the Pump Reliability report, set up once as described in [its README](../Pump%20Reliability/README.md#change-settings-from-the-report). To change an alert limit, click a piece in the table, pick which limit, type the new value and select **Save**.
-
-A new risk limit, criticality, downtime cost or alert limit changes the report's numbers. New alerts are different: today the warehouse load uses a saved vibration limit for pumps only, and other equipment keeps the limit from the equipment list for raising alerts.
+The Settings page uses the same save function as the Pump Reliability report, set up once as described in [its README](../Pump%20Reliability/README.md#change-settings-from-the-report). This page offers criticality, for one asset, and two settings for the whole plant: how many failures it takes before an asset is flagged, and the cost of an hour down. The list on Summary is in order of failures times criticality, and the higher cost breaks a tie, so a saved change can move an asset up or down. The repeat rule is saved by `save_repeat_rule` in `warehouse/functions/function_app.py`; publish that version of the function first.
 
 ## Publish from GitHub
 

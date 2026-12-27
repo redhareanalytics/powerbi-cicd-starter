@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "editCriticality",
   "position": {
-    "x": 776,
-    "y": 216,
+    "x": 1032,
+    "y": 118,
     "z": 15000,
-    "width": 238,
-    "height": 84,
+    "width": 218,
+    "height": 80,
     "tabOrder": 15000
   },
   "visual": {
@@ -140,8 +140,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Criticality, 1 to 5'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Criticality Label"
                 }
               }
             },

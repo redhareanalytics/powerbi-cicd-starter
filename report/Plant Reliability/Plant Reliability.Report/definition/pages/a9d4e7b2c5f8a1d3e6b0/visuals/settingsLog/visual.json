@@ -3,11 +3,11 @@
   "name": "settingsLog",
   "position": {
     "x": 100,
-    "y": 514,
-    "z": 32000,
+    "y": 526,
+    "z": 25000,
     "width": 1164,
-    "height": 190,
-    "tabOrder": 32000
+    "height": 178,
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "tableEx",
@@ -32,17 +32,17 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "SettingHistory"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "changed_by"
+                  "Property": "Changed By Name"
                 }
               },
-              "queryRef": "SettingHistory.changed_by",
-              "nativeQueryRef": "changed_by",
+              "queryRef": "_Measures.Changed By Name",
+              "nativeQueryRef": "Changed By Name",
               "displayName": "Who"
             },
             {
@@ -331,7 +331,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "178D"
+                  "Value": "195D"
                 }
               }
             }
@@ -345,13 +345,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "292D"
+                  "Value": "213D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "SettingHistory.changed_by"
+            "metadata": "_Measures.Changed By Name"
           }
         },
         {
@@ -359,7 +359,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "162D"
+                  "Value": "177D"
                 }
               }
             }
@@ -373,7 +373,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "227D"
+                  "Value": "248D"
                 }
               }
             }
@@ -387,7 +387,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "142D"
                 }
               }
             }
@@ -401,7 +401,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "142D"
                 }
               }
             }
@@ -777,5 +777,76 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8602047b6fc65241a1f3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "SettingHistory"
+              }
+            },
+            "Property": "setting_label"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "SettingHistory",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "setting_label"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Cost of an hour down'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Criticality'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Failures that count as repeat failures'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }

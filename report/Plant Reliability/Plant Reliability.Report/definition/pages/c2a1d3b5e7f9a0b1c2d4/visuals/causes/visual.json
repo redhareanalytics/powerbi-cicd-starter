@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "causes",
   "position": {
-    "x": 100,
-    "y": 382,
-    "z": 23000,
-    "width": 1164,
-    "height": 322,
-    "tabOrder": 23000
+    "x": 688,
+    "y": 156,
+    "z": 19000,
+    "width": 576,
+    "height": 330,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "tableEx",
@@ -38,21 +38,6 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Cause Equipment"
-                }
-              },
-              "queryRef": "_Measures.Cause Equipment",
-              "nativeQueryRef": "Cause Equipment",
-              "displayName": "Equipment"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "Unplanned Failures"
                 }
               },
@@ -68,27 +53,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Alert Came First"
-                }
-              },
-              "queryRef": "_Measures.Alert Came First",
-              "nativeQueryRef": "Alert Came First",
-              "displayName": "Did an alert come first?"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "Failure Cost"
                 }
               },
               "queryRef": "_Measures.Failure Cost",
               "nativeQueryRef": "Failure Cost",
-              "displayName": "Repairs and hours down"
+              "displayName": "Cost"
             },
             {
               "field": {
@@ -166,7 +136,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "4D"
                 }
               }
             },
@@ -323,66 +293,6 @@
               }
             }
           }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "No Warning Color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "_Measures.Alert Came First"
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "No Warning Color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "_Measures.Failure Cost"
-          }
         }
       ],
       "columnWidth": [
@@ -391,7 +301,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "226D"
+                  "Value": "209D"
                 }
               }
             }
@@ -405,21 +315,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "226D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Cause Equipment"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "85D"
+                  "Value": "70D"
                 }
               }
             }
@@ -433,21 +329,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "170D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Alert Came First"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "156D"
+                  "Value": "96D"
                 }
               }
             }
@@ -461,7 +343,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "255D"
+                  "Value": "156D"
                 }
               }
             }
@@ -672,13 +554,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Causes Title"
+                "Literal": {
+                  "Value": "'Why it happens'"
                 }
               }
             },

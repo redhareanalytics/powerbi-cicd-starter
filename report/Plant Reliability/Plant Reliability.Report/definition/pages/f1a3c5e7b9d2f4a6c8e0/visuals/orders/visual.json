@@ -3,11 +3,11 @@
   "name": "orders",
   "position": {
     "x": 796,
-    "y": 484,
-    "z": 38000,
+    "y": 458,
+    "z": 34000,
     "width": 468,
-    "height": 220,
-    "tabOrder": 38000
+    "height": 246,
+    "tabOrder": 34000
   },
   "visual": {
     "visualType": "tableEx",
@@ -17,17 +17,17 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactWorkOrder"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "work_order_id"
+                  "Property": "Order Number"
                 }
               },
-              "queryRef": "FactWorkOrder.work_order_id",
-              "nativeQueryRef": "work_order_id",
+              "queryRef": "_Measures.Order Number",
+              "nativeQueryRef": "Order Number",
               "displayName": "Order"
             },
             {
@@ -89,6 +89,21 @@
               "queryRef": "_Measures.Order Cost",
               "nativeQueryRef": "Order Cost",
               "displayName": "Cost"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactWorkOrder"
+                    }
+                  },
+                  "Property": "work_order_id"
+                }
+              },
+              "queryRef": "FactWorkOrder.work_order_id",
+              "nativeQueryRef": "work_order_id",
+              "displayName": " "
             }
           ]
         }
@@ -316,13 +331,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "48D"
+                  "Value": "76D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "FactWorkOrder.work_order_id"
+            "metadata": "_Measures.Order Number"
           }
         },
         {
@@ -330,7 +345,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "156D"
+                  "Value": "138D"
                 }
               }
             }
@@ -344,7 +359,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "92D"
+                  "Value": "86D"
                 }
               }
             }
@@ -358,7 +373,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "68D"
+                  "Value": "66D"
                 }
               }
             }
@@ -372,13 +387,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "58D"
+                  "Value": "56D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "_Measures.Order Cost"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FactWorkOrder.work_order_id"
           }
         }
       ],

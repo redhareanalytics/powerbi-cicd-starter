@@ -166,6 +166,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check deploy settings
         id: config
@@ -219,7 +221,15 @@ jobs:
           WAREHOUSE_SERVER: ${{ secrets.PLANT_WAREHOUSE_SERVER }}
           SETTINGS_WORKSPACE_ID: ${{ secrets.SETTINGS_WORKSPACE_ID }}
           SETTINGS_FUNCTION_ID: ${{ secrets.SETTINGS_FUNCTION_ID }}
+          BEFORE: ${{ github.event.before }}
         run: |
           python3 -m pip install --upgrade pip
           python3 -m pip install "fabric-cicd==1.6.0"
-          python3 -u scripts/deploy_report.py "${REPORT}"
+          python3 -u scripts/model_connections.py before "${REPORT}" "${RUNNER_TEMP}/connections.json" || true
+          # A push that leaves the model alone publishes the pages only, so the models keep their connections. A run by hand publishes everything.
+          if [[ -n "${BEFORE}" && ! "${BEFORE}" =~ ^0+$ ]] && git diff --quiet "${BEFORE}" HEAD -- "report/${REPORT}/${REPORT}.SemanticModel" scripts/deploy_report.py; then
+            python3 -u scripts/deploy_pages.py "${REPORT}"
+          else
+            python3 -u scripts/deploy_report.py "${REPORT}"
+          fi
+          python3 -u scripts/model_connections.py after "${REPORT}" "${RUNNER_TEMP}/connections.json" || true
