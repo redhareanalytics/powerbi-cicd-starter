@@ -7,7 +7,7 @@ Auto-generated from `report/Food Plant Maintenance/Food Plant Maintenance.Semant
 ```mermaid
 erDiagram
     Lines ||--o{ Machines : "Line"
-    Lines ||--o{ UpkeepHistory : "Line"
+    Machines ||--o{ UpkeepLog : "Machine"
     Machines ||--o{ Breakdowns : "Machine"
     Dates ||--o{ Breakdowns : "Date"
     Parts ||--o{ Breakdowns : "Part"
@@ -25,8 +25,8 @@ erDiagram
         decimal Hours waiting on a part "hidden"
         int64 Restart minutes "hidden"
         int64 Cleanup minutes "hidden"
-        int64 Waste cost "hidden"
-        int64 Repair cost "hidden"
+        int64 Mechanics "hidden"
+        int64 Pounds thrown out "hidden"
         string Period
         string Label
     }
@@ -77,10 +77,13 @@ erDiagram
         string Line "hidden"
         int64 Place on line
         int64 Lines it stops
-        int64 Importance
         string Reading
         string Unit
         int64 Limit "hidden"
+        int64 Lowest allowed "hidden"
+    }
+    MechanicHour {
+        int64 Mechanic hour "PK"
     }
     PartUse {
         string Part "hidden"
@@ -93,7 +96,11 @@ erDiagram
         int64 Days to arrive
         int64 Price
         boolean Critical
-        string Why it sits
+        dateTime Last issued "hidden"
+        string Note "hidden"
+    }
+    ProductCost {
+        int64 Product per 100 pounds "PK"
     }
     Readings {
         string Machine "hidden"
@@ -106,11 +113,11 @@ erDiagram
     RollHour {
         int64 Roll line hour "PK"
     }
-    UpkeepHistory {
-        dateTime Month "hidden"
-        string Line "hidden"
-        int64 Jobs due "hidden"
-        int64 Done on time "hidden"
+    UpkeepLog {
+        string Job "hidden"
+        string Machine "hidden"
+        dateTime Due "hidden"
+        dateTime Done "hidden"
         int64 Month number "hidden"
         string Month name
     }
@@ -123,21 +130,21 @@ erDiagram
 
 ### Breakdowns
 
-The breakdown log, one row per breakdown.
+The breakdown log, one row per breakdown that stopped a line. Every hour here is worked out from the times in the log.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
 | Breakdown | int64 | 0 |  | yes | Number of the breakdown. |
 | Machine | string |  | yes |  | Machine. |
-| Date | dateTime | mmm d, yyyy |  |  | Day it broke down. |
+| Date | dateTime | mmm d, yyyy |  |  | Day the line stopped. |
 | What failed | string |  |  |  | What failed. |
 | Part | string |  | yes |  | Part it took, if any. |
-| Hours to fix | decimal | #,##0.0 | yes |  | Hours spent fixing it. |
-| Hours waiting on a part | decimal | #,##0.0 | yes |  | Hours the machine waited for a part. |
-| Restart minutes | int64 | #,##0 | yes |  | Minutes from the fix to full speed. |
-| Cleanup minutes | int64 | #,##0 | yes |  | Minutes of cleaning and sanitizing after the stop. |
-| Waste cost | int64 | $#,##0 | yes |  | Product thrown out. |
-| Repair cost | int64 | $#,##0 | yes |  | Mechanics and parts. |
+| Hours to fix | decimal | #,##0.0 | yes |  | From the line stopping to the machine fixed, without the wait for a part. |
+| Hours waiting on a part | decimal | #,##0.0 | yes |  | From asking for a part to having it. |
+| Restart minutes | int64 | #,##0 | yes |  | From clean to full speed. |
+| Cleanup minutes | int64 | #,##0 | yes |  | From fixed to clean. |
+| Mechanics | int64 | 0 | yes |  | Mechanics on the repair. |
+| Pounds thrown out | int64 | #,##0 | yes |  | Product thrown out, in pounds. |
 | Period | string |  |  |  | Last 12 months or Year before. |
 | Label | string |  |  |  | Machine and day, for charts. |
 
@@ -194,7 +201,7 @@ What to do about each failure, from the mechanics.
 
 ### Jobs
 
-Open work: work orders and upkeep that is due, one row each.
+Open work: work orders and the next upkeep, one row each. Upkeep is due its days between after the last time it was done.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -213,7 +220,7 @@ Open work: work orders and upkeep that is due, one row each.
 
 ### Lines
 
-The lines, so one picker filters machines and upkeep history.
+The lines, for the picker.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
@@ -230,10 +237,18 @@ The machines, one row each, with the rules that decide their health.
 | Line | string |  | yes |  | Rolls, Cookies or Both lines. |
 | Place on line | int64 | 0 |  |  | Order along the line. |
 | Lines it stops | int64 | 0 |  |  | How many lines stop when it stops. |
-| Importance | int64 | 0 |  |  | How much it matters, 1 to 5. 5 is the most. |
 | Reading | string |  |  |  | What the mechanics read on their weekly round. |
 | Unit | string |  |  |  | Unit of the reading. |
 | Limit | int64 | #,##0 | yes |  | Highest reading that is still fine. Blank when there is none. |
+| Lowest allowed | int64 | #,##0 | yes |  | Lowest reading that is still fine. Blank when there is none. |
+
+### MechanicHour
+
+What an hour of one mechanic costs. A slider sets it.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| Mechanic hour | int64 | $#,##0 |  | yes | What an hour of one mechanic costs. |
 
 ### PartUse
 
@@ -255,8 +270,17 @@ Spare parts, one row each.
 | Keep | int64 | #,##0 |  |  | How many to keep. |
 | Days to arrive | int64 | 0 |  |  | Days from order to delivery. |
 | Price | int64 | $#,##0 |  |  | Price of one. |
-| Critical | boolean |  |  |  | True when a line stops without it. |
-| Why it sits | string |  |  |  | Why nobody has used it in 2 years. Blank for parts in use. |
+| Critical | boolean |  |  |  | True when the mechanics marked it as a part a line stops without. |
+| Last issued | dateTime | mmm d, yyyy | yes |  | Last day one left the shelf, from the parts list. |
+| Note | string |  | yes |  | What the parts list says about it. |
+
+### ProductCost
+
+What 100 pounds of product costs to make, for product thrown out. A slider sets it.
+
+| Column | Type | Format | Hidden | Key | Description |
+| --- | --- | --- | --- | --- | --- |
+| Product per 100 pounds | int64 | $#,##0 |  | yes | What 100 pounds of product costs to make, for product thrown out. |
 
 ### Readings
 
@@ -284,18 +308,18 @@ What an hour of the roll line costs when it stands still. A slider sets it.
 | --- | --- | --- | --- | --- | --- |
 | Roll line hour | int64 | $#,##0 |  | yes | What an hour of the roll line costs when it stands still. |
 
-### UpkeepHistory
+### UpkeepLog
 
-Upkeep jobs due and done on time, by month and line.
+Every upkeep job that came due this year, one row each. A job that is late and still open has no day it was done.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| Month | dateTime | mmm d | yes |  | First day of the month. |
-| Line | string |  | yes |  | Line. |
-| Jobs due | int64 | #,##0 | yes |  | Jobs due. |
-| Done on time | int64 | #,##0 | yes |  | Jobs done by their due date. |
+| Job | string |  | yes |  | Job. |
+| Machine | string |  | yes |  | Machine. |
+| Due | dateTime | mmm d, yyyy | yes |  | Day it was due. |
+| Done | dateTime | mmm d, yyyy | yes |  | Day it was done. Blank when it is late and still open. |
 | Month number | int64 | 0 | yes |  | Sorts the month names. |
-| Month name | string |  |  |  | Month. |
+| Month name | string |  |  |  | Month it was due. |
 
 ### _Measures
 
@@ -314,14 +338,18 @@ Measures for the food plant maintenance report.
 | Restart Cost Any | _Measures | Any period | $#,##0 | Restart hours at the cost of a line hour, any period. |
 | Cleanup Hours Any | _Measures | Any period | #,##0.0 | Cleanup hours, any period: the log's minutes, moved up or down by the slider. |
 | Cleanup Cost Any | _Measures | Any period | $#,##0 | Cleanup hours at the cost of a line hour, any period. |
+| Repair Any | _Measures | Any period | $#,##0 | Mechanics' hours at their hourly cost, and the parts they used, any period. |
+| Waste Any | _Measures | Any period | $#,##0 | Product thrown out, at what it costs to make, any period. |
 | Repair and Waste Any | _Measures | Any period | $#,##0 | Mechanics, parts and product thrown out, any period. |
 | Cost Any | _Measures | Any period | $#,##0 | All four parts of the cost, any period. |
 | Cost Part Any | _Measures | Any period | $#,##0 | One part of the cost, or all of it when no part is picked, any period. |
 | Cost Rank | _Measures | Attention | 0 | Rank of the machine by what its breakdowns cost. |
 | Food Safety Days Late | _Measures | Attention | 0 | Days a food safety check is past due, when it is more than 5. |
-| Attention Order | _Measures | Attention | 0 | Order on the summary list: the four costliest machines, then any late food safety check. |
+| Attention Order | _Measures | Attention | 0 | Order on the summary list: the four costliest machines, then any other machine that needs action. |
+| Food Safety First | _Measures | Attention | 0 | 1 when a machine is on the list for a late food safety check, not for what it cost. |
 | Attention Cost | _Measures | Attention |  | Report text: the cost, or Food safety. |
 | Attention What | _Measures | Attention |  | Report text: what cost the most, or what is late. |
+| Next Workday | _Measures | Attention |  | Report text: the next weekday after the last round. |
 | Attention Do | _Measures | Attention |  | Report text: what to do. |
 | Attention Cost Color | _Measures | Attention |  | Report formatting helper: red for food safety. |
 | Attention Order Color | _Measures | Attention |  | Report formatting helper: hides the number beside food safety. |
@@ -403,10 +431,12 @@ Measures for the food plant maintenance report.
 | Cookie Line Hour | _Measures | Settings | $#,##0 | What an hour of the cookie line costs when it stands still. 350 until the slider moves. |
 | Restart Average | _Measures | Settings | #,##0 | Average minutes from a fix to full speed. 30 until the slider moves. |
 | Cleanup Average | _Measures | Settings | #,##0 | Average minutes of cleanup after a breakdown. 25 until the slider moves. |
+| Mechanic Hour Cost | _Measures | Settings | $#,##0 | What an hour of one mechanic costs. 48 until the slider moves. |
+| Product Cost | _Measures | Settings | $#,##0 | What 100 pounds of product costs to make, for product thrown out. 50 until the slider moves. |
 | Line Hour Text | _Measures | Settings |  | Report text: what a line hour costs. |
 | Worst Failure | _Measures | Story |  | The failure that cost the most in the last 12 months, for the machine in context. |
 | Worst Failure Text | _Measures | Story |  | Report text: what cost this machine the most. |
-| Reading Is High | _Measures | Story | 0 | 1 when the machine's latest reading is past its limit. |
+| Reading Is High | _Measures | Story | 0 | 1 when the machine's latest reading is outside what is allowed. |
 | What To Do | _Measures | Story |  | Report text: the fix, with what it waits on. |
 | Costliest Machine | _Measures | Story |  | The machine whose breakdowns cost the most in the last 12 months. |
 | Second Costliest Machine | _Measures | Story |  | The next one. |
@@ -433,6 +463,7 @@ Measures for the food plant maintenance report.
 | Waiting Detail | _Measures | Story |  | Report text: the line under the waiting headline. |
 | Waiting Title | _Measures | Story |  | Report text: the failure on the waiting page. |
 | Waiting Do | _Measures | Story |  | Report text: what to do about it. |
+| Upkeep Goal Note | _Measures | Story |  | Report text under the chart title. |
 | Upkeep Note | _Measures | Story |  | Report text under the upkeep card. |
 | Upkeep Start | _Measures | Story |  | Report text: first part of the upkeep headline. |
 | Upkeep Amount | _Measures | Story |  | Report text: the last month's share. |
@@ -453,8 +484,9 @@ Measures for the food plant maintenance report.
 | Wait Hours Note | _Measures | Story |  | Report text under the waiting hours card. |
 | Shelf Note | _Measures | Story |  | Report text under the shelf value card. |
 | Idle Note | _Measures | Story |  | Report text under the idle parts card. |
-| Done on Time % | _Measures | Upkeep | 0% | Share of upkeep done by its due date. |
-| Done on Time Goal | _Measures | Upkeep | 0% | The goal for upkeep done on time. |
+| Done on Time % | _Measures | Upkeep | 0% | Upkeep jobs done by their due date, out of all that came due. A late job that is still open counts against it. |
+| Upkeep Goal | _Measures | Upkeep | 0% | The goal for upkeep done on time. Change it here. |
+| Done on Time Goal | _Measures | Upkeep | 0% | The goal, for the chart. |
 | Done on Time Now | _Measures | Upkeep | 0% | Upkeep done on time in the last month. |
 | Best Month % | _Measures | Upkeep | 0% | Highest monthly share of upkeep done on time. |
 | Best Month | _Measures | Upkeep |  | The month it was highest. |
@@ -531,12 +563,31 @@ SUMX ( Machines, [Machine Hour Cost] * [Cleanup Hours Any] )
 		isHidden
 ```
 
+### Repair Any
+
+Mechanics' hours at their hourly cost, and the parts they used, any period.
+
+```dax
+SUMX ( Breakdowns, Breakdowns[Hours to fix] * Breakdowns[Mechanics] ) * [Mechanic Hour Cost]
+			    + SUMX ( Breakdowns, RELATED ( Parts[Price] ) )
+		isHidden
+```
+
+### Waste Any
+
+Product thrown out, at what it costs to make, any period.
+
+```dax
+DIVIDE ( SUM ( Breakdowns[Pounds thrown out] ), 100 ) * [Product Cost]
+		isHidden
+```
+
 ### Repair and Waste Any
 
 Mechanics, parts and product thrown out, any period.
 
 ```dax
-SUM ( Breakdowns[Repair cost] ) + SUM ( Breakdowns[Waste cost] )
+[Repair Any] + [Waste Any]
 		isHidden
 ```
 
@@ -587,15 +638,24 @@ VAR __Late = MAX ( Machines[Food safety days late] )
 
 ### Attention Order
 
-Order on the summary list: the four costliest machines, then any late food safety check.
+Order on the summary list: the four costliest machines, then any other machine that needs action.
 
 ```dax
 IF (
 			    HASONEVALUE ( Machines[Machine] ),
 			    VAR __Rank = [Cost Rank]
 			    RETURN
-			        SWITCH ( TRUE (), NOT ISBLANK ( __Rank ) && __Rank <= 4, __Rank, [Food Safety Days Late] > 0, 5 )
+			        SWITCH ( TRUE (), NOT ISBLANK ( __Rank ) && __Rank <= 4, __Rank, SELECTEDVALUE ( Machines[Health order] ) = 1, 5 )
 			)
+		isHidden
+```
+
+### Food Safety First
+
+1 when a machine is on the list for a late food safety check, not for what it cost.
+
+```dax
+IF ( [Attention Order] = 5 && [Food Safety Days Late] > 0, 1, 0 )
 		isHidden
 ```
 
@@ -604,7 +664,7 @@ IF (
 Report text: the cost, or Food safety.
 
 ```dax
-SWITCH ( TRUE (), [Attention Order] = 5, "Food safety", [Attention Order] > 0, FORMAT ( [Breakdown Cost], "$#,##0" ) )
+SWITCH ( TRUE (), [Food Safety First] = 1, "Food safety", [Attention Order] > 0, FORMAT ( COALESCE ( [Breakdown Cost], 0 ), "$#,##0" ) )
 		isHidden
 ```
 
@@ -615,9 +675,19 @@ Report text: what cost the most, or what is late.
 ```dax
 SWITCH (
 			    TRUE (),
-			    [Attention Order] = 5, "Calibration " & [Food Safety Days Late] & IF ( [Food Safety Days Late] = 1, " day", " days" ) & " late",
-			    [Attention Order] > 0, [Worst Failure Text] & IF ( [Reading Is High] = 1 && MAX ( Machines[Same failure in 90 days] ) < 3, ", and " & LOWER ( SELECTEDVALUE ( Machines[Reading] ) ) & " is high" )
+			    [Food Safety First] = 1, "Food safety check " & [Food Safety Days Late] & IF ( [Food Safety Days Late] = 1, " day", " days" ) & " late",
+			    [Attention Order] = 5, SELECTEDVALUE ( Machines[Why] ),
+			    [Attention Order] > 0, [Worst Failure Text] & IF ( [Reading Is High] = 1 && MAX ( Machines[Same failure in 90 days] ) < 3, ", and " & LOWER ( SELECTEDVALUE ( Machines[Reading] ) ) & IF ( ISBLANK ( SELECTEDVALUE ( Machines[Limit] ) ), " is low", " is high" ) )
 			)
+		isHidden
+```
+
+### Next Workday
+
+Report text: the next weekday after the last round.
+
+```dax
+FORMAT ( [Last Day] + SWITCH ( WEEKDAY ( [Last Day], 2 ), 5, 3, 6, 2, 1 ), "dddd" )
 		isHidden
 ```
 
@@ -626,7 +696,10 @@ SWITCH (
 Report text: what to do.
 
 ```dax
-SWITCH ( TRUE (), [Attention Order] = 5, "Calibrate it before Monday's first run", [Attention Order] > 0, [What To Do] )
+VAR __Last = [Last Day]
+			VAR __Job = MAXX ( TOPN ( 1, FILTER ( Jobs, Jobs[Food safety] && Jobs[Due] < __Last ), Jobs[Due], ASC, Jobs[Job no], ASC ), Jobs[Job] )
+			RETURN
+			    SWITCH ( TRUE (), [Food Safety First] = 1, __Job & " before " & [Next Workday] & "'s first run", [Attention Order] > 0, [What To Do] )
 		isHidden
 ```
 
@@ -635,7 +708,7 @@ SWITCH ( TRUE (), [Attention Order] = 5, "Calibrate it before Monday's first run
 Report formatting helper: red for food safety.
 
 ```dax
-IF ( [Attention Order] = 5, "#b92b27", "#1f1712" )
+IF ( [Food Safety First] = 1, "#b92b27", "#1f1712" )
 		isHidden
 ```
 
@@ -1135,7 +1208,7 @@ VAR __Kinds = COUNTROWS ( PartUse )
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        ISBLANK ( __Kinds ), "serviced by the maker",
+			        ISBLANK ( __Kinds ), "none on the parts list",
 			        MAX ( Machines[Critical parts missing] ) > 0, MAXX ( FILTER ( Parts, Parts[Critical] && Parts[On the shelf] = 0 && NOT ISEMPTY ( RELATEDTABLE ( PartUse ) ) ), Parts[Part] ),
 			        __Kinds & IF ( __Kinds = 1, " kind kept", " kinds kept" )
 			    )
@@ -1190,8 +1263,16 @@ Report text: its limit.
 VAR __Unit = SELECTEDVALUE ( Machines[Unit] )
 			VAR __After = IF ( ISBLANK ( __Unit ), "", IF ( __Unit IN { "%", UNICHAR ( 176 ) & "F" }, __Unit, " " & __Unit ) )
 			VAR __Limit = MAX ( Machines[Limit] )
+			VAR __Lowest = MAX ( Machines[Lowest allowed] )
+			VAR __Now = MAX ( Machines[Latest reading] )
 			RETURN
-			    IF ( ISBLANK ( __Limit ), "every test caught", "limit " & __Limit & __After )
+			    SWITCH (
+			        TRUE (),
+			        NOT ISBLANK ( __Limit ), "limit " & __Limit & __After,
+			        ISBLANK ( __Lowest ), "no limit set",
+			        __Now >= __Lowest, "at its lowest allowed or better",
+			        "lowest allowed " & __Lowest & __After
+			    )
 		isHidden
 ```
 
@@ -1217,7 +1298,7 @@ AVERAGE ( Readings[Value] )
 The limit, for the chart.
 
 ```dax
-IF ( NOT ISEMPTY ( Readings ), MAX ( Machines[Limit] ) )
+IF ( NOT ISEMPTY ( Readings ), COALESCE ( MAX ( Machines[Limit] ), MAX ( Machines[Lowest allowed] ) ) )
 		isHidden
 ```
 
@@ -1380,6 +1461,22 @@ Average minutes of cleanup after a breakdown. 25 until the slider moves.
 SELECTEDVALUE ( CleanupTime[Cleanup minutes], 25 )
 ```
 
+### Mechanic Hour Cost
+
+What an hour of one mechanic costs. 48 until the slider moves.
+
+```dax
+SELECTEDVALUE ( MechanicHour[Mechanic hour], 48 )
+```
+
+### Product Cost
+
+What 100 pounds of product costs to make, for product thrown out. 50 until the slider moves.
+
+```dax
+SELECTEDVALUE ( ProductCost[Product per 100 pounds], 50 )
+```
+
 ### Line Hour Text
 
 Report text: what a line hour costs.
@@ -1427,11 +1524,11 @@ VAR __Failure = [Worst Failure]
 
 ### Reading Is High
 
-1 when the machine's latest reading is past its limit.
+1 when the machine's latest reading is outside what is allowed.
 
 ```dax
 IF (
-			    COUNTROWS ( FILTER ( Machines, NOT ISBLANK ( Machines[Limit] ) && Machines[Latest reading] > Machines[Limit] ) ) > 0,
+			    COUNTROWS ( FILTER ( Machines, Machines[Reading is off] ) ) > 0,
 			    1,
 			    0
 			)
@@ -1598,7 +1695,16 @@ VAR __Act = [Machines That Need Action]
 Report text: last part of the equipment headline.
 
 ```dax
-SWITCH ( [Machines That Need Action], 0, "need action now.", 1, "needs action now, and it can stop a line.", "need action now, and every one of them can stop a line." )
+VAR __Act = [Machines That Need Action]
+			VAR __Stop = CALCULATE ( [Machines That Need Action], KEEPFILTERS ( Machines[Lines it stops] > 0 ) )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        __Act = 0, "need action now.",
+			        __Act = 1, "needs action now" & IF ( __Stop = 1, ", and it can stop a line.", "." ),
+			        __Stop = __Act, "need action now, and every one of them can stop a line.",
+			        "need action now, and " & __Stop & " of them can stop a line."
+			    )
 		isHidden
 ```
 
@@ -1723,6 +1829,15 @@ VAR __Machine = [Top Repeat Machine]
 		isHidden
 ```
 
+### Upkeep Goal Note
+
+Report text under the chart title.
+
+```dax
+"The goal is " & FORMAT ( [Upkeep Goal], "0%" )
+		isHidden
+```
+
 ### Upkeep Note
 
 Report text under the upkeep card.
@@ -1737,7 +1852,7 @@ IF ( [Done on Time Now] < [Best Month %], "was " & FORMAT ( [Best Month %], "0%"
 Report text: first part of the upkeep headline.
 
 ```dax
-IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to", "Upkeep done on time is at its best" & IF ( [Done on Time Now] < 0.9, ":", ": " & FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "." ) )
+IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to", "Upkeep done on time is at its best" & IF ( [Done on Time Now] < [Upkeep Goal], ":", ": " & FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "." ) )
 		isHidden
 ```
 
@@ -1746,7 +1861,7 @@ IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FOR
 Report text: the last month's share.
 
 ```dax
-IF ( [Done on Time Now] < 0.9 || [Done on Time Now] < [Best Month %], FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "." )
+IF ( [Done on Time Now] < [Upkeep Goal] || [Done on Time Now] < [Best Month %], FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "." )
 		isHidden
 ```
 
@@ -1782,7 +1897,7 @@ IF ( [Critical Parts Missing] > 0, "#b92b27", "#1f1712" )
 Report formatting helper: red only when something is wrong.
 
 ```dax
-IF ( [Done on Time Now] < 0.9, "#b92b27", "#1f1712" )
+IF ( [Done on Time Now] < [Upkeep Goal], "#b92b27", "#1f1712" )
 		isHidden
 ```
 
@@ -1905,18 +2020,29 @@ FORMAT ( DIVIDE ( [Idle Value], [Shelf Value] ), "0%" ) & " of the money on the 
 
 ### Done on Time %
 
-Share of upkeep done by its due date.
+Upkeep jobs done by their due date, out of all that came due. A late job that is still open counts against it.
 
 ```dax
-DIVIDE ( SUM ( UpkeepHistory[Done on time] ), SUM ( UpkeepHistory[Jobs due] ) )
+DIVIDE (
+			    COUNTROWS ( FILTER ( UpkeepLog, NOT ISBLANK ( UpkeepLog[Done] ) && UpkeepLog[Done] <= UpkeepLog[Due] ) ) + 0,
+			    COUNTROWS ( UpkeepLog )
+			)
+```
+
+### Upkeep Goal
+
+The goal for upkeep done on time. Change it here.
+
+```dax
+0.9
 ```
 
 ### Done on Time Goal
 
-The goal for upkeep done on time.
+The goal, for the chart.
 
 ```dax
-IF ( NOT ISEMPTY ( UpkeepHistory ), 0.9 )
+IF ( NOT ISEMPTY ( UpkeepLog ), [Upkeep Goal] )
 		isHidden
 ```
 
@@ -1925,9 +2051,9 @@ IF ( NOT ISEMPTY ( UpkeepHistory ), 0.9 )
 Upkeep done on time in the last month.
 
 ```dax
-VAR __Month = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () )
+VAR __Month = CALCULATE ( MAX ( UpkeepLog[Month number] ), REMOVEFILTERS () )
 			RETURN
-			    CALCULATE ( [Done on Time %], UpkeepHistory[Month number] = __Month, REMOVEFILTERS ( UpkeepHistory[Month name] ) )
+			    CALCULATE ( [Done on Time %], UpkeepLog[Month number] = __Month, REMOVEFILTERS ( UpkeepLog[Month name] ) )
 ```
 
 ### Best Month %
@@ -1935,8 +2061,8 @@ VAR __Month = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () 
 Highest monthly share of upkeep done on time.
 
 ```dax
-VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepHistory, UpkeepHistory[Month name], UpkeepHistory[Month number] ), "@Share", [Done on Time %] )
-			VAR __Best = TOPN ( 1, __Rows, [@Share], DESC, UpkeepHistory[Month number], DESC )
+VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepLog, UpkeepLog[Month name], UpkeepLog[Month number] ), "@Share", [Done on Time %] )
+			VAR __Best = TOPN ( 1, __Rows, [@Share], DESC, UpkeepLog[Month number], DESC )
 			RETURN
 			    MAXX ( __Best, [@Share] )
 ```
@@ -1946,10 +2072,10 @@ VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepHistory, UpkeepHistory[Month name], 
 The month it was highest.
 
 ```dax
-VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepHistory, UpkeepHistory[Month name], UpkeepHistory[Month number] ), "@Share", [Done on Time %] )
-			VAR __Best = TOPN ( 1, __Rows, [@Share], DESC, UpkeepHistory[Month number], DESC )
+VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepLog, UpkeepLog[Month name], UpkeepLog[Month number] ), "@Share", [Done on Time %] )
+			VAR __Best = TOPN ( 1, __Rows, [@Share], DESC, UpkeepLog[Month number], DESC )
 			RETURN
-			    FORMAT ( DATE ( 2026, MAXX ( __Best, UpkeepHistory[Month number] ), 1 ), "mmmm" )
+			    FORMAT ( DATE ( YEAR ( [Last Day] ), MAXX ( __Best, UpkeepLog[Month number] ), 1 ), "mmmm" )
 		isHidden
 ```
 
@@ -1958,7 +2084,7 @@ VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepHistory, UpkeepHistory[Month name], 
 Upkeep done on time, without the last month when it is under the goal, for the chart.
 
 ```dax
-IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < 0.9, BLANK (), [Done on Time %] )
+IF ( MAX ( UpkeepLog[Month number] ) = CALCULATE ( MAX ( UpkeepLog[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < [Upkeep Goal], BLANK (), [Done on Time %] )
 		isHidden
 ```
 
@@ -1967,7 +2093,7 @@ IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month
 Upkeep done on time in the last month when it is under the goal, for the chart.
 
 ```dax
-IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < 0.9, [Done on Time %] )
+IF ( MAX ( UpkeepLog[Month number] ) = CALCULATE ( MAX ( UpkeepLog[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < [Upkeep Goal], [Done on Time %] )
 		isHidden
 ```
 
@@ -1976,7 +2102,7 @@ IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month
 Report formatting helper: red for the last month when it is under the goal.
 
 ```dax
-IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < 0.9, "#b92b27", "#d3c7ba" )
+IF ( MAX ( UpkeepLog[Month number] ) = CALCULATE ( MAX ( UpkeepLog[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < [Upkeep Goal], "#b92b27", "#d3c7ba" )
 		isHidden
 ```
 

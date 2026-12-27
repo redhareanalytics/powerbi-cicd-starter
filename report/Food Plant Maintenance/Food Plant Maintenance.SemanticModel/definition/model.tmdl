@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["DataFolder","ReadTable","Machines","Breakdowns","Readings","Parts","PartUse","Jobs","UpkeepHistory","Lines","Dates","Fixes","CostParts","RollHour","CookieHour","RestartTime","CleanupTime","_Measures"]
+annotation PBI_QueryOrder = ["DataFolder","ReadTable","Machines","Breakdowns","Readings","Parts","PartUse","Jobs","UpkeepLog","Lines","Dates","Fixes","CostParts","RollHour","CookieHour","RestartTime","CleanupTime","MechanicHour","ProductCost","_Measures"]
 
 ref table Machines
 ref table Breakdowns
@@ -19,7 +19,7 @@ ref table Readings
 ref table Parts
 ref table PartUse
 ref table Jobs
-ref table UpkeepHistory
+ref table UpkeepLog
 ref table Lines
 ref table Dates
 ref table Fixes
@@ -28,6 +28,8 @@ ref table RollHour
 ref table CookieHour
 ref table RestartTime
 ref table CleanupTime
+ref table MechanicHour
+ref table ProductCost
 ref table _Measures
 
 ref cultureInfo en-US

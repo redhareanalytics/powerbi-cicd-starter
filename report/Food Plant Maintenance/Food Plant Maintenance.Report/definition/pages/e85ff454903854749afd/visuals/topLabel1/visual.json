@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "topLabel1",
   "position": {
-    "x": 556,
+    "x": 686,
     "y": 200,
-    "z": 35000,
-    "width": 170,
+    "z": 39000,
+    "width": 140,
     "height": 20,
-    "tabOrder": 35000
+    "tabOrder": 39000
   },
   "visual": {
     "visualType": "textbox",

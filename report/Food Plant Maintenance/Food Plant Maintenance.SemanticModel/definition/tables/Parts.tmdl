@@ -42,25 +42,53 @@ table Parts
 		summarizeBy: none
 		sourceColumn: Price
 
-	/// True when a line stops without it.
+	/// True when the mechanics marked it as a part a line stops without.
 	column Critical
 		dataType: boolean
 		lineageTag: d60edd82-76c2-5cea-b79e-130c81b0709c
 		summarizeBy: none
 		sourceColumn: Critical
 
+	/// Last day one left the shelf, from the parts list.
+	column 'Last issued'
+		dataType: dateTime
+		isHidden
+		formatString: "mmm d, yyyy"
+		lineageTag: a8fe8eb0-ca7e-57dd-b93f-0b3a8306d1fb
+		summarizeBy: none
+		sourceColumn: Last issued
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// What the parts list says about it.
+	column Note
+		dataType: string
+		isHidden
+		lineageTag: 4b6dac62-5351-51d1-8d6c-cc825954b781
+		summarizeBy: none
+		sourceColumn: Note
+
+	/// Days since one was last used, on a breakdown or planned work.
+	column 'Days since used' =
+			INT ( MAXX ( ALL ( Readings ), Readings[Week] ) - MAX ( Parts[Last issued], MAXX ( RELATEDTABLE ( Breakdowns ), Breakdowns[Date] ) ) )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 64e63849-c3cf-5144-b988-4da0709bb4c5
+		summarizeBy: none
+
 	/// Why nobody has used it in 2 years. Blank for parts in use.
-	column 'Why it sits'
+	column 'Why it sits' =
+			IF ( Parts[Days since used] > 730, COALESCE ( Parts[Note], "None used in " & INT ( Parts[Days since used] / 365.25 ) & " years" ) )
 		dataType: string
 		lineageTag: 3a024f1c-f542-53ef-bf0c-ba9736cfc098
 		summarizeBy: none
-		sourceColumn: Why it sits
 
 	partition Parts = m
 		mode: import
 		source =
 				let
-				    Source = Table.TransformColumns(ReadTable(Web.Contents(DataFolder & "/parts.csv")), {{"Critical", each _ = "1", type logical}}),
-				    Typed = Table.TransformColumnTypes(Source, {{"Part", type text}, {"On the shelf", Int64.Type}, {"Keep", Int64.Type}, {"Days to arrive", Int64.Type}, {"Price", Int64.Type}, {"Critical", type logical}, {"Why it sits", type text}}, "en-US")
+				    Source = Table.RenameColumns(Table.TransformColumns(ReadTable(Web.Contents(DataFolder & "/parts.csv")), {{"Critical", each _ = "1", type logical}}), {{"Last used", "Last issued"}}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Part", type text}, {"On the shelf", Int64.Type}, {"Keep", Int64.Type}, {"Days to arrive", Int64.Type}, {"Price", Int64.Type}, {"Critical", type logical}, {"Last issued", type date}, {"Note", type text}}, "en-US")
 				in
 				    Typed

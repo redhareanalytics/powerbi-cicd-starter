@@ -4,10 +4,10 @@
   "position": {
     "x": 888,
     "y": 160,
-    "z": 29000,
+    "z": 31000,
     "width": 376,
     "height": 302,
-    "tabOrder": 29000
+    "tabOrder": 31000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -769,7 +769,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'5 is the most important'"
+                  "Value": "'5 is the most important, from lines stopped, food safety, parts and hours down'"
                 }
               }
             },

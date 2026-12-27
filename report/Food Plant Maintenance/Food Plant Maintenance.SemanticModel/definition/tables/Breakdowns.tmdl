@@ -1,4 +1,4 @@
-/// The breakdown log, one row per breakdown.
+/// The breakdown log, one row per breakdown that stopped a line. Every hour here is worked out from the times in the log.
 table Breakdowns
 	lineageTag: 78e34092-aecc-546a-a97d-87ffbe498453
 
@@ -19,7 +19,7 @@ table Breakdowns
 		summarizeBy: none
 		sourceColumn: Machine
 
-	/// Day it broke down.
+	/// Day the line stopped.
 	column Date
 		dataType: dateTime
 		formatString: "mmm d, yyyy"
@@ -44,7 +44,7 @@ table Breakdowns
 		summarizeBy: none
 		sourceColumn: Part
 
-	/// Hours spent fixing it.
+	/// From the line stopping to the machine fixed, without the wait for a part.
 	column 'Hours to fix'
 		dataType: decimal
 		isHidden
@@ -53,7 +53,7 @@ table Breakdowns
 		summarizeBy: none
 		sourceColumn: Hours to fix
 
-	/// Hours the machine waited for a part.
+	/// From asking for a part to having it.
 	column 'Hours waiting on a part'
 		dataType: decimal
 		isHidden
@@ -62,7 +62,7 @@ table Breakdowns
 		summarizeBy: none
 		sourceColumn: Hours waiting on a part
 
-	/// Minutes from the fix to full speed.
+	/// From clean to full speed.
 	column 'Restart minutes'
 		dataType: int64
 		isHidden
@@ -71,7 +71,7 @@ table Breakdowns
 		summarizeBy: none
 		sourceColumn: Restart minutes
 
-	/// Minutes of cleaning and sanitizing after the stop.
+	/// From fixed to clean.
 	column 'Cleanup minutes'
 		dataType: int64
 		isHidden
@@ -80,23 +80,23 @@ table Breakdowns
 		summarizeBy: none
 		sourceColumn: Cleanup minutes
 
-	/// Product thrown out.
-	column 'Waste cost'
+	/// Mechanics on the repair.
+	column Mechanics
 		dataType: int64
 		isHidden
-		formatString: "$#,##0"
-		lineageTag: 6b3dcc70-27aa-5b52-9831-ecb3da2496fd
+		formatString: 0
+		lineageTag: 85e479be-1e63-5e31-95a4-a3d39d0364e0
 		summarizeBy: none
-		sourceColumn: Waste cost
+		sourceColumn: Mechanics
 
-	/// Mechanics and parts.
-	column 'Repair cost'
+	/// Product thrown out, in pounds.
+	column 'Pounds thrown out'
 		dataType: int64
 		isHidden
-		formatString: "$#,##0"
-		lineageTag: 2b4ef0ec-96fb-5201-9553-30a8d27b8a0e
+		formatString: "#,##0"
+		lineageTag: 818c451d-c38b-5004-916d-a0129003e6cf
 		summarizeBy: none
-		sourceColumn: Repair cost
+		sourceColumn: Pounds thrown out
 
 	/// Last 12 months or Year before.
 	column Period
@@ -116,10 +116,18 @@ table Breakdowns
 		mode: import
 		source =
 				let
-				    Source = Table.TransformColumnTypes(ReadTable(Web.Contents(DataFolder & "/breakdowns.csv")), {{"Date", type date}}, "en-US"),
+				    Times = {"Line stopped", "Part asked for", "Part arrived", "Fixed", "Cleaned", "Back to full speed"},
+				    Source = Table.TransformColumnTypes(ReadTable(Web.Contents(DataFolder & "/breakdowns.csv")), List.Transform(Times, each {_, type datetime}), "en-US"),
+				    Minutes = (later, earlier) => if later = null or earlier = null then 0 else Number.Round(Duration.TotalMinutes(later - earlier), 0),
 				    LastDay = List.Max(Readings[Week]),
-				    Period = Table.AddColumn(Source, "Period", each if [Date] >= Date.AddDays(LastDay, -364) then "Last 12 months" else "Year before"),
+				    Day = Table.AddColumn(Source, "Date", each DateTime.Date([Line stopped])),
+				    Wait = Table.AddColumn(Day, "Hours waiting on a part", each Minutes([Part arrived], [Part asked for]) / 60),
+				    Fix = Table.AddColumn(Wait, "Hours to fix", each Minutes([Fixed], [Line stopped]) / 60 - [Hours waiting on a part]),
+				    Clean = Table.AddColumn(Fix, "Cleanup minutes", each Minutes([Cleaned], [Fixed])),
+				    Restart = Table.AddColumn(Clean, "Restart minutes", each Minutes([Back to full speed], [Cleaned])),
+				    Period = Table.AddColumn(Restart, "Period", each if [Date] >= Date.AddDays(LastDay, -364) then "Last 12 months" else "Year before"),
 				    Label = Table.AddColumn(Period, "Label", each [Machine] & ", " & Date.ToText([Date], [Format = "MMM d", Culture = "en-US"]) & (if [Period] = "Last 12 months" then "" else Date.ToText([Date], [Format = ", yyyy", Culture = "en-US"]))),
-				    Typed = Table.TransformColumnTypes(Label, {{"Breakdown", Int64.Type}, {"Machine", type text}, {"Date", type date}, {"What failed", type text}, {"Part", type text}, {"Hours to fix", Currency.Type}, {"Hours waiting on a part", Currency.Type}, {"Restart minutes", Int64.Type}, {"Cleanup minutes", Int64.Type}, {"Waste cost", Int64.Type}, {"Repair cost", Int64.Type}, {"Period", type text}, {"Label", type text}}, "en-US")
+				    Kept = Table.SelectColumns(Label, {"Breakdown", "Machine", "Date", "What failed", "Part", "Hours to fix", "Hours waiting on a part", "Restart minutes", "Cleanup minutes", "Mechanics", "Pounds thrown out", "Period", "Label"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"Breakdown", Int64.Type}, {"Machine", type text}, {"Date", type date}, {"What failed", type text}, {"Part", type text}, {"Hours to fix", Currency.Type}, {"Hours waiting on a part", Currency.Type}, {"Restart minutes", Int64.Type}, {"Cleanup minutes", Int64.Type}, {"Mechanics", Int64.Type}, {"Pounds thrown out", Int64.Type}, {"Period", type text}, {"Label", type text}}, "en-US")
 				in
 				    Typed

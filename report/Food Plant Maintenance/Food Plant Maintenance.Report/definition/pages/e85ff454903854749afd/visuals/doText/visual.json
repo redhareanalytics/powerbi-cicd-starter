@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "doText",
   "position": {
-    "x": 970,
+    "x": 994,
     "y": 230,
-    "z": 41000,
-    "width": 276,
+    "z": 45000,
+    "width": 252,
     "height": 26,
-    "tabOrder": 41000
+    "tabOrder": 45000
   },
   "visual": {
     "visualType": "textbox",

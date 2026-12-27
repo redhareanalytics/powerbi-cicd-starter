@@ -1,0 +1,27 @@
+/// What an hour of one mechanic costs. A slider sets it.
+table MechanicHour
+	lineageTag: 43fe82ff-4707-58a3-921e-5cbc91627ca8
+
+	/// What an hour of one mechanic costs.
+	column 'Mechanic hour'
+		dataType: int64
+		isKey
+		formatString: "$#,##0"
+		lineageTag: 5c447941-887b-5851-ada2-36d3336a99f3
+		summarizeBy: none
+		sourceColumn: Mechanic hour
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition MechanicHour = m
+		mode: import
+		source =
+				let
+				    Steps = List.Transform({0..65}, each 20 + _ * 2),
+				    Rows = Table.FromList(Steps, Splitter.SplitByNothing(), {"Mechanic hour"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Mechanic hour", Int64.Type}}, "en-US")
+				in
+				    Typed

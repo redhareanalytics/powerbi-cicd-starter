@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 160,
-    "z": 27000,
+    "z": 29000,
     "width": 690,
     "height": 262,
-    "tabOrder": 27000
+    "tabOrder": 29000
   },
   "visual": {
     "visualType": "lineStackedColumnComboChart",
@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "UpkeepHistory"
+                      "Entity": "UpkeepLog"
                     }
                   },
                   "Property": "Month name"
                 }
               },
-              "queryRef": "UpkeepHistory.Month name",
+              "queryRef": "UpkeepLog.Month name",
               "nativeQueryRef": "Month name",
               "displayName": "Month",
               "active": true
@@ -82,7 +82,7 @@
               },
               "queryRef": "_Measures.Done on Time Goal",
               "nativeQueryRef": "Done on Time Goal",
-              "displayName": "Goal, 90%"
+              "displayName": "Goal"
             }
           ]
         }
@@ -94,7 +94,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "UpkeepHistory"
+                    "Entity": "UpkeepLog"
                   }
                 },
                 "Property": "Month name"
@@ -686,6 +686,56 @@
                       "Value": "'#b92b27'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Upkeep Goal Note"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5a4b3e'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

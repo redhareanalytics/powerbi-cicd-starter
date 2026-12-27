@@ -1,4 +1,4 @@
-/// The lines, so one picker filters machines and upkeep history.
+/// The lines, for the picker.
 table Lines
 	lineageTag: 767de5e6-5d64-51e6-99b8-177b5854bd4c
 

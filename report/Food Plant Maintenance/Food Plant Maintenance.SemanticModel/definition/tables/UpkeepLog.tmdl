@@ -1,0 +1,73 @@
+/// Every upkeep job that came due this year, one row each. A job that is late and still open has no day it was done.
+table UpkeepLog
+	lineageTag: f3246177-986b-55bd-88bb-c5e1c33793e3
+
+	/// Job.
+	column Job
+		dataType: string
+		isHidden
+		lineageTag: 4e7f7d53-3472-53aa-9ead-720c6d7a7c96
+		summarizeBy: none
+		sourceColumn: Job
+
+	/// Machine.
+	column Machine
+		dataType: string
+		isHidden
+		lineageTag: 3f80a05c-e01d-5afb-8998-0e59f0758b39
+		summarizeBy: none
+		sourceColumn: Machine
+
+	/// Day it was due.
+	column Due
+		dataType: dateTime
+		isHidden
+		formatString: "mmm d, yyyy"
+		lineageTag: 2d5a9e61-3ebe-5899-b97c-ac93784658cb
+		summarizeBy: none
+		sourceColumn: Due
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Day it was done. Blank when it is late and still open.
+	column Done
+		dataType: dateTime
+		isHidden
+		formatString: "mmm d, yyyy"
+		lineageTag: 4c7d0822-3fde-5c2e-9101-15c780ac8fb9
+		summarizeBy: none
+		sourceColumn: Done
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Sorts the month names.
+	column 'Month number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 17795eb3-c448-55a4-a13d-710b0f3690f4
+		summarizeBy: none
+		sourceColumn: Month number
+
+	/// Month it was due.
+	column 'Month name'
+		dataType: string
+		lineageTag: 838e8fdf-261d-544e-93ba-476c5de629e2
+		summarizeBy: none
+		sourceColumn: Month name
+		sortByColumn: 'Month number'
+
+	partition UpkeepLog = m
+		mode: import
+		source =
+				let
+				    LastDay = List.Max(Readings[Week]),
+				    Log = Table.TransformColumnTypes(ReadTable(Web.Contents(DataFolder & "/upkeep_log.csv")), {{"Due", type date}, {"Done", type date}}, "en-US"),
+				    Late = Table.SelectColumns(Table.SelectRows(Jobs, each [Kind] = "Upkeep" and [Due] < LastDay), {"Job", "Machine", "Due"}),
+				    Both = Table.Combine({Log, Late}),
+				    ThisYear = Table.SelectRows(Both, each Date.Year([Due]) = Date.Year(LastDay)),
+				    Number = Table.AddColumn(ThisYear, "Month number", each Date.Month([Due])),
+				    Name = Table.AddColumn(Number, "Month name", each Date.ToText([Due], [Format = "MMM", Culture = "en-US"])),
+				    Typed = Table.TransformColumnTypes(Name, {{"Job", type text}, {"Machine", type text}, {"Due", type date}, {"Done", type date}, {"Month number", Int64.Type}, {"Month name", type text}}, "en-US")
+				in
+				    Typed

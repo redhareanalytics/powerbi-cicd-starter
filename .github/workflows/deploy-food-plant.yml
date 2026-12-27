@@ -2,7 +2,7 @@ name: Deploy Food Plant Maintenance
 
 # Publishes report/Food Plant Maintenance (and only that folder) next to the other
 # private demo reports, loads its sample files and checks its numbers
-# against the approved mockup.
+# against the same figures worked out from those files.
 #
 # scripts/food_plant.py finds the workspace by a report it already holds, so no
 # workspace id appears in this file or in the public log. Publish to web is a
@@ -186,5 +186,5 @@ jobs:
       - name: Load the sample files
         run: python3 -u scripts/food_plant.py refresh
 
-      - name: Check the numbers against the mockup
+      - name: Check every number against the sample files
         run: python3 -u scripts/food_plant.py check

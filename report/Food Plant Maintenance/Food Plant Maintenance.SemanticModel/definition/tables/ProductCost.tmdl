@@ -1,0 +1,27 @@
+/// What 100 pounds of product costs to make, for product thrown out. A slider sets it.
+table ProductCost
+	lineageTag: f4236d86-7122-5297-a130-2c3a61274a25
+
+	/// What 100 pounds of product costs to make, for product thrown out.
+	column 'Product per 100 pounds'
+		dataType: int64
+		isKey
+		formatString: "$#,##0"
+		lineageTag: e1b8e6f7-cd20-52c4-9efa-8d324e0c7c72
+		summarizeBy: none
+		sourceColumn: Product per 100 pounds
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition ProductCost = m
+		mode: import
+		source =
+				let
+				    Steps = List.Transform({0..78}, each 10 + _ * 5),
+				    Rows = Table.FromList(Steps, Splitter.SplitByNothing(), {"Product per 100 pounds"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Product per 100 pounds", Int64.Type}}, "en-US")
+				in
+				    Typed

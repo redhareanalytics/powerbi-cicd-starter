@@ -1,4 +1,4 @@
-/// Open work: work orders and upkeep that is due, one row each.
+/// Open work: work orders and the next upkeep, one row each. Upkeep is due its days between after the last time it was done.
 table Jobs
 	lineageTag: 4c896c7a-4157-58ad-b7ee-4df5fa614e95
 
@@ -104,7 +104,11 @@ table Jobs
 		source =
 				let
 				    Orders = Table.AddColumn(ReadTable(Web.Contents(DataFolder & "/work_orders.csv")), "Kind", each "Work order"),
-				    Upkeep = Table.AddColumn(Table.TransformColumns(ReadTable(Web.Contents(DataFolder & "/upkeep.csv")), {{"Food safety", each _ = "1", type logical}}), "Kind", each "Upkeep"),
+				    Log = Table.TransformColumnTypes(ReadTable(Web.Contents(DataFolder & "/upkeep_log.csv")), {{"Done", type date}}, "en-US"),
+				    LastDone = Table.Group(Log, {"Job", "Machine"}, {{"Last done", each List.Max([Done]), type date}}),
+				    Schedule = Table.AddColumn(Table.TransformColumns(ReadTable(Web.Contents(DataFolder & "/upkeep.csv")), {{"Food safety", each _ = "1", type logical}}), "Kind", each "Upkeep"),
+				    Joined = Table.ExpandTableColumn(Table.NestedJoin(Schedule, {"Job", "Machine"}, LastDone, {"Job", "Machine"}, "Log"), "Log", {"Last done"}),
+				    Upkeep = Table.AddColumn(Joined, "Due", each Date.ToText(Date.AddDays([Last done], Number.From([Every days], "en-US")), [Format = "yyyy-MM-dd", Culture = "en-US"])),
 				    Both = Table.Combine({Orders, Upkeep}),
 				    Checks = Table.ReplaceValue(Both, null, false, Replacer.ReplaceValue, {"Food safety"}),
 				    Numbered = Table.AddIndexColumn(Checks, "Job no", 1, 1, Int64.Type),
