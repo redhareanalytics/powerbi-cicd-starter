@@ -2768,7 +2768,7 @@ Report text: the headline, before the amount.
 ```dax
 VAR __Top = [Replace Pick]
 			RETURN
-			    IF ( ISBLANK ( __Top ), FORMAT ( [Pieces Due], "0" ) & " assets reach the end of their design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" ) & ". Replacing them costs", __Top & " has cost" )
+			    IF ( ISBLANK ( __Top ), FORMAT ( [Pieces Due], "0" ) & " assets reach the end of their design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" ) & ". Replacing them costs", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has cost" )
 		isHidden
 ```
 
