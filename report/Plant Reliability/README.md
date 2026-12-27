@@ -18,7 +18,7 @@ A hidden **Equipment detail** page opens from the **See this piece** button for 
 - **Cost of failures.** The repairs of unplanned work orders plus their hours down, at the cost of an hour down set on the Settings page.
 - **A year** runs to the last day of data, so the newest bar is always a full year. The Summary bars cover three months each, the same way.
 - **It looks back.** The pages show finished history: failures, repairs, hours down and what they cost. They don't show readings, limits or alarms. The measures for those are still in the model, hidden from the pages.
-- **Failed more than once.** The Summary list shows the six pieces with the most failures, then the highest cost. Each dot is one failure over the last three years.
+- **Failed more than once.** The Summary list shows the six pieces that come first by failures times criticality; the higher cost breaks a tie. The repeat rule on the Settings page sets how many failures it takes, 2 to start with. Each dot is one failure over the last three years.
 - **Last service before it.** The last preventive job finished before a failure, and how many days earlier.
 - **Last week** is the seven days that end on the last day of data.
 - **Risk.** Not on a page now. Demo scoring: criticality (1 to 5) times likelihood (1 to 5), where likelihood comes from design life used, repeat failures and open alerts. Every limit behind it is a setting in the warehouse, not a number in the model.
