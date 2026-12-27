@@ -43,7 +43,7 @@
               },
               "queryRef": "DimEquipment.equipment_name",
               "nativeQueryRef": "equipment_name",
-              "displayName": "Equipment"
+              "displayName": "Asset"
             },
             {
               "field": {

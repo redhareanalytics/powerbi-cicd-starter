@@ -216,7 +216,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Removes the saved values for this piece'"
+                  "Value": "'Removes the saved values for this asset'"
                 }
               }
             },

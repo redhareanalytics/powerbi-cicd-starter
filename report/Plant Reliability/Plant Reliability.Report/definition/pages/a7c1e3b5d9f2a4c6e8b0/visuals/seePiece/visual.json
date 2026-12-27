@@ -42,7 +42,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See this piece'"
+                  "Value": "'See this asset'"
                 }
               }
             },
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'See this piece'"
+                  "Value": "'See this asset'"
                 }
               }
             },

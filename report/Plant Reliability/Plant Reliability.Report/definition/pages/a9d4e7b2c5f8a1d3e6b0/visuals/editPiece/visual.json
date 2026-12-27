@@ -28,7 +28,7 @@
               },
               "queryRef": "DimEquipment.equipment_label",
               "nativeQueryRef": "equipment_label",
-              "displayName": "Equipment"
+              "displayName": "Asset"
             }
           ]
         }
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Equipment'"
+                  "Value": "'Asset'"
                 }
               }
             },

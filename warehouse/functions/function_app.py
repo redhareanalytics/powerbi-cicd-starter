@@ -51,7 +51,7 @@ def _check_target(cursor, code):
     if code == WHOLE_PLANT:
         return
     if not code or not _rows(cursor, "SELECT equipment_code FROM cfg.v_equipment WHERE equipment_code = ?", code):
-        raise fn.UserThrownError("Pick one piece of equipment, or clear the selection to change the whole plant.")
+        raise fn.UserThrownError("Pick one asset, or clear the selection to change the whole plant.")
 
 
 def _add_changes(connection, cursor, code, changes, user):
@@ -107,7 +107,7 @@ def save_settings(
     alertLimit: str = "",
     downtimeCost: str = "",
 ) -> str:
-    """Save new settings for one piece of equipment, or for the whole plant when equipmentCode is ALL."""
+    """Save new settings for one asset, or for the whole plant when equipmentCode is ALL."""
     code = (equipmentCode or "").strip()
     typed = {
         "risk_limit": riskLimit,
@@ -122,7 +122,7 @@ def save_settings(
         if not typed:
             raise fn.UserThrownError("Type a new value in at least one box first.")
         if code == WHOLE_PLANT and ("criticality" in typed or "alert_limit" in typed):
-            raise fn.UserThrownError("Criticality and alert limits belong to one piece of equipment. Pick one first.")
+            raise fn.UserThrownError("Criticality and alert limits belong to one asset. Pick one first.")
 
         rules = {
             row[0]: {"label": row[1], "lowest": Decimal(row[2]), "highest": Decimal(row[3]), "whole_number": bool(row[4])}
@@ -156,7 +156,7 @@ def save_repeat_rule(
     callInfo: fn.UserDataFunctionContext,
     repeatFailures: str = "",
 ) -> str:
-    """Save how many failures it takes before a piece of equipment is flagged. One rule for the whole plant."""
+    """Save how many failures it takes before an asset is flagged. One rule for the whole plant."""
     text = (repeatFailures or "").strip()
 
     def work(connection, cursor):
@@ -165,10 +165,10 @@ def save_repeat_rule(
         rows = _rows(cursor, "SELECT label, lowest, highest, whole_number FROM cfg.setting WHERE setting = 'repeat_failures'")
         if not rows:
             raise fn.UserThrownError("The repeat rule isn't set up in the warehouse yet.")
-        rule = {"label": "Failures before a piece is flagged", "lowest": Decimal(rows[0][1]), "highest": Decimal(rows[0][2]), "whole_number": bool(rows[0][3])}
+        rule = {"label": "Failures before an asset is flagged", "lowest": Decimal(rows[0][1]), "highest": Decimal(rows[0][2]), "whole_number": bool(rows[0][3])}
         value = _number(text, rule)
         _add_changes(connection, cursor, WHOLE_PLANT, [("repeat_failures", "", value)], _user(callInfo))
-        return f"Saved: a piece is flagged after {_show(value)} failure{'' if value == 1 else 's'}."
+        return f"Saved: an asset is flagged after {_show(value)} failure{'' if value == 1 else 's'}."
 
     return _run(plantWarehouse, work)
 
@@ -181,7 +181,7 @@ def reset_settings(
     callInfo: fn.UserDataFunctionContext,
     equipmentCode: str,
 ) -> str:
-    """Put one piece of equipment, or the whole plant, back to its normal values."""
+    """Put one asset, or the whole plant, back to its normal values."""
     code = (equipmentCode or "").strip()
 
     def work(connection, cursor):

@@ -422,9 +422,9 @@ Measures for the whole-plant reliability report.
 | Max Days of Warning | _Measures | Condition | 0 | Most days of warning an alert gave. |
 | Alert Work Order Cost | _Measures | Condition | $#,##0 | Cost of the work orders that answered the alerts in context, whenever they were created. |
 | Alert Downtime Hours | _Measures | Condition | #,##0.0 | Downtime explained by the work orders that answered the alerts in context. |
-| Cost per Run-to-Failure | _Measures | Condition | $#,##0 | Average repair cost when alerted equipment ran to failure. Two alerts can share one repair, so it counts repairs, not alerts. |
+| Cost per Run-to-Failure | _Measures | Condition | $#,##0 | Average repair cost when alerted assets ran to failure. Two alerts can share one repair, so it counts repairs, not alerts. |
 | Cost per Early Repair | _Measures | Condition | $#,##0 | Average repair cost when an alert was repaired before failure. It counts repairs, not alerts. |
-| Downtime per Run-to-Failure | _Measures | Condition | #,##0.0 | Average downtime hours when alerted equipment ran to failure. It counts repairs, not alerts. |
+| Downtime per Run-to-Failure | _Measures | Condition | #,##0.0 | Average downtime hours when alerted assets ran to failure. It counts repairs, not alerts. |
 | Downtime per Early Repair | _Measures | Condition | #,##0.0 | Average downtime hours when an alert was repaired before failure. It counts repairs, not alerts. |
 | Reading | _Measures | Condition | #,##0.0## | Average reading, for one kind of reading at a time. Blank when several are in context, because their units differ. |
 | Normal Reading | _Measures | Condition | #,##0.0## | Normal reading, for one kind of reading at a time. |
@@ -458,7 +458,7 @@ Measures for the whole-plant reliability report.
 | Setting Mid Life % | _Measures | Settings | 0% | Share of design life used that scores 2 for likelihood. |
 | Downtime Cost per Hour | _Measures | Settings | $#,##0 | What an hour down costs, highest in context. Saved for the equipment, or for the whole plant. |
 | Setting Target | _Measures | Settings |  | Sent to the save function: the one piece in context, ALL when nothing is picked, or SEVERAL, which the function refuses. |
-| Setting Target Label | _Measures | Settings |  | Which equipment the Settings page will change. |
+| Setting Target Label | _Measures | Settings |  | Which asset the Settings page will change. |
 | Reading Limit Now | _Measures | Settings | #,##0.0## | Limit in force today, for one kind of reading at a time, lowest in context. Alerts already raised keep the limit they were judged by. |
 | Setting Reading | _Measures | Settings |  | Sent to the save function: which alert limit to change. Empty until one reading is picked on the Settings page. |
 | Last 12 Months Downtime | _Measures | Story | #,##0.0 | Unplanned Downtime Hours in the 12 months up to the as-of date. |
@@ -471,11 +471,11 @@ Measures for the whole-plant reliability report.
 | Prior 12 Months PM On-Time | _Measures | Story | 0.0% | PM On-Time % in the 12 months before that. |
 | Last 12 Months Early Repair | _Measures | Story | 0.0% | Early Repair % in the 12 months up to the as-of date. |
 | Prior 12 Months Early Repair | _Measures | Story | 0.0% | Early Repair % in the 12 months before that. |
-| Job Cost | _Measures | Failures | $#,##0 | Repair cost plus hours down, at each piece's cost of an hour down, for the work orders in context. |
+| Job Cost | _Measures | Failures | $#,##0 | Repair cost plus hours down, at each asset's cost of an hour down, for the work orders in context. |
 | Failure Hours | _Measures | Failures | #,##0.0 | Hours down booked against the failures in context. |
-| Failure Cost | _Measures | Failures | $#,##0 | What failures cost: their repairs plus their hours down, at each piece's cost of an hour down. |
+| Failure Cost | _Measures | Failures | $#,##0 | What failures cost: their repairs plus their hours down, at each asset's cost of an hour down. |
 | Failures After a Warning | _Measures | Failures | #,##0 | Failures that an alert came before. |
-| Repaired on the Warning | _Measures | Failures | #,##0 | Alerts answered by a repair before the equipment failed, counted by repair. |
+| Repaired on the Warning | _Measures | Failures | #,##0 | Alerts answered by a repair before the asset failed, counted by repair. |
 | Cost After a Warning | _Measures | Failures | $#,##0 | Repairs plus hours down of failures that an alert came before. |
 | Cost on the Warning | _Measures | Failures | $#,##0 | Repairs plus hours down of jobs done on the warning. |
 | Failures With No Warning | _Measures | Failures | #,##0 | Failures that no alert came before. |
@@ -484,12 +484,12 @@ Measures for the whole-plant reliability report.
 | Last 12 Months Failure Cost | _Measures | Failures | $#,##0 | Failure Cost in the 12 months up to the as-of date. |
 | Prior 12 Months Failure Cost | _Measures | Failures | $#,##0 | Failure Cost in the 12 months before that. |
 | Waiting Alerts | _Measures | Condition | #,##0 | Open alerts with no repair order. A practice order, whose title starts with Live demo, doesn't count as one. |
-| Pieces Waiting | _Measures | Condition | #,##0 | Equipment past a limit with no repair order. Returns 0 when there is none. |
-| Is Waiting | _Measures | Condition | 0 | Report helper: 1 for a piece past a limit with no repair order. |
+| Pieces Waiting | _Measures | Condition | #,##0 | Assets past a limit with no repair order. Returns 0 when there is none. |
+| Is Waiting | _Measures | Condition | 0 | Report helper: 1 for an asset past a limit with no repair order. |
 | Planned Alerts | _Measures | Condition | #,##0 | Open alerts with a repair order. |
 | Drift Now | _Measures | Condition | 0% | Drift to Limit % on the last day of data, or over the last 7 days when that day has no reading. |
-| Shown Reading Key | _Measures | Condition | 0 | Report helper, one piece of equipment: the reading to show. The one picked, else the open alert furthest past its limit, else the reading closest to its limit. |
-| Shown Reading | _Measures | Condition | #,##0.0## | The reading a page shows for one piece of equipment, averaged over the days in context. |
+| Shown Reading Key | _Measures | Condition | 0 | Report helper, one asset: the reading to show. The one picked, else the open alert furthest past its limit, else the reading closest to its limit. |
+| Shown Reading | _Measures | Condition | #,##0.0## | The reading a page shows for one asset, averaged over the days in context. |
 | Shown Limit | _Measures | Condition | #,##0.0## | The limit in force for the reading a page shows. |
 | Shown Limit Line | _Measures | Condition | #,##0.0## | Shown Limit on days that have a reading, for the chart. |
 | Shown Normal | _Measures | Condition | #,##0.0## | The normal value of the reading a page shows. |
@@ -508,9 +508,9 @@ Measures for the whole-plant reliability report.
 | Last Early Cost | _Measures | Failures | $#,##0 | What the most recent repair on the warning cost, repair and hours down. |
 | Last Warned Failure Year | _Measures | Failures | 0 | Report helper: year of the most recent failure after a warning. |
 | Last Warned Failure Day | _Measures | Failures | 0 | Report helper: days from the alert to that failure. |
-| Last Failure Text | _Measures | Story |  | Report text: what the piece's last failure cost. |
-| Waiting Rank | _Measures | Condition | 0 | Report helper: sorts equipment that waits on a repair order, most critical first, then longest past its limit. |
-| Top Waiting | _Measures | Condition |  | Report helper: the piece to act on first. |
+| Last Failure Text | _Measures | Story |  | Report text: what the asset's last failure cost. |
+| Waiting Rank | _Measures | Condition | 0 | Report helper: sorts assets that wait on a repair order, most critical first, then longest past its limit. |
+| Top Waiting | _Measures | Condition |  | Report helper: the asset to act on first. |
 | Summary Start | _Measures | Story |  | Report text: the headline, before the amount. |
 | Summary Amount | _Measures | Story |  | Report text: the amount in the headline. |
 | Summary End | _Measures | Story |  | Report text: the headline, after the amount. |
@@ -521,16 +521,16 @@ Measures for the whole-plant reliability report.
 | Failures This Year | _Measures | Failures | #,##0 | Unplanned Failures in the 12 months up to the as-of date. Returns 0 when there are none. |
 | Warnings Repaired Text | _Measures | Story |  | Report text: warnings repaired in time, of all that ended, over the last 12 months. |
 | Warnings Repaired Before | _Measures | Story |  | Report text: the same for the 12 months before. |
-| Waiting Row Color | _Measures | Formatting |  | Report formatting helper: tints the piece to act on first. |
+| Waiting Row Color | _Measures | Formatting |  | Report formatting helper: tints the asset to act on first. |
 | Attention Color | _Measures | Formatting |  | Report formatting helper: red, for figures that need someone. |
-| Step One | _Measures | Story |  | Report text: the first thing to look into, the piece at the top of the list. |
-| Step One Worth | _Measures | Story |  | Report text: what that piece's failures cost. |
+| Step One | _Measures | Story |  | Report text: the first thing to look into, the asset at the top of the list. |
+| Step One Worth | _Measures | Story |  | Report text: what that asset's failures cost. |
 | Step One Label | _Measures | Story |  | Report text: its failures and whether they share a cause. |
 | Step Two | _Measures | Story |  | Report text: the second thing to look into, the costliest problem that came back. |
 | Step Two Worth | _Measures | Story |  | Report text: what that problem cost. |
-| Step Two Label | _Measures | Story |  | Report text: how often it came back, and on how many pieces. |
-| Step Three | _Measures | Story |  | Report text: the third thing to look into, another piece that keeps failing for one cause. |
-| Step Three Worth | _Measures | Story |  | Report text: what that piece's failures cost. |
+| Step Two Label | _Measures | Story |  | Report text: how often it came back, and on how many assets. |
+| Step Three | _Measures | Story |  | Report text: the third thing to look into, another asset that keeps failing for one cause. |
+| Step Three Worth | _Measures | Story |  | Report text: what that asset's failures cost. |
 | Step Three Label | _Measures | Story |  | Report text: its cause, and how often it came back. |
 | Trend Title | _Measures | Story |  | Report text: what failures cost in a year, against the year before. |
 | Failure Cost 3 Months | _Measures | Failures | $#,##0 | Failure Cost over three months that end on the as-of day of the month in context. Shows for every third month back from the last day of data, so the bars are whole and the last four make a year. |
@@ -552,7 +552,7 @@ Measures for the whole-plant reliability report.
 | Average Down Part | _Measures | Failures | $#,##0 | Average cost of the hours down on one job, by how the warning ended. |
 | Two Prices Note | _Measures | Story |  | Report text: both averages. |
 | Early Title | _Measures | Story |  | Report text: whether more warnings are being answered in time. |
-| Cause Equipment | _Measures | Story |  | Report text: the kinds of equipment a cause has failed. |
+| Cause Equipment | _Measures | Story |  | Report text: the kinds of asset a cause has failed. |
 | Alert Came First | _Measures | Story |  | Report text: how often an alert came before this cause of failure. |
 | No Warning Color | _Measures | Formatting |  | Report formatting helper: red for a cause that no alert has come before. |
 | Failure Cost Bar | _Measures | Failures | $#,##0 | Failure Cost again, for the bar beside it. |
@@ -569,29 +569,29 @@ Measures for the whole-plant reliability report.
 | Order Sort | _Measures | Work Execution | 0 | Report helper: open orders, high priority first, then longest overdue, then soonest due. |
 | Late Text | _Measures | Story |  | Report text: how late an open order is. |
 | Labor Title | _Measures | Story |  | Report text: whether failures take less of the crew's time. |
-| Life End Year | _Measures | Asset Management | 0 | Year the design life of one piece of equipment ends. |
+| Life End Year | _Measures | Asset Management | 0 | Year the design life of one asset ends. |
 | Life End Text | _Measures | Story |  | Report text: the month the design life ends. |
 | Is Due | _Measures | Asset Management | 0 | Report helper: 1 when the design life ends by the end of next year. |
-| Pieces Due | _Measures | Asset Management | #,##0 | Equipment whose design life ends by the end of next year. |
-| Cost Due | _Measures | Asset Management | $#,##0 | Cost to replace the equipment whose design life ends by the end of next year. |
-| Replacement Cost by Year | _Measures | Asset Management | $#,##0 | Cost to replace the equipment whose design life ends in the year on the axis. The current year includes everything already past it. |
-| Pieces by Year | _Measures | Asset Management | #,##0 | Pieces of equipment in Replacement Cost by Year. |
+| Pieces Due | _Measures | Asset Management | #,##0 | Assets whose design life ends by the end of next year. |
+| Cost Due | _Measures | Asset Management | $#,##0 | Cost to replace the assets whose design life ends by the end of next year. |
+| Replacement Cost by Year | _Measures | Asset Management | $#,##0 | Cost to replace the assets whose design life ends in the year on the axis. The current year includes everything already past it. |
+| Pieces by Year | _Measures | Asset Management | #,##0 | Assets in Replacement Cost by Year. |
 | Peak Title | _Measures | Story |  | Report text: the year with the most to replace. |
 | Peak Color | _Measures | Formatting |  | Report formatting helper: ink for the year with the most to replace. |
 | Replace Note | _Measures | Story |  | Report text: what the first bar holds. |
-| Cause Text | _Measures | Story |  | Report text: why a piece of equipment has failed. |
-| Worse Than New Color | _Measures | Formatting |  | Report formatting helper: red when a piece's failures have cost more than a new one. |
+| Cause Text | _Measures | Story |  | Report text: why an asset has failed. |
+| Worse Than New Color | _Measures | Formatting |  | Report formatting helper: red when an asset's failures have cost more than a new one. |
 | Risk Ink | _Measures | Formatting |  | Report formatting helper: red at or over the risk limit. |
-| Replace Pick | _Measures | Asset Management |  | Report helper: the piece due for replacement whose failures cost more than a new one, two or more times for the same cause, costliest first. |
+| Replace Pick | _Measures | Asset Management |  | Report helper: the asset due for replacement whose failures cost more than a new one, two or more times for the same cause, costliest first. |
 | Replace Start | _Measures | Story |  | Report text: the headline, before the amount. |
 | Replace Amount | _Measures | Story |  | Report text: the amount in the headline. |
 | Replace End | _Measures | Story |  | Report text: the headline, after the amount. |
 | Replace Detail | _Measures | Story |  | Report text: why a new one alone may not help. |
-| Due Title | _Measures | Story |  | Report text: how many pieces are due. |
+| Due Title | _Measures | Story |  | Report text: how many assets are due. |
 | Due Note | _Measures | Story |  | Report text: what they cost. |
-| Equipment Title | _Measures | Story |  | Report text: the name of the piece in context. |
+| Equipment Title | _Measures | Story |  | Report text: the name of the asset in context. |
 | Equipment Line | _Measures | Story |  | Report text: code, type, site, role and criticality. |
-| Equipment Headline | _Measures | Story |  | Report text: how often one piece failed, and what it cost. |
+| Equipment Headline | _Measures | Story |  | Report text: how often one asset failed, and what it cost. |
 | Equipment Detail | _Measures | Story |  | Report text: whether its failures share a cause, and whether one came soon after a service. |
 | Reading Label | _Measures | Story |  | Report text: the label over the reading now. |
 | Reading Note | _Measures | Story |  | Report text: the limit and the normal value. |
@@ -614,23 +614,23 @@ Measures for the whole-plant reliability report.
 | Warning Color | _Measures | Formatting |  | Report formatting helper: red for a warning that ended in failure or has no order yet. |
 | Hour Down Note | _Measures | Story |  | Report text: the cost of an hour down used on the page. |
 | Order Cost | _Measures | Work Execution | $#,##0 | For work order tables: cost of the work orders in context. Blank for practice orders. |
-| Hour Down Text | _Measures | Story |  | Report text: the cost of an hour down, or a range when pieces differ. |
-| Alert Limit Text | _Measures | Story |  | Report text, one piece of equipment: the reading a page shows and its limit. |
+| Hour Down Text | _Measures | Story |  | Report text: the cost of an hour down, or a range when assets differ. |
+| Alert Limit Text | _Measures | Story |  | Report text, one asset: the reading a page shows and its limit. |
 | Effect Year Note | _Measures | Story |  | Report text: what the last 12 months' cost is made of. |
 | Effect Failure Note | _Measures | Story |  | Report text: what the average failure is made of. |
 | Effect Early Note | _Measures | Story |  | Report text: what the average early repair is made of. |
 | Order Number | _Measures | Story |  | Report text: the order number, written as Atlas writes it for orders that came from there. The load adds 1,000,000 to those, so they can't clash with the sample orders. |
 | Failure Causes | _Measures | Failures | #,##0 | Different causes behind the failures in context. |
-| Failed Pieces | _Measures | Failures | #,##0 | Pieces of equipment with at least one failure in context. |
-| Repeat Pieces | _Measures | Failures | #,##0 | Pieces of equipment flagged by the repeat rule. Returns 0 when there is none. |
-| Repeat Cost | _Measures | Failures | $#,##0 | What the pieces flagged by the repeat rule cost in failures. |
-| Repeat Share | _Measures | Failures | 0% | Share of the cost of failures that comes from pieces flagged by the repeat rule. |
-| Repeat Score | _Measures | Failures | 0 | Report helper: sorts flagged pieces by failures times criticality, and by the higher cost in a tie. |
-| Top Repeat | _Measures | Failures |  | Report helper: the flagged piece that comes first. |
-| Is Top Repeat | _Measures | Failures | 0 | Report helper: 1 for the six pieces at the top of the repeat list. |
-| Repeat Row Color | _Measures | Formatting |  | Report formatting helper: tints the piece that comes first. |
-| Repeat Cost Color | _Measures | Formatting |  | Report formatting helper: red for the piece that comes first. |
-| Repeat Title | _Measures | Story |  | Report text: how many pieces the repeat rule flags, and how many of them the list shows. Counts past the list's own six-row filter. |
+| Failed Pieces | _Measures | Failures | #,##0 | Assets with at least one failure in context. |
+| Repeat Pieces | _Measures | Failures | #,##0 | Assets flagged by the repeat rule. Returns 0 when there is none. |
+| Repeat Cost | _Measures | Failures | $#,##0 | What the assets flagged by the repeat rule cost in failures. |
+| Repeat Share | _Measures | Failures | 0% | Share of the cost of failures that comes from assets flagged by the repeat rule. |
+| Repeat Score | _Measures | Failures | 0 | Report helper: sorts flagged assets by failures times criticality, and by the higher cost in a tie. |
+| Top Repeat | _Measures | Failures |  | Report helper: the flagged asset that comes first. |
+| Is Top Repeat | _Measures | Failures | 0 | Report helper: 1 for the six assets at the top of the repeat list. |
+| Repeat Row Color | _Measures | Formatting |  | Report formatting helper: tints the asset that comes first. |
+| Repeat Cost Color | _Measures | Formatting |  | Report formatting helper: red for the asset that comes first. |
+| Repeat Title | _Measures | Story |  | Report text: how many assets the repeat rule flags, and how many of them the list shows. Counts past the list's own six-row filter. |
 | Failure Dots | _Measures | Story |  | Report picture: one dot for each failure over the three years that end on the last day of data. |
 | Week Label | _Measures | Story |  | Report text: the seven days that end on the last day of data. |
 | Week Failures | _Measures | Failures | #,##0 | Failures in the last seven days of data. Returns 0 when there are none. |
@@ -656,18 +656,65 @@ Measures for the whole-plant reliability report.
 | Setting Not Offered | _Measures | Settings |  | Report helper: an empty value for the settings this page no longer shows, so a save leaves them as they are. |
 | Cost per Failure | _Measures | Failures | $#,##0 | Average cost of a failure, repair and hours down. |
 | Cost per Failure Note | _Measures | Story |  | Report text: what the average is made of. |
-| Top Repeat Label | _Measures | Story |  | Report text: the piece that failed most. |
-| Top Repeat Cost | _Measures | Failures | $#,##0 | What the failures of the piece that failed most cost. |
+| Top Repeat Label | _Measures | Story |  | Report text: the asset that failed most. |
+| Top Repeat Cost | _Measures | Failures | $#,##0 | What the failures of the asset that failed most cost. |
 | Top Repeat Note | _Measures | Story |  | Report text: how much of that is repairs. |
 | Changed By Name | _Measures | Story |  | Report text, one saved change: who saved it, as a first name. The page never shows an email address. |
-| Repeat Rule | _Measures | Failures | 0 | Failures it takes before a piece is flagged. Saved on the Settings page; 2 to start with. |
+| Repeat Rule | _Measures | Failures | 0 | Failures it takes before an asset is flagged. Saved on the Settings page; 2 to start with. |
 | Repeat Rule Text | _Measures | Story |  | Report text: the repeat rule in words. |
-| Attention Score | _Measures | Failures | 0 | Failures times criticality, for a piece flagged by the repeat rule. The list is in this order. |
-| Piece Target | _Measures | Settings |  | The piece the Settings page will change. NONE makes the save ask for one. |
+| Attention Score | _Measures | Failures | 0 | Failures times criticality, for an asset flagged by the repeat rule. The list is in this order. |
+| Piece Target | _Measures | Settings |  | The asset the Settings page will change. NONE makes the save ask for one. |
 | Plant Target | _Measures | Settings |  | Report helper: the code the save uses for the whole plant. |
 | Criticality Label | _Measures | Settings |  | Report text: the box for criticality, with the value in force. |
 | Repeat Rule Label | _Measures | Settings |  | Report text: the box for the repeat rule, with the value in force. |
 | Hour Cost Label | _Measures | Settings |  | Report text: the box for the cost of an hour down, with the value in force. |
+| Third Asset | _Measures | Story |  | Report helper: the asset behind Step Three. |
+| Top Problem | _Measures | Story |  | Report helper: the problem behind Step Two. |
+| Look 1 Equipment Title | _Measures | Summary links |  | Report helper: Equipment Title for item 1 under What to look into. |
+| Look 1 Equipment Line | _Measures | Summary links |  | Report helper: Equipment Line for item 1 under What to look into. |
+| Look 1 Equipment Headline | _Measures | Summary links |  | Report helper: Equipment Headline for item 1 under What to look into. |
+| Look 1 Equipment Detail | _Measures | Summary links |  | Report helper: Equipment Detail for item 1 under What to look into. |
+| Look 1 Failure Count | _Measures | Summary links | #,##0 | Report helper: Failure Count for item 1 under What to look into. |
+| Look 1 Failure Count Note | _Measures | Summary links |  | Report helper: Failure Count Note for item 1 under What to look into. |
+| Look 1 Failure Cost Shown | _Measures | Summary links | $#,##0 | Report helper: Failure Cost Shown for item 1 under What to look into. |
+| Look 1 Repair Part Note | _Measures | Summary links |  | Report helper: Repair Part Note for item 1 under What to look into. |
+| Look 1 Failure Hours Shown | _Measures | Summary links | #,##0.0 | Report helper: Failure Hours Shown for item 1 under What to look into. |
+| Look 1 Failure Hours Note | _Measures | Summary links |  | Report helper: Failure Hours Note for item 1 under What to look into. |
+| Look 1 Life End Text | _Measures | Summary links |  | Report helper: Life End Text for item 1 under What to look into. |
+| Look 1 Replace Text | _Measures | Summary links |  | Report helper: Replace Text for item 1 under What to look into. |
+| Look 1 Service Text | _Measures | Summary links |  | Report helper: Service Text for item 1 under What to look into. |
+| Look 1 Failure Hours | _Measures | Summary links | #,##0.0 | Report helper: Failure Hours for item 1 under What to look into. |
+| Look 1 Failure Cost | _Measures | Summary links | $#,##0 | Report helper: Failure Cost for item 1 under What to look into. |
+| Look 1 Failure Cost Bar | _Measures | Summary links | $#,##0 | Report helper: Failure Cost Bar for item 1 under What to look into. |
+| Look 1 Unplanned Failures | _Measures | Summary links | #,##0 | Report helper: Unplanned Failures for item 1 under What to look into. |
+| Look 1 Failure Cost 3 Months Label | _Measures | Summary links | $#,##0;; | Report helper: Failure Cost 3 Months Label for item 1 under What to look into. |
+| Look 1 Order Number | _Measures | Summary links |  | Report helper: Order Number for item 1 under What to look into. |
+| Look 1 Order Cost | _Measures | Summary links | $#,##0 | Report helper: Order Cost for item 1 under What to look into. |
+| Look 2 Unplanned Failures | _Measures | Summary links | #,##0 | Report helper: Unplanned Failures for item 2 under What to look into. |
+| Look 2 Failure Hours | _Measures | Summary links | #,##0.0 | Report helper: Failure Hours for item 2 under What to look into. |
+| Look 2 Failure Cost | _Measures | Summary links | $#,##0 | Report helper: Failure Cost for item 2 under What to look into. |
+| Look 2 Failure Cost Bar | _Measures | Summary links | $#,##0 | Report helper: Failure Cost Bar for item 2 under What to look into. |
+| Look 2 Year Failures | _Measures | Summary links | #,##0 | Report helper: Year Failures for item 2 under What to look into. |
+| Look 3 Equipment Title | _Measures | Summary links |  | Report helper: Equipment Title for item 3 under What to look into. |
+| Look 3 Equipment Line | _Measures | Summary links |  | Report helper: Equipment Line for item 3 under What to look into. |
+| Look 3 Equipment Headline | _Measures | Summary links |  | Report helper: Equipment Headline for item 3 under What to look into. |
+| Look 3 Equipment Detail | _Measures | Summary links |  | Report helper: Equipment Detail for item 3 under What to look into. |
+| Look 3 Failure Count | _Measures | Summary links | #,##0 | Report helper: Failure Count for item 3 under What to look into. |
+| Look 3 Failure Count Note | _Measures | Summary links |  | Report helper: Failure Count Note for item 3 under What to look into. |
+| Look 3 Failure Cost Shown | _Measures | Summary links | $#,##0 | Report helper: Failure Cost Shown for item 3 under What to look into. |
+| Look 3 Repair Part Note | _Measures | Summary links |  | Report helper: Repair Part Note for item 3 under What to look into. |
+| Look 3 Failure Hours Shown | _Measures | Summary links | #,##0.0 | Report helper: Failure Hours Shown for item 3 under What to look into. |
+| Look 3 Failure Hours Note | _Measures | Summary links |  | Report helper: Failure Hours Note for item 3 under What to look into. |
+| Look 3 Life End Text | _Measures | Summary links |  | Report helper: Life End Text for item 3 under What to look into. |
+| Look 3 Replace Text | _Measures | Summary links |  | Report helper: Replace Text for item 3 under What to look into. |
+| Look 3 Service Text | _Measures | Summary links |  | Report helper: Service Text for item 3 under What to look into. |
+| Look 3 Failure Hours | _Measures | Summary links | #,##0.0 | Report helper: Failure Hours for item 3 under What to look into. |
+| Look 3 Failure Cost | _Measures | Summary links | $#,##0 | Report helper: Failure Cost for item 3 under What to look into. |
+| Look 3 Failure Cost Bar | _Measures | Summary links | $#,##0 | Report helper: Failure Cost Bar for item 3 under What to look into. |
+| Look 3 Unplanned Failures | _Measures | Summary links | #,##0 | Report helper: Unplanned Failures for item 3 under What to look into. |
+| Look 3 Failure Cost 3 Months Label | _Measures | Summary links | $#,##0;; | Report helper: Failure Cost 3 Months Label for item 3 under What to look into. |
+| Look 3 Order Number | _Measures | Summary links |  | Report helper: Order Number for item 3 under What to look into. |
+| Look 3 Order Cost | _Measures | Summary links | $#,##0 | Report helper: Order Cost for item 3 under What to look into. |
 
 ## Measure expressions
 
@@ -895,7 +942,7 @@ CALCULATE (
 
 ### Cost per Run-to-Failure
 
-Average repair cost when alerted equipment ran to failure. Two alerts can share one repair, so it counts repairs, not alerts.
+Average repair cost when alerted assets ran to failure. Two alerts can share one repair, so it counts repairs, not alerts.
 
 ```dax
 CALCULATE ( DIVIDE ( [Alert Work Order Cost], DISTINCTCOUNT ( FactAlert[work_order_id] ) ), FactAlert[outcome] = "Ran to failure" )
@@ -911,7 +958,7 @@ CALCULATE ( DIVIDE ( [Alert Work Order Cost], DISTINCTCOUNT ( FactAlert[work_ord
 
 ### Downtime per Run-to-Failure
 
-Average downtime hours when alerted equipment ran to failure. It counts repairs, not alerts.
+Average downtime hours when alerted assets ran to failure. It counts repairs, not alerts.
 
 ```dax
 CALCULATE ( DIVIDE ( [Alert Downtime Hours], DISTINCTCOUNT ( FactAlert[work_order_id] ) ), FactAlert[outcome] = "Ran to failure" )
@@ -1273,15 +1320,15 @@ VAR __InView = DISTINCTCOUNT ( DimEquipment[equipment_code] )
 
 ### Setting Target Label
 
-Which equipment the Settings page will change.
+Which asset the Settings page will change.
 
 ```dax
 VAR __Target = [Setting Target]
 			RETURN
 			    SWITCH (
 			        __Target,
-			        "ALL", "Changing the whole plant. Click a row to change just that piece.",
-			        "SEVERAL", "Pick one piece of equipment, or clear the selection.",
+			        "ALL", "Changing the whole plant. Click a row to change just that asset.",
+			        "SEVERAL", "Pick one asset, or clear the selection.",
 			        "Changing " & __Target & " only."
 			    )
 		isHidden
@@ -1413,7 +1460,7 @@ VAR __AsOf = [As Of Date]
 
 ### Job Cost
 
-Repair cost plus hours down, at each piece's cost of an hour down, for the work orders in context.
+Repair cost plus hours down, at each asset's cost of an hour down, for the work orders in context.
 
 ```dax
 SUMX (
@@ -1432,7 +1479,7 @@ CALCULATE ( [Unplanned Downtime Hours], TREATAS ( VALUES ( FactWorkOrder[work_or
 
 ### Failure Cost
 
-What failures cost: their repairs plus their hours down, at each piece's cost of an hour down.
+What failures cost: their repairs plus their hours down, at each asset's cost of an hour down.
 
 ```dax
 IF ( [Unplanned Failures] > 0, SUMX ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Cost] + COALESCE ( [Failure Hours], 0 ) * [Downtime Cost per Hour] ) )
@@ -1456,7 +1503,7 @@ VAR __Ids =
 
 ### Repaired on the Warning
 
-Alerts answered by a repair before the equipment failed, counted by repair.
+Alerts answered by a repair before the asset failed, counted by repair.
 
 ```dax
 VAR __Ids =
@@ -1570,7 +1617,7 @@ VAR __Practice =
 
 ### Pieces Waiting
 
-Equipment past a limit with no repair order. Returns 0 when there is none.
+Assets past a limit with no repair order. Returns 0 when there is none.
 
 ```dax
 COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Waiting Alerts] > 0 ) ), 0 )
@@ -1578,7 +1625,7 @@ COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Waitin
 
 ### Is Waiting
 
-Report helper: 1 for a piece past a limit with no repair order.
+Report helper: 1 for an asset past a limit with no repair order.
 
 ```dax
 IF ( [Waiting Alerts] > 0, 1 )
@@ -1609,7 +1656,7 @@ VAR __AsOf = [As Of Date]
 
 ### Shown Reading Key
 
-Report helper, one piece of equipment: the reading to show. The one picked, else the open alert furthest past its limit, else the reading closest to its limit.
+Report helper, one asset: the reading to show. The one picked, else the open alert furthest past its limit, else the reading closest to its limit.
 
 ```dax
 IF (
@@ -1638,7 +1685,7 @@ IF (
 
 ### Shown Reading
 
-The reading a page shows for one piece of equipment, averaged over the days in context.
+The reading a page shows for one asset, averaged over the days in context.
 
 ```dax
 VAR __Key = [Shown Reading Key]
@@ -1841,7 +1888,7 @@ VAR __Id = [Last Warned Failure Order]
 
 ### Last Failure Text
 
-Report text: what the piece's last failure cost.
+Report text: what the asset's last failure cost.
 
 ```dax
 IF (
@@ -1853,7 +1900,7 @@ IF (
 
 ### Waiting Rank
 
-Report helper: sorts equipment that waits on a repair order, most critical first, then longest past its limit.
+Report helper: sorts assets that wait on a repair order, most critical first, then longest past its limit.
 
 ```dax
 IF ( [Waiting Alerts] > 0, [Criticality] * 10000 + COALESCE ( [Days Past Limit], 0 ) )
@@ -1861,7 +1908,7 @@ IF ( [Waiting Alerts] > 0, [Criticality] * 10000 + COALESCE ( [Days Past Limit],
 
 ### Top Waiting
 
-Report helper: the piece to act on first.
+Report helper: the asset to act on first.
 
 ```dax
 VAR __Waiting = ADDCOLUMNS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Waiting Alerts] > 0 ), "@Rank", [Waiting Rank] )
@@ -1978,7 +2025,7 @@ VAR __AsOf = [As Of Date]
 
 ### Waiting Row Color
 
-Report formatting helper: tints the piece to act on first.
+Report formatting helper: tints the asset to act on first.
 
 ```dax
 VAR __Top = CALCULATE ( [Top Waiting], ALLSELECTED ( DimEquipment ) )
@@ -1998,18 +2045,18 @@ Report formatting helper: red, for figures that need someone.
 
 ### Step One
 
-Report text: the first thing to look into, the piece at the top of the list.
+Report text: the first thing to look into, the asset at the top of the list.
 
 ```dax
 VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "No piece is flagged", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
+			    IF ( ISBLANK ( __Top ), "No asset is flagged", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 ```
 
 ### Step One Worth
 
-Report text: what that piece's failures cost.
+Report text: what that asset's failures cost.
 
 ```dax
 VAR __Top = [Top Repeat]
@@ -2057,7 +2104,7 @@ VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@C
 
 ### Step Two Label
 
-Report text: how often it came back, and on how many pieces.
+Report text: how often it came back, and on how many assets.
 
 ```dax
 VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
@@ -2065,13 +2112,13 @@ VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@C
 			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
 			VAR __Pieces = CALCULATE ( [Failed Pieces], KEEPFILTERS ( DimFailureMode[failure_mode] = __Mode ) )
 			RETURN
-			    IF ( ISBLANK ( __Mode ), "", FORMAT ( MAXX ( __Pick, [@All] ), "0" ) & " failures on " & IF ( __Pieces = 1, "one piece of equipment", FORMAT ( __Pieces, "0" ) & " pieces of equipment" ) )
+			    IF ( ISBLANK ( __Mode ), "", FORMAT ( MAXX ( __Pick, [@All] ), "0" ) & " failures on " & IF ( __Pieces = 1, "one asset", FORMAT ( __Pieces, "0" ) & " assets" ) )
 		isHidden
 ```
 
 ### Step Three
 
-Report text: the third thing to look into, another piece that keeps failing for one cause.
+Report text: the third thing to look into, another asset that keeps failing for one cause.
 
 ```dax
 VAR __Rule = MAX ( 2, [Repeat Rule] )
@@ -2086,7 +2133,7 @@ VAR __Rule = MAX ( 2, [Repeat Rule] )
 
 ### Step Three Worth
 
-Report text: what that piece's failures cost.
+Report text: what that asset's failures cost.
 
 ```dax
 VAR __Rule = MAX ( 2, [Repeat Rule] )
@@ -2267,7 +2314,7 @@ VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@C
 			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
 			VAR __Pieces = CALCULATE ( [Failed Pieces], KEEPFILTERS ( DimFailureMode[failure_mode] = __Mode ) )
 			RETURN
-			    IF ( ISBLANK ( __Mode ), "No problem here has come back.", __Mode & " caused " & FORMAT ( MAXX ( __Pick, [@All] ), "0" ) & " failures on " & IF ( __Pieces = 1, "one piece of equipment", FORMAT ( __Pieces, "0" ) & " pieces of equipment" ) & ", for" )
+			    IF ( ISBLANK ( __Mode ), "No problem here has come back.", __Mode & " caused " & FORMAT ( MAXX ( __Pick, [@All] ), "0" ) & " failures on " & IF ( __Pieces = 1, "one asset", FORMAT ( __Pieces, "0" ) & " assets" ) & ", for" )
 		isHidden
 ```
 
@@ -2368,7 +2415,7 @@ VAR __Now = [Last 12 Months Early Repair]
 
 ### Cause Equipment
 
-Report text: the kinds of equipment a cause has failed.
+Report text: the kinds of asset a cause has failed.
 
 ```dax
 VAR __Kinds = CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimEquipment[equipment_class] ), FactWorkOrder[is_planned] = FALSE () )
@@ -2559,7 +2606,7 @@ VAR __AsOf = [As Of Date]
 
 ### Life End Year
 
-Year the design life of one piece of equipment ends.
+Year the design life of one asset ends.
 
 ```dax
 IF ( HASONEVALUE ( DimEquipment[equipment_code] ), YEAR ( EDATE ( MAX ( DimEquipment[in_service_date] ), 12 * MAX ( DimEquipment[design_life_years] ) ) ) )
@@ -2584,7 +2631,7 @@ IF ( NOT ISBLANK ( [Life End Year] ) && [Life End Year] <= YEAR ( [As Of Date] )
 
 ### Pieces Due
 
-Equipment whose design life ends by the end of next year.
+Assets whose design life ends by the end of next year.
 
 ```dax
 COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 ) ), 0 )
@@ -2592,7 +2639,7 @@ COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due
 
 ### Cost Due
 
-Cost to replace the equipment whose design life ends by the end of next year.
+Cost to replace the assets whose design life ends by the end of next year.
 
 ```dax
 SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 ), [Replacement Value] )
@@ -2600,7 +2647,7 @@ SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Is Due] = 1 ), [Replac
 
 ### Replacement Cost by Year
 
-Cost to replace the equipment whose design life ends in the year on the axis. The current year includes everything already past it.
+Cost to replace the assets whose design life ends in the year on the axis. The current year includes everything already past it.
 
 ```dax
 VAR __Now = YEAR ( [As Of Date] )
@@ -2614,7 +2661,7 @@ VAR __Now = YEAR ( [As Of Date] )
 
 ### Pieces by Year
 
-Pieces of equipment in Replacement Cost by Year.
+Assets in Replacement Cost by Year.
 
 ```dax
 VAR __Now = YEAR ( [As Of Date] )
@@ -2661,7 +2708,7 @@ Report text: what the first bar holds.
 
 ### Cause Text
 
-Report text: why a piece of equipment has failed.
+Report text: why an asset has failed.
 
 ```dax
 VAR __N = COALESCE ( [Unplanned Failures], 0 )
@@ -2683,7 +2730,7 @@ VAR __N = COALESCE ( [Unplanned Failures], 0 )
 
 ### Worse Than New Color
 
-Report formatting helper: red when a piece's failures have cost more than a new one.
+Report formatting helper: red when an asset's failures have cost more than a new one.
 
 ```dax
 IF ( [Failure Cost] > [Replacement Value], "#b92b27", "#1f1712" )
@@ -2701,7 +2748,7 @@ IF ( [High Risk Equipment] > 0, "#b92b27", "#5a4b3e" )
 
 ### Replace Pick
 
-Report helper: the piece due for replacement whose failures cost more than a new one, two or more times for the same cause, costliest first.
+Report helper: the asset due for replacement whose failures cost more than a new one, two or more times for the same cause, costliest first.
 
 ```dax
 VAR __Rows =
@@ -2721,7 +2768,7 @@ Report text: the headline, before the amount.
 ```dax
 VAR __Top = [Replace Pick]
 			RETURN
-			    IF ( ISBLANK ( __Top ), FORMAT ( [Pieces Due], "0" ) & " pieces reach the end of their design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" ) & ". Replacing them costs", __Top & " has cost" )
+			    IF ( ISBLANK ( __Top ), FORMAT ( [Pieces Due], "0" ) & " assets reach the end of their design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" ) & ". Replacing them costs", __Top & " has cost" )
 		isHidden
 ```
 
@@ -2762,10 +2809,10 @@ VAR __Top = [Replace Pick]
 
 ### Due Title
 
-Report text: how many pieces are due.
+Report text: how many assets are due.
 
 ```dax
-FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " piece reaches", " pieces reach" ) & " the end of design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
+FORMAT ( [Pieces Due], "0" ) & IF ( [Pieces Due] = 1, " asset reaches", " assets reach" ) & " the end of design life by the end of " & FORMAT ( YEAR ( [As Of Date] ) + 1, "0" )
 		isHidden
 ```
 
@@ -2780,10 +2827,10 @@ FORMAT ( COALESCE ( [Cost Due], 0 ), "$#,##0" ) & " to replace them all."
 
 ### Equipment Title
 
-Report text: the name of the piece in context.
+Report text: the name of the asset in context.
 
 ```dax
-IF ( HASONEVALUE ( DimEquipment[equipment_code] ), MAX ( DimEquipment[equipment_name] ), "Pick a piece of equipment" )
+IF ( HASONEVALUE ( DimEquipment[equipment_code] ), MAX ( DimEquipment[equipment_name] ), "Pick an asset" )
 		isHidden
 ```
 
@@ -2794,7 +2841,7 @@ Report text: code, type, site, role and criticality.
 ```dax
 IF (
 			    HASONEVALUE ( DimEquipment[equipment_code] ),
-			    MAX ( DimEquipment[equipment_code] ) & "  ·  " & MAX ( DimEquipment[equipment_type] ) & "  ·  " & MAX ( DimSite[site_name] ) & "  ·  " & MAX ( DimEquipment[standby_role] ) & "  ·  Criticality " & FORMAT ( [Criticality], "0" ) & " of 5",
+			    MAX ( DimEquipment[equipment_code] ) & "  ·  " & MAX ( DimEquipment[equipment_type] ) & "  ·  " & CALCULATE ( MAX ( DimSite[site_name] ), DimEquipment ) & "  ·  " & MAX ( DimEquipment[standby_role] ) & "  ·  Criticality " & FORMAT ( [Criticality], "0" ) & " of 5",
 			    ""
 			)
 		isHidden
@@ -2802,7 +2849,7 @@ IF (
 
 ### Equipment Headline
 
-Report text: how often one piece failed, and what it cost.
+Report text: how often one asset failed, and what it cost.
 
 ```dax
 VAR __N = [Failure Count]
@@ -2810,7 +2857,7 @@ VAR __N = [Failure Count]
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        NOT HASONEVALUE ( DimEquipment[equipment_code] ), "Pick a piece of equipment at the top.",
+			        NOT HASONEVALUE ( DimEquipment[equipment_code] ), "Pick an asset at the top.",
 			        __N = 0, "It hasn't failed in three years.",
 			        __N = 1, "One failure in three years, for " & FORMAT ( [Failure Cost], "$#,##0" ) & ".",
 			        "Failed " & FORMAT ( __N, "0" ) & " times since " & FORMAT ( YEAR ( __First ), "0" ) & ", for " & FORMAT ( [Failure Cost], "$#,##0" ) & "."
@@ -3040,7 +3087,7 @@ IF ( [Work Orders] > 0, COALESCE ( [Maintenance Cost], 0 ) )
 
 ### Hour Down Text
 
-Report text: the cost of an hour down, or a range when pieces differ.
+Report text: the cost of an hour down, or a range when assets differ.
 
 ```dax
 VAR __Codes = VALUES ( DimEquipment[equipment_code] )
@@ -3053,7 +3100,7 @@ VAR __Codes = VALUES ( DimEquipment[equipment_code] )
 
 ### Alert Limit Text
 
-Report text, one piece of equipment: the reading a page shows and its limit.
+Report text, one asset: the reading a page shows and its limit.
 
 ```dax
 IF ( HASONEVALUE ( DimEquipment[equipment_code] ), [Reading Name] & ", " & [Reading Limit Text] & [Reading Unit] )
@@ -3111,7 +3158,7 @@ COUNTROWS ( CALCULATETABLE ( SUMMARIZE ( FactWorkOrder, DimFailureMode[root_caus
 
 ### Failed Pieces
 
-Pieces of equipment with at least one failure in context.
+Assets with at least one failure in context.
 
 ```dax
 COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 0 ) )
@@ -3119,7 +3166,7 @@ COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failure
 
 ### Repeat Pieces
 
-Pieces of equipment flagged by the repeat rule. Returns 0 when there is none.
+Assets flagged by the repeat rule. Returns 0 when there is none.
 
 ```dax
 VAR __Rule = [Repeat Rule]
@@ -3129,7 +3176,7 @@ VAR __Rule = [Repeat Rule]
 
 ### Repeat Cost
 
-What the pieces flagged by the repeat rule cost in failures.
+What the assets flagged by the repeat rule cost in failures.
 
 ```dax
 VAR __Rule = [Repeat Rule]
@@ -3139,7 +3186,7 @@ VAR __Rule = [Repeat Rule]
 
 ### Repeat Share
 
-Share of the cost of failures that comes from pieces flagged by the repeat rule.
+Share of the cost of failures that comes from assets flagged by the repeat rule.
 
 ```dax
 DIVIDE ( [Repeat Cost], [Failure Cost] )
@@ -3147,7 +3194,7 @@ DIVIDE ( [Repeat Cost], [Failure Cost] )
 
 ### Repeat Score
 
-Report helper: sorts flagged pieces by failures times criticality, and by the higher cost in a tie.
+Report helper: sorts flagged assets by failures times criticality, and by the higher cost in a tie.
 
 ```dax
 VAR __Score = [Attention Score]
@@ -3157,7 +3204,7 @@ VAR __Score = [Attention Score]
 
 ### Top Repeat
 
-Report helper: the flagged piece that comes first.
+Report helper: the flagged asset that comes first.
 
 ```dax
 VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@Score", [Repeat Score] ), NOT ISBLANK ( [@Score] ) )
@@ -3168,7 +3215,7 @@ VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@Sc
 
 ### Is Top Repeat
 
-Report helper: 1 for the six pieces at the top of the repeat list.
+Report helper: 1 for the six assets at the top of the repeat list.
 
 ```dax
 VAR __Mine = [Repeat Score]
@@ -3178,7 +3225,7 @@ VAR __Mine = [Repeat Score]
 
 ### Repeat Row Color
 
-Report formatting helper: tints the piece that comes first.
+Report formatting helper: tints the asset that comes first.
 
 ```dax
 VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
@@ -3189,7 +3236,7 @@ VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
 
 ### Repeat Cost Color
 
-Report formatting helper: red for the piece that comes first.
+Report formatting helper: red for the asset that comes first.
 
 ```dax
 VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
@@ -3200,7 +3247,7 @@ VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
 
 ### Repeat Title
 
-Report text: how many pieces the repeat rule flags, and how many of them the list shows. Counts past the list's own six-row filter.
+Report text: how many assets the repeat rule flags, and how many of them the list shows. Counts past the list's own six-row filter.
 
 ```dax
 VAR __All = CALCULATE ( [Repeat Pieces], REMOVEFILTERS ( DimEquipment[equipment_code] ), REMOVEFILTERS ( DimEquipment[equipment_name] ) )
@@ -3209,8 +3256,8 @@ VAR __All = CALCULATE ( [Repeat Pieces], REMOVEFILTERS ( DimEquipment[equipment_
 			    SWITCH (
 			        TRUE (),
 			        __All = 0, "Nothing here has failed " & __How,
-			        __All = 1, "One piece has failed " & __How,
-			        FORMAT ( __All, "0" ) & " pieces have failed " & __How & IF ( __All > 6, ". Here are the top 6." )
+			        __All = 1, "One asset has failed " & __How,
+			        FORMAT ( __All, "0" ) & " assets have failed " & __How & IF ( __All > 6, ". Here are the top 6." )
 			    )
 		isHidden
 ```
@@ -3501,7 +3548,7 @@ IF ( [Unplanned Failures] > 0, FORMAT ( DIVIDE ( [Unplanned Cost], [Unplanned Fa
 
 ### Top Repeat Label
 
-Report text: the piece that failed most.
+Report text: the asset that failed most.
 
 ```dax
 IF ( ISBLANK ( [Top Repeat] ), "No repeat failures", [Step One] & ", all failures" )
@@ -3510,7 +3557,7 @@ IF ( ISBLANK ( [Top Repeat] ), "No repeat failures", [Step One] & ", all failure
 
 ### Top Repeat Cost
 
-What the failures of the piece that failed most cost.
+What the failures of the asset that failed most cost.
 
 ```dax
 VAR __Top = [Top Repeat]
@@ -3546,7 +3593,7 @@ VAR __Email = SELECTEDVALUE ( SettingHistory[changed_by] )
 
 ### Repeat Rule
 
-Failures it takes before a piece is flagged. Saved on the Settings page; 2 to start with.
+Failures it takes before an asset is flagged. Saved on the Settings page; 2 to start with.
 
 ```dax
 COALESCE ( [Setting Repeat Failures], 2 )
@@ -3563,7 +3610,7 @@ SWITCH ( [Repeat Rule], 1, "at least once", 2, "more than once", "at least " & F
 
 ### Attention Score
 
-Failures times criticality, for a piece flagged by the repeat rule. The list is in this order.
+Failures times criticality, for an asset flagged by the repeat rule. The list is in this order.
 
 ```dax
 VAR __Rule = [Repeat Rule]
@@ -3574,7 +3621,7 @@ VAR __Rule = [Repeat Rule]
 
 ### Piece Target
 
-The piece the Settings page will change. NONE makes the save ask for one.
+The asset the Settings page will change. NONE makes the save ask for one.
 
 ```dax
 SELECTEDVALUE ( DimEquipment[equipment_code], "NONE" )
@@ -3604,7 +3651,7 @@ Report text: the box for criticality, with the value in force.
 Report text: the box for the repeat rule, with the value in force.
 
 ```dax
-"Failures before a piece is flagged (now " & FORMAT ( [Repeat Rule], "0" ) & ")"
+"Failures before an asset is flagged (now " & FORMAT ( [Repeat Rule], "0" ) & ")"
 		isHidden
 ```
 
@@ -3615,4 +3662,819 @@ Report text: the box for the cost of an hour down, with the value in force.
 ```dax
 "Cost of an hour down (now " & [Hour Down Text] & ")"
 		isHidden
+```
+
+### Third Asset
+
+Report helper: the asset behind Step Three.
+
+```dax
+VAR __Rule = MAX ( 2, [Repeat Rule] )
+			VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
+			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
+			RETURN
+			    __Piece
+		isHidden
+```
+
+### Top Problem
+
+Report helper: the problem behind Step Two.
+
+```dax
+VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@Cost", [Failure Cost], "@All", [Unplanned Failures] ), [@All] > 1 )
+			VAR __Pick = TOPN ( 1, __Modes, [@Cost], DESC, DimFailureMode[failure_mode], ASC )
+			VAR __Mode = MAXX ( __Pick, DimFailureMode[failure_mode] )
+			RETURN
+			    __Mode
+		isHidden
+```
+
+### Look 1 Equipment Title
+
+Report helper: Equipment Title for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), "Nothing to look into", CALCULATE ( [Equipment Title], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Equipment Line
+
+Report helper: Equipment Line for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Line], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Equipment Headline
+
+Report helper: Equipment Headline for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Headline], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Equipment Detail
+
+Report helper: Equipment Detail for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Detail], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Failure Count
+
+Report helper: Failure Count for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Count], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 1 Failure Count Note
+
+Report helper: Failure Count Note for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Count Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Failure Cost Shown
+
+Report helper: Failure Cost Shown for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Shown], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 1 Repair Part Note
+
+Report helper: Repair Part Note for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Repair Part Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Failure Hours Shown
+
+Report helper: Failure Hours Shown for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours Shown], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 1 Failure Hours Note
+
+Report helper: Failure Hours Note for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Life End Text
+
+Report helper: Life End Text for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Life End Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Replace Text
+
+Report helper: Replace Text for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Replace Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Service Text
+
+Report helper: Service Text for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Service Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Failure Hours
+
+Report helper: Failure Hours for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 1 Failure Cost
+
+Report helper: Failure Cost for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 1 Failure Cost Bar
+
+Report helper: Failure Cost Bar for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Bar], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 1 Unplanned Failures
+
+Report helper: Unplanned Failures for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 1 Failure Cost 3 Months Label
+
+Report helper: Failure Cost 3 Months Label for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost 3 Months Label], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 1 Order Number
+
+Report helper: Order Number for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Order Number], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 1 Order Cost
+
+Report helper: Order Cost for item 1 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Repeat],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Order Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 2 Unplanned Failures
+
+Report helper: Unplanned Failures for item 2 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+```
+
+### Look 2 Failure Hours
+
+Report helper: Failure Hours for item 2 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+```
+
+### Look 2 Failure Cost
+
+Report helper: Failure Cost for item 2 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+```
+
+### Look 2 Failure Cost Bar
+
+Report helper: Failure Cost Bar for item 2 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Bar], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+```
+
+### Look 2 Year Failures
+
+Report helper: Year Failures for item 2 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Top Problem],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Year Failures], KEEPFILTERS ( DimFailureMode[failure_mode] = __This ) ) )
+```
+
+### Look 3 Equipment Title
+
+Report helper: Equipment Title for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), "Nothing to look into", CALCULATE ( [Equipment Title], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Equipment Line
+
+Report helper: Equipment Line for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Line], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Equipment Headline
+
+Report helper: Equipment Headline for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Headline], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Equipment Detail
+
+Report helper: Equipment Detail for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Equipment Detail], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Failure Count
+
+Report helper: Failure Count for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Count], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 3 Failure Count Note
+
+Report helper: Failure Count Note for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Count Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Failure Cost Shown
+
+Report helper: Failure Cost Shown for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Shown], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 3 Repair Part Note
+
+Report helper: Repair Part Note for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Repair Part Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Failure Hours Shown
+
+Report helper: Failure Hours Shown for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours Shown], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 3 Failure Hours Note
+
+Report helper: Failure Hours Note for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours Note], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Life End Text
+
+Report helper: Life End Text for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Life End Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Replace Text
+
+Report helper: Replace Text for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Replace Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Service Text
+
+Report helper: Service Text for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Service Text], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Failure Hours
+
+Report helper: Failure Hours for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Hours], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 3 Failure Cost
+
+Report helper: Failure Cost for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 3 Failure Cost Bar
+
+Report helper: Failure Cost Bar for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost Bar], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 3 Unplanned Failures
+
+Report helper: Unplanned Failures for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 3 Failure Cost 3 Months Label
+
+Report helper: Failure Cost 3 Months Label for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Failure Cost 3 Months Label], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+```
+
+### Look 3 Order Number
+
+Report helper: Order Number for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Order Number], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
+		isHidden
+```
+
+### Look 3 Order Cost
+
+Report helper: Order Cost for item 3 under What to look into.
+
+```dax
+VAR __This =
+			    CALCULATE (
+			        [Third Asset],
+			        REMOVEFILTERS ( DimFailureMode ),
+			        REMOVEFILTERS ( DimDate ),
+			        REMOVEFILTERS ( FactWorkOrder[created_date], FactWorkOrder[work_order_id], FactWorkOrder[title], FactWorkOrder[status_name] ),
+			        REMOVEFILTERS ( DimEquipment[equipment_code], DimEquipment[equipment_name] )
+			    )
+			RETURN
+			    IF ( ISBLANK ( __This ), BLANK (), CALCULATE ( [Order Cost], KEEPFILTERS ( DimEquipment[equipment_code] = __This ) ) )
 ```

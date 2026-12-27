@@ -216,7 +216,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Saves the new criticality for this piece'"
+                  "Value": "'Saves the new criticality for this asset'"
                 }
               }
             },

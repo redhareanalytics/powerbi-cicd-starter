@@ -67,7 +67,7 @@
               },
               "queryRef": "_Measures.Pieces by Year",
               "nativeQueryRef": "Pieces by Year",
-              "displayName": "Pieces"
+              "displayName": "Assets"
             }
           ]
         }

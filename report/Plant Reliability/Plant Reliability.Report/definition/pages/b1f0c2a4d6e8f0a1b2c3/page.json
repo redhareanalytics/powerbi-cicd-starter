@@ -108,6 +108,11 @@
     },
     {
       "source": "repeats",
+      "target": "tileOpen1Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
       "target": "tileBox2",
       "type": "NoFilter"
     },
@@ -124,6 +129,11 @@
     {
       "source": "repeats",
       "target": "tileNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
+      "target": "tileOpen2Arrow",
       "type": "NoFilter"
     },
     {
@@ -148,6 +158,11 @@
     },
     {
       "source": "repeats",
+      "target": "tileOpen3Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
       "target": "tileBox4",
       "type": "NoFilter"
     },
@@ -164,6 +179,11 @@
     {
       "source": "repeats",
       "target": "tileNote4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
+      "target": "tileOpen4Arrow",
       "type": "NoFilter"
     },
     {
@@ -198,6 +218,11 @@
     },
     {
       "source": "repeats",
+      "target": "stepOpen1Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
       "target": "rule1",
       "type": "NoFilter"
     },
@@ -218,6 +243,11 @@
     },
     {
       "source": "repeats",
+      "target": "stepOpen2Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
       "target": "rule2",
       "type": "NoFilter"
     },
@@ -234,6 +264,11 @@
     {
       "source": "repeats",
       "target": "stepLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "repeats",
+      "target": "stepOpen3Arrow",
       "type": "NoFilter"
     },
     {
@@ -288,6 +323,11 @@
     },
     {
       "source": "trend",
+      "target": "tileOpen1Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
       "target": "tileBox2",
       "type": "NoFilter"
     },
@@ -304,6 +344,11 @@
     {
       "source": "trend",
       "target": "tileNote2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "tileOpen2Arrow",
       "type": "NoFilter"
     },
     {
@@ -328,6 +373,11 @@
     },
     {
       "source": "trend",
+      "target": "tileOpen3Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
       "target": "tileBox4",
       "type": "NoFilter"
     },
@@ -344,6 +394,11 @@
     {
       "source": "trend",
       "target": "tileNote4",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "tileOpen4Arrow",
       "type": "NoFilter"
     },
     {
@@ -378,6 +433,11 @@
     },
     {
       "source": "trend",
+      "target": "stepOpen1Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
       "target": "rule1",
       "type": "NoFilter"
     },
@@ -398,6 +458,11 @@
     },
     {
       "source": "trend",
+      "target": "stepOpen2Arrow",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
       "target": "rule2",
       "type": "NoFilter"
     },
@@ -414,6 +479,11 @@
     {
       "source": "trend",
       "target": "stepLabel3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "trend",
+      "target": "stepOpen3Arrow",
       "type": "NoFilter"
     }
   ]

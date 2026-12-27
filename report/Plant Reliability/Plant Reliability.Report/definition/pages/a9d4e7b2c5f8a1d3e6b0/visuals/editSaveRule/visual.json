@@ -216,7 +216,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Saves how many failures it takes before a piece is flagged'"
+                  "Value": "'Saves how many failures it takes before an asset is flagged'"
                 }
               }
             },

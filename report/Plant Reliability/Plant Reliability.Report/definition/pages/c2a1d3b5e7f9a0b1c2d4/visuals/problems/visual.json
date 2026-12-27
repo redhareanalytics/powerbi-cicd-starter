@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Failed Pieces",
               "nativeQueryRef": "Failed Pieces",
-              "displayName": "Pieces"
+              "displayName": "Assets"
             },
             {
               "field": {
