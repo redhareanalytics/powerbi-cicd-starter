@@ -1,0 +1,27 @@
+/// What an hour of the cookie line costs when it stands still. A slider sets it.
+table CookieHour
+	lineageTag: e95da647-095c-5f32-9025-233496721a09
+
+	/// What an hour of the cookie line costs when it stands still.
+	column 'Cookie line hour'
+		dataType: int64
+		isKey
+		formatString: "$#,##0"
+		lineageTag: cdde55b1-3ce3-5465-af8b-491a951d9a1c
+		summarizeBy: none
+		sourceColumn: Cookie line hour
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition CookieHour = m
+		mode: import
+		source =
+				let
+				    Steps = List.Transform({0..56}, each 100 + _ * 25),
+				    Rows = Table.FromList(Steps, Splitter.SplitByNothing(), {"Cookie line hour"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Cookie line hour", Int64.Type}}, "en-US")
+				in
+				    Typed

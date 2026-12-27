@@ -1,0 +1,27 @@
+/// What an hour of the roll line costs when it stands still. A slider sets it.
+table RollHour
+	lineageTag: 1f2ed5fb-133e-5ef6-8ea8-985dcb1ef7c8
+
+	/// What an hour of the roll line costs when it stands still.
+	column 'Roll line hour'
+		dataType: int64
+		isKey
+		formatString: "$#,##0"
+		lineageTag: 534c1ffb-3b80-53ce-8ad3-2a029df0dddd
+		summarizeBy: none
+		sourceColumn: Roll line hour
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition RollHour = m
+		mode: import
+		source =
+				let
+				    Steps = List.Transform({0..56}, each 100 + _ * 25),
+				    Rows = Table.FromList(Steps, Splitter.SplitByNothing(), {"Roll line hour"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Roll line hour", Int64.Type}}, "en-US")
+				in
+				    Typed

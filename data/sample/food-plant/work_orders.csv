@@ -1,0 +1,12 @@
+Order,Job,Machine,Priority,Opened,Due,Part,Assigned to
+4101,Label sensor bracket,Case labeler,Low,2026-11-18,2026-12-04,,Theo
+4104,Repair guard switch,Cooling conveyor,Medium,2026-11-30,2026-12-14,,Ana
+4107,Fix belt tracking,Dough divider,Medium,2026-12-01,2026-12-12,,Ana
+4110,Replace oven igniter,Cookie oven,High,2026-12-03,2026-12-11,Burner igniter,Dale
+4113,Replace gauge,Steam boiler,Low,2026-12-07,2027-01-06,,Theo
+4116,Steam leak at joint,Proofer,Medium,2026-12-08,2026-12-21,,Theo
+4119,"Noisy gearbox, inspect",Cookie wrapper,Low,2026-12-09,2026-12-29,,Ana
+4122,Replace seal kit,Cookie depositor,Medium,2026-12-10,2026-12-22,,Dale
+4125,Replace guide belt and realign,Roll bagger,High,2026-12-11,2026-12-15,Bagger guide belt,Marcus
+4128,Replace seal bar,Roll bagger,Medium,2026-12-14,2026-12-23,,Marcus
+4131,Bowl lift slow,Roll mixer,Low,2026-12-15,2027-01-05,,Dale

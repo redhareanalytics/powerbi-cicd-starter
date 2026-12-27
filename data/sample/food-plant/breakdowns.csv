@@ -1,0 +1,151 @@
+Breakdown,Machine,Date,What failed,Part,Hours to fix,Hours waiting on a part,Restart minutes,Cleanup minutes,Waste cost,Repair cost
+1001,Cookie wrapper,2024-12-23,Jaw heater failed,Jaw heater,1.4,0,19,15,100,266
+1002,Cookie wrapper,2024-12-27,Jaw heater failed,Jaw heater,1.5,2.0,18,17,60,274
+1003,Roll mixer,2025-01-02,Drive belt slipped,Mixer drive belt,1.6,0,19,34,180,278
+1004,Cookie depositor,2025-01-03,Piston seal worn,Depositor seal kit,1.5,0,26,48,140,236
+1005,Dough divider,2025-01-06,Knife worn,Divider knife,1.3,3.2,21,20,70,191
+1006,Cooling conveyor,2025-02-06,Bearing seized,Conveyor bearing,1.2,0,20,20,150,182
+1007,Roll bagger,2025-02-11,Seal bar burned out,Seal bar,1.2,0,24,17,60,259
+1008,Roll oven,2025-02-21,Burner would not light,Burner igniter,1.2,1.9,44,27,760,329
+1009,Air compressor,2025-02-25,Tripped on high heat,Compressor oil and filter,1.4,0,41,17,190,315
+1010,Dough divider,2025-02-27,Knife worn,Divider knife,1.3,0,19,15,80,196
+1011,Roll bagger,2025-02-27,Air cylinder leaked,Bagger cylinder,0.8,0,16,23,40,247
+1012,Cookie depositor,2025-02-27,Piston seal worn,Depositor seal kit,1.0,3.5,28,46,80,195
+1013,Roll oven,2025-03-05,Burner would not light,Burner igniter,1.9,4.1,40,19,760,389
+1014,Case labeler,2025-03-06,Print head worn,Label print head,0.5,0,10,5,0,438
+1015,Cookie wrapper,2025-03-10,Jaw heater failed,Jaw heater,1.2,0,22,18,80,249
+1016,Case labeler,2025-03-18,Print head worn,Label print head,0.6,0,9,5,0,445
+1017,Cookie wrapper,2025-03-20,Jaw heater failed,Jaw heater,1.2,0,20,16,60,241
+1018,Cookie mixer,2025-03-24,Drive belt slipped,Mixer drive belt,0.9,2.9,14,26,90,203
+1019,Proofer,2025-03-28,Chain jumped,Proofer chain link,2.5,0,32,31,430,260
+1020,Cookie wrapper,2025-04-01,Film cutter dull,Wrapper knife,0.8,3.2,18,13,50,130
+1021,Roll mixer,2025-04-02,Bowl seal leaked,Bowl seal,1.4,0,21,31,170,295
+1022,Spiral freezer,2025-04-08,Fan bearing failed,Freezer fan bearing,6,11,134,113,2400,1216
+1023,Metal detector 1,2025-04-18,False rejects,,1.0,0,14,12,180,97
+1024,Roll mixer,2025-04-21,Bowl seal leaked,Bowl seal,1.4,0,18,32,350,291
+1025,Proofer,2025-04-28,Chain jumped,Proofer chain link,1.8,0,38,29,450,191
+1026,Roll bagger,2025-05-01,Air cylinder leaked,Bagger cylinder,0.6,0,18,16,40,237
+1027,Cookie oven,2025-05-20,Burner would not light,Burner igniter,1.3,3.9,58,23,600,335
+1028,Roll oven,2025-05-21,Conveyor band slipped,,1.0,0,49,23,520,95
+1029,Cookie depositor,2025-05-26,Piston seal worn,Depositor seal kit,1.0,0,23,41,130,187
+1030,Cookie oven,2025-05-30,Burner would not light,Burner igniter,1.4,3.0,57,20,320,341
+1031,Proofer,2025-06-02,Chain jumped,Proofer chain link,1.7,0,38,26,290,183
+1032,Roll mixer,2025-06-06,Drive belt slipped,Mixer drive belt,1.1,0,13,28,120,230
+1033,Cooling conveyor,2025-06-06,Belt splice tore,Belt splice kit,1.1,0,13,20,120,193
+1034,Cooling conveyor,2025-06-13,Belt splice tore,Belt splice kit,1.4,0,18,20,140,221
+1035,Dough divider,2025-06-17,Knife worn,Divider knife,1.4,3.2,15,15,110,208
+1036,Cooling conveyor,2025-06-17,Bearing seized,Conveyor bearing,1.9,0,14,16,110,243
+1037,Roll bagger,2025-06-19,Seal bar burned out,Seal bar,1.5,2.5,20,20,80,285
+1038,Dough divider,2025-06-20,Knife worn,Divider knife,1.3,3.7,20,15,90,196
+1039,Roll bagger,2025-06-20,Seal bar burned out,Seal bar,1.1,1.7,23,24,50,250
+1040,Roll bagger,2025-07-02,Air cylinder leaked,Bagger cylinder,1.3,0,22,24,40,297
+1041,Cooling conveyor,2025-07-04,Belt splice tore,Belt splice kit,1.4,0,14,19,140,226
+1042,Cookie oven,2025-07-04,Burner would not light,Burner igniter,2.6,4.5,55,26,690,460
+1043,Case labeler,2025-07-08,Print head worn,Label print head,0.6,0,9,7,0,447
+1044,Cookie depositor,2025-07-09,Nozzle blocked,,0.4,0,31,41,90,39
+1045,Case labeler,2025-07-17,Label sensor dirty,,0.3,0,10,7,0,30
+1046,Cookie mixer,2025-07-23,Drive belt slipped,Mixer drive belt,1.7,0,16,33,190,287
+1047,Roll bagger,2025-07-28,Seal bar burned out,Seal bar,0.9,1.9,16,20,70,230
+1048,Cookie depositor,2025-07-28,Piston seal worn,Depositor seal kit,1.1,0,32,46,140,203
+1049,Case labeler,2025-07-30,Print head worn,Label print head,0.8,0,8,5,0,467
+1050,Metal detector 2,2025-08-01,False rejects,,1.2,0,10,9,80,113
+1051,Case labeler,2025-08-01,Print head worn,Label print head,0.7,0,9,6,0,454
+1052,Roll bagger,2025-08-04,Seal bar burned out,Seal bar,1.3,2.0,21,23,40,266
+1053,Cookie mixer,2025-08-15,Drive belt slipped,Mixer drive belt,0.9,0,19,32,200,204
+1054,Dough divider,2025-08-19,Belt off track,,0.5,0,16,20,80,45
+1055,Cookie mixer,2025-08-27,Drive belt slipped,Mixer drive belt,1.1,2.8,20,33,150,224
+1056,Dough divider,2025-09-03,Belt off track,,0.9,0,18,15,70,82
+1057,Roll bagger,2025-09-05,Seal bar burned out,Seal bar,1.0,0,22,22,50,240
+1058,Steam boiler,2025-09-12,Low water cutoff tripped,Water level probe,1.1,3.7,46,18,280,252
+1059,Case labeler,2025-09-15,Label sensor dirty,,0.5,0,8,7,0,48
+1060,Spiral freezer,2025-09-17,Coil iced up,,3.1,0,135,91,600,296
+1061,Air compressor,2025-09-19,Tripped on high heat,Compressor oil and filter,1.3,0,39,18,280,309
+1062,Roll mixer,2025-09-30,Bowl seal leaked,Bowl seal,2.4,0,20,34,210,390
+1063,Dough divider,2025-10-13,Belt off track,,0.9,0,16,20,60,84
+1064,Cookie wrapper,2025-10-14,Jaw heater failed,Jaw heater,1.4,0,18,20,100,261
+1065,Case labeler,2025-10-16,Print head worn,Label print head,0.7,0,8,6,0,456
+1066,Cookie wrapper,2025-10-17,Jaw heater failed,Jaw heater,1.4,4.1,16,16,60,262
+1067,Roll oven,2025-10-21,Conveyor band slipped,,1.9,0,45,26,600,181
+1068,Steam boiler,2025-10-31,Low water cutoff tripped,Water level probe,0.8,0,52,20,190,226
+1069,Spiral freezer,2025-11-03,Coil iced up,,3.1,0,112,124,510,301
+1070,Cookie oven,2025-11-04,Burner would not light,Burner igniter,2.6,4.9,56,22,520,455
+1071,Cookie wrapper,2025-11-12,Film cutter dull,Wrapper knife,0.6,0,17,20,80,112
+1072,Roll bagger,2025-11-20,Air cylinder leaked,Bagger cylinder,0.8,0,19,18,60,254
+1073,Proofer,2025-11-24,Chain jumped,Proofer chain link,1.8,0,37,30,370,192
+1074,Proofer,2025-12-02,Chain jumped,Proofer chain link,1.9,0,46,29,460,205
+1075,Roll bagger,2025-12-02,Air cylinder leaked,Bagger cylinder,1.0,0,24,20,40,275
+1076,Cookie depositor,2025-12-02,Piston seal worn,Depositor seal kit,0.9,0,32,44,150,185
+1077,Cookie depositor,2025-12-02,Piston seal worn,Depositor seal kit,1.1,0,26,43,80,202
+1078,Cookie depositor,2025-12-03,Nozzle blocked,,0.7,0,31,46,50,65
+1079,Dough divider,2025-12-08,Knife worn,Divider knife,1.2,0,13,20,60,187
+1080,Cookie depositor,2025-12-17,Nozzle blocked,,0.5,0,27,43,80,47
+1081,Cookie oven,2026-01-05,Burner would not light,Burner igniter,1.9,4.8,51,24,590,391
+1082,Spiral freezer,2026-01-05,Coil iced up,,2.2,0,125,99,680,207
+1083,Dough divider,2026-01-06,Knife worn,Divider knife,0.7,3.2,16,15,60,139
+1084,Roll bagger,2026-01-06,Air cylinder leaked,Bagger cylinder,1.3,0,21,19,40,302
+1085,Roll bagger,2026-01-14,Seal bar burned out,Seal bar,1.3,4.8,17,23,60,269
+1086,Case labeler,2026-01-20,Print head worn,Label print head,0.9,0,10,6,0,472
+1087,Cooling conveyor,2026-01-22,Belt splice tore,Belt splice kit,1.0,0,18,16,80,187
+1088,Case labeler,2026-01-22,Print head worn,Label print head,0.9,4.0,10,6,0,472
+1089,Roll mixer,2026-01-28,Drive belt slipped,Mixer drive belt,1.7,0,18,30,220,285
+1090,Cookie wrapper,2026-02-04,Jaw heater failed,Jaw heater,1.5,0,21,20,110,277
+1091,Cookie depositor,2026-02-06,Piston seal worn,Depositor seal kit,1.6,1.7,32,44,150,253
+1092,Cooling conveyor,2026-02-09,Belt splice tore,Belt splice kit,1.4,0,14,15,140,222
+1093,Cookie mixer,2026-02-10,Drive belt slipped,Mixer drive belt,1.6,0,19,32,200,271
+1094,Dough divider,2026-02-12,Knife worn,Divider knife,1.1,0,15,14,100,176
+1095,Roll mixer,2026-02-19,Drive belt slipped,Mixer drive belt,1.2,3.7,13,25,180,233
+1096,Spiral freezer,2026-02-24,Fan bearing failed,Freezer fan bearing,6.5,17.5,153,103,2900,1264
+1097,Cookie wrapper,2026-03-10,Film cutter dull,Wrapper knife,0.9,0,22,14,40,138
+1098,Dough divider,2026-03-11,Knife worn,Divider knife,0.8,0,18,19,60,150
+1099,Proofer,2026-03-11,Humidity valve stuck,Steam valve kit,1.8,0,32,33,370,406
+1100,Roll bagger,2026-03-13,Seal bar burned out,Seal bar,0.8,0,17,20,60,226
+1101,Cookie wrapper,2026-03-17,Film cutter dull,Wrapper knife,0.9,0,21,16,80,138
+1102,Air compressor,2026-03-18,Tripped on high heat,Compressor oil and filter,1.3,4.6,52,20,210,305
+1103,Roll oven,2026-03-20,Conveyor band slipped,,1.7,0,49,21,410,161
+1104,Roll bagger,2026-04-03,Seal bar burned out,Seal bar,1.3,1.8,19,17,70,268
+1105,Cookie depositor,2026-04-03,Piston seal worn,Depositor seal kit,1.1,1.6,27,45,110,202
+1106,Roll mixer,2026-04-06,Drive belt slipped,Mixer drive belt,1.6,0,17,26,230,269
+1107,Steam boiler,2026-04-15,Low water cutoff tripped,Water level probe,1.4,0,65,15,250,284
+1108,Roll bagger,2026-04-17,Seal bar burned out,Seal bar,0.9,1.9,24,20,70,234
+1109,Cookie mixer,2026-04-27,Drive belt slipped,Mixer drive belt,1.5,2.5,16,29,110,267
+1110,Cookie depositor,2026-05-05,Piston seal worn,Depositor seal kit,1.1,3.0,29,41,90,202
+1111,Proofer,2026-05-08,Chain jumped,Proofer chain link,2.2,0,44,23,270,232
+1112,Roll bagger,2026-05-14,Guide belt slipped,Bagger guide belt,1.1,0,22,21,90,191
+1113,Dough divider,2026-05-19,Knife worn,Divider knife,1.1,0,21,16,70,179
+1114,Metal detector 2,2026-05-21,False rejects,,0.6,0,12,12,70,60
+1115,Cookie wrapper,2026-05-26,Jaw heater failed,Jaw heater,1.5,0,24,19,90,275
+1116,Case labeler,2026-06-01,Label sensor dirty,,0.6,0,10,6,0,55
+1117,Roll oven,2026-06-03,Conveyor band slipped,,1.4,0,53,26,410,134
+1118,Roll bagger,2026-06-05,Air cylinder leaked,Bagger cylinder,1.3,0,21,21,40,301
+1119,Cookie wrapper,2026-06-17,Film cutter dull,Wrapper knife,0.9,1.9,24,17,50,145
+1120,Case labeler,2026-06-18,Print head worn,Label print head,0.4,3.4,10,7,0,432
+1121,Steam boiler,2026-06-23,Low water cutoff tripped,Water level probe,1.6,2.1,52,15,320,295
+1122,Dough divider,2026-07-01,Knife worn,Divider knife,1.5,0,15,20,100,211
+1123,Roll bagger,2026-07-08,Air cylinder leaked,Bagger cylinder,1.2,0,24,23,40,286
+1124,Cookie depositor,2026-07-16,Piston seal worn,Depositor seal kit,1.5,0,24,45,110,241
+1125,Roll mixer,2026-07-31,Drive belt slipped,Mixer drive belt,1.4,0,21,24,190,256
+1126,Case labeler,2026-08-14,Print head worn,Label print head,0.6,0,8,5,0,448
+1127,Roll bagger,2026-08-21,Seal bar burned out,Seal bar,1.5,3.1,19,20,40,285
+1128,Roll bagger,2026-08-25,Air cylinder leaked,Bagger cylinder,1.1,0,19,24,30,285
+1129,Dough divider,2026-08-26,Belt off track,,0.7,0,19,20,60,64
+1130,Metal detector 1,2026-08-26,False rejects,,0.8,0,11,10,130,79
+1131,Cooling conveyor,2026-08-28,Belt splice tore,Belt splice kit,1.0,0,16,20,150,184
+1132,Spiral freezer,2026-09-09,Coil iced up,,2.8,0,102,95,710,270
+1133,Cookie wrapper,2026-09-09,Jaw heater failed,Jaw heater,1.7,0,19,13,80,295
+1134,Cookie oven,2026-09-29,Burner would not light,Burner igniter,2.3,3.7,41,20,550,429
+1135,Roll bagger,2026-09-29,Guide belt slipped,Bagger guide belt,1.2,0,23,17,110,200
+1136,Cookie oven,2026-10-06,Burner would not light,Burner igniter,2.4,0,56,25,470,436
+1137,Cooling conveyor,2026-10-13,Bearing seized,Conveyor bearing,1.4,0,16,15,140,204
+1138,Proofer,2026-10-15,Humidity valve stuck,Steam valve kit,1.2,0,45,33,480,345
+1139,Cookie depositor,2026-10-15,Piston seal worn,Depositor seal kit,1.5,0,34,44,110,237
+1140,Roll bagger,2026-10-20,Guide belt slipped,Bagger guide belt,1.3,2.5,23,19,120,210
+1141,Roll bagger,2026-11-09,Guide belt slipped,Bagger guide belt,1.1,0,21,19,140,191
+1142,Case labeler,2026-11-11,Print head worn,Label print head,0.6,0,9,5,0,444
+1143,Roll bagger,2026-11-30,Guide belt slipped,Bagger guide belt,1.4,3.2,19,20,130,219
+1144,Roll oven,2026-12-01,Burner would not light,Burner igniter,1.3,0,62,27,390,336
+1145,Cookie mixer,2026-12-09,Drive belt slipped,Mixer drive belt,1.2,0,16,32,190,235
+1146,Proofer,2026-12-10,Chain jumped,Proofer chain link,1.3,0,49,23,500,146
+1147,Cookie depositor,2026-12-11,Piston seal worn,Depositor seal kit,0.9,2.6,35,47,80,181
+1148,Roll bagger,2026-12-11,Guide belt slipped,Bagger guide belt,1.2,4.1,20,19,120,200
+1149,Cookie depositor,2026-12-14,Nozzle blocked,,0.7,0,35,40,40,68
+1150,Air compressor,2026-12-14,Tripped on high heat,Compressor oil and filter,1.5,2.6,45,16,220,320

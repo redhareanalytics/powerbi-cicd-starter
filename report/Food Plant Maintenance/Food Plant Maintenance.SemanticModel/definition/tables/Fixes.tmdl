@@ -1,0 +1,55 @@
+/// What to do about each failure, from the mechanics.
+table Fixes
+	isHidden
+	lineageTag: 686f6797-a0c2-50df-85b7-f49c8ca10638
+
+	/// Machine.
+	column Machine
+		dataType: string
+		lineageTag: 29b548c8-8983-5407-a67b-637b9f989f80
+		summarizeBy: none
+		sourceColumn: Machine
+
+	/// What failed.
+	column 'What failed'
+		dataType: string
+		lineageTag: bdeab418-572e-507a-8212-17b600fea418
+		summarizeBy: none
+		sourceColumn: What failed
+
+	/// First thing to do.
+	column 'What to do'
+		dataType: string
+		lineageTag: b1f3d448-e1d4-5088-9706-4c101a9c8092
+		summarizeBy: none
+		sourceColumn: What to do
+
+	/// Part to order, if that is the fix.
+	column 'Part to order'
+		dataType: string
+		lineageTag: 3220a37a-5678-5a4e-bfa3-1adfc34611cb
+		summarizeBy: none
+		sourceColumn: Part to order
+
+	/// Upkeep job that prevents it.
+	column 'Upkeep job'
+		dataType: string
+		lineageTag: cd1e2cce-5bee-5a7e-9727-ce13cb8c8a08
+		summarizeBy: none
+		sourceColumn: Upkeep job
+
+	/// Words for the cost of waiting.
+	column 'If it keeps happening'
+		dataType: string
+		lineageTag: d75a9501-4074-5045-96f0-abe229022004
+		summarizeBy: none
+		sourceColumn: If it keeps happening
+
+	partition Fixes = m
+		mode: import
+		source =
+				let
+				    Source = ReadTable("fixes"),
+				    Typed = Table.TransformColumnTypes(Source, {{"Machine", type text}, {"What failed", type text}, {"What to do", type text}, {"Part to order", type text}, {"Upkeep job", type text}, {"If it keeps happening", type text}}, "en-US")
+				in
+				    Typed

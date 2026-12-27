@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Food Plant Maintenance",
+    "description": "Import model on sample maintenance tables for a made-up bakery."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dcb0756b-bcdb-502f-b014-dd625f227204"
+  }
+}

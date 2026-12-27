@@ -1,0 +1,28 @@
+Machine,What failed,What to do,Part to order,Upkeep job,If it keeps happening
+Roll bagger,Guide belt slipped,Realign the guides,,Realign guides,the guide belt keeps slipping
+Roll bagger,Seal bar burned out,Order a seal bar,Seal bar,,the seal bar keeps burning out
+Roll bagger,Air cylinder leaked,Replace the cylinder seals,,,the air cylinder keeps leaking
+Spiral freezer,Fan bearing failed,Order the bearing,Freezer fan bearing,,the fan bearing keeps failing
+Spiral freezer,Coil iced up,Check the defrost valve,,,the coil keeps icing up
+Cookie depositor,Piston seal worn,Replace the seals,,Replace seals,the piston seals keep wearing out
+Cookie depositor,Nozzle blocked,Flush the nozzles,,,the nozzles keep blocking
+Air compressor,Tripped on high heat,Change the oil,,Change oil and filter,the compressor keeps tripping
+Cookie oven,Burner would not light,Order an igniter,Burner igniter,,the burner keeps failing to light
+Roll oven,Burner would not light,Order an igniter,Burner igniter,,the burner keeps failing to light
+Roll oven,Conveyor band slipped,Retension the band,,,the oven band keeps slipping
+Case labeler,Print head worn,Clean the print head,,Clean print head,the print head keeps wearing out
+Case labeler,Label sensor dirty,Clean the sensor,,,the label sensor keeps getting dirty
+Steam boiler,Low water cutoff tripped,Test the water cutoff,,Test water cutoff,the low water cutoff keeps tripping
+Dough divider,Knife worn,Sharpen the knives,,Sharpen knives,the knives keep wearing out
+Dough divider,Belt off track,Fix the belt tracking,,,the belt keeps running off track
+Proofer,Humidity valve stuck,Flush the steam lines,,Flush steam lines,the humidity valve keeps sticking
+Proofer,Chain jumped,Check the chain,,,the chain keeps jumping
+Cookie wrapper,Film cutter dull,Change the knife,,Change knife,the film cutter keeps going dull
+Cookie wrapper,Jaw heater failed,Test the jaw heater,,,the jaw heater keeps failing
+Cooling conveyor,Bearing seized,Grease the bearings,,Grease bearings,the bearings keep seizing
+Cooling conveyor,Belt splice tore,Redo the belt splice,,,the belt splice keeps tearing
+Roll mixer,Drive belt slipped,Check the belts,,Check belts,the drive belt keeps slipping
+Roll mixer,Bowl seal leaked,Replace the bowl seal,,,the bowl seal keeps leaking
+Cookie mixer,Drive belt slipped,Check the belts,,Check belts,the drive belt keeps slipping
+Metal detector 1,False rejects,Recalibrate it,,,the false rejects keep coming
+Metal detector 2,False rejects,Recalibrate it,,,the false rejects keep coming

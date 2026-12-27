@@ -1,0 +1,1242 @@
+/// Measures for the food plant maintenance report.
+table _Measures
+	lineageTag: 7693eba8-fcc4-549f-a007-8ffe96d02a22
+
+	/// Running time lost while machines waited and were fixed, any period.
+	measure 'Running Cost Any' =
+			SUMX (
+			    Machines,
+			    [Machine Hour Cost] * CALCULATE ( SUM ( Breakdowns[Hours to fix] ) + SUM ( Breakdowns[Hours waiting on a part] ) )
+			)
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Any period
+		lineageTag: f720545f-b382-5e2a-aadc-55875cf3525e
+
+	/// Restart hours, any period: the log's minutes, moved up or down by the slider.
+	measure 'Restart Hours Any' =
+			VAR __Logged = CALCULATE ( AVERAGE ( Breakdowns[Restart minutes] ), REMOVEFILTERS (), Breakdowns[Period] = "Last 12 months" )
+			RETURN
+			    DIVIDE ( SUM ( Breakdowns[Restart minutes] ), 60 ) * DIVIDE ( [Restart Average], __Logged )
+		isHidden
+		formatString: "#,##0.0"
+		displayFolder: Any period
+		lineageTag: e984cb38-2e5a-5224-ae4a-c3e38fb89940
+
+	/// Restart hours at the cost of a line hour, any period.
+	measure 'Restart Cost Any' = SUMX ( Machines, [Machine Hour Cost] * [Restart Hours Any] )
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Any period
+		lineageTag: 9d264502-d57c-56f8-b3c4-53da55fde888
+
+	/// Cleanup hours, any period: the log's minutes, moved up or down by the slider.
+	measure 'Cleanup Hours Any' =
+			VAR __Logged = CALCULATE ( AVERAGE ( Breakdowns[Cleanup minutes] ), REMOVEFILTERS (), Breakdowns[Period] = "Last 12 months" )
+			RETURN
+			    DIVIDE ( SUM ( Breakdowns[Cleanup minutes] ), 60 ) * DIVIDE ( [Cleanup Average], __Logged )
+		isHidden
+		formatString: "#,##0.0"
+		displayFolder: Any period
+		lineageTag: f18e072a-bb02-5c4c-b7e6-8731487d620f
+
+	/// Cleanup hours at the cost of a line hour, any period.
+	measure 'Cleanup Cost Any' = SUMX ( Machines, [Machine Hour Cost] * [Cleanup Hours Any] )
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Any period
+		lineageTag: 16a3b2a1-c785-5a0a-bb27-30909cd9c009
+
+	/// Mechanics, parts and product thrown out, any period.
+	measure 'Repair and Waste Any' = SUM ( Breakdowns[Repair cost] ) + SUM ( Breakdowns[Waste cost] )
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Any period
+		lineageTag: 05b57d43-9e08-53f9-83ea-6ba6d19018ba
+
+	/// All four parts of the cost, any period.
+	measure 'Cost Any' = [Running Cost Any] + [Restart Cost Any] + [Cleanup Cost Any] + [Repair and Waste Any]
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Any period
+		lineageTag: ed15f705-e217-5556-bd14-3de79ff71c54
+
+	/// One part of the cost, or all of it when no part is picked, any period.
+	measure 'Cost Part Any' =
+			SWITCH (
+			    SELECTEDVALUE ( CostParts[Part no] ),
+			    1, [Running Cost Any],
+			    2, [Restart Cost Any],
+			    3, [Cleanup Cost Any],
+			    4, [Repair and Waste Any],
+			    [Cost Any]
+			)
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Any period
+		lineageTag: d769721f-1e29-5670-8959-5b6344f33217
+
+	/// Rank of the machine by what its breakdowns cost.
+	measure 'Cost Rank' = IF ( HASONEVALUE ( Machines[Machine] ) && [Breakdown Cost] > 0, RANKX ( ALLSELECTED ( Machines[Machine] ), [Breakdown Cost], , DESC ) )
+		isHidden
+		formatString: 0
+		displayFolder: Attention
+		lineageTag: d04869e4-b817-50b3-92ac-196e85e0ab84
+
+	/// Days a food safety check is past due, when it is more than 5.
+	measure 'Food Safety Days Late' =
+			VAR __Late = MAX ( Machines[Food safety days late] )
+			RETURN
+			    IF ( __Late > 5, __Late )
+		isHidden
+		formatString: 0
+		displayFolder: Attention
+		lineageTag: 51c6678c-8537-590d-87fe-546dabd62f91
+
+	/// Order on the summary list: the four costliest machines, then any late food safety check.
+	measure 'Attention Order' =
+			IF (
+			    HASONEVALUE ( Machines[Machine] ),
+			    VAR __Rank = [Cost Rank]
+			    RETURN
+			        SWITCH ( TRUE (), NOT ISBLANK ( __Rank ) && __Rank <= 4, __Rank, [Food Safety Days Late] > 0, 5 )
+			)
+		isHidden
+		formatString: 0
+		displayFolder: Attention
+		lineageTag: 0484f623-867c-5d50-9f98-50b45b0fd222
+
+	/// Report text: the cost, or Food safety.
+	measure 'Attention Cost' = SWITCH ( TRUE (), [Attention Order] = 5, "Food safety", [Attention Order] > 0, FORMAT ( [Breakdown Cost], "$#,##0" ) )
+		isHidden
+		displayFolder: Attention
+		lineageTag: 9a5299e7-99c4-5a71-9018-563d88ebcd15
+
+	/// Report text: what cost the most, or what is late.
+	measure 'Attention What' =
+			SWITCH (
+			    TRUE (),
+			    [Attention Order] = 5, "Calibration " & [Food Safety Days Late] & IF ( [Food Safety Days Late] = 1, " day", " days" ) & " late",
+			    [Attention Order] > 0, [Worst Failure Text] & IF ( [Reading Is High] = 1 && MAX ( Machines[Same failure in 90 days] ) < 3, ", and " & LOWER ( SELECTEDVALUE ( Machines[Reading] ) ) & " is high" )
+			)
+		isHidden
+		displayFolder: Attention
+		lineageTag: 086f62fe-d1b1-5a90-834b-e55a30b32034
+
+	/// Report text: what to do.
+	measure 'Attention Do' = SWITCH ( TRUE (), [Attention Order] = 5, "Calibrate it before Monday's first run", [Attention Order] > 0, [What To Do] )
+		isHidden
+		displayFolder: Attention
+		lineageTag: 174ac748-dcd1-5c8c-b21e-711b0f3ca813
+
+	/// Report formatting helper: red for food safety.
+	measure 'Attention Cost Color' = IF ( [Attention Order] = 5, "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: Attention
+		lineageTag: f3d5095c-f007-5c3e-b715-50626df6d58d
+
+	/// Report formatting helper: hides the number beside food safety.
+	measure 'Attention Order Color' = SWITCH ( [Attention Order], 5, "#ffffff", 1, "#1f1712", "#1f1712" )
+		isHidden
+		displayFolder: Attention
+		lineageTag: e1c011a7-50f4-543d-80a4-f9c0e7fb464e
+
+	/// Report formatting helper: light red behind the first row.
+	measure 'Attention Row Color' = IF ( [Attention Order] = 1, "#f6e4df", "#ffffff" )
+		isHidden
+		displayFolder: Attention
+		lineageTag: ee2450b4-4291-5e30-a7d8-c7a38d682cdf
+
+	/// Breakdowns in the last 12 months.
+	measure 'Breakdown Count' = CALCULATE ( COUNTROWS ( Breakdowns ), Breakdowns[Period] = "Last 12 months" )
+		formatString: "#,##0"
+		displayFolder: Breakdowns
+		lineageTag: 891c35de-3d1e-5584-ad08-8883ddfd0c51
+
+	/// Breakdowns the year before.
+	measure 'Breakdown Count Year Before' = CALCULATE ( COUNTROWS ( Breakdowns ), Breakdowns[Period] = "Year before" )
+		formatString: "#,##0"
+		displayFolder: Breakdowns
+		lineageTag: bb5b82ee-1949-5a80-80bb-61dcab8797a5
+
+	/// Hours machines waited for a part in the last 12 months.
+	measure 'Hours Waiting' = CALCULATE ( SUM ( Breakdowns[Hours waiting on a part] ), Breakdowns[Period] = "Last 12 months" )
+		formatString: "#,##0.0"
+		displayFolder: Breakdowns
+		lineageTag: 95f07122-aa44-5380-bf9a-dbc3e424f684
+
+	/// Hours spent fixing in the last 12 months.
+	measure 'Hours Fixing' = CALCULATE ( SUM ( Breakdowns[Hours to fix] ), Breakdowns[Period] = "Last 12 months" )
+		formatString: "#,##0.0"
+		displayFolder: Breakdowns
+		lineageTag: 3aabd52e-2dd6-556e-ac10-ca26cde4da34
+
+	/// Hours machines were down, waiting and fixing, in the last 12 months.
+	measure 'Hours Stopped' = [Hours Waiting] + [Hours Fixing]
+		formatString: "#,##0.0"
+		displayFolder: Breakdowns
+		lineageTag: 5bfb0254-10d1-51a4-9a0b-fe026a8dd8a5
+
+	/// Hours of restart and cleanup in the last 12 months.
+	measure 'Restart and Cleanup Hours' = CALCULATE ( [Restart Hours Any], Breakdowns[Period] = "Last 12 months" ) + CALCULATE ( [Cleanup Hours Any], Breakdowns[Period] = "Last 12 months" )
+		formatString: "#,##0.0"
+		displayFolder: Breakdowns
+		lineageTag: db484db8-ef6f-5dd2-a035-4375985a97ed
+
+	/// Hours lost to waiting, fixing, restart and cleanup in the last 12 months.
+	measure 'Line Hours Lost' = [Hours Stopped] + [Restart and Cleanup Hours]
+		formatString: "#,##0"
+		displayFolder: Breakdowns
+		lineageTag: 17c6f3c3-5c29-5070-ad99-e4e7ca45b8ab
+
+	/// Times a failure came back in the last 12 months, for failures that came back.
+	measure 'Times' =
+			VAR __Times = [Breakdown Count]
+			RETURN
+			    IF ( __Times > 1, __Times )
+		formatString: "#,##0"
+		displayFolder: Breakdowns
+		lineageTag: f8463868-6959-577a-8cad-3995e751ae21
+
+	/// What an hour costs when this machine stands still: one line's hour, or both when it stops both.
+	measure 'Machine Hour Cost' =
+			VAR __Rolls = [Roll Line Hour]
+			VAR __Cookies = [Cookie Line Hour]
+			RETURN
+			    SWITCH (
+			        SELECTEDVALUE ( Machines[Line] ),
+			        "Rolls", __Rolls,
+			        "Cookies", __Cookies,
+			        "Both lines", IF ( SELECTEDVALUE ( Machines[Lines it stops] ) = 2, __Rolls + __Cookies, DIVIDE ( __Rolls + __Cookies, 2 ) )
+			    )
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: eb7302b7-cce0-5d18-9fd5-fe4e11a8a0dc
+
+	/// What breakdowns cost in the last 12 months: running time, restart, cleanup, repair and waste.
+	measure 'Breakdown Cost' = CALCULATE ( [Cost Any], Breakdowns[Period] = "Last 12 months" )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 3daa9c2b-701e-5fc5-9df0-66257a907197
+
+	/// One part of the 12-month cost, for stacked bars.
+	measure 'Cost Part' = CALCULATE ( [Cost Part Any], Breakdowns[Period] = "Last 12 months" )
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: f9dd76a6-1e1e-5e44-b43c-acae11150c2c
+
+	/// What breakdowns cost the year before.
+	measure 'Breakdown Cost Year Before' = CALCULATE ( [Cost Any], Breakdowns[Period] = "Year before" )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: ea4bd4da-e6c3-55d0-822f-7a4c5cb8332d
+
+	/// What restart and cleanup cost in the last 12 months.
+	measure 'Restart and Cleanup Cost' = CALCULATE ( [Restart Cost Any], Breakdowns[Period] = "Last 12 months" ) + CALCULATE ( [Cleanup Cost Any], Breakdowns[Period] = "Last 12 months" )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 44d21462-69cd-51de-818d-c50d11d3e9ef
+
+	/// Restart and cleanup as a share of the cost.
+	measure 'Restart and Cleanup %' = DIVIDE ( [Restart and Cleanup Cost], [Breakdown Cost] )
+		formatString: "0%"
+		displayFolder: Cost
+		lineageTag: 33c4e855-97ca-5e9c-bc20-bb7eabea31b7
+
+	/// Running time lost waiting for parts in the last 12 months.
+	measure 'Waiting on Parts Cost' = SUMX ( Machines, [Machine Hour Cost] * [Hours Waiting] )
+		formatString: "$#,##0"
+		displayFolder: Cost
+		lineageTag: 14c87d82-30b2-524b-9d50-44f26bfe79b8
+
+	/// Report formatting helper: ink for the two costliest.
+	measure 'Cost Rank Color' = IF ( [Cost Rank] <= 2, "#b92b27", "#d3c7ba" )
+		isHidden
+		displayFolder: Cost
+		lineageTag: 0f3be8a5-595d-5cdf-989a-8d33e765ce0e
+
+	/// Breakdowns in the last 90 days.
+	measure 'Breakdowns in 90 Days' =
+			VAR __From = [Last Day] - 90
+			RETURN
+			    CALCULATE ( COUNTROWS ( Breakdowns ), KEEPFILTERS ( Breakdowns[Date] >= __From ) )
+		formatString: "#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: d8491b23-bfe3-56f4-9f06-33346a177b5a
+
+	/// What breakdowns cost in the last 90 days.
+	measure 'Cost Last 90 Days' =
+			VAR __From = [Last Day] - 90
+			RETURN
+			    CALCULATE ( [Cost Any], KEEPFILTERS ( Breakdowns[Date] >= __From ) )
+		formatString: "$#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: 616e85a2-2e4d-5be7-a395-ec2ab7cee21d
+
+	/// One part of the last 90 days' cost.
+	measure 'Cost Part Last 90 Days' =
+			VAR __From = [Last Day] - 90
+			RETURN
+			    CALCULATE ( [Cost Part Any], KEEPFILTERS ( Breakdowns[Date] >= __From ) )
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: 9ef06e4e-2c1d-53c7-ba55-688ff40fd7f6
+
+	/// What failures that came back cost over the next 90 days, if they keep the pace of the last 90.
+	measure 'Next 90 Days' =
+			SUMX (
+			    FILTER (
+			        ADDCOLUMNS ( SUMMARIZE ( Breakdowns, Breakdowns[Machine], Breakdowns[What failed] ), "@Times", [Breakdowns in 90 Days], "@Cost", [Cost Last 90 Days] ),
+			        [@Times] >= 2
+			    ),
+			    [@Cost]
+			)
+		formatString: "$#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: e59b2df2-14c6-5919-8137-e392a2d860a6
+
+	/// What failures that came back cost over the next 30 days, if they keep the pace of the last 90.
+	measure 'Next 30 Days' = DIVIDE ( [Next 90 Days], 3 )
+		formatString: "$#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: da88ef15-d6da-5e07-a71f-94c32257cbba
+
+	/// Report helper: the same figure again, for the bars.
+	measure 'Next 90 Days Bar' = [Next 90 Days]
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: 7535a19b-86d5-5507-b235-16d13ec7ec0b
+
+	/// Machine of the failure that costs the most to leave alone.
+	measure 'Top Repeat Machine' =
+			VAR __Rows =
+			    FILTER (
+			        ADDCOLUMNS ( SUMMARIZE ( Breakdowns, Breakdowns[Machine], Breakdowns[What failed] ), "@Times", [Breakdowns in 90 Days], "@Cost", [Cost Last 90 Days] ),
+			        [@Times] >= 2
+			    )
+			RETURN
+			    MAXX ( TOPN ( 1, __Rows, [@Cost], DESC, Breakdowns[Machine], ASC ), Breakdowns[Machine] )
+		isHidden
+		displayFolder: Cost of waiting
+		lineageTag: ea530f20-8caa-50f7-9a33-d5dee1efeefa
+
+	/// The failure that costs the most to leave alone.
+	measure 'Top Repeat Failure' =
+			VAR __Rows =
+			    FILTER (
+			        ADDCOLUMNS ( SUMMARIZE ( Breakdowns, Breakdowns[Machine], Breakdowns[What failed] ), "@Times", [Breakdowns in 90 Days], "@Cost", [Cost Last 90 Days] ),
+			        [@Times] >= 2
+			    )
+			RETURN
+			    MAXX ( TOPN ( 1, __Rows, [@Cost], DESC, Breakdowns[Machine], ASC ), Breakdowns[What failed] )
+		isHidden
+		displayFolder: Cost of waiting
+		lineageTag: 9145e539-fb10-5228-adc3-ba517e3afad2
+
+	/// What that failure costs over the next 90 days.
+	measure 'Top Repeat 90 Days' =
+			VAR __Machine = [Top Repeat Machine]
+			VAR __Failure = [Top Repeat Failure]
+			RETURN
+			    CALCULATE ( [Cost Last 90 Days], Breakdowns[Machine] = __Machine, Breakdowns[What failed] = __Failure )
+		formatString: "$#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: 1fa70266-87e6-5392-85c7-3baa1c618045
+
+	/// What that failure costs over the next 30 days.
+	measure 'Top Repeat 30 Days' = DIVIDE ( [Top Repeat 90 Days], 3 )
+		formatString: "$#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: 9cb1f2c5-04e8-5f60-92a3-63cac19316cc
+
+	/// Where that money goes, by part of the cost.
+	measure 'Top Repeat Part' =
+			VAR __Machine = [Top Repeat Machine]
+			VAR __Failure = [Top Repeat Failure]
+			RETURN
+			    CALCULATE ( [Cost Part Last 90 Days], Breakdowns[Machine] = __Machine, Breakdowns[What failed] = __Failure )
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: de7d796f-62fb-53e3-a1d6-3ba29598e7df
+
+	/// Times that failure came back in the last 90 days.
+	measure 'Top Repeat Times' =
+			VAR __Machine = [Top Repeat Machine]
+			VAR __Failure = [Top Repeat Failure]
+			RETURN
+			    CALCULATE ( [Breakdowns in 90 Days], Breakdowns[Machine] = __Machine, Breakdowns[What failed] = __Failure )
+		formatString: "#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: 131e33b6-29c9-557a-b4b7-0ca2a43b0eb0
+
+	/// Report formatting helper: red for the costliest.
+	measure 'Next 90 Days Color' = IF ( [Next 90 Days] >= [Top Repeat 90 Days Overall] - 0.5, "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: Cost of waiting
+		lineageTag: 1c229d2e-f1ae-5fb9-adfa-c88d21509eb1
+
+	/// Cost of the costliest failure that came back, for the picked line.
+	measure 'Top Repeat 90 Days Overall' = CALCULATE ( [Top Repeat 90 Days], ALLSELECTED () )
+		isHidden
+		formatString: "$#,##0"
+		displayFolder: Cost of waiting
+		lineageTag: faea9a4d-9fbb-504f-9472-7b2988b97b45
+
+	/// Last round in the data. The report counts from it, not from today, because the data is a sample.
+	measure 'Last Day' = CALCULATE ( MAX ( Readings[Week] ), REMOVEFILTERS () )
+		formatString: "mmm d, yyyy"
+		displayFolder: Dates
+		lineageTag: 192e0862-5691-5fc9-8395-c62861693ae3
+
+	/// Report text above the page title.
+	measure 'Eyebrow' = "Larkin Mill Bakery  ·  as of " & FORMAT ( [Last Day], "mmm d, yyyy" )
+		isHidden
+		displayFolder: Dates
+		lineageTag: a907ed43-5769-5116-a6e7-9459d0814f1f
+
+	/// Machines.
+	measure 'Machine Count' = COUNTROWS ( Machines )
+		formatString: "#,##0"
+		displayFolder: Health
+		lineageTag: e0a45df7-2f79-5a4c-bf1f-bd2ad4b2322a
+
+	/// Machines in good health.
+	measure 'Healthy Machines' = COALESCE ( CALCULATE ( COUNTROWS ( Machines ), KEEPFILTERS ( Machines[Health] = "Good" ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Health
+		lineageTag: c6d95715-5b8c-5a81-8cf7-b21b7ea3234d
+
+	/// Machines to watch.
+	measure 'Machines to Watch' = COALESCE ( CALCULATE ( COUNTROWS ( Machines ), KEEPFILTERS ( Machines[Health] = "Watch" ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Health
+		lineageTag: 25b11239-ae47-525e-9ddc-ac4d61c1a2ed
+
+	/// Machines that need action now.
+	measure 'Machines That Need Action' = COALESCE ( CALCULATE ( COUNTROWS ( Machines ), KEEPFILTERS ( Machines[Health] = "Act now" ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Health
+		lineageTag: e7b37aea-eaec-519a-88b2-94cdd2ba525c
+
+	/// Report text on the health map: the machine and its health.
+	measure 'Health Tile' = IF ( HASONEVALUE ( Machines[Machine] ), SELECTEDVALUE ( Machines[Machine] ) & UNICHAR ( 10 ) & SELECTEDVALUE ( Machines[Health] ) )
+		isHidden
+		displayFolder: Health
+		lineageTag: b72fa7bf-ad0d-5a69-964d-b7f43bbdaa99
+
+	/// Report formatting helper: color behind a machine's health.
+	measure 'Health Fill' = SWITCH ( SELECTEDVALUE ( Machines[Health] ), "Act now", "#b92b27", "Watch", "#d3c7ba", "Good", "#f5f1e9", "#ffffff" )
+		isHidden
+		displayFolder: Health
+		lineageTag: 16c5b1f0-c1ae-5a94-a1bc-b866a413690f
+
+	/// Report formatting helper: color of the words on a machine's health.
+	measure 'Health Ink' = SWITCH ( SELECTEDVALUE ( Machines[Health] ), "Act now", "#ffffff", "Watch", "#1f1712", "#5a4b3e" )
+		isHidden
+		displayFolder: Health
+		lineageTag: 7fe80497-61ce-5d40-a2af-104392570482
+
+	/// Report text: how much it matters, as dots.
+	measure 'Matters Dots' =
+			VAR __Dots = MAX ( Machines[Matters] )
+			RETURN
+			    IF ( HASONEVALUE ( Machines[Machine] ), REPT ( UNICHAR ( 9679 ), __Dots ) & REPT ( UNICHAR ( 9675 ), 5 - __Dots ) )
+		isHidden
+		displayFolder: Health
+		lineageTag: feab006e-a1d6-57c2-9cc6-16aef51b25b5
+
+	/// Report text: the machine in context.
+	measure 'Machine Title' = SELECTEDVALUE ( Machines[Machine], "Pick a machine" )
+		isHidden
+		displayFolder: One machine
+		lineageTag: 920eba5f-ab64-55f5-9b47-3c31787a1057
+
+	/// Report text: its line and how much it matters.
+	measure 'Machine Eyebrow' = SWITCH ( SELECTEDVALUE ( Machines[Line] ), "Rolls", "Roll line", "Cookies", "Cookie line", "Both lines" ) & "  ·  matters " & SELECTEDVALUE ( Machines[Matters] ) & " of 5  ·  " & LOWER ( SELECTEDVALUE ( Machines[Health] ) )
+		isHidden
+		displayFolder: One machine
+		lineageTag: 2d2f70d4-e7fa-5896-af9a-6e189fbd757d
+
+	/// Report text: first part of the headline.
+	measure 'Machine Start' = "Its breakdowns cost"
+		isHidden
+		displayFolder: One machine
+		lineageTag: 6c3bfbd4-4a9e-5266-82cd-91c95262a480
+
+	/// Report text: the amount.
+	measure 'Machine Amount' = FORMAT ( COALESCE ( [Breakdown Cost], 0 ), "$#,##0" )
+		isHidden
+		displayFolder: One machine
+		lineageTag: 4808f958-ace0-51bc-b146-99be09ba0cab
+
+	/// Report text under the breakdowns card.
+	measure 'Machine Count Note' = "restart and cleanup " & FORMAT ( COALESCE ( [Restart and Cleanup Cost], 0 ), "$#,##0" )
+		isHidden
+		displayFolder: One machine
+		lineageTag: 9a83b25d-3984-54b9-abe0-81e1a5cc5d6d
+
+	/// Report text: when its next upkeep is due.
+	measure 'Next Upkeep' =
+			VAR __Job = TOPN ( 1, FILTER ( Jobs, Jobs[Kind] = "Upkeep" ), Jobs[Due], ASC, Jobs[Job no], ASC )
+			VAR __Due = MAXX ( __Job, Jobs[Due] )
+			VAR __Late = INT ( [Last Day] - __Due )
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( __Due ), "None due", __Late > 0, __Late & IF ( __Late = 1, " day", " days" ) & " late", FORMAT ( __Due, "mmm d" ) )
+		isHidden
+		displayFolder: One machine
+		lineageTag: eb4ccbd3-41ed-5e98-b193-6b2ff9cd00e8
+
+	/// Report text: what that upkeep is.
+	measure 'Next Upkeep Note' =
+			VAR __Job = TOPN ( 1, FILTER ( Jobs, Jobs[Kind] = "Upkeep" ), Jobs[Due], ASC, Jobs[Job no], ASC )
+			RETURN
+			    MAXX ( __Job, Jobs[Job] )
+		isHidden
+		displayFolder: One machine
+		lineageTag: ccf392a3-3fb3-5805-b3a7-c6c7396cc9e6
+
+	/// Report formatting helper: red when it is late.
+	measure 'Next Upkeep Color' =
+			VAR __Job = TOPN ( 1, FILTER ( Jobs, Jobs[Kind] = "Upkeep" ), Jobs[Due], ASC, Jobs[Job no], ASC )
+			RETURN
+			    IF ( MAXX ( __Job, Jobs[Due] ) < [Last Day], "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: One machine
+		lineageTag: 4986320f-94db-56c9-9398-7a95daf852d9
+
+	/// Report text: whether its critical parts are there.
+	measure 'Machine Parts' = SWITCH ( TRUE (), ISEMPTY ( PartUse ), "None kept", MAX ( Machines[Critical parts missing] ) > 0, MAX ( Machines[Critical parts missing] ) & " missing", "In stock" )
+		isHidden
+		displayFolder: One machine
+		lineageTag: a41fbaff-037c-5de2-ac9c-4fe7f5f5466f
+
+	/// Report text under the parts card.
+	measure 'Machine Parts Note' =
+			VAR __Kinds = COUNTROWS ( PartUse )
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( __Kinds ), "serviced by the maker",
+			        MAX ( Machines[Critical parts missing] ) > 0, MAXX ( FILTER ( Parts, Parts[Critical] && Parts[On the shelf] = 0 && NOT ISEMPTY ( RELATEDTABLE ( PartUse ) ) ), Parts[Part] ),
+			        __Kinds & IF ( __Kinds = 1, " kind kept", " kinds kept" )
+			    )
+		isHidden
+		displayFolder: One machine
+		lineageTag: cd4ae0b0-1974-5abe-b22a-0daacf3586f4
+
+	/// Report formatting helper: red when a critical part is missing.
+	measure 'Machine Parts Color' = IF ( MAX ( Machines[Critical parts missing] ) > 0, "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: One machine
+		lineageTag: f78d1ea4-73f8-5b6c-9cd2-1b6f84c18961
+
+	/// Report text: its latest reading.
+	measure 'Reading Now' =
+			VAR __Unit = SELECTEDVALUE ( Machines[Unit] )
+			VAR __After = IF ( ISBLANK ( __Unit ), "", IF ( __Unit IN { "%", UNICHAR ( 176 ) & "F" }, __Unit, " " & __Unit ) )
+			VAR __Now = MAX ( Machines[Latest reading] )
+			RETURN
+			    FORMAT ( __Now, IF ( __Now >= 30, "0", "0.0" ) ) & __After
+		isHidden
+		displayFolder: One machine
+		lineageTag: 93322b37-ee1e-56c7-835f-b9811a5570ad
+
+	/// Report text: what is read.
+	measure 'Reading Name' = SELECTEDVALUE ( Machines[Reading] )
+		isHidden
+		displayFolder: One machine
+		lineageTag: b397d7b5-d306-596f-b5c8-6c5c35a0a948
+
+	/// Report text: title of the readings chart.
+	measure 'Reading Title' = SELECTEDVALUE ( Machines[Reading] ) & ", last 26 weeks"
+		isHidden
+		displayFolder: One machine
+		lineageTag: ac3901ba-6600-5c0b-ba1a-cc3f8061d06f
+
+	/// Report text: its limit.
+	measure 'Reading Note' =
+			VAR __Unit = SELECTEDVALUE ( Machines[Unit] )
+			VAR __After = IF ( ISBLANK ( __Unit ), "", IF ( __Unit IN { "%", UNICHAR ( 176 ) & "F" }, __Unit, " " & __Unit ) )
+			VAR __Limit = MAX ( Machines[Limit] )
+			RETURN
+			    IF ( ISBLANK ( __Limit ), "every test caught", "limit " & __Limit & __After )
+		isHidden
+		displayFolder: One machine
+		lineageTag: 1a7685a5-42a1-5210-938b-fb3e5697307c
+
+	/// Report formatting helper: red when the reading is past its limit.
+	measure 'Reading Color' = IF ( [Reading Is High] = 1, "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: One machine
+		lineageTag: 4b2c5ed0-2670-52fb-856b-a1631ed89817
+
+	/// Weekly reading.
+	measure 'Reading Value' = AVERAGE ( Readings[Value] )
+		formatString: "#,##0.0"
+		displayFolder: One machine
+		lineageTag: b69682bd-141b-50e1-93dd-7b51c05571d4
+
+	/// The limit, for the chart.
+	measure 'Reading Limit' = IF ( NOT ISEMPTY ( Readings ), MAX ( Machines[Limit] ) )
+		isHidden
+		formatString: "#,##0"
+		displayFolder: One machine
+		lineageTag: 74266219-1dbb-5b3c-a156-6c3b285d1477
+
+	/// Report text: says when nobody has a work order for it.
+	measure 'No Order Warning' = IF ( [Machines Without an Order] = 1 && HASONEVALUE ( Machines[Machine] ), "No work order is open for this." )
+		isHidden
+		displayFolder: One machine
+		lineageTag: 55ff8bc9-cec2-5420-aed4-e9f19386acb6
+
+	/// Parts that stop a line when they are missing.
+	measure 'Critical Parts' = COALESCE ( COUNTROWS ( FILTER ( Parts, Parts[Critical] && NOT ISEMPTY ( RELATEDTABLE ( PartUse ) ) ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Parts
+		lineageTag: deff6213-7908-5743-96b4-d3a19c0555e4
+
+	/// Critical parts with none on the shelf.
+	measure 'Critical Parts Missing' = COALESCE ( COUNTROWS ( FILTER ( Parts, Parts[Critical] && Parts[On the shelf] = 0 && NOT ISEMPTY ( RELATEDTABLE ( PartUse ) ) ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Parts
+		lineageTag: 29cad433-595f-541d-bbdf-b5adfd916a13
+
+	/// What it takes to bring the missing critical parts back up.
+	measure 'Restock Cost' = SUMX ( FILTER ( Parts, Parts[Critical] && Parts[On the shelf] = 0 && NOT ISEMPTY ( RELATEDTABLE ( PartUse ) ) ), ( Parts[Keep] - Parts[On the shelf] ) * Parts[Price] )
+		formatString: "$#,##0"
+		displayFolder: Parts
+		lineageTag: 19fa9654-d158-5331-bd9a-de4973fc933e
+
+	/// What it takes to bring a part back up to what you keep.
+	measure 'Order Cost' = SUMX ( FILTER ( Parts, Parts[On the shelf] < Parts[Keep] && NOT ISEMPTY ( RELATEDTABLE ( PartUse ) ) ), ( Parts[Keep] - Parts[On the shelf] ) * Parts[Price] )
+		formatString: "$#,##0"
+		displayFolder: Parts
+		lineageTag: f6995e9d-d61c-5693-842e-1fb414ed2532
+
+	/// Report text: the machines that take the part.
+	measure 'Part Stops' = CONCATENATEX ( VALUES ( PartUse[Machine] ), PartUse[Machine], ", ", PartUse[Machine], ASC )
+		isHidden
+		displayFolder: Parts
+		lineageTag: d2afa299-275b-5cba-8537-f9a780e14acd
+
+	/// Report formatting helper: red when there are fewer than you keep.
+	measure 'Shelf Color' = IF ( MAX ( Parts[On the shelf] ) < MAX ( Parts[Keep] ), "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: Parts
+		lineageTag: 6221467e-8a57-52c1-8a3f-219eeac66ed7
+
+	/// Report formatting helper: light red behind a missing critical part.
+	measure 'Part Row Color' = IF ( MAX ( Parts[On the shelf] ) = 0, "#f6e4df", "#ffffff" )
+		isHidden
+		displayFolder: Parts
+		lineageTag: 435977c4-62bb-5c9a-bc95-f8bdd35f5d82
+
+	/// What the parts on the shelf cost.
+	measure 'Shelf Value' = SUMX ( Parts, Parts[On the shelf] * Parts[Price] )
+		formatString: "$#,##0"
+		displayFolder: Parts
+		lineageTag: 16899af1-25ff-5dbe-8578-e6ab408d888f
+
+	/// What the parts nobody has used in 2 years cost.
+	measure 'Idle Value' = SUMX ( FILTER ( Parts, NOT ISBLANK ( Parts[Why it sits] ) ), Parts[On the shelf] * Parts[Price] )
+		formatString: "$#,##0"
+		displayFolder: Parts
+		lineageTag: 7e862a29-6c84-5ef6-b849-f6854902f711
+
+	/// Kinds of part on the list.
+	measure 'Part Kinds' = COUNTROWS ( Parts )
+		formatString: "#,##0"
+		displayFolder: Parts
+		lineageTag: 8b1d851d-da73-5893-9705-d69fbea21dd8
+
+	/// Times the part went into a repair in the last 12 months.
+	measure 'Times Used' = IF ( NOT ISBLANK ( MAX ( Parts[Part] ) ), [Breakdown Count] )
+		formatString: "#,##0"
+		displayFolder: Parts
+		lineageTag: b1117d4c-a7cc-5084-a97f-e953d9839d8f
+
+	/// Rank of the part by times used.
+	measure 'Use Rank' = IF ( HASONEVALUE ( Parts[Part] ) && [Times Used] > 0, RANKX ( ALLSELECTED ( Parts[Part] ), [Times Used], , DESC ) )
+		isHidden
+		formatString: 0
+		displayFolder: Parts
+		lineageTag: b23ad16b-3799-5808-aa80-f5a7783d17bd
+
+	/// Report formatting helper: red when none are on the shelf.
+	measure 'Use Color' = IF ( MAX ( Parts[On the shelf] ) = 0, "#b92b27", "#d3c7ba" )
+		isHidden
+		displayFolder: Parts
+		lineageTag: 05a34fd6-96d6-5c43-bdc8-716699611f11
+
+	/// Rank of the breakdown by hours waiting on a part.
+	measure 'Wait Rank' = IF ( [Hours Waiting] > 0, RANKX ( ALLSELECTED ( Breakdowns[Label] ), [Hours Waiting], , DESC ) )
+		isHidden
+		formatString: 0
+		displayFolder: Parts
+		lineageTag: a61945fb-ad9e-5177-bc64-3a318f685f08
+
+	/// What an hour of the roll line costs when it stands still. 350 until the slider moves.
+	measure 'Roll Line Hour' = SELECTEDVALUE ( RollHour[Roll line hour], 350 )
+		formatString: "$#,##0"
+		displayFolder: Settings
+		lineageTag: 8833a2ea-b6f5-5830-885d-4bda0c1ccbde
+
+	/// What an hour of the cookie line costs when it stands still. 350 until the slider moves.
+	measure 'Cookie Line Hour' = SELECTEDVALUE ( CookieHour[Cookie line hour], 350 )
+		formatString: "$#,##0"
+		displayFolder: Settings
+		lineageTag: 2137fd54-7473-58d2-bce1-3ece31e1b795
+
+	/// Average minutes from a fix to full speed. 30 until the slider moves.
+	measure 'Restart Average' = SELECTEDVALUE ( RestartTime[Restart minutes], 30 )
+		formatString: "#,##0"
+		displayFolder: Settings
+		lineageTag: a324b684-c77b-5cf3-a762-787b96db4675
+
+	/// Average minutes of cleanup after a breakdown. 25 until the slider moves.
+	measure 'Cleanup Average' = SELECTEDVALUE ( CleanupTime[Cleanup minutes], 25 )
+		formatString: "#,##0"
+		displayFolder: Settings
+		lineageTag: 4211c16b-ec7a-50a5-a8fa-39cf30ca4399
+
+	/// Report text: what a line hour costs.
+	measure 'Line Hour Text' =
+			VAR __Rolls = [Roll Line Hour]
+			VAR __Cookies = [Cookie Line Hour]
+			RETURN
+			    IF ( __Rolls = __Cookies, FORMAT ( __Rolls, "$#,##0" ), "Rolls " & FORMAT ( __Rolls, "$#,##0" ) & ", cookies " & FORMAT ( __Cookies, "$#,##0" ) )
+		isHidden
+		displayFolder: Settings
+		lineageTag: 4c923ffd-7f79-5225-8525-b1b6400f0aa7
+
+	/// The failure that cost the most in the last 12 months, for the machine in context.
+	measure 'Worst Failure' =
+			VAR __Rows = ADDCOLUMNS ( CALCULATETABLE ( VALUES ( Breakdowns[What failed] ), Breakdowns[Period] = "Last 12 months" ), "@Cost", [Breakdown Cost] )
+			RETURN
+			    MAXX ( TOPN ( 1, __Rows, [@Cost], DESC, Breakdowns[What failed], ASC ), Breakdowns[What failed] )
+		isHidden
+		displayFolder: Story
+		lineageTag: 3ea292ef-1e50-55c5-abd7-ba0bbaf77deb
+
+	/// Report text: what cost this machine the most.
+	measure 'Worst Failure Text' =
+			VAR __Failure = [Worst Failure]
+			VAR __Recent = CALCULATE ( [Breakdowns in 90 Days], Breakdowns[What failed] = __Failure )
+			VAR __Year = CALCULATE ( [Breakdown Count], Breakdowns[What failed] = __Failure )
+			VAR __Day = CALCULATE ( MAX ( Breakdowns[Date] ), Breakdowns[What failed] = __Failure, Breakdowns[Period] = "Last 12 months" )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( __Failure ),
+			        SWITCH (
+			            TRUE (),
+			            __Recent >= 3, __Failure & " " & __Recent & " times in 90 days",
+			            __Year > 1, __Failure & " " & __Year & " times",
+			            __Failure & " on " & FORMAT ( __Day, "mmm d" )
+			        )
+			    )
+		isHidden
+		displayFolder: Story
+		lineageTag: 12333395-07e7-54de-98fa-2ab7b801e51b
+
+	/// 1 when the machine's latest reading is past its limit.
+	measure 'Reading Is High' =
+			IF (
+			    COUNTROWS ( FILTER ( Machines, NOT ISBLANK ( Machines[Limit] ) && Machines[Latest reading] > Machines[Limit] ) ) > 0,
+			    1,
+			    0
+			)
+		isHidden
+		formatString: 0
+		displayFolder: Story
+		lineageTag: 705bdb98-5da0-5f1f-9933-8adb275ffd68
+
+	/// Report text: the fix, with what it waits on.
+	measure 'What To Do' =
+			VAR __Machine = SELECTEDVALUE ( Machines[Machine] )
+			VAR __Failure = COALESCE ( SELECTEDVALUE ( Breakdowns[What failed] ), [Worst Failure] )
+			VAR __Action = LOOKUPVALUE ( Fixes[What to do], Fixes[Machine], __Machine, Fixes[What failed], __Failure )
+			VAR __Part = LOOKUPVALUE ( Fixes[Part to order], Fixes[Machine], __Machine, Fixes[What failed], __Failure )
+			VAR __Job = LOOKUPVALUE ( Fixes[Upkeep job], Fixes[Machine], __Machine, Fixes[What failed], __Failure )
+			VAR __Arrives = LOOKUPVALUE ( Parts[Days to arrive], Parts[Part], __Part )
+			VAR __Due = CALCULATE ( MIN ( Jobs[Due] ), REMOVEFILTERS ( Jobs ), Jobs[Kind] = "Upkeep", Jobs[Job] = __Job )
+			VAR __Late = INT ( [Last Day] - __Due )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( __Action ),
+			        __Action
+			            & SWITCH (
+			                TRUE (),
+			                NOT ISBLANK ( __Part ), ", " & __Arrives & IF ( __Arrives = 1, " day", " days" ) & " to arrive",
+			                ISBLANK ( __Job ), "",
+			                __Late > 0, ", " & __Late & IF ( __Late = 1, " day", " days" ) & " late",
+			                ", due " & FORMAT ( __Due, "mmm d" )
+			            )
+			    )
+		isHidden
+		displayFolder: Story
+		lineageTag: bb9c7d52-ac4a-5567-962a-a0d9bef6f490
+
+	/// The machine whose breakdowns cost the most in the last 12 months.
+	measure 'Costliest Machine' = MAXX ( TOPN ( 1, VALUES ( Machines[Machine] ), [Breakdown Cost], DESC, Machines[Machine], ASC ), Machines[Machine] )
+		isHidden
+		displayFolder: Story
+		lineageTag: d8fa2635-3cef-5575-b20e-e21acec02b56
+
+	/// The next one.
+	measure 'Second Costliest Machine' =
+			VAR __First = [Costliest Machine]
+			RETURN
+			    MAXX ( TOPN ( 1, FILTER ( VALUES ( Machines[Machine] ), Machines[Machine] <> __First ), [Breakdown Cost], DESC, Machines[Machine], ASC ), Machines[Machine] )
+		isHidden
+		displayFolder: Story
+		lineageTag: 2035b068-cbb3-59a5-93c0-9c5afd33f7e8
+
+	/// Report text: first part of the summary headline.
+	measure 'Summary Start' =
+			VAR __Machine = [Costliest Machine]
+			RETURN
+			    "The " & LOWER ( LEFT ( __Machine, 1 ) ) & MID ( __Machine, 2, 200 ) & " cost"
+		isHidden
+		displayFolder: Story
+		lineageTag: 7f3b9b74-bc11-504f-86af-d3e756e19883
+
+	/// Report text: the amount in the summary headline.
+	measure 'Summary Amount' =
+			VAR __Machine = [Costliest Machine]
+			RETURN
+			    FORMAT ( CALCULATE ( [Breakdown Cost], Machines[Machine] = __Machine ), "$#,##0" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 7f761fe9-905e-53b4-a20a-ebfe0f87ac09
+
+	/// Report text: last part of the summary headline.
+	measure 'Summary End' = "in 12 months. Start there."
+		isHidden
+		displayFolder: Story
+		lineageTag: 7c64af58-a032-5f1d-be95-384aba8fbb35
+
+	/// Report text: the machine's worst failure and what waiting costs.
+	measure 'Machine Pace Text' =
+			VAR __Failure = [Worst Failure]
+			VAR __Next = CALCULATE ( [Next 90 Days], Breakdowns[What failed] = __Failure )
+			VAR __Cost = CALCULATE ( [Breakdown Cost], Breakdowns[What failed] = __Failure )
+			RETURN
+			    [Worst Failure Text]
+			        & IF (
+			            __Next > 0,
+			            ". At that pace, waiting costs " & FORMAT ( __Next, "$#,##0" ) & " more in the next 90 days.",
+			            ", for " & FORMAT ( __Cost, "$#,##0" ) & "."
+			        )
+		isHidden
+		displayFolder: Story
+		lineageTag: dab6f1d3-46c2-57ad-8248-86e0934cd581
+
+	/// Report text: the line under the summary headline.
+	measure 'Summary Detail' =
+			VAR __Machine = [Costliest Machine]
+			RETURN
+			    CALCULATE ( [Machine Pace Text], Machines[Machine] = __Machine )
+		isHidden
+		displayFolder: Story
+		lineageTag: 7eec874a-fcfe-5e44-9f4c-358fee326d26
+
+	/// Report text under the cost card.
+	measure 'Cost Note' = [Breakdown Count] & " breakdowns"
+		isHidden
+		displayFolder: Story
+		lineageTag: 1d91d4b1-1ab1-53a8-98e5-274848ba80f9
+
+	/// Report text: healthy machines, out of all.
+	measure 'Healthy Value' = [Healthy Machines] & " of " & [Machine Count]
+		isHidden
+		displayFolder: Story
+		lineageTag: 0a55a747-801f-5a49-8c04-5a46c2fb7030
+
+	/// Report text under the healthy machines card.
+	measure 'Healthy Note' = [Machines That Need Action] & " need action, " & [Machines to Watch] & " to watch"
+		isHidden
+		displayFolder: Story
+		lineageTag: 2ee71b4e-0bf5-57f3-ad94-a71a77ca4c04
+
+	/// Report text: first part of the equipment headline.
+	measure 'Equipment Start' =
+			VAR __Act = [Machines That Need Action]
+			RETURN
+			    __Act & IF ( __Act = 1, " machine", " machines" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 0c41b0d9-e99b-533a-ac82-d5f96625bb9e
+
+	/// Report text: last part of the equipment headline.
+	measure 'Equipment End' = IF ( [Machines That Need Action] = 1, "needs action now, and it can stop a line.", "need action now, and every one of them can stop a line." )
+		isHidden
+		displayFolder: Story
+		lineageTag: d57c596d-a48e-5968-8a1a-4919d17909fb
+
+	/// Report text: first part of the breakdowns headline.
+	measure 'Breakdowns Start' =
+			VAR __First = [Costliest Machine]
+			VAR __Second = [Second Costliest Machine]
+			RETURN
+			    "The " & LOWER ( LEFT ( __First, 1 ) ) & MID ( __First, 2, 200 ) & IF ( NOT ISBLANK ( __Second ), " and the " & LOWER ( LEFT ( __Second, 1 ) ) & MID ( __Second, 2, 200 ) ) & " caused"
+		isHidden
+		displayFolder: Story
+		lineageTag: b629d089-6cc0-5048-b7a3-c1f3bead8f76
+
+	/// Report text: their share of the cost.
+	measure 'Breakdowns Amount' =
+			VAR __First = [Costliest Machine]
+			VAR __Second = [Second Costliest Machine]
+			RETURN
+			    FORMAT ( DIVIDE ( CALCULATE ( [Breakdown Cost], Machines[Machine] IN { __First, __Second } ), [Breakdown Cost] ), "0%" ) & " of the cost."
+		isHidden
+		displayFolder: Story
+		lineageTag: 4c2dde25-da59-5f76-aa9f-94f54ee695b6
+
+	/// Report text: the line under the breakdowns headline.
+	measure 'Breakdowns Detail' = "Restart and cleanup come after the repair, and they add " & FORMAT ( [Restart and Cleanup Cost], "$#,##0" ) & " to the bill."
+		isHidden
+		displayFolder: Story
+		lineageTag: 1d6ba9ad-5e02-5385-b815-644da77db2eb
+
+	/// Report text under the cost card.
+	measure 'Cost Before Note' = "was " & FORMAT ( [Breakdown Cost Year Before], "$#,##0" ) & " the year before"
+		isHidden
+		displayFolder: Story
+		lineageTag: c2a57b19-32f7-5dba-9908-4a3aa37627cf
+
+	/// Report text under the restart and cleanup card.
+	measure 'Restart Note' = FORMAT ( [Restart and Cleanup %], "0%" ) & " of the cost"
+		isHidden
+		displayFolder: Story
+		lineageTag: b98321d9-9ddd-5a86-abeb-3d2aeb68016a
+
+	/// Report text under the breakdowns card.
+	measure 'Count Before Note' = "was " & COALESCE ( [Breakdown Count Year Before], 0 ) & " the year before"
+		isHidden
+		displayFolder: Story
+		lineageTag: 74955e27-c6b0-5d57-bc6d-b7f8961d30e4
+
+	/// Report text under the hours card.
+	measure 'Hours Lost Note' = FORMAT ( [Hours Waiting], "0" ) & " of them waiting on parts"
+		isHidden
+		displayFolder: Story
+		lineageTag: 92adba0e-8dc3-577e-802a-e92b4ce52903
+
+	/// Report text: first part of the waiting headline.
+	measure 'Waiting Start' =
+			VAR __Words = LOOKUPVALUE ( Fixes[If it keeps happening], Fixes[Machine], [Top Repeat Machine], Fixes[What failed], [Top Repeat Failure] )
+			RETURN
+			    IF ( ISBLANK ( __Words ), "No failure came back in the last 90 days.", "If " & __Words & ", the next 90 days cost" )
+		isHidden
+		displayFolder: Story
+		lineageTag: e011a10f-a42d-519d-a113-a3eafcc8ee26
+
+	/// Report text: the amount in the waiting headline.
+	measure 'Waiting Amount' = IF ( [Top Repeat 90 Days] > 0, FORMAT ( [Top Repeat 90 Days], "$#,##0" ) & "." )
+		isHidden
+		displayFolder: Story
+		lineageTag: 61fdd3c1-651b-5498-bae7-3e68707939fa
+
+	/// Report text: the line under the waiting headline.
+	measure 'Waiting Detail' = IF ( [Top Repeat 90 Days] > 0, [Top Repeat Machine] & ": " & [Top Repeat Times] & " times in the last 90 days, about " & FORMAT ( DIVIDE ( [Top Repeat 90 Days], [Top Repeat Times] ), "$#,##0" ) & " each time." )
+		isHidden
+		displayFolder: Story
+		lineageTag: e7b38f9d-c425-56d3-a81e-b3ed1cf21ea2
+
+	/// Report text: the failure on the waiting page.
+	measure 'Waiting Title' =
+			VAR __Machine = [Top Repeat Machine]
+			RETURN
+			    [Top Repeat Failure] & ", " & LOWER ( LEFT ( __Machine, 1 ) ) & MID ( __Machine, 2, 200 )
+		isHidden
+		displayFolder: Story
+		lineageTag: a73f2b95-59cf-5617-80fb-aabaf0a6e368
+
+	/// Report text: what to do about it.
+	measure 'Waiting Do' =
+			VAR __Machine = [Top Repeat Machine]
+			VAR __Failure = [Top Repeat Failure]
+			RETURN
+			    CALCULATE ( [What To Do], Machines[Machine] = __Machine, Breakdowns[What failed] = __Failure )
+		isHidden
+		displayFolder: Story
+		lineageTag: 0a3c7d50-e9e0-507c-ad27-be2ab3454f99
+
+	/// Report text under the upkeep card.
+	measure 'Upkeep Note' = "was " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month]
+		isHidden
+		displayFolder: Story
+		lineageTag: debd5f2d-5046-55cf-8e05-420d7569ae0d
+
+	/// Report text: first part of the upkeep headline.
+	measure 'Upkeep Start' = "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to"
+		isHidden
+		displayFolder: Story
+		lineageTag: 58dab090-1c23-5740-ab98-a7cdd32a4c26
+
+	/// Report text: the last month's share.
+	measure 'Upkeep Amount' = FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "."
+		isHidden
+		displayFolder: Story
+		lineageTag: 2577f12e-6e1c-5968-b51d-55a34a1fe1ff
+
+	/// Report text: the line under the upkeep headline.
+	measure 'Upkeep Detail' = [Late Upkeep Jobs] & IF ( [Late Upkeep Jobs] = 1, " job is", " jobs are" ) & " late now, " & [Late Upkeep on Act Now] & " of them on machines that need action."
+		isHidden
+		displayFolder: Story
+		lineageTag: 7ce8b730-fb91-5510-9cb3-65d20c3a3e46
+
+	/// Report text under the late orders card.
+	measure 'Late Orders Note' = "of " & [Open Orders] & " open"
+		isHidden
+		displayFolder: Story
+		lineageTag: 8f1bf687-f23b-58c3-b582-b59cd90535f2
+
+	/// Report text: first part of the work orders headline.
+	measure 'Orders Start' = [Machines Without an Order] & IF ( [Machines Without an Order] = 1, " machine", " machines" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 428afc2d-ad31-5c37-9f09-b2723b0a7e52
+
+	/// Report text: last part of the work orders headline.
+	measure 'Orders End' = "that " & IF ( [Machines Without an Order] = 1, "needs action has", "need action have" ) & " no work order."
+		isHidden
+		displayFolder: Story
+		lineageTag: 6e177bff-aa32-5833-b04e-a1625cf523a7
+
+	/// Report text: the line under the work orders headline.
+	measure 'Orders Detail' = [Late Orders] & " of the " & [Open Orders] & " open orders are late, and " & [Late Orders Waiting on a Part] & " of those are waiting on a part."
+		isHidden
+		displayFolder: Story
+		lineageTag: ae2a567b-83fd-5344-91c0-4e84c5652b62
+
+	/// Report text: what waiting on parts cost.
+	measure 'Parts Amount' = FORMAT ( [Waiting on Parts Cost], "$#,##0" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 75998f67-044c-5701-ba55-23a7f2598d36
+
+	/// Report text: first part of the spare parts headline.
+	measure 'Parts Start' = "Waiting on parts cost"
+		isHidden
+		displayFolder: Story
+		lineageTag: ef8251d3-0d3d-5ae8-bb8f-fec77382fc16
+
+	/// Report text: last part of the spare parts headline.
+	measure 'Parts End' = "in 12 months."
+		isHidden
+		displayFolder: Story
+		lineageTag: 63f1274f-ba51-5dc8-841c-808a805ddff5
+
+	/// Report text: the line under the spare parts headline.
+	measure 'Parts Detail' = FORMAT ( [Restock Cost], "$#,##0" ) & " restocks the " & [Critical Parts Missing] & " missing parts that can stop a line."
+		isHidden
+		displayFolder: Story
+		lineageTag: bfa09f6b-628d-5e9c-9b38-f4b63f91be26
+
+	/// Report text under the missing parts card.
+	measure 'Critical Note' = "of " & [Critical Parts] & " critical parts"
+		isHidden
+		displayFolder: Story
+		lineageTag: c692396a-f900-56a6-ba26-92b763dcfa70
+
+	/// Report text under the missing parts card on the summary.
+	measure 'Restock Note' = FORMAT ( [Restock Cost], "$#,##0" ) & " to restock"
+		isHidden
+		displayFolder: Story
+		lineageTag: b95d7271-fbb4-5214-8bde-bcca251a31dc
+
+	/// Report text under the waiting hours card.
+	measure 'Wait Hours Note' = FORMAT ( DIVIDE ( [Hours Waiting], [Hours Stopped] ), "0%" ) & " of the " & FORMAT ( [Hours Stopped], "0" ) & " hours machines were down"
+		isHidden
+		displayFolder: Story
+		lineageTag: 78c7186a-7351-5b67-ad29-1f724f20f6be
+
+	/// Report text under the shelf value card.
+	measure 'Shelf Note' = [Part Kinds] & " kinds of part"
+		isHidden
+		displayFolder: Story
+		lineageTag: 976f449c-83aa-5305-bd49-013130e98f57
+
+	/// Report text under the idle parts card.
+	measure 'Idle Note' = FORMAT ( DIVIDE ( [Idle Value], [Shelf Value] ), "0%" ) & " of the money on the shelf"
+		isHidden
+		displayFolder: Story
+		lineageTag: 2a46ab1c-9862-5e56-8c93-4b4586d09e82
+
+	/// Share of upkeep done by its due date.
+	measure 'Done on Time %' = DIVIDE ( SUM ( UpkeepHistory[Done on time] ), SUM ( UpkeepHistory[Jobs due] ) )
+		formatString: "0%"
+		displayFolder: Upkeep
+		lineageTag: 3caa9b89-d14b-5985-9c72-780f03c870ef
+
+	/// The goal for upkeep done on time.
+	measure 'Done on Time Goal' = IF ( NOT ISEMPTY ( UpkeepHistory ), 0.9 )
+		isHidden
+		formatString: "0%"
+		displayFolder: Upkeep
+		lineageTag: 5676b6a8-2fcf-5a46-8024-980fd03a74ef
+
+	/// Upkeep done on time in the last month.
+	measure 'Done on Time Now' =
+			VAR __Month = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () )
+			RETURN
+			    CALCULATE ( [Done on Time %], UpkeepHistory[Month number] = __Month, REMOVEFILTERS ( UpkeepHistory[Month name] ) )
+		formatString: "0%"
+		displayFolder: Upkeep
+		lineageTag: 01fb8083-c42e-58c3-90b5-f97d19dd9c02
+
+	/// Highest monthly share of upkeep done on time.
+	measure 'Best Month %' =
+			VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepHistory, UpkeepHistory[Month name], UpkeepHistory[Month number] ), "@Share", [Done on Time %] )
+			VAR __Best = TOPN ( 1, __Rows, [@Share], DESC, UpkeepHistory[Month number], DESC )
+			RETURN
+			    MAXX ( __Best, [@Share] )
+		formatString: "0%"
+		displayFolder: Upkeep
+		lineageTag: 1bd0c513-cd1c-5edf-8eb7-2075a81871c7
+
+	/// The month it was highest.
+	measure 'Best Month' =
+			VAR __Rows = ADDCOLUMNS ( SUMMARIZE ( UpkeepHistory, UpkeepHistory[Month name], UpkeepHistory[Month number] ), "@Share", [Done on Time %] )
+			VAR __Best = TOPN ( 1, __Rows, [@Share], DESC, UpkeepHistory[Month number], DESC )
+			RETURN
+			    FORMAT ( DATE ( 2026, MAXX ( __Best, UpkeepHistory[Month number] ), 1 ), "mmmm" )
+		isHidden
+		displayFolder: Upkeep
+		lineageTag: 8f10e0ee-77ac-5d51-bdc8-7dd491d3ceef
+
+	/// Report formatting helper: red for the last month when it is under the goal.
+	measure 'Done on Time Color' = IF ( MAX ( UpkeepHistory[Month number] ) = CALCULATE ( MAX ( UpkeepHistory[Month number] ), REMOVEFILTERS () ) && [Done on Time %] < 0.9, "#b92b27", "#d3c7ba" )
+		isHidden
+		displayFolder: Upkeep
+		lineageTag: ca7f4834-7388-5baa-a3ae-a39f0f83c65c
+
+	/// Upkeep jobs past due.
+	measure 'Late Upkeep Jobs' =
+			VAR __Last = [Last Day]
+			RETURN
+			    COALESCE ( COUNTROWS ( FILTER ( Jobs, Jobs[Kind] = "Upkeep" && Jobs[Due] < __Last ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Upkeep
+		lineageTag: 14198951-4180-5f40-92e9-98a1d3df1a27
+
+	/// Late upkeep jobs on machines that need action.
+	measure 'Late Upkeep on Act Now' =
+			VAR __Last = [Last Day]
+			RETURN
+			    COALESCE ( COUNTROWS ( FILTER ( Jobs, Jobs[Kind] = "Upkeep" && Jobs[Due] < __Last && RELATED ( Machines[Health] ) = "Act now" ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Upkeep
+		lineageTag: 03c3d8cc-0a8f-518c-abed-5ed89d68bcdb
+
+	/// Days past due, for one job. Zero or less means it is not late.
+	measure 'Days Late' = IF ( HASONEVALUE ( Jobs[Job no] ), INT ( [Last Day] - MAX ( Jobs[Due] ) ) )
+		formatString: "0;-0;0"
+		displayFolder: Work
+		lineageTag: 6d1e881d-d062-50ee-ad51-be0946d674fc
+
+	/// Report text: how late a job is, or when it is due.
+	measure 'Job Status' =
+			VAR __Late = [Days Late]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( __Late ), BLANK (), __Late > 0, __Late & IF ( __Late = 1, " day", " days" ) & " late", "Due " & FORMAT ( MAX ( Jobs[Due] ), "mmm d" ) )
+		isHidden
+		displayFolder: Work
+		lineageTag: 34e3158b-5839-5f90-9b59-61179079d4a7
+
+	/// Report formatting helper: red when a job is late.
+	measure 'Job Status Color' = IF ( [Days Late] > 0, "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: Work
+		lineageTag: 5f627cae-9000-5f82-a983-7e1ba8db534c
+
+	/// Open work orders.
+	measure 'Open Orders' = COALESCE ( COUNTROWS ( FILTER ( Jobs, Jobs[Kind] = "Work order" ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Work
+		lineageTag: 4ecd000e-558b-544f-a4c5-7cbb19017f2d
+
+	/// Open work orders past due.
+	measure 'Late Orders' =
+			VAR __Last = [Last Day]
+			RETURN
+			    COALESCE ( COUNTROWS ( FILTER ( Jobs, Jobs[Kind] = "Work order" && Jobs[Due] < __Last ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Work
+		lineageTag: 7aa91fac-2c1f-5f74-861f-183d3af4603c
+
+	/// Open work orders not past due.
+	measure 'Orders on Time' = [Open Orders] - [Late Orders]
+		formatString: "#,##0"
+		displayFolder: Work
+		lineageTag: 2532777e-1d23-50f4-8d4e-455ee3c545e1
+
+	/// Late work orders whose part is not on the shelf.
+	measure 'Late Orders Waiting on a Part' =
+			VAR __Last = [Last Day]
+			RETURN
+			    COALESCE (
+			        COUNTROWS ( FILTER ( Jobs, Jobs[Kind] = "Work order" && Jobs[Due] < __Last && NOT ISBLANK ( Jobs[Part] ) && LOOKUPVALUE ( Parts[On the shelf], Parts[Part], Jobs[Part] ) = 0 ) ),
+			        0
+			    )
+		formatString: "#,##0"
+		displayFolder: Work
+		lineageTag: bb7513bd-9b63-52c0-ad8f-c204ee1b386d
+
+	/// Report text: whether the order can go ahead.
+	measure 'Order Status' =
+			VAR __Part = SELECTEDVALUE ( Jobs[Part] )
+			RETURN
+			    IF ( HASONEVALUE ( Jobs[Job no] ), IF ( NOT ISBLANK ( __Part ) && LOOKUPVALUE ( Parts[On the shelf], Parts[Part], __Part ) = 0, "Needs a part", "Ready" ) )
+		isHidden
+		displayFolder: Work
+		lineageTag: 09a523f3-8d43-5f7d-8358-fe757116b713
+
+	/// Report formatting helper: red when it needs a part.
+	measure 'Order Status Color' = IF ( [Order Status] = "Needs a part", "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: Work
+		lineageTag: 4e76e17e-2a03-5d1d-a2d1-9398676826e4
+
+	/// Machines that need action and have no work order.
+	measure 'Machines Without an Order' = COALESCE ( COUNTROWS ( FILTER ( Machines, Machines[Health] = "Act now" && ISEMPTY ( CALCULATETABLE ( Jobs, Jobs[Kind] = "Work order" ) ) ) ), 0 )
+		formatString: "#,##0"
+		displayFolder: Work
+		lineageTag: eb53eebb-4608-53ee-acab-db34b814bd95
+
+	/// Report text: why it needs a work order.
+	measure 'Order Reason' =
+			SWITCH (
+			    TRUE (),
+			    MAX ( Machines[Food safety days late] ) > 5, "Food safety check is late",
+			    MAX ( Machines[Critical parts missing] ) > 0, "No spare on the shelf",
+			    MAX ( Machines[Upkeep days late] ) > 0, "Upkeep is late",
+			    MAX ( Machines[Why] )
+			)
+		isHidden
+		displayFolder: Work
+		lineageTag: e48784b4-c7d6-5aeb-bcd5-f8afd7b26e80
+
+	/// Placeholder that keeps the measures table in the model.
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 328efca2-e4ff-5ebe-b045-a2d6ca5a302e
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Value = Int64.Type], {{1}})
+				in
+				    Source

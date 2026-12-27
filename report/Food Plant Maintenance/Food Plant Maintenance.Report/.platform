@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Food Plant Maintenance",
+    "description": "Maintenance and reliability report for a made-up bakery: what breakdowns cost, what waiting costs, and what to do first."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4e347d2e-2877-5b2f-9f6f-5b4dfc142c48"
+  }
+}

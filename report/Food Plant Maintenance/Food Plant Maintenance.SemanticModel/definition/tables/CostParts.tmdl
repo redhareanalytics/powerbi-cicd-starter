@@ -1,0 +1,30 @@
+/// The four parts of what a breakdown costs.
+table CostParts
+	lineageTag: 8f8b182b-aa10-5295-afca-a6478f9bc89a
+
+	/// Order of the parts.
+	column 'Part no'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 81c3bc15-feb2-54a0-8074-843b83537de3
+		summarizeBy: none
+		sourceColumn: Part no
+
+	/// Part of the cost.
+	column 'Part of the cost'
+		dataType: string
+		lineageTag: de775a0f-227c-5cac-beb1-04f226a6ee0f
+		summarizeBy: none
+		sourceColumn: Part of the cost
+		sortByColumn: 'Part no'
+
+	partition CostParts = m
+		mode: import
+		source =
+				let
+				    Rows = #table({"Part no", "Part of the cost"}, {{1, "Running time lost"}, {2, "Restart"}, {3, "Cleanup"}, {4, "Repair and waste"}}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Part no", Int64.Type}, {"Part of the cost", type text}}, "en-US")
+				in
+				    Typed

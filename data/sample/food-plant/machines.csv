@@ -1,0 +1,17 @@
+Machine,Line,Place on line,Lines it stops,Matters,Reading,Unit,Limit
+Roll mixer,Rolls,1,1,4,Motor current,A,55
+Dough divider,Rolls,2,1,4,Motor current,A,18
+Proofer,Rolls,3,1,3,Humidity off target,%,6
+Roll oven,Rolls,4,1,5,Burner temperature off target,°F,20
+Cooling conveyor,Rolls,5,1,3,Bearing temperature,°F,160
+Roll bagger,Rolls,6,1,4,Jams a shift,,6
+Metal detector 1,Rolls,7,1,5,Test pieces caught,%,
+Cookie mixer,Cookies,1,1,4,Motor current,A,50
+Cookie depositor,Cookies,2,1,4,Weight off target,%,4
+Cookie oven,Cookies,3,1,5,Burner temperature off target,°F,20
+Spiral freezer,Cookies,4,1,5,Fan vibration,mm/s,6
+Cookie wrapper,Cookies,5,1,4,Film waste,%,5
+Metal detector 2,Cookies,6,1,5,Test pieces caught,%,
+Case labeler,Both lines,1,1,2,Labels rejected,%,3
+Air compressor,Both lines,2,2,5,Oil temperature,°F,205
+Steam boiler,Both lines,3,2,4,Pressure off target,psi,3

@@ -1,0 +1,27 @@
+/// Average minutes from a fix to full speed. A slider sets it.
+table RestartTime
+	lineageTag: 1af600c8-33e3-5dbc-af91-7eb9d750e08b
+
+	/// Average minutes from a fix to full speed.
+	column 'Restart minutes'
+		dataType: int64
+		isKey
+		formatString: "#,##0"
+		lineageTag: 2ef83bd8-550f-5398-8e3d-c9e8e426478c
+		summarizeBy: none
+		sourceColumn: Restart minutes
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition RestartTime = m
+		mode: import
+		source =
+				let
+				    Steps = List.Transform({0..24}, each 0 + _ * 5),
+				    Rows = Table.FromList(Steps, Splitter.SplitByNothing(), {"Restart minutes"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Restart minutes", Int64.Type}}, "en-US")
+				in
+				    Typed

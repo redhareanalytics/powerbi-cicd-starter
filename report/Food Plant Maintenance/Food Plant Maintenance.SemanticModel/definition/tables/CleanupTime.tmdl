@@ -1,0 +1,27 @@
+/// Average minutes of cleanup after a breakdown. A slider sets it.
+table CleanupTime
+	lineageTag: ec1e02f5-b760-59dd-ad46-69dc22616c30
+
+	/// Average minutes of cleanup after a breakdown.
+	column 'Cleanup minutes'
+		dataType: int64
+		isKey
+		formatString: "#,##0"
+		lineageTag: 1a5c615c-3982-5285-b666-4dc402e00cd5
+		summarizeBy: none
+		sourceColumn: Cleanup minutes
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition CleanupTime = m
+		mode: import
+		source =
+				let
+				    Steps = List.Transform({0..24}, each 0 + _ * 5),
+				    Rows = Table.FromList(Steps, Splitter.SplitByNothing(), {"Cleanup minutes"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Cleanup minutes", Int64.Type}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["DataFolder","ReadTable","Machines","Breakdowns","Readings","Parts","PartUse","Jobs","UpkeepHistory","Lines","Dates","Fixes","CostParts","RollHour","CookieHour","RestartTime","CleanupTime","_Measures"]
+
+ref table Machines
+ref table Breakdowns
+ref table Readings
+ref table Parts
+ref table PartUse
+ref table Jobs
+ref table UpkeepHistory
+ref table Lines
+ref table Dates
+ref table Fixes
+ref table CostParts
+ref table RollHour
+ref table CookieHour
+ref table RestartTime
+ref table CleanupTime
+ref table _Measures
+
+ref cultureInfo en-US

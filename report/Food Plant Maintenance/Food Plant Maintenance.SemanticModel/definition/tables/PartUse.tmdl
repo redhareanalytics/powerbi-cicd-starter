@@ -1,0 +1,29 @@
+/// Which machines take which part.
+table PartUse
+	isHidden
+	lineageTag: 65b0b861-0576-5c4b-88bf-3c325c7423dc
+
+	/// Part.
+	column Part
+		dataType: string
+		isHidden
+		lineageTag: ae7c95f8-4333-5e27-b9bf-22caa2724283
+		summarizeBy: none
+		sourceColumn: Part
+
+	/// Machine.
+	column Machine
+		dataType: string
+		isHidden
+		lineageTag: 5d3e2d2e-4cab-5adb-b2ec-33b5f900ca36
+		summarizeBy: none
+		sourceColumn: Machine
+
+	partition PartUse = m
+		mode: import
+		source =
+				let
+				    Source = ReadTable("part_use"),
+				    Typed = Table.TransformColumnTypes(Source, {{"Part", type text}, {"Machine", type text}}, "en-US")
+				in
+				    Typed

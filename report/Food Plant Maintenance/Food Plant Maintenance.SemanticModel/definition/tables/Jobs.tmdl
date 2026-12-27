@@ -1,0 +1,104 @@
+/// Open work: work orders and upkeep that is due, one row each.
+table Jobs
+	lineageTag: 4c896c7a-4157-58ad-b7ee-4df5fa614e95
+
+	/// Row number.
+	column 'Job no'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 44332ea1-a337-5113-9f51-a2f18119ea92
+		summarizeBy: none
+		sourceColumn: Job no
+
+	/// Work order or Upkeep.
+	column Kind
+		dataType: string
+		lineageTag: 1ca868ea-e2f5-5332-828e-b112f5758de2
+		summarizeBy: none
+		sourceColumn: Kind
+
+	/// Work order number.
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: 3abb595a-ee43-5e7b-9eba-45771f5beb55
+		summarizeBy: none
+		sourceColumn: Order
+
+	/// What to do.
+	column Job
+		dataType: string
+		lineageTag: 412418b0-2c69-559f-98e6-718a2c15fe31
+		summarizeBy: none
+		sourceColumn: Job
+
+	/// Machine.
+	column Machine
+		dataType: string
+		isHidden
+		lineageTag: 11c844f6-0735-57b0-bc3a-bfbace6a9559
+		summarizeBy: none
+		sourceColumn: Machine
+
+	/// High, Medium or Low.
+	column Priority
+		dataType: string
+		lineageTag: de301892-947a-5c08-9aff-65d690d8caa0
+		summarizeBy: none
+		sourceColumn: Priority
+
+	/// Day it is due.
+	column Due
+		dataType: dateTime
+		formatString: "mmm d"
+		lineageTag: 241716ea-a879-5f98-bad0-f10c9e0ac635
+		summarizeBy: none
+		sourceColumn: Due
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Part the order waits on, if any.
+	column Part
+		dataType: string
+		isHidden
+		lineageTag: ca2f49d9-f6d7-59c2-a3d7-341e655f2409
+		summarizeBy: none
+		sourceColumn: Part
+
+	/// Mechanic.
+	column 'Assigned to'
+		dataType: string
+		lineageTag: fd772a55-a6e9-5783-adfc-68abc73226cb
+		summarizeBy: none
+		sourceColumn: Assigned to
+
+	/// Days between upkeep.
+	column 'Every days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 220c0ea0-eeeb-509b-8a3f-a6a57241af65
+		summarizeBy: none
+		sourceColumn: Every days
+
+	/// True for food safety checks.
+	column 'Food safety'
+		dataType: boolean
+		lineageTag: 4efa8a04-d22d-5ecd-b8eb-6d85b67adfbd
+		summarizeBy: none
+		sourceColumn: Food safety
+
+	partition Jobs = m
+		mode: import
+		source =
+				let
+				    Orders = Table.AddColumn(ReadTable("work_orders"), "Kind", each "Work order"),
+				    Upkeep = Table.AddColumn(Table.TransformColumns(ReadTable("upkeep"), {{"Food safety", each _ = "1", type logical}}), "Kind", each "Upkeep"),
+				    Both = Table.Combine({Orders, Upkeep}),
+				    Checks = Table.ReplaceValue(Both, null, false, Replacer.ReplaceValue, {"Food safety"}),
+				    Numbered = Table.AddIndexColumn(Checks, "Job no", 1, 1, Int64.Type),
+				    Kept = Table.SelectColumns(Numbered, {"Job no", "Kind", "Order", "Job", "Machine", "Priority", "Due", "Part", "Assigned to", "Every days", "Food safety"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"Job no", Int64.Type}, {"Kind", type text}, {"Order", Int64.Type}, {"Job", type text}, {"Machine", type text}, {"Priority", type text}, {"Due", type date}, {"Part", type text}, {"Assigned to", type text}, {"Every days", Int64.Type}, {"Food safety", type logical}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "machine1"
+    },
+    {
+      "name": "machine2"
+    },
+    {
+      "name": "machine3"
+    },
+    {
+      "name": "machine4"
+    },
+    {
+      "name": "machine5"
+    },
+    {
+      "name": "machine6"
+    },
+    {
+      "name": "machine7"
+    },
+    {
+      "name": "machine8"
+    },
+    {
+      "name": "machine9"
+    },
+    {
+      "name": "machine10"
+    },
+    {
+      "name": "machine11"
+    },
+    {
+      "name": "machine12"
+    },
+    {
+      "name": "machine13"
+    },
+    {
+      "name": "machine14"
+    },
+    {
+      "name": "machine15"
+    },
+    {
+      "name": "machine16"
+    },
+    {
+      "name": "startOver"
+    }
+  ]
+}

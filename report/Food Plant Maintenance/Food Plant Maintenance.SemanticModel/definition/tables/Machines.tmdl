@@ -1,0 +1,183 @@
+/// The machines, one row each, with the rules that decide their health.
+table Machines
+	lineageTag: d5d7c125-25cd-53ce-a558-f5c841184ff2
+
+	/// Machine.
+	column Machine
+		dataType: string
+		isKey
+		lineageTag: 653254ae-b60b-5ba8-9b02-62d1aa2ce928
+		summarizeBy: none
+		sourceColumn: Machine
+
+	/// Rolls, Cookies or Both lines.
+	column Line
+		dataType: string
+		isHidden
+		lineageTag: 80cc95c5-1a24-5bde-abe4-8885030174cc
+		summarizeBy: none
+		sourceColumn: Line
+
+	/// Order along the line.
+	column 'Place on line'
+		dataType: int64
+		formatString: 0
+		lineageTag: 37da2785-9ffd-5dba-a41d-73017d755226
+		summarizeBy: none
+		sourceColumn: Place on line
+
+	/// How many lines stop when it stops.
+	column 'Lines it stops'
+		dataType: int64
+		formatString: 0
+		lineageTag: a8c5c82f-4148-5889-840c-85b6f75b242a
+		summarizeBy: none
+		sourceColumn: Lines it stops
+
+	/// How much it matters, 1 to 5. 5 is the most.
+	column Matters
+		dataType: int64
+		formatString: 0
+		lineageTag: cd74f9e7-620f-5931-a0c7-891362e51303
+		summarizeBy: none
+		sourceColumn: Matters
+
+	/// What the mechanics read on their weekly round.
+	column Reading
+		dataType: string
+		lineageTag: f658bebf-eb54-5b0b-9d7f-f9e9ec835070
+		summarizeBy: none
+		sourceColumn: Reading
+
+	/// Unit of the reading.
+	column Unit
+		dataType: string
+		lineageTag: 9dd26a86-00c4-5ace-9f95-3a7eefb682b2
+		summarizeBy: none
+		sourceColumn: Unit
+
+	/// Highest reading that is still fine. Blank when there is none.
+	column Limit
+		dataType: int64
+		isHidden
+		formatString: "#,##0"
+		lineageTag: cd25ec5c-7b62-5788-abe8-3518ead531fd
+		summarizeBy: none
+		sourceColumn: Limit
+
+	/// Reading on the last round.
+	column 'Latest reading' =
+			MAXX ( TOPN ( 1, RELATEDTABLE ( Readings ), Readings[Week], DESC ), Readings[Value] )
+		dataType: decimal
+		isHidden
+		formatString: "#,##0.0"
+		lineageTag: 86e82589-ffdc-589c-b73f-5389c667553f
+		summarizeBy: none
+
+	/// Most times one failure came back in the last 90 days.
+	column 'Same failure in 90 days' =
+			VAR __From = MAXX ( ALL ( Readings ), Readings[Week] ) - 90
+			VAR __Recent = FILTER ( RELATEDTABLE ( Breakdowns ), Breakdowns[Date] >= __From )
+			RETURN
+			    COALESCE ( MAXX ( GROUPBY ( __Recent, Breakdowns[What failed], "@Times", SUMX ( CURRENTGROUP (), 1 ) ), [@Times] ), 0 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e550e2db-d8b2-531f-99b7-e9e7402e6da7
+		summarizeBy: none
+
+	/// Most times one failure came back in the last 12 months.
+	column 'Same failure in 12 months' =
+			VAR __Year = FILTER ( RELATEDTABLE ( Breakdowns ), Breakdowns[Period] = "Last 12 months" )
+			RETURN
+			    COALESCE ( MAXX ( GROUPBY ( __Year, Breakdowns[What failed], "@Times", SUMX ( CURRENTGROUP (), 1 ) ), [@Times] ), 0 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fc2014e2-c495-5bfe-85a4-aeb518bc033d
+		summarizeBy: none
+
+	/// Days the latest upkeep job is past due.
+	column 'Upkeep days late' =
+			VAR __Last = MAXX ( ALL ( Readings ), Readings[Week] )
+			RETURN
+			    MAX ( 0, MAXX ( FILTER ( RELATEDTABLE ( Jobs ), Jobs[Kind] = "Upkeep" ), INT ( __Last - Jobs[Due] ) ) )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3e0489f4-42da-57b2-bb87-d85ba61c7230
+		summarizeBy: none
+
+	/// Days a food safety check is past due.
+	column 'Food safety days late' =
+			VAR __Last = MAXX ( ALL ( Readings ), Readings[Week] )
+			RETURN
+			    MAX ( 0, MAXX ( FILTER ( RELATEDTABLE ( Jobs ), Jobs[Food safety] ), INT ( __Last - Jobs[Due] ) ) )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 73c71ea3-d302-5397-a2a8-e716e4541a53
+		summarizeBy: none
+
+	/// Critical parts for it with none on the shelf.
+	column 'Critical parts missing' =
+			COALESCE ( COUNTROWS ( FILTER ( RELATEDTABLE ( PartUse ), RELATED ( Parts[Critical] ) && RELATED ( Parts[On the shelf] ) = 0 ) ), 0 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0554c11d-2184-59da-93f2-3a1ee6d340f3
+		summarizeBy: none
+
+	/// 1 act now, 2 watch, 3 good. The rules a manager can read aloud: act on the same failure 4 times in 90 days, a reading past its limit, or a food safety check more than 5 days late.
+	column 'Health order' =
+			SWITCH (
+			    TRUE (),
+			    Machines[Same failure in 90 days] >= 4, 1,
+			    NOT ISBLANK ( Machines[Limit] ) && Machines[Latest reading] > Machines[Limit], 1,
+			    Machines[Food safety days late] > 5, 1,
+			    Machines[Critical parts missing] > 0, 2,
+			    Machines[Same failure in 12 months] >= 5, 2,
+			    Machines[Upkeep days late] > 7, 2,
+			    NOT ISBLANK ( Machines[Limit] ) && Machines[Latest reading] > 0.85 * Machines[Limit], 2,
+			    3
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6f3981d4-1cbe-57e0-84e5-c5951bf0d1a3
+		summarizeBy: none
+
+	/// Act now, Watch or Good.
+	column Health =
+			SWITCH ( Machines[Health order], 1, "Act now", 2, "Watch", "Good" )
+		dataType: string
+		lineageTag: 4097508b-9ae7-5ed5-9e60-eda69b654704
+		summarizeBy: none
+		sortByColumn: 'Health order'
+
+	/// The rule that set its health.
+	column Why =
+			SWITCH (
+			    TRUE (),
+			    Machines[Same failure in 90 days] >= 4, "Same failure " & Machines[Same failure in 90 days] & " times in 90 days",
+			    NOT ISBLANK ( Machines[Limit] ) && Machines[Latest reading] > Machines[Limit], "Past its limit",
+			    Machines[Food safety days late] > 5, "Food safety check " & Machines[Food safety days late] & " days late",
+			    Machines[Critical parts missing] > 0, "No spare on the shelf",
+			    Machines[Same failure in 12 months] >= 5, "Same failure " & Machines[Same failure in 12 months] & " times in 12 months",
+			    Machines[Upkeep days late] > 7, "Upkeep " & Machines[Upkeep days late] & " days late",
+			    Machines[Health order] = 2, "Close to its limit",
+			    ISBLANK ( Machines[Limit] ), "Every check passed",
+			    "Within its limits"
+			)
+		dataType: string
+		lineageTag: 7f1af5cc-46dd-5c58-873e-5ed18fc649de
+		summarizeBy: none
+
+	partition Machines = m
+		mode: import
+		source =
+				let
+				    Source = ReadTable("machines"),
+				    Typed = Table.TransformColumnTypes(Source, {{"Machine", type text}, {"Line", type text}, {"Place on line", Int64.Type}, {"Lines it stops", Int64.Type}, {"Matters", Int64.Type}, {"Reading", type text}, {"Unit", type text}, {"Limit", Int64.Type}}, "en-US")
+				in
+				    Typed

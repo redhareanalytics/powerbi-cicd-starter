@@ -1,0 +1,30 @@
+/// The lines, so one picker filters machines and upkeep history.
+table Lines
+	lineageTag: 767de5e6-5d64-51e6-99b8-177b5854bd4c
+
+	/// Line.
+	column Line
+		dataType: string
+		isKey
+		lineageTag: 48ae1475-02f0-53ce-a0eb-4fbc4448600b
+		summarizeBy: none
+		sourceColumn: Line
+		sortByColumn: 'Line order'
+
+	/// Order of the lines.
+	column 'Line order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 595834f8-13cd-5fb9-a834-aeec9dd9c9b0
+		summarizeBy: none
+		sourceColumn: Line order
+
+	partition Lines = m
+		mode: import
+		source =
+				let
+				    Rows = #table({"Line", "Line order"}, {{"Rolls", 1}, {"Cookies", 2}, {"Both lines", 3}}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Line", type text}, {"Line order", Int64.Type}}, "en-US")
+				in
+				    Typed

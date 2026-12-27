@@ -1,0 +1,54 @@
+/// Calendar, one row per day.
+table Dates
+	lineageTag: ce70dea9-60b9-5b71-8477-69f709749b9c
+	dataCategory: Time
+
+	/// Calendar date.
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: "mmm d, yyyy"
+		lineageTag: 65eb80c2-727d-589a-aaa2-193f4b8ea319
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Sorts the month names.
+	column 'Month number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd051fdb-029d-59a4-8f55-ef92a168ae3c
+		summarizeBy: none
+		sourceColumn: Month number
+
+	/// Month.
+	column 'Month name'
+		dataType: string
+		lineageTag: f6b2235a-7e7c-59c4-908b-4da6da860598
+		summarizeBy: none
+		sourceColumn: Month name
+		sortByColumn: 'Month number'
+
+	/// Calendar year.
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8531d212-378a-535e-bad8-67d6024ae716
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+				    First = Date.StartOfYear(List.Min(Breakdowns[Date])),
+				    Last = Date.EndOfYear(List.Max(Readings[Week])),
+				    Days = Table.FromList(List.Dates(First, Duration.Days(Last - First) + 1, #duration(1, 0, 0, 0)), Splitter.SplitByNothing(), {"Date"}),
+				    Number = Table.AddColumn(Days, "Month number", each Date.Month([Date])),
+				    Name = Table.AddColumn(Number, "Month name", each Date.ToText([Date], [Format = "MMM", Culture = "en-US"])),
+				    Year = Table.AddColumn(Name, "Year", each Date.Year([Date])),
+				    Typed = Table.TransformColumnTypes(Year, {{"Date", type date}, {"Month number", Int64.Type}, {"Month name", type text}, {"Year", Int64.Type}}, "en-US")
+				in
+				    Typed

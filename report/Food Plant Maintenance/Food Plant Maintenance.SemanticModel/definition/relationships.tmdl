@@ -1,0 +1,35 @@
+relationship 60f7ce52-909d-5c0b-b87e-938ba822397c
+	fromColumn: Machines.Line
+	toColumn: Lines.Line
+
+relationship 5288c1f6-aa20-5c01-ab11-1f2e45751966
+	fromColumn: UpkeepHistory.Line
+	toColumn: Lines.Line
+
+relationship 2d05c3d5-3085-5f62-8c4a-20ce9048e68d
+	fromColumn: Breakdowns.Machine
+	toColumn: Machines.Machine
+
+relationship 45cca466-2a70-5b5b-b572-590ec8759999
+	fromColumn: Breakdowns.Date
+	toColumn: Dates.Date
+
+relationship f7e29403-42b0-5779-8636-1706254b9899
+	fromColumn: Breakdowns.Part
+	toColumn: Parts.Part
+
+relationship b16f8c00-a1bf-5169-bb62-eeec07d111d7
+	fromColumn: Readings.Machine
+	toColumn: Machines.Machine
+
+relationship 37546e9e-007c-5cd9-abd0-f26374b759c0
+	fromColumn: PartUse.Part
+	toColumn: Parts.Part
+
+relationship 359307c7-aed3-5c7a-af00-6d92fe582af1
+	fromColumn: PartUse.Machine
+	toColumn: Machines.Machine
+
+relationship bfce9d8e-5323-5992-8693-b011320134b4
+	fromColumn: Jobs.Machine
+	toColumn: Machines.Machine

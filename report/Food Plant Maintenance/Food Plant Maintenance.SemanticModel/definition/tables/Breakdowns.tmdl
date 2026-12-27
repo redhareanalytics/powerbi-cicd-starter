@@ -1,0 +1,125 @@
+/// The breakdown log, one row per breakdown.
+table Breakdowns
+	lineageTag: 78e34092-aecc-546a-a97d-87ffbe498453
+
+	/// Number of the breakdown.
+	column Breakdown
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: c35e051f-c3c1-5c17-b2d5-fcd2a347d99d
+		summarizeBy: none
+		sourceColumn: Breakdown
+
+	/// Machine.
+	column Machine
+		dataType: string
+		isHidden
+		lineageTag: 5c03b57e-5972-5162-b30b-cccc0eed74f4
+		summarizeBy: none
+		sourceColumn: Machine
+
+	/// Day it broke down.
+	column Date
+		dataType: dateTime
+		formatString: "mmm d, yyyy"
+		lineageTag: c810aa1b-0e14-576e-b525-7551bfe56b93
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// What failed.
+	column 'What failed'
+		dataType: string
+		lineageTag: 3b7ade6a-87f8-50a3-8b09-9601cf644b80
+		summarizeBy: none
+		sourceColumn: What failed
+
+	/// Part it took, if any.
+	column Part
+		dataType: string
+		isHidden
+		lineageTag: 63ad3b57-7b04-5f8c-b8dc-a8089d668940
+		summarizeBy: none
+		sourceColumn: Part
+
+	/// Hours spent fixing it.
+	column 'Hours to fix'
+		dataType: decimal
+		isHidden
+		formatString: "#,##0.0"
+		lineageTag: f38b1e06-64d4-5408-87a8-802e3429be35
+		summarizeBy: none
+		sourceColumn: Hours to fix
+
+	/// Hours the machine waited for a part.
+	column 'Hours waiting on a part'
+		dataType: decimal
+		isHidden
+		formatString: "#,##0.0"
+		lineageTag: b1db4f9d-adb4-5cec-81bc-c2318a6e78c5
+		summarizeBy: none
+		sourceColumn: Hours waiting on a part
+
+	/// Minutes from the fix to full speed.
+	column 'Restart minutes'
+		dataType: int64
+		isHidden
+		formatString: "#,##0"
+		lineageTag: 4a27c717-e2a3-5c9d-9ac6-0651af4505fa
+		summarizeBy: none
+		sourceColumn: Restart minutes
+
+	/// Minutes of cleaning and sanitizing after the stop.
+	column 'Cleanup minutes'
+		dataType: int64
+		isHidden
+		formatString: "#,##0"
+		lineageTag: b61251ee-f32e-5aa7-b9e2-1735c9d67e48
+		summarizeBy: none
+		sourceColumn: Cleanup minutes
+
+	/// Product thrown out.
+	column 'Waste cost'
+		dataType: int64
+		isHidden
+		formatString: "$#,##0"
+		lineageTag: 6b3dcc70-27aa-5b52-9831-ecb3da2496fd
+		summarizeBy: none
+		sourceColumn: Waste cost
+
+	/// Mechanics and parts.
+	column 'Repair cost'
+		dataType: int64
+		isHidden
+		formatString: "$#,##0"
+		lineageTag: 2b4ef0ec-96fb-5201-9553-30a8d27b8a0e
+		summarizeBy: none
+		sourceColumn: Repair cost
+
+	/// Last 12 months or Year before.
+	column Period
+		dataType: string
+		lineageTag: 4b0055ed-6bb7-56f8-82ef-15e7d9a9bfef
+		summarizeBy: none
+		sourceColumn: Period
+
+	/// Machine and day, for charts.
+	column Label
+		dataType: string
+		lineageTag: 6dc6574b-226b-5723-8f60-59506a8b9eac
+		summarizeBy: none
+		sourceColumn: Label
+
+	partition Breakdowns = m
+		mode: import
+		source =
+				let
+				    Source = Table.TransformColumnTypes(ReadTable("breakdowns"), {{"Date", type date}}, "en-US"),
+				    LastDay = List.Max(Readings[Week]),
+				    Period = Table.AddColumn(Source, "Period", each if [Date] >= Date.AddDays(LastDay, -364) then "Last 12 months" else "Year before"),
+				    Label = Table.AddColumn(Period, "Label", each [Machine] & ", " & Date.ToText([Date], [Format = "MMM d", Culture = "en-US"]) & (if [Period] = "Last 12 months" then "" else Date.ToText([Date], [Format = ", yyyy", Culture = "en-US"]))),
+				    Typed = Table.TransformColumnTypes(Label, {{"Breakdown", Int64.Type}, {"Machine", type text}, {"Date", type date}, {"What failed", type text}, {"Part", type text}, {"Hours to fix", Currency.Type}, {"Hours waiting on a part", Currency.Type}, {"Restart minutes", Int64.Type}, {"Cleanup minutes", Int64.Type}, {"Waste cost", Int64.Type}, {"Repair cost", Int64.Type}, {"Period", type text}, {"Label", type text}}, "en-US")
+				in
+				    Typed

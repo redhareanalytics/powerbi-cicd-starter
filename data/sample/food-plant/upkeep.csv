@@ -1,0 +1,20 @@
+Job,Machine,Every days,Due,Food safety
+Calibrate,Metal detector 2,180,2026-12-09,1
+Change oil and filter,Air compressor,90,2026-11-27,0
+Grease fan bearings,Spiral freezer,30,2026-12-04,0
+Realign guides,Roll bagger,60,2026-12-02,0
+Sharpen knives,Dough divider,45,2026-12-08,0
+Check thermometer,Spiral freezer,90,2026-12-16,1
+Calibrate,Metal detector 1,180,2027-03-09,1
+Clean burners,Roll oven,90,2026-12-28,0
+Clean burners,Cookie oven,90,2026-12-29,0
+Check thermometer,Roll oven,90,2027-01-11,1
+Check thermometer,Cookie oven,90,2027-01-12,1
+Grease bearings,Cooling conveyor,30,2026-12-21,0
+Check belts,Roll mixer,60,2027-01-08,0
+Check belts,Cookie mixer,60,2027-01-08,0
+Flush steam lines,Proofer,60,2027-01-04,0
+Replace seals,Cookie depositor,60,2026-12-30,0
+Change knife,Cookie wrapper,45,2026-12-22,0
+Clean print head,Case labeler,30,2026-12-23,0
+Test water cutoff,Steam boiler,30,2026-12-24,0

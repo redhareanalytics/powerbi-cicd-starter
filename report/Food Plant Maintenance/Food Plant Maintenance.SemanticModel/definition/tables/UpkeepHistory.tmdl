@@ -1,0 +1,68 @@
+/// Upkeep jobs due and done on time, by month and line.
+table UpkeepHistory
+	lineageTag: c60f55b0-1b12-572d-9859-42f7a47121de
+
+	/// First day of the month.
+	column Month
+		dataType: dateTime
+		isHidden
+		formatString: "mmm d"
+		lineageTag: 3418ab3a-ad2c-5310-b55c-fbcb7cde9485
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Line.
+	column Line
+		dataType: string
+		isHidden
+		lineageTag: 7933b3bb-397d-5acf-9fd9-1eb7b9cdaf2c
+		summarizeBy: none
+		sourceColumn: Line
+
+	/// Jobs due.
+	column 'Jobs due'
+		dataType: int64
+		isHidden
+		formatString: "#,##0"
+		lineageTag: bdf2b0ba-7bd6-5210-be6f-a2d098a59235
+		summarizeBy: none
+		sourceColumn: Jobs due
+
+	/// Jobs done by their due date.
+	column 'Done on time'
+		dataType: int64
+		isHidden
+		formatString: "#,##0"
+		lineageTag: ebe7b9de-b0af-5529-8cf9-72db6b00c5f0
+		summarizeBy: none
+		sourceColumn: Done on time
+
+	/// Sorts the month names.
+	column 'Month number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c09ec470-d81a-548b-9d4b-0e002f747164
+		summarizeBy: none
+		sourceColumn: Month number
+
+	/// Month.
+	column 'Month name'
+		dataType: string
+		lineageTag: 90ca274a-b914-5fe7-b7e0-796574038717
+		summarizeBy: none
+		sourceColumn: Month name
+		sortByColumn: 'Month number'
+
+	partition UpkeepHistory = m
+		mode: import
+		source =
+				let
+				    Source = Table.TransformColumnTypes(ReadTable("upkeep_history"), {{"Month", type date}}, "en-US"),
+				    Number = Table.AddColumn(Source, "Month number", each Date.Month([Month])),
+				    Name = Table.AddColumn(Number, "Month name", each Date.ToText([Month], [Format = "MMM", Culture = "en-US"])),
+				    Typed = Table.TransformColumnTypes(Name, {{"Month", type date}, {"Line", type text}, {"Jobs due", Int64.Type}, {"Done on time", Int64.Type}, {"Month number", Int64.Type}, {"Month name", type text}}, "en-US")
+				in
+				    Typed

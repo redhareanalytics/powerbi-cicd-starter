@@ -1,0 +1,39 @@
+/// Weekly readings from the mechanics' rounds, 26 weeks.
+table Readings
+	lineageTag: 06eaafbc-5aff-5a0d-aa37-e12c28dc309d
+
+	/// Machine.
+	column Machine
+		dataType: string
+		isHidden
+		lineageTag: a1820aef-89df-54f5-bb21-e5acc1fbaeb5
+		summarizeBy: none
+		sourceColumn: Machine
+
+	/// Friday of the week.
+	column Week
+		dataType: dateTime
+		formatString: "mmm d"
+		lineageTag: 13303c75-c82f-5b17-9799-2666d380c9bc
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Reading.
+	column Value
+		dataType: decimal
+		isHidden
+		formatString: "#,##0.0"
+		lineageTag: 95e188e2-5c1d-572d-98a2-13d1f7faee61
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition Readings = m
+		mode: import
+		source =
+				let
+				    Source = ReadTable("readings"),
+				    Typed = Table.TransformColumnTypes(Source, {{"Machine", type text}, {"Week", type date}, {"Value", Currency.Type}}, "en-US")
+				in
+				    Typed
