@@ -1,7 +1,7 @@
-"""Plant settings: the two functions behind the Settings page of the Pump Reliability report.
+"""Plant settings: the three functions behind the Settings page of the Pump Reliability report.
 
 Paste this into a Fabric "User data functions" item, connect it to the plant warehouse and publish.
-The connection's alias must be PlantWarehouse, or change it in the two @udf.connection lines.
+The connection's alias must be PlantWarehouse, or change it in the three @udf.connection lines.
 
 Every parameter arrives as text, because that is what a report's input boxes send. An empty box
 means "leave this setting as it is". Nothing is overwritten: each save adds rows to
@@ -144,6 +144,31 @@ def save_settings(
         _add_changes(connection, cursor, code, changes, _user(callInfo))
         saved = ", ".join(f"{rules[s]['label'].lower()} {_show(v)}" for s, _, v in changes)
         return f"Saved for {_place(code)}: {saved}."
+
+    return _run(plantWarehouse, work)
+
+
+@udf.connection(argName="plantWarehouse", alias="PlantWarehouse")
+@udf.context(argName="callInfo")
+@udf.function()
+def save_repeat_rule(
+    plantWarehouse: fn.FabricSqlConnection,
+    callInfo: fn.UserDataFunctionContext,
+    repeatFailures: str = "",
+) -> str:
+    """Save how many failures it takes before a piece of equipment is flagged. One rule for the whole plant."""
+    text = (repeatFailures or "").strip()
+
+    def work(connection, cursor):
+        if not text:
+            raise fn.UserThrownError("Type a new number of failures first.")
+        rows = _rows(cursor, "SELECT label, lowest, highest, whole_number FROM cfg.setting WHERE setting = 'repeat_failures'")
+        if not rows:
+            raise fn.UserThrownError("The repeat rule isn't set up in the warehouse yet.")
+        rule = {"label": "Failures before a piece is flagged", "lowest": Decimal(rows[0][1]), "highest": Decimal(rows[0][2]), "whole_number": bool(rows[0][3])}
+        value = _number(text, rule)
+        _add_changes(connection, cursor, WHOLE_PLANT, [("repeat_failures", "", value)], _user(callInfo))
+        return f"Saved: a piece is flagged after {_show(value)} failure{'' if value == 1 else 's'}."
 
     return _run(plantWarehouse, work)
 

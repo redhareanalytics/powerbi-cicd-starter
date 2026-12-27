@@ -78,21 +78,6 @@
     },
     {
       "source": "failed",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "failed",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "failed",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "failed",
       "target": "band",
       "type": "NoFilter"
     },
@@ -218,21 +203,6 @@
     },
     {
       "source": "costTrend",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "costTrend",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "costTrend",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "costTrend",
       "target": "band",
       "type": "NoFilter"
     },
@@ -354,21 +324,6 @@
     {
       "source": "orders",
       "target": "subtitle",
-      "type": "NoFilter"
-    },
-    {
-      "source": "orders",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "orders",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "orders",
-      "target": "hourCost",
       "type": "NoFilter"
     },
     {

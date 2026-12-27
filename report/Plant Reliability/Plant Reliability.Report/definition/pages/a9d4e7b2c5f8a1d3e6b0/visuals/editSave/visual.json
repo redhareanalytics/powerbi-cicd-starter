@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "editSave",
   "position": {
-    "x": 776,
-    "y": 216,
-    "z": 15000,
-    "width": 238,
-    "height": 38,
-    "tabOrder": 15000
+    "x": 790,
+    "y": 206,
+    "z": 16000,
+    "width": 230,
+    "height": 36,
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "actionButton",
@@ -216,7 +216,7 @@
             "tooltip": {
               "expr": {
                 "Literal": {
-                  "Value": "'Saves the boxes you filled in. Empty boxes stay as they are.'"
+                  "Value": "'Saves the new criticality for this piece'"
                 }
               }
             },
@@ -264,7 +264,7 @@
                                 "Entity": "_Measures"
                               }
                             },
-                            "Property": "Setting Target"
+                            "Property": "Piece Target"
                           }
                         }
                       }
@@ -340,9 +340,19 @@
                       "dataType": "string",
                       "isOptional": true,
                       "defaultValue": "",
-                      "type": "SlicerParameter",
-                      "slicer": "editDowntimeCost",
-                      "autoClear": true
+                      "type": "ValueParameter",
+                      "value": {
+                        "expr": {
+                          "Measure": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "_Measures"
+                              }
+                            },
+                            "Property": "Setting Not Offered"
+                          }
+                        }
+                      }
                     }
                   ]
                 }

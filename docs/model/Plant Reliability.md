@@ -523,7 +523,7 @@ Measures for the whole-plant reliability report.
 | Warnings Repaired Before | _Measures | Story |  | Report text: the same for the 12 months before. |
 | Waiting Row Color | _Measures | Formatting |  | Report formatting helper: tints the piece to act on first. |
 | Attention Color | _Measures | Formatting |  | Report formatting helper: red, for figures that need someone. |
-| Step One | _Measures | Story |  | Report text: the first thing to look into, the piece that failed most. |
+| Step One | _Measures | Story |  | Report text: the first thing to look into, the piece at the top of the list. |
 | Step One Worth | _Measures | Story |  | Report text: what that piece's failures cost. |
 | Step One Label | _Measures | Story |  | Report text: its failures and whether they share a cause. |
 | Step Two | _Measures | Story |  | Report text: the second thing to look into, the costliest problem that came back. |
@@ -622,15 +622,15 @@ Measures for the whole-plant reliability report.
 | Order Number | _Measures | Story |  | Report text: the order number, written as Atlas writes it for orders that came from there. The load adds 1,000,000 to those, so they can't clash with the sample orders. |
 | Failure Causes | _Measures | Failures | #,##0 | Different causes behind the failures in context. |
 | Failed Pieces | _Measures | Failures | #,##0 | Pieces of equipment with at least one failure in context. |
-| Repeat Pieces | _Measures | Failures | #,##0 | Pieces of equipment that failed more than once. Returns 0 when there is none. |
-| Repeat Cost | _Measures | Failures | $#,##0 | What the pieces that failed more than once cost in failures. |
-| Repeat Share | _Measures | Failures | 0% | Share of the cost of failures that comes from pieces that failed more than once. |
-| Repeat Score | _Measures | Failures | 0 | Report helper: sorts pieces that failed more than once, most failures first, then the highest cost. |
-| Top Repeat | _Measures | Failures |  | Report helper: the piece that failed most, and among those the costliest. |
+| Repeat Pieces | _Measures | Failures | #,##0 | Pieces of equipment flagged by the repeat rule. Returns 0 when there is none. |
+| Repeat Cost | _Measures | Failures | $#,##0 | What the pieces flagged by the repeat rule cost in failures. |
+| Repeat Share | _Measures | Failures | 0% | Share of the cost of failures that comes from pieces flagged by the repeat rule. |
+| Repeat Score | _Measures | Failures | 0 | Report helper: sorts flagged pieces by failures times criticality, and by the higher cost in a tie. |
+| Top Repeat | _Measures | Failures |  | Report helper: the flagged piece that comes first. |
 | Is Top Repeat | _Measures | Failures | 0 | Report helper: 1 for the six pieces at the top of the repeat list. |
-| Repeat Row Color | _Measures | Formatting |  | Report formatting helper: tints the piece that failed most. |
-| Repeat Cost Color | _Measures | Formatting |  | Report formatting helper: red for the piece that failed most. |
-| Repeat Title | _Measures | Story |  | Report text: how many pieces failed more than once, and how many of them the list shows. Counts past the list's own six-row filter. |
+| Repeat Row Color | _Measures | Formatting |  | Report formatting helper: tints the piece that comes first. |
+| Repeat Cost Color | _Measures | Formatting |  | Report formatting helper: red for the piece that comes first. |
+| Repeat Title | _Measures | Story |  | Report text: how many pieces the repeat rule flags, and how many of them the list shows. Counts past the list's own six-row filter. |
 | Failure Dots | _Measures | Story |  | Report picture: one dot for each failure over the three years that end on the last day of data. |
 | Week Label | _Measures | Story |  | Report text: the seven days that end on the last day of data. |
 | Week Failures | _Measures | Failures | #,##0 | Failures in the last seven days of data. Returns 0 when there are none. |
@@ -660,6 +660,14 @@ Measures for the whole-plant reliability report.
 | Top Repeat Cost | _Measures | Failures | $#,##0 | What the failures of the piece that failed most cost. |
 | Top Repeat Note | _Measures | Story |  | Report text: how much of that is repairs. |
 | Changed By Name | _Measures | Story |  | Report text, one saved change: who saved it, as a first name. The page never shows an email address. |
+| Repeat Rule | _Measures | Failures | 0 | Failures it takes before a piece is flagged. Saved on the Settings page; 2 to start with. |
+| Repeat Rule Text | _Measures | Story |  | Report text: the repeat rule in words. |
+| Attention Score | _Measures | Failures | 0 | Failures times criticality, for a piece flagged by the repeat rule. The list is in this order. |
+| Piece Target | _Measures | Settings |  | The piece the Settings page will change. NONE makes the save ask for one. |
+| Plant Target | _Measures | Settings |  | Report helper: the code the save uses for the whole plant. |
+| Criticality Label | _Measures | Settings |  | Report text: the box for criticality, with the value in force. |
+| Repeat Rule Label | _Measures | Settings |  | Report text: the box for the repeat rule, with the value in force. |
+| Hour Cost Label | _Measures | Settings |  | Report text: the box for the cost of an hour down, with the value in force. |
 
 ## Measure expressions
 
@@ -1872,8 +1880,8 @@ VAR __Top = [Top Repeat]
 			RETURN
 			    IF (
 			        ISBLANK ( __Top ),
-			        "Nothing here has failed more than once.",
-			        CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has failed " & FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & " times since " & FORMAT ( YEAR ( __First ), "0" ) & ", for"
+			        "Nothing here has failed " & [Repeat Rule Text] & ".",
+			        CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has failed " & FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & IF ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) = 1, " time since ", " times since " ) & FORMAT ( YEAR ( __First ), "0" ) & ", for"
 			    )
 		isHidden
 ```
@@ -1990,12 +1998,12 @@ Report formatting helper: red, for figures that need someone.
 
 ### Step One
 
-Report text: the first thing to look into, the piece that failed most.
+Report text: the first thing to look into, the piece at the top of the list.
 
 ```dax
 VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "No piece has failed twice", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
+			    IF ( ISBLANK ( __Top ), "No piece is flagged", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 ```
 
@@ -2017,7 +2025,7 @@ Report text: its failures and whether they share a cause.
 ```dax
 VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & " failures, " & CALCULATE ( [Cause Pattern], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
+			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & IF ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) = 1, " failure", " failures, " ) & CALCULATE ( [Cause Pattern], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 ```
 
@@ -2066,8 +2074,9 @@ VAR __Modes = FILTER ( ADDCOLUMNS ( VALUES ( DimFailureMode[failure_mode] ), "@C
 Report text: the third thing to look into, another piece that keeps failing for one cause.
 
 ```dax
-VAR __Top = [Top Repeat]
-			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] > 1 && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+VAR __Rule = MAX ( 2, [Repeat Rule] )
+			VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
 			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
 			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
 			RETURN
@@ -2080,8 +2089,9 @@ VAR __Top = [Top Repeat]
 Report text: what that piece's failures cost.
 
 ```dax
-VAR __Top = [Top Repeat]
-			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] > 1 && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+VAR __Rule = MAX ( 2, [Repeat Rule] )
+			VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
 			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
 			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
 			RETURN
@@ -2094,8 +2104,9 @@ VAR __Top = [Top Repeat]
 Report text: its cause, and how often it came back.
 
 ```dax
-VAR __Top = [Top Repeat]
-			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] > 1 && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+VAR __Rule = MAX ( 2, [Repeat Rule] )
+			VAR __Top = [Top Repeat]
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
 			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
 			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
 			RETURN
@@ -3108,23 +3119,27 @@ COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failure
 
 ### Repeat Pieces
 
-Pieces of equipment that failed more than once. Returns 0 when there is none.
+Pieces of equipment flagged by the repeat rule. Returns 0 when there is none.
 
 ```dax
-COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 1 ) ), 0 )
+VAR __Rule = [Repeat Rule]
+			RETURN
+			    COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] >= __Rule ) ), 0 )
 ```
 
 ### Repeat Cost
 
-What the pieces that failed more than once cost in failures.
+What the pieces flagged by the repeat rule cost in failures.
 
 ```dax
-SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 1 ), [Failure Cost] )
+VAR __Rule = [Repeat Rule]
+			RETURN
+			    SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] >= __Rule ), [Failure Cost] )
 ```
 
 ### Repeat Share
 
-Share of the cost of failures that comes from pieces that failed more than once.
+Share of the cost of failures that comes from pieces flagged by the repeat rule.
 
 ```dax
 DIVIDE ( [Repeat Cost], [Failure Cost] )
@@ -3132,18 +3147,20 @@ DIVIDE ( [Repeat Cost], [Failure Cost] )
 
 ### Repeat Score
 
-Report helper: sorts pieces that failed more than once, most failures first, then the highest cost.
+Report helper: sorts flagged pieces by failures times criticality, and by the higher cost in a tie.
 
 ```dax
-IF ( [Unplanned Failures] > 1, [Unplanned Failures] * 100000000 + [Failure Cost] )
+VAR __Score = [Attention Score]
+			RETURN
+			    IF ( NOT ISBLANK ( __Score ), __Score * 100000000 + [Failure Cost] )
 ```
 
 ### Top Repeat
 
-Report helper: the piece that failed most, and among those the costliest.
+Report helper: the flagged piece that comes first.
 
 ```dax
-VAR __Rows = ADDCOLUMNS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 1 ), "@Score", [Repeat Score] )
+VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@Score", [Repeat Score] ), NOT ISBLANK ( [@Score] ) )
 			RETURN
 			    MAXX ( TOPN ( 1, __Rows, [@Score], DESC, DimEquipment[equipment_code], ASC ), DimEquipment[equipment_code] )
 		isHidden
@@ -3161,7 +3178,7 @@ VAR __Mine = [Repeat Score]
 
 ### Repeat Row Color
 
-Report formatting helper: tints the piece that failed most.
+Report formatting helper: tints the piece that comes first.
 
 ```dax
 VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
@@ -3172,7 +3189,7 @@ VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
 
 ### Repeat Cost Color
 
-Report formatting helper: red for the piece that failed most.
+Report formatting helper: red for the piece that comes first.
 
 ```dax
 VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
@@ -3183,16 +3200,17 @@ VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
 
 ### Repeat Title
 
-Report text: how many pieces failed more than once, and how many of them the list shows. Counts past the list's own six-row filter.
+Report text: how many pieces the repeat rule flags, and how many of them the list shows. Counts past the list's own six-row filter.
 
 ```dax
 VAR __All = CALCULATE ( [Repeat Pieces], REMOVEFILTERS ( DimEquipment[equipment_code] ), REMOVEFILTERS ( DimEquipment[equipment_name] ) )
+			VAR __How = [Repeat Rule Text]
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        __All = 0, "Nothing here has failed more than once",
-			        __All = 1, "One piece has failed more than once",
-			        FORMAT ( __All, "0" ) & " pieces have failed more than once" & IF ( __All > 6, ". Here are the top 6." )
+			        __All = 0, "Nothing here has failed " & __How,
+			        __All = 1, "One piece has failed " & __How,
+			        FORMAT ( __All, "0" ) & " pieces have failed " & __How & IF ( __All > 6, ". Here are the top 6." )
 			    )
 		isHidden
 ```
@@ -3523,5 +3541,78 @@ VAR __Email = SELECTEDVALUE ( SettingHistory[changed_by] )
 			VAR __First = IF ( __Space > 0, LEFT ( __User, __Space - 1 ), __User )
 			RETURN
 			    IF ( NOT ISBLANK ( __Email ), UPPER ( LEFT ( __First, 1 ) ) & MID ( __First, 2, 100 ) )
+		isHidden
+```
+
+### Repeat Rule
+
+Failures it takes before a piece is flagged. Saved on the Settings page; 2 to start with.
+
+```dax
+COALESCE ( [Setting Repeat Failures], 2 )
+```
+
+### Repeat Rule Text
+
+Report text: the repeat rule in words.
+
+```dax
+SWITCH ( [Repeat Rule], 1, "at least once", 2, "more than once", "at least " & FORMAT ( [Repeat Rule], "0" ) & " times" )
+		isHidden
+```
+
+### Attention Score
+
+Failures times criticality, for a piece flagged by the repeat rule. The list is in this order.
+
+```dax
+VAR __Rule = [Repeat Rule]
+			VAR __N = [Unplanned Failures]
+			RETURN
+			    IF ( __N >= __Rule, __N * [Criticality] )
+```
+
+### Piece Target
+
+The piece the Settings page will change. NONE makes the save ask for one.
+
+```dax
+SELECTEDVALUE ( DimEquipment[equipment_code], "NONE" )
+		isHidden
+```
+
+### Plant Target
+
+Report helper: the code the save uses for the whole plant.
+
+```dax
+"ALL"
+		isHidden
+```
+
+### Criticality Label
+
+Report text: the box for criticality, with the value in force.
+
+```dax
+"Criticality, 1 to 5" & IF ( HASONEVALUE ( DimEquipment[equipment_code] ), " (now " & FORMAT ( [Criticality], "0" ) & ")" )
+		isHidden
+```
+
+### Repeat Rule Label
+
+Report text: the box for the repeat rule, with the value in force.
+
+```dax
+"Failures before a piece is flagged (now " & FORMAT ( [Repeat Rule], "0" ) & ")"
+		isHidden
+```
+
+### Hour Cost Label
+
+Report text: the box for the cost of an hour down, with the value in force.
+
+```dax
+"Cost of an hour down (now " & [Hour Down Text] & ")"
 		isHidden
 ```

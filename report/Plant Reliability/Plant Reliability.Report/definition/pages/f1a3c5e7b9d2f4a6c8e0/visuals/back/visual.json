@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "back",
   "position": {
-    "x": 986,
+    "x": 1144,
     "y": 27,
-    "z": 16000,
+    "z": 12000,
     "width": 112,
     "height": 32,
-    "tabOrder": 16000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "actionButton",

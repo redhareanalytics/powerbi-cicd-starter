@@ -36,7 +36,7 @@ The model imports `plant.dim_equipment`, `plant.dim_measure`, `plant.equipment_m
 
 ## Change settings from the report
 
-The Settings page uses the same save function as the Pump Reliability report, set up once as described in [its README](../Pump%20Reliability/README.md#change-settings-from-the-report). This page offers two of its settings: the cost of an hour down, for the whole plant or one piece, and criticality, for one piece. The report's numbers follow a saved change.
+The Settings page uses the same save function as the Pump Reliability report, set up once as described in [its README](../Pump%20Reliability/README.md#change-settings-from-the-report). This page offers criticality, for one piece of equipment, and two settings for the whole plant: how many failures it takes before a piece is flagged, and the cost of an hour down. The list on Summary is in order of failures times criticality, and the higher cost breaks a tie, so a saved change can move a piece up or down. The repeat rule is saved by `save_repeat_rule` in `warehouse/functions/function_app.py`; publish that version of the function first.
 
 ## Publish from GitHub
 

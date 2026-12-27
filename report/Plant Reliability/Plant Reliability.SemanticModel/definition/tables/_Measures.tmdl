@@ -1038,8 +1038,8 @@ table _Measures
 			RETURN
 			    IF (
 			        ISBLANK ( __Top ),
-			        "Nothing here has failed more than once.",
-			        CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has failed " & FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & " times since " & FORMAT ( YEAR ( __First ), "0" ) & ", for"
+			        "Nothing here has failed " & [Repeat Rule Text] & ".",
+			        CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) & " has failed " & FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & IF ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) = 1, " time since ", " times since " ) & FORMAT ( YEAR ( __First ), "0" ) & ", for"
 			    )
 		isHidden
 		displayFolder: Story
@@ -1127,11 +1127,11 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: e221ab01-1717-50dd-b239-aa7337d3d0b6
 
-	/// Report text: the first thing to look into, the piece that failed most.
+	/// Report text: the first thing to look into, the piece at the top of the list.
 	measure 'Step One' =
 			VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "No piece has failed twice", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
+			    IF ( ISBLANK ( __Top ), "No piece is flagged", CALCULATE ( MAX ( DimEquipment[equipment_name] ), KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 4de846d1-c2cb-587b-ad5f-77d2688256d3
@@ -1149,7 +1149,7 @@ table _Measures
 	measure 'Step One Label' =
 			VAR __Top = [Top Repeat]
 			RETURN
-			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & " failures, " & CALCULATE ( [Cause Pattern], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
+			    IF ( ISBLANK ( __Top ), "", FORMAT ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ), "0" ) & IF ( CALCULATE ( [Unplanned Failures], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) = 1, " failure", " failures, " ) & CALCULATE ( [Cause Pattern], KEEPFILTERS ( DimEquipment[equipment_code] = __Top ) ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: 0fdeae6d-4043-51ef-b2ee-7b16fe10e7fe
@@ -1190,8 +1190,9 @@ table _Measures
 
 	/// Report text: the third thing to look into, another piece that keeps failing for one cause.
 	measure 'Step Three' =
+			VAR __Rule = MAX ( 2, [Repeat Rule] )
 			VAR __Top = [Top Repeat]
-			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] > 1 && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
 			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
 			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
 			RETURN
@@ -1202,8 +1203,9 @@ table _Measures
 
 	/// Report text: what that piece's failures cost.
 	measure 'Step Three Worth' =
+			VAR __Rule = MAX ( 2, [Repeat Rule] )
 			VAR __Top = [Top Repeat]
-			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] > 1 && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
 			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
 			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
 			RETURN
@@ -1214,8 +1216,9 @@ table _Measures
 
 	/// Report text: its cause, and how often it came back.
 	measure 'Step Three Label' =
+			VAR __Rule = MAX ( 2, [Repeat Rule] )
 			VAR __Top = [Top Repeat]
-			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] > 1 && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@N", [Unplanned Failures], "@Kinds", [Failure Causes], "@Cost", [Failure Cost] ), [@N] >= __Rule && [@Kinds] = 1 && DimEquipment[equipment_code] <> __Top )
 			VAR __Pick = TOPN ( 1, __Rows, [@N], DESC, [@Cost], DESC, DimEquipment[equipment_code], ASC )
 			VAR __Piece = MAXX ( __Pick, DimEquipment[equipment_code] )
 			RETURN
@@ -2030,34 +2033,43 @@ table _Measures
 		displayFolder: Failures
 		lineageTag: 069ca48c-b972-5c2e-a7d7-2d49620689bb
 
-	/// Pieces of equipment that failed more than once. Returns 0 when there is none.
-	measure 'Repeat Pieces' = COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 1 ) ), 0 )
+	/// Pieces of equipment flagged by the repeat rule. Returns 0 when there is none.
+	measure 'Repeat Pieces' =
+			VAR __Rule = [Repeat Rule]
+			RETURN
+			    COALESCE ( COUNTROWS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] >= __Rule ) ), 0 )
 		formatString: "#,##0"
 		displayFolder: Failures
 		lineageTag: 7dca71c9-ebdb-5648-87ef-333e7c3ac663
 
-	/// What the pieces that failed more than once cost in failures.
-	measure 'Repeat Cost' = SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 1 ), [Failure Cost] )
+	/// What the pieces flagged by the repeat rule cost in failures.
+	measure 'Repeat Cost' =
+			VAR __Rule = [Repeat Rule]
+			RETURN
+			    SUMX ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] >= __Rule ), [Failure Cost] )
 		formatString: "$#,##0"
 		displayFolder: Failures
 		lineageTag: 87c048af-dfcd-5a74-8733-dc472e0357c6
 
-	/// Share of the cost of failures that comes from pieces that failed more than once.
+	/// Share of the cost of failures that comes from pieces flagged by the repeat rule.
 	measure 'Repeat Share' = DIVIDE ( [Repeat Cost], [Failure Cost] )
 		formatString: "0%"
 		displayFolder: Failures
 		lineageTag: d43497b2-b3cc-52c4-a916-c1ed2cccf463
 
-	/// Report helper: sorts pieces that failed more than once, most failures first, then the highest cost.
-	measure 'Repeat Score' = IF ( [Unplanned Failures] > 1, [Unplanned Failures] * 100000000 + [Failure Cost] )
+	/// Report helper: sorts flagged pieces by failures times criticality, and by the higher cost in a tie.
+	measure 'Repeat Score' =
+			VAR __Score = [Attention Score]
+			RETURN
+			    IF ( NOT ISBLANK ( __Score ), __Score * 100000000 + [Failure Cost] )
 		formatString: 0
 		isHidden
 		displayFolder: Failures
 		lineageTag: 308b167d-2001-5dc5-a03e-65b8a0693e91
 
-	/// Report helper: the piece that failed most, and among those the costliest.
+	/// Report helper: the flagged piece that comes first.
 	measure 'Top Repeat' =
-			VAR __Rows = ADDCOLUMNS ( FILTER ( VALUES ( DimEquipment[equipment_code] ), [Unplanned Failures] > 1 ), "@Score", [Repeat Score] )
+			VAR __Rows = FILTER ( ADDCOLUMNS ( VALUES ( DimEquipment[equipment_code] ), "@Score", [Repeat Score] ), NOT ISBLANK ( [@Score] ) )
 			RETURN
 			    MAXX ( TOPN ( 1, __Rows, [@Score], DESC, DimEquipment[equipment_code], ASC ), DimEquipment[equipment_code] )
 		isHidden
@@ -2074,7 +2086,7 @@ table _Measures
 		displayFolder: Failures
 		lineageTag: 32d7de67-294f-5f08-9c48-857224758f62
 
-	/// Report formatting helper: tints the piece that failed most.
+	/// Report formatting helper: tints the piece that comes first.
 	measure 'Repeat Row Color' =
 			VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
 			RETURN
@@ -2083,7 +2095,7 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: 8cad71ed-29c1-553e-b0a3-dd7575fc9762
 
-	/// Report formatting helper: red for the piece that failed most.
+	/// Report formatting helper: red for the piece that comes first.
 	measure 'Repeat Cost Color' =
 			VAR __Top = CALCULATE ( [Top Repeat], ALLSELECTED ( DimEquipment ) )
 			RETURN
@@ -2092,15 +2104,16 @@ table _Measures
 		displayFolder: Formatting
 		lineageTag: fafe0835-67de-566a-aef6-5fb70611f7f9
 
-	/// Report text: how many pieces failed more than once, and how many of them the list shows. Counts past the list's own six-row filter.
+	/// Report text: how many pieces the repeat rule flags, and how many of them the list shows. Counts past the list's own six-row filter.
 	measure 'Repeat Title' =
 			VAR __All = CALCULATE ( [Repeat Pieces], REMOVEFILTERS ( DimEquipment[equipment_code] ), REMOVEFILTERS ( DimEquipment[equipment_name] ) )
+			VAR __How = [Repeat Rule Text]
 			RETURN
 			    SWITCH (
 			        TRUE (),
-			        __All = 0, "Nothing here has failed more than once",
-			        __All = 1, "One piece has failed more than once",
-			        FORMAT ( __All, "0" ) & " pieces have failed more than once" & IF ( __All > 6, ". Here are the top 6." )
+			        __All = 0, "Nothing here has failed " & __How,
+			        __All = 1, "One piece has failed " & __How,
+			        FORMAT ( __All, "0" ) & " pieces have failed " & __How & IF ( __All > 6, ". Here are the top 6." )
 			    )
 		isHidden
 		displayFolder: Story
@@ -2378,6 +2391,58 @@ table _Measures
 		isHidden
 		displayFolder: Story
 		lineageTag: 6150790c-25fb-59d9-b1a9-96791f66692e
+
+	/// Failures it takes before a piece is flagged. Saved on the Settings page; 2 to start with.
+	measure 'Repeat Rule' = COALESCE ( [Setting Repeat Failures], 2 )
+		formatString: 0
+		displayFolder: Failures
+		lineageTag: 7357eb72-c7d5-514d-ba8a-6b5ee0f3475b
+
+	/// Report text: the repeat rule in words.
+	measure 'Repeat Rule Text' = SWITCH ( [Repeat Rule], 1, "at least once", 2, "more than once", "at least " & FORMAT ( [Repeat Rule], "0" ) & " times" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 5d52e19e-6b44-5e10-8320-4222a42f1e03
+
+	/// Failures times criticality, for a piece flagged by the repeat rule. The list is in this order.
+	measure 'Attention Score' =
+			VAR __Rule = [Repeat Rule]
+			VAR __N = [Unplanned Failures]
+			RETURN
+			    IF ( __N >= __Rule, __N * [Criticality] )
+		formatString: 0
+		displayFolder: Failures
+		lineageTag: 32b8d38d-713b-5034-a679-2474f191226e
+
+	/// The piece the Settings page will change. NONE makes the save ask for one.
+	measure 'Piece Target' = SELECTEDVALUE ( DimEquipment[equipment_code], "NONE" )
+		isHidden
+		displayFolder: Settings
+		lineageTag: 22160555-d45a-54af-afe0-c15c748694f7
+
+	/// Report helper: the code the save uses for the whole plant.
+	measure 'Plant Target' = "ALL"
+		isHidden
+		displayFolder: Settings
+		lineageTag: 0ed2533b-4ce8-5567-b86e-24b4ca0a57ed
+
+	/// Report text: the box for criticality, with the value in force.
+	measure 'Criticality Label' = "Criticality, 1 to 5" & IF ( HASONEVALUE ( DimEquipment[equipment_code] ), " (now " & FORMAT ( [Criticality], "0" ) & ")" )
+		isHidden
+		displayFolder: Settings
+		lineageTag: a9b590c0-2952-5417-a8d4-c282cb3d95ba
+
+	/// Report text: the box for the repeat rule, with the value in force.
+	measure 'Repeat Rule Label' = "Failures before a piece is flagged (now " & FORMAT ( [Repeat Rule], "0" ) & ")"
+		isHidden
+		displayFolder: Settings
+		lineageTag: acc4d41e-61a5-5037-90fd-9ea10cce4494
+
+	/// Report text: the box for the cost of an hour down, with the value in force.
+	measure 'Hour Cost Label' = "Cost of an hour down (now " & [Hour Down Text] & ")"
+		isHidden
+		displayFolder: Settings
+		lineageTag: ed3a8ad9-2643-58b1-9427-c6b9ff3d61f9
 
 	column Value
 		dataType: int64

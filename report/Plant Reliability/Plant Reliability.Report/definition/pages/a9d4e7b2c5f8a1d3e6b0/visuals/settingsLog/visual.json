@@ -3,11 +3,11 @@
   "name": "settingsLog",
   "position": {
     "x": 100,
-    "y": 420,
-    "z": 29000,
+    "y": 526,
+    "z": 25000,
     "width": 1164,
-    "height": 284,
-    "tabOrder": 29000
+    "height": 178,
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "tableEx",
@@ -781,7 +781,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "c7e9d76494aa5748b6e2",
+        "name": "8602047b6fc65241a1f3",
         "field": {
           "Column": {
             "Expression": {
@@ -830,6 +830,13 @@
                       {
                         "Literal": {
                           "Value": "'Criticality'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Failures that count as repeat failures'"
                         }
                       }
                     ]

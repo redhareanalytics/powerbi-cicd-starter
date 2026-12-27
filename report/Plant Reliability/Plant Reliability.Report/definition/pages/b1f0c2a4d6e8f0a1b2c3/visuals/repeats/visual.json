@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 224,
-    "z": 37000,
+    "z": 33000,
     "width": 760,
     "height": 264,
-    "tabOrder": 37000
+    "tabOrder": 33000
   },
   "visual": {
     "visualType": "tableEx",
@@ -59,6 +59,21 @@
               "queryRef": "_Measures.Cause Text",
               "nativeQueryRef": "Cause Text",
               "displayName": "Cause"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Criticality"
+                }
+              },
+              "queryRef": "_Measures.Criticality",
+              "nativeQueryRef": "Criticality",
+              "displayName": "Criticality"
             },
             {
               "field": {
@@ -485,6 +500,36 @@
                 }
               }
             ],
+            "metadata": "_Measures.Criticality"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Repeat Row Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
             "metadata": "_Measures.Failure Cost"
           }
         }
@@ -495,7 +540,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "196D"
+                  "Value": "179D"
                 }
               }
             }
@@ -509,7 +554,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "212D"
+                  "Value": "202D"
                 }
               }
             }
@@ -523,7 +568,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "202D"
+                  "Value": "175D"
                 }
               }
             }
@@ -537,7 +582,21 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "116D"
+                  "Value": "67D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Criticality"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "103D"
                 }
               }
             }

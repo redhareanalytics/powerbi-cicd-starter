@@ -78,21 +78,6 @@
     },
     {
       "source": "problems",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "problems",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "problems",
-      "target": "hourCost",
-      "type": "NoFilter"
-    },
-    {
-      "source": "problems",
       "target": "band",
       "type": "NoFilter"
     },
@@ -124,21 +109,6 @@
     {
       "source": "causes",
       "target": "subtitle",
-      "type": "NoFilter"
-    },
-    {
-      "source": "causes",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "causes",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "causes",
-      "target": "hourCost",
       "type": "NoFilter"
     },
     {
@@ -184,21 +154,6 @@
     {
       "source": "years",
       "target": "subtitle",
-      "type": "NoFilter"
-    },
-    {
-      "source": "years",
-      "target": "hourBox",
-      "type": "NoFilter"
-    },
-    {
-      "source": "years",
-      "target": "hourLabel",
-      "type": "NoFilter"
-    },
-    {
-      "source": "years",
-      "target": "hourCost",
       "type": "NoFilter"
     },
     {
