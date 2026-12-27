@@ -87,9 +87,6 @@
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Measures.Breakdown Count"
           }
         }
       ],

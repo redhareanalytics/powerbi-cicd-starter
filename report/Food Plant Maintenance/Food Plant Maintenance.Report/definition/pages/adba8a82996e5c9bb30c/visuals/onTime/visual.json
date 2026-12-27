@@ -383,6 +383,13 @@
                   "Value": "'InsideCenter'"
                 }
               }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         },

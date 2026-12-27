@@ -69,7 +69,7 @@ erDiagram
         boolean Food safety
     }
     Lines {
-        string Line "PK"
+        string Line
         int64 Line order "hidden"
     }
     Machines {
@@ -217,7 +217,7 @@ The lines, so one picker filters machines and upkeep history.
 
 | Column | Type | Format | Hidden | Key | Description |
 | --- | --- | --- | --- | --- | --- |
-| Line | string |  |  | yes | Line. |
+| Line | string |  |  |  | Line. |
 | Line order | int64 | 0 | yes |  | Order of the lines. |
 
 ### Machines
@@ -1707,7 +1707,7 @@ Report text: the failure on the waiting page.
 ```dax
 VAR __Machine = [Top Repeat Machine]
 			RETURN
-			    [Top Repeat Failure] & ", " & LOWER ( LEFT ( __Machine, 1 ) ) & MID ( __Machine, 2, 200 )
+			    IF ( ISBLANK ( __Machine ), "Nothing came back", [Top Repeat Failure] & ", " & LOWER ( LEFT ( __Machine, 1 ) ) & MID ( __Machine, 2, 200 ) )
 		isHidden
 ```
 
@@ -1728,7 +1728,7 @@ VAR __Machine = [Top Repeat Machine]
 Report text under the upkeep card.
 
 ```dax
-"was " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month]
+IF ( [Done on Time Now] < [Best Month %], "was " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month], "best month of the year" )
 		isHidden
 ```
 
@@ -1755,7 +1755,7 @@ FORMAT ( [Done on Time Now], "0%" ) & " in " & FORMAT ( [Last Day], "mmmm" ) & "
 Report text: the line under the upkeep headline.
 
 ```dax
-[Late Upkeep Jobs] & IF ( [Late Upkeep Jobs] = 1, " job is", " jobs are" ) & " late now, " & [Late Upkeep on Act Now] & " of them on machines that need action."
+[Late Upkeep Jobs] & IF ( [Late Upkeep Jobs] = 1, " job is", " jobs are" ) & " late now, " & IF ( [Late Upkeep Jobs] = 1 && [Late Upkeep on Act Now] = 1, "on a machine that needs action.", [Late Upkeep on Act Now] & " of them on machines that need action." )
 		isHidden
 ```
 
@@ -1800,7 +1800,7 @@ Report text under the late orders card.
 Report text: first part of the work orders headline.
 
 ```dax
-SWITCH ( [Machines Without an Order], 0, "Every machine", 1, "1 machine", [Machines Without an Order] & " machines" )
+SWITCH ( [Machines Without an Order], 0, BLANK (), 1, "1 machine", [Machines Without an Order] & " machines" )
 		isHidden
 ```
 
@@ -1809,7 +1809,7 @@ SWITCH ( [Machines Without an Order], 0, "Every machine", 1, "1 machine", [Machi
 Report text: last part of the work orders headline.
 
 ```dax
-SWITCH ( [Machines Without an Order], 0, "that needs action has a work order.", 1, "that needs action has no work order.", "that need action have no work order." )
+SWITCH ( [Machines Without an Order], 0, "Every machine that needs action has a work order.", 1, "that needs action has no work order.", "that need action have no work order." )
 		isHidden
 ```
 
@@ -1818,7 +1818,7 @@ SWITCH ( [Machines Without an Order], 0, "that needs action has a work order.", 
 Report text: the line under the work orders headline.
 
 ```dax
-[Late Orders] & " of the " & [Open Orders] & " open orders are late, and " & [Late Orders Waiting on a Part] & " of those are waiting on a part."
+[Late Orders] & " of the " & [Open Orders] & " open orders " & IF ( [Late Orders] = 1, "is", "are" ) & " late, and " & SWITCH ( [Late Orders Waiting on a Part], 0, "none of those is", 1, "1 of those is", [Late Orders Waiting on a Part] & " of those are" ) & " waiting on a part."
 		isHidden
 ```
 
@@ -2122,7 +2122,7 @@ Report text: why it needs a work order.
 ```dax
 SWITCH (
 			    TRUE (),
-			    MAX ( Machines[Food safety days late] ) > 5, "Food safety check is late",
+			    MAX ( Machines[Food safety days late] ) > 5, "Safety check is late",
 			    MAX ( Machines[Critical parts missing] ) > 0, "No spare on the shelf",
 			    MAX ( Machines[Upkeep days late] ) > 0, "Upkeep is late",
 			    MAX ( Machines[Why] )

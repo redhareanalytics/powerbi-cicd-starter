@@ -151,7 +151,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "6D"
                 }
               }
             },
@@ -554,7 +554,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "168D"
+                  "Value": "145D"
                 }
               }
             }
@@ -568,7 +568,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "425D"
+                  "Value": "492D"
                 }
               }
             }
@@ -582,7 +582,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "369D"
+                  "Value": "324D"
                 }
               }
             }
@@ -632,7 +632,7 @@
             "alignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'Right'"
+                  "Value": "'Left'"
                 }
               }
             },

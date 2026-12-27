@@ -5,7 +5,6 @@ table Lines
 	/// Line.
 	column Line
 		dataType: string
-		isKey
 		lineageTag: 48ae1475-02f0-53ce-a0eb-4fbc4448600b
 		summarizeBy: none
 		sourceColumn: Line

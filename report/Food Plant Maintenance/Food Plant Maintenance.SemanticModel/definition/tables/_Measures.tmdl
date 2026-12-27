@@ -959,7 +959,7 @@ table _Measures
 	measure 'Waiting Title' =
 			VAR __Machine = [Top Repeat Machine]
 			RETURN
-			    [Top Repeat Failure] & ", " & LOWER ( LEFT ( __Machine, 1 ) ) & MID ( __Machine, 2, 200 )
+			    IF ( ISBLANK ( __Machine ), "Nothing came back", [Top Repeat Failure] & ", " & LOWER ( LEFT ( __Machine, 1 ) ) & MID ( __Machine, 2, 200 ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: a73f2b95-59cf-5617-80fb-aabaf0a6e368
@@ -975,7 +975,7 @@ table _Measures
 		lineageTag: 0a3c7d50-e9e0-507c-ad27-be2ab3454f99
 
 	/// Report text under the upkeep card.
-	measure 'Upkeep Note' = "was " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month]
+	measure 'Upkeep Note' = IF ( [Done on Time Now] < [Best Month %], "was " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month], "best month of the year" )
 		isHidden
 		displayFolder: Story
 		lineageTag: debd5f2d-5046-55cf-8e05-420d7569ae0d
@@ -993,7 +993,7 @@ table _Measures
 		lineageTag: 2577f12e-6e1c-5968-b51d-55a34a1fe1ff
 
 	/// Report text: the line under the upkeep headline.
-	measure 'Upkeep Detail' = [Late Upkeep Jobs] & IF ( [Late Upkeep Jobs] = 1, " job is", " jobs are" ) & " late now, " & [Late Upkeep on Act Now] & " of them on machines that need action."
+	measure 'Upkeep Detail' = [Late Upkeep Jobs] & IF ( [Late Upkeep Jobs] = 1, " job is", " jobs are" ) & " late now, " & IF ( [Late Upkeep Jobs] = 1 && [Late Upkeep on Act Now] = 1, "on a machine that needs action.", [Late Upkeep on Act Now] & " of them on machines that need action." )
 		isHidden
 		displayFolder: Story
 		lineageTag: 7ce8b730-fb91-5510-9cb3-65d20c3a3e46
@@ -1023,19 +1023,19 @@ table _Measures
 		lineageTag: 8f1bf687-f23b-58c3-b582-b59cd90535f2
 
 	/// Report text: first part of the work orders headline.
-	measure 'Orders Start' = SWITCH ( [Machines Without an Order], 0, "Every machine", 1, "1 machine", [Machines Without an Order] & " machines" )
+	measure 'Orders Start' = SWITCH ( [Machines Without an Order], 0, BLANK (), 1, "1 machine", [Machines Without an Order] & " machines" )
 		isHidden
 		displayFolder: Story
 		lineageTag: 428afc2d-ad31-5c37-9f09-b2723b0a7e52
 
 	/// Report text: last part of the work orders headline.
-	measure 'Orders End' = SWITCH ( [Machines Without an Order], 0, "that needs action has a work order.", 1, "that needs action has no work order.", "that need action have no work order." )
+	measure 'Orders End' = SWITCH ( [Machines Without an Order], 0, "Every machine that needs action has a work order.", 1, "that needs action has no work order.", "that need action have no work order." )
 		isHidden
 		displayFolder: Story
 		lineageTag: 6e177bff-aa32-5833-b04e-a1625cf523a7
 
 	/// Report text: the line under the work orders headline.
-	measure 'Orders Detail' = [Late Orders] & " of the " & [Open Orders] & " open orders are late, and " & [Late Orders Waiting on a Part] & " of those are waiting on a part."
+	measure 'Orders Detail' = [Late Orders] & " of the " & [Open Orders] & " open orders " & IF ( [Late Orders] = 1, "is", "are" ) & " late, and " & SWITCH ( [Late Orders Waiting on a Part], 0, "none of those is", 1, "1 of those is", [Late Orders Waiting on a Part] & " of those are" ) & " waiting on a part."
 		isHidden
 		displayFolder: Story
 		lineageTag: ae2a567b-83fd-5344-91c0-4e84c5652b62
@@ -1268,7 +1268,7 @@ table _Measures
 	measure 'Order Reason' =
 			SWITCH (
 			    TRUE (),
-			    MAX ( Machines[Food safety days late] ) > 5, "Food safety check is late",
+			    MAX ( Machines[Food safety days late] ) > 5, "Safety check is late",
 			    MAX ( Machines[Critical parts missing] ) > 0, "No spare on the shelf",
 			    MAX ( Machines[Upkeep days late] ) > 0, "Upkeep is late",
 			    MAX ( Machines[Why] )
