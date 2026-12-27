@@ -2005,6 +2005,18 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 14154f3f-5ba0-5d96-ac85-dec533c0364c
 
+	/// Report text: the order number, written as Atlas writes it for orders that came from there. The load adds 1,000,000 to those, so they can't clash with the sample orders.
+	measure 'Order Number' =
+			VAR __Id = SELECTEDVALUE ( FactWorkOrder[work_order_id] )
+			RETURN
+			    IF (
+			        [Work Orders] > 0 && NOT ISBLANK ( __Id ),
+			        IF ( __Id >= 1000000, "WO" & FORMAT ( __Id - 1000000, "000000" ), FORMAT ( __Id, "0" ) )
+			    )
+		isHidden
+		displayFolder: Story
+		lineageTag: e78e9cce-e64a-5db7-a9bc-0ff4cdc3e9fe
+
 	column Value
 		dataType: int64
 		isHidden

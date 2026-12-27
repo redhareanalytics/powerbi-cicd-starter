@@ -619,6 +619,7 @@ Measures for the whole-plant reliability report.
 | Effect Year Note | _Measures | Story |  | Report text: what the last 12 months' cost is made of. |
 | Effect Failure Note | _Measures | Story |  | Report text: what the average failure is made of. |
 | Effect Early Note | _Measures | Story |  | Report text: what the average early repair is made of. |
+| Order Number | _Measures | Story |  | Report text: the order number, written as Atlas writes it for orders that came from there. The load adds 1,000,000 to those, so they can't clash with the sample orders. |
 
 ## Measure expressions
 
@@ -3034,5 +3035,19 @@ Report text: what the average early repair is made of.
 
 ```dax
 IF ( ISBLANK ( [Average Early Cost] ), "", FORMAT ( [Cost per Early Repair], "$#,##0" ) & " repair and " & FORMAT ( [Downtime per Early Repair], "0" ) & " hours down" )
+		isHidden
+```
+
+### Order Number
+
+Report text: the order number, written as Atlas writes it for orders that came from there. The load adds 1,000,000 to those, so they can't clash with the sample orders.
+
+```dax
+VAR __Id = SELECTEDVALUE ( FactWorkOrder[work_order_id] )
+			RETURN
+			    IF (
+			        [Work Orders] > 0 && NOT ISBLANK ( __Id ),
+			        IF ( __Id >= 1000000, "WO" & FORMAT ( __Id - 1000000, "000000" ), FORMAT ( __Id, "0" ) )
+			    )
 		isHidden
 ```

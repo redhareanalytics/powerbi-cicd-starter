@@ -17,17 +17,17 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactWorkOrder"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "work_order_id"
+                  "Property": "Order Number"
                 }
               },
-              "queryRef": "FactWorkOrder.work_order_id",
-              "nativeQueryRef": "work_order_id",
+              "queryRef": "_Measures.Order Number",
+              "nativeQueryRef": "Order Number",
               "displayName": "Order"
             },
             {
@@ -149,6 +149,21 @@
               "queryRef": "_Measures.Order Sort",
               "nativeQueryRef": "Order Sort",
               "displayName": " "
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactWorkOrder"
+                    }
+                  },
+                  "Property": "work_order_id"
+                }
+              },
+              "queryRef": "FactWorkOrder.work_order_id",
+              "nativeQueryRef": "work_order_id",
+              "displayName": " "
             }
           ]
         }
@@ -211,7 +226,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "4D"
                 }
               }
             },
@@ -236,7 +251,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             }
@@ -356,7 +371,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -376,13 +391,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "50D"
+                  "Value": "78D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "FactWorkOrder.work_order_id"
+            "metadata": "_Measures.Order Number"
           }
         },
         {
@@ -404,7 +419,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66D"
+                  "Value": "56D"
                 }
               }
             }
@@ -418,7 +433,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "166D"
+                  "Value": "192D"
                 }
               }
             }
@@ -432,7 +447,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "62D"
+                  "Value": "58D"
                 }
               }
             }
@@ -446,7 +461,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "82D"
+                  "Value": "58D"
                 }
               }
             }
@@ -460,7 +475,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "96D"
+                  "Value": "90D"
                 }
               }
             }
@@ -474,7 +489,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "68D"
+                  "Value": "58D"
                 }
               }
             }
@@ -495,6 +510,20 @@
           },
           "selector": {
             "metadata": "_Measures.Order Sort"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "FactWorkOrder.work_order_id"
           }
         }
       ],
