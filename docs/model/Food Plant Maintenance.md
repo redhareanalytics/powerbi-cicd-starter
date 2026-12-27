@@ -61,6 +61,7 @@ erDiagram
         string Job
         string Machine "hidden"
         string Priority
+        int64 Priority order "hidden"
         dateTime Due
         string Part "hidden"
         string Assigned to
@@ -76,7 +77,7 @@ erDiagram
         string Line "hidden"
         int64 Place on line
         int64 Lines it stops
-        int64 Matters
+        int64 Importance
         string Reading
         string Unit
         int64 Limit "hidden"
@@ -203,6 +204,7 @@ Open work: work orders and upkeep that is due, one row each.
 | Job | string |  |  |  | What to do. |
 | Machine | string |  | yes |  | Machine. |
 | Priority | string |  |  |  | High, Medium or Low. |
+| Priority order | int64 | 0 | yes |  | Sorts the priorities. |
 | Due | dateTime | mmm d |  |  | Day it is due. |
 | Part | string |  | yes |  | Part the order waits on, if any. |
 | Assigned to | string |  |  |  | Mechanic. |
@@ -228,7 +230,7 @@ The machines, one row each, with the rules that decide their health.
 | Line | string |  | yes |  | Rolls, Cookies or Both lines. |
 | Place on line | int64 | 0 |  |  | Order along the line. |
 | Lines it stops | int64 | 0 |  |  | How many lines stop when it stops. |
-| Matters | int64 | 0 |  |  | How much it matters, 1 to 5. 5 is the most. |
+| Importance | int64 | 0 |  |  | How much it matters, 1 to 5. 5 is the most. |
 | Reading | string |  |  |  | What the mechanics read on their weekly round. |
 | Unit | string |  |  |  | Unit of the reading. |
 | Limit | int64 | #,##0 | yes |  | Highest reading that is still fine. Blank when there is none. |
@@ -363,7 +365,7 @@ Measures for the food plant maintenance report.
 | Health Tile | _Measures | Health |  | Report text on the health map: the machine and its health. |
 | Health Fill | _Measures | Health |  | Report formatting helper: color behind a machine's health. |
 | Health Ink | _Measures | Health |  | Report formatting helper: color of the words on a machine's health. |
-| Matters Dots | _Measures | Health |  | Report text: how much it matters, as dots. |
+| Importance Dots | _Measures | Health |  | Report text: how much it matters, as dots. |
 | Machine Title | _Measures | One machine |  | Report text: the machine in context. |
 | Machine Eyebrow | _Measures | One machine |  | Report text: its line and how much it matters. |
 | Machine Start | _Measures | One machine |  | Report text: first part of the headline. |
@@ -434,6 +436,9 @@ Measures for the food plant maintenance report.
 | Upkeep Start | _Measures | Story |  | Report text: first part of the upkeep headline. |
 | Upkeep Amount | _Measures | Story |  | Report text: the last month's share. |
 | Upkeep Detail | _Measures | Story |  | Report text: the line under the upkeep headline. |
+| Late Orders Color | _Measures | Story |  | Report formatting helper: red only when something is wrong. |
+| Missing Parts Color | _Measures | Story |  | Report formatting helper: red only when something is wrong. |
+| Upkeep Color | _Measures | Story |  | Report formatting helper: red only when something is wrong. |
 | Late Orders Note | _Measures | Story |  | Report text under the late orders card. |
 | Orders Start | _Measures | Story |  | Report text: first part of the work orders headline. |
 | Orders End | _Measures | Story |  | Report text: last part of the work orders headline. |
@@ -1016,12 +1021,12 @@ SWITCH ( SELECTEDVALUE ( Machines[Health] ), "Act now", "#ffffff", "Watch", "#1f
 		isHidden
 ```
 
-### Matters Dots
+### Importance Dots
 
 Report text: how much it matters, as dots.
 
 ```dax
-VAR __Dots = MAX ( Machines[Matters] )
+VAR __Dots = MAX ( Machines[Importance] )
 			RETURN
 			    IF ( HASONEVALUE ( Machines[Machine] ), REPT ( UNICHAR ( 9679 ), __Dots ) & REPT ( UNICHAR ( 9675 ), 5 - __Dots ) )
 		isHidden
@@ -1041,7 +1046,7 @@ SELECTEDVALUE ( Machines[Machine], "Pick a machine" )
 Report text: its line and how much it matters.
 
 ```dax
-SWITCH ( SELECTEDVALUE ( Machines[Line] ), "Rolls", "Roll line", "Cookies", "Cookie line", "Both lines" ) & "  ·  matters " & SELECTEDVALUE ( Machines[Matters] ) & " of 5  ·  " & LOWER ( SELECTEDVALUE ( Machines[Health] ) )
+SWITCH ( SELECTEDVALUE ( Machines[Line] ), "Rolls", "Roll line", "Cookies", "Cookie line", "Both lines" ) & "  ·  importance " & SELECTEDVALUE ( Machines[Importance] ) & " of 5  ·  " & LOWER ( SELECTEDVALUE ( Machines[Health] ) )
 		isHidden
 ```
 
@@ -1579,7 +1584,7 @@ VAR __Act = [Machines That Need Action]
 Report text: last part of the equipment headline.
 
 ```dax
-IF ( [Machines That Need Action] = 1, "needs action now, and it can stop a line.", "need action now, and every one of them can stop a line." )
+SWITCH ( [Machines That Need Action], 0, "need action now.", 1, "needs action now, and it can stop a line.", "need action now, and every one of them can stop a line." )
 		isHidden
 ```
 
@@ -1718,7 +1723,7 @@ Report text under the upkeep card.
 Report text: first part of the upkeep headline.
 
 ```dax
-"Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to"
+IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to", "Upkeep done on time is at its best:" )
 		isHidden
 ```
 
@@ -1740,6 +1745,33 @@ Report text: the line under the upkeep headline.
 		isHidden
 ```
 
+### Late Orders Color
+
+Report formatting helper: red only when something is wrong.
+
+```dax
+IF ( [Late Orders] > 0, "#b92b27", "#1f1712" )
+		isHidden
+```
+
+### Missing Parts Color
+
+Report formatting helper: red only when something is wrong.
+
+```dax
+IF ( [Critical Parts Missing] > 0, "#b92b27", "#1f1712" )
+		isHidden
+```
+
+### Upkeep Color
+
+Report formatting helper: red only when something is wrong.
+
+```dax
+IF ( [Done on Time Now] < 0.9, "#b92b27", "#1f1712" )
+		isHidden
+```
+
 ### Late Orders Note
 
 Report text under the late orders card.
@@ -1754,7 +1786,7 @@ Report text under the late orders card.
 Report text: first part of the work orders headline.
 
 ```dax
-[Machines Without an Order] & IF ( [Machines Without an Order] = 1, " machine", " machines" )
+SWITCH ( [Machines Without an Order], 0, "Every machine", 1, "1 machine", [Machines Without an Order] & " machines" )
 		isHidden
 ```
 
@@ -1763,7 +1795,7 @@ Report text: first part of the work orders headline.
 Report text: last part of the work orders headline.
 
 ```dax
-"that " & IF ( [Machines Without an Order] = 1, "needs action has", "need action have" ) & " no work order."
+SWITCH ( [Machines Without an Order], 0, "that needs action has a work order.", 1, "that needs action has no work order.", "that need action have no work order." )
 		isHidden
 ```
 
@@ -1808,7 +1840,7 @@ Report text: last part of the spare parts headline.
 Report text: the line under the spare parts headline.
 
 ```dax
-FORMAT ( [Restock Cost], "$#,##0" ) & " restocks the " & [Critical Parts Missing] & " missing parts that can stop a line."
+IF ( [Critical Parts Missing] = 0, "Every part that can stop a line is on the shelf.", FORMAT ( [Restock Cost], "$#,##0" ) & " restocks the " & IF ( [Critical Parts Missing] = 1, "missing part that can stop a line.", [Critical Parts Missing] & " missing parts that can stop a line." ) )
 		isHidden
 ```
 

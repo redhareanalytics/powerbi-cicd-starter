@@ -442,13 +442,13 @@ table _Measures
 		lineageTag: 7fe80497-61ce-5d40-a2af-104392570482
 
 	/// Report text: how much it matters, as dots.
-	measure 'Matters Dots' =
-			VAR __Dots = MAX ( Machines[Matters] )
+	measure 'Importance Dots' =
+			VAR __Dots = MAX ( Machines[Importance] )
 			RETURN
 			    IF ( HASONEVALUE ( Machines[Machine] ), REPT ( UNICHAR ( 9679 ), __Dots ) & REPT ( UNICHAR ( 9675 ), 5 - __Dots ) )
 		isHidden
 		displayFolder: Health
-		lineageTag: feab006e-a1d6-57c2-9cc6-16aef51b25b5
+		lineageTag: 6bd783f3-e579-5a3f-b69a-02316aad36c2
 
 	/// Report text: the machine in context.
 	measure 'Machine Title' = SELECTEDVALUE ( Machines[Machine], "Pick a machine" )
@@ -457,7 +457,7 @@ table _Measures
 		lineageTag: 920eba5f-ab64-55f5-9b47-3c31787a1057
 
 	/// Report text: its line and how much it matters.
-	measure 'Machine Eyebrow' = SWITCH ( SELECTEDVALUE ( Machines[Line] ), "Rolls", "Roll line", "Cookies", "Cookie line", "Both lines" ) & "  ·  matters " & SELECTEDVALUE ( Machines[Matters] ) & " of 5  ·  " & LOWER ( SELECTEDVALUE ( Machines[Health] ) )
+	measure 'Machine Eyebrow' = SWITCH ( SELECTEDVALUE ( Machines[Line] ), "Rolls", "Roll line", "Cookies", "Cookie line", "Both lines" ) & "  ·  importance " & SELECTEDVALUE ( Machines[Importance] ) & " of 5  ·  " & LOWER ( SELECTEDVALUE ( Machines[Health] ) )
 		isHidden
 		displayFolder: One machine
 		lineageTag: 2d2f70d4-e7fa-5896-af9a-6e189fbd757d
@@ -873,7 +873,7 @@ table _Measures
 		lineageTag: 0c41b0d9-e99b-533a-ac82-d5f96625bb9e
 
 	/// Report text: last part of the equipment headline.
-	measure 'Equipment End' = IF ( [Machines That Need Action] = 1, "needs action now, and it can stop a line.", "need action now, and every one of them can stop a line." )
+	measure 'Equipment End' = SWITCH ( [Machines That Need Action], 0, "need action now.", 1, "needs action now, and it can stop a line.", "need action now, and every one of them can stop a line." )
 		isHidden
 		displayFolder: Story
 		lineageTag: d57c596d-a48e-5968-8a1a-4919d17909fb
@@ -975,7 +975,7 @@ table _Measures
 		lineageTag: debd5f2d-5046-55cf-8e05-420d7569ae0d
 
 	/// Report text: first part of the upkeep headline.
-	measure 'Upkeep Start' = "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to"
+	measure 'Upkeep Start' = IF ( [Done on Time Now] < [Best Month %], "Upkeep done on time fell from " & FORMAT ( [Best Month %], "0%" ) & " in " & [Best Month] & " to", "Upkeep done on time is at its best:" )
 		isHidden
 		displayFolder: Story
 		lineageTag: 58dab090-1c23-5740-ab98-a7cdd32a4c26
@@ -992,6 +992,24 @@ table _Measures
 		displayFolder: Story
 		lineageTag: 7ce8b730-fb91-5510-9cb3-65d20c3a3e46
 
+	/// Report formatting helper: red only when something is wrong.
+	measure 'Late Orders Color' = IF ( [Late Orders] > 0, "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 5ee2a736-4df3-50b2-b2b0-f4db3426dbbe
+
+	/// Report formatting helper: red only when something is wrong.
+	measure 'Missing Parts Color' = IF ( [Critical Parts Missing] > 0, "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: Story
+		lineageTag: 6b13736d-a01c-5794-a1e1-f4898e3d3a01
+
+	/// Report formatting helper: red only when something is wrong.
+	measure 'Upkeep Color' = IF ( [Done on Time Now] < 0.9, "#b92b27", "#1f1712" )
+		isHidden
+		displayFolder: Story
+		lineageTag: e9e6a1ab-bce6-5a63-8bb1-954e996ff309
+
 	/// Report text under the late orders card.
 	measure 'Late Orders Note' = "of " & [Open Orders] & " open"
 		isHidden
@@ -999,13 +1017,13 @@ table _Measures
 		lineageTag: 8f1bf687-f23b-58c3-b582-b59cd90535f2
 
 	/// Report text: first part of the work orders headline.
-	measure 'Orders Start' = [Machines Without an Order] & IF ( [Machines Without an Order] = 1, " machine", " machines" )
+	measure 'Orders Start' = SWITCH ( [Machines Without an Order], 0, "Every machine", 1, "1 machine", [Machines Without an Order] & " machines" )
 		isHidden
 		displayFolder: Story
 		lineageTag: 428afc2d-ad31-5c37-9f09-b2723b0a7e52
 
 	/// Report text: last part of the work orders headline.
-	measure 'Orders End' = "that " & IF ( [Machines Without an Order] = 1, "needs action has", "need action have" ) & " no work order."
+	measure 'Orders End' = SWITCH ( [Machines Without an Order], 0, "that needs action has a work order.", 1, "that needs action has no work order.", "that need action have no work order." )
 		isHidden
 		displayFolder: Story
 		lineageTag: 6e177bff-aa32-5833-b04e-a1625cf523a7
@@ -1035,7 +1053,7 @@ table _Measures
 		lineageTag: 63f1274f-ba51-5dc8-841c-808a805ddff5
 
 	/// Report text: the line under the spare parts headline.
-	measure 'Parts Detail' = FORMAT ( [Restock Cost], "$#,##0" ) & " restocks the " & [Critical Parts Missing] & " missing parts that can stop a line."
+	measure 'Parts Detail' = IF ( [Critical Parts Missing] = 0, "Every part that can stop a line is on the shelf.", FORMAT ( [Restock Cost], "$#,##0" ) & " restocks the " & IF ( [Critical Parts Missing] = 1, "missing part that can stop a line.", [Critical Parts Missing] & " missing parts that can stop a line." ) )
 		isHidden
 		displayFolder: Story
 		lineageTag: bfa09f6b-628d-5e9c-9b38-f4b63f91be26

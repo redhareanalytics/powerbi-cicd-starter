@@ -4,10 +4,10 @@
   "position": {
     "x": 100,
     "y": 478,
-    "z": 57000,
+    "z": 58000,
     "width": 1164,
     "height": 222,
-    "tabOrder": 57000
+    "tabOrder": 58000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -790,6 +790,19 @@
                       "Value": "'#b92b27'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Plant health'"
                 }
               }
             }

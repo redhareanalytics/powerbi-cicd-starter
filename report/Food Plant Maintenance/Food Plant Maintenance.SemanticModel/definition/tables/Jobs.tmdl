@@ -48,6 +48,16 @@ table Jobs
 		lineageTag: de301892-947a-5c08-9aff-65d690d8caa0
 		summarizeBy: none
 		sourceColumn: Priority
+		sortByColumn: 'Priority order'
+
+	/// Sorts the priorities.
+	column 'Priority order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bf03fa63-ec92-537f-b71e-c35755b4fd85
+		summarizeBy: none
+		sourceColumn: Priority order
 
 	/// Day it is due.
 	column Due
@@ -98,7 +108,9 @@ table Jobs
 				    Both = Table.Combine({Orders, Upkeep}),
 				    Checks = Table.ReplaceValue(Both, null, false, Replacer.ReplaceValue, {"Food safety"}),
 				    Numbered = Table.AddIndexColumn(Checks, "Job no", 1, 1, Int64.Type),
-				    Kept = Table.SelectColumns(Numbered, {"Job no", "Kind", "Order", "Job", "Machine", "Priority", "Due", "Part", "Assigned to", "Every days", "Food safety"}),
-				    Typed = Table.TransformColumnTypes(Kept, {{"Job no", Int64.Type}, {"Kind", type text}, {"Order", Int64.Type}, {"Job", type text}, {"Machine", type text}, {"Priority", type text}, {"Due", type date}, {"Part", type text}, {"Assigned to", type text}, {"Every days", Int64.Type}, {"Food safety", type logical}}, "en-US")
+				    Ranked = Table.AddColumn(Numbered, "Priority order", each if [Priority] = "High" then 1 else if [Priority] = "Medium" then 2 else if [Priority] = "Low" then 3 else 4),
+				    Named = Table.ReplaceValue(Ranked, null, "Upkeep", Replacer.ReplaceValue, {"Priority"}),
+				    Kept = Table.SelectColumns(Named, {"Job no", "Kind", "Order", "Job", "Machine", "Priority", "Priority order", "Due", "Part", "Assigned to", "Every days", "Food safety"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"Job no", Int64.Type}, {"Kind", type text}, {"Order", Int64.Type}, {"Job", type text}, {"Machine", type text}, {"Priority", type text}, {"Priority order", Int64.Type}, {"Due", type date}, {"Part", type text}, {"Assigned to", type text}, {"Every days", Int64.Type}, {"Food safety", type logical}}, "en-US")
 				in
 				    Typed

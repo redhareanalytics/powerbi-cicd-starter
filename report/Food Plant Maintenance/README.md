@@ -9,7 +9,7 @@ Larkin Mill Bakery is made up, and so is every number in the report: the line ho
 | Page | What it is for |
 |---|---|
 | Summary | The machine to start with, the problems ranked by cost, and the health of every machine. |
-| Equipment | Every machine by health and by how much it matters. |
+| Equipment | Every machine by health and importance. |
 | Breakdowns | What each machine cost, split into running time lost, restart, cleanup, and repair and waste. |
 | Cost of waiting | What each failure that came back costs over the next 30 and 90 days, with four costs to change. |
 | Upkeep | Upkeep done on time, food safety checks, and what is late or due next. |

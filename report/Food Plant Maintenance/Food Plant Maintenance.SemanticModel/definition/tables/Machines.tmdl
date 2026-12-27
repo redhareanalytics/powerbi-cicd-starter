@@ -35,12 +35,12 @@ table Machines
 		sourceColumn: Lines it stops
 
 	/// How much it matters, 1 to 5. 5 is the most.
-	column Matters
+	column Importance
 		dataType: int64
 		formatString: 0
-		lineageTag: cd74f9e7-620f-5931-a0c7-891362e51303
+		lineageTag: ab521c7a-b32d-5364-9b83-2defdead08ce
 		summarizeBy: none
-		sourceColumn: Matters
+		sourceColumn: Importance
 
 	/// What the mechanics read on their weekly round.
 	column Reading
@@ -160,7 +160,7 @@ table Machines
 			SWITCH (
 			    TRUE (),
 			    Machines[Same failure in 90 days] >= 4, "Same failure " & Machines[Same failure in 90 days] & " times in 90 days",
-			    NOT ISBLANK ( Machines[Limit] ) && Machines[Latest reading] > Machines[Limit], "Past its limit",
+			    NOT ISBLANK ( Machines[Limit] ) && Machines[Latest reading] > Machines[Limit], Machines[Reading] & " past its limit",
 			    Machines[Food safety days late] > 5, "Food safety check " & Machines[Food safety days late] & " days late",
 			    Machines[Critical parts missing] > 0, "No spare on the shelf",
 			    Machines[Same failure in 12 months] >= 5, "Same failure " & Machines[Same failure in 12 months] & " times in 12 months",
@@ -178,6 +178,6 @@ table Machines
 		source =
 				let
 				    Source = ReadTable(Web.Contents(DataFolder & "/machines.csv")),
-				    Typed = Table.TransformColumnTypes(Source, {{"Machine", type text}, {"Line", type text}, {"Place on line", Int64.Type}, {"Lines it stops", Int64.Type}, {"Matters", Int64.Type}, {"Reading", type text}, {"Unit", type text}, {"Limit", Int64.Type}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Source, {{"Machine", type text}, {"Line", type text}, {"Place on line", Int64.Type}, {"Lines it stops", Int64.Type}, {"Importance", Int64.Type}, {"Reading", type text}, {"Unit", type text}, {"Limit", Int64.Type}}, "en-US")
 				in
 				    Typed

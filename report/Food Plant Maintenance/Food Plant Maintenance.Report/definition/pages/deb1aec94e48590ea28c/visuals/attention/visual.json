@@ -73,7 +73,7 @@
               },
               "queryRef": "_Measures.Attention What",
               "nativeQueryRef": "Attention What",
-              "displayName": "What cost the most"
+              "displayName": "What cost the most in 12 months"
             },
             {
               "field": {
@@ -905,6 +905,19 @@
                       "Value": "'#b92b27'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Needs your attention first'"
                 }
               }
             }

@@ -58,6 +58,8 @@ def check(group: str) -> None:
     show("Upkeep by month", ask('SUMMARIZECOLUMNS(UpkeepHistory[Month number], UpkeepHistory[Month name], "Share", [Done on Time %], "Color", [Done on Time Color])'))
     show("Parts to order", ask('FILTER(ADDCOLUMNS(VALUES(Parts[Part]), "Stops", [Part Stops], "Cost", [Order Cost]), [Cost] > 0)'))
     show("Each machine's page", ask("ADDCOLUMNS(VALUES(Machines[Machine]), " + ", ".join(f'"{m}", [{m}]' for m in MACHINE) + ")"))
+    for line in ("Rolls", "Cookies", "Both lines"):
+        show(f"Only {line}", [{n: v} for n, v in ask(f'CALCULATETABLE({row(STORY[:-2] + ["Late Orders Color", "Missing Parts Color", "Upkeep Color"])}, Lines[Line] = "{line}")')[0].items()])
     if wrong:
         shared.fail(f"{wrong} figure(s) differ from the mockup")
 

@@ -127,6 +127,19 @@
         "sort": [
           {
             "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Jobs"
+                  }
+                },
+                "Property": "Priority"
+              }
+            },
+            "direction": "Ascending"
+          },
+          {
+            "field": {
               "Measure": {
                 "Expression": {
                   "SourceRef": {
@@ -813,6 +826,19 @@
                       "Value": "'#b92b27'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Open orders'"
                 }
               }
             }

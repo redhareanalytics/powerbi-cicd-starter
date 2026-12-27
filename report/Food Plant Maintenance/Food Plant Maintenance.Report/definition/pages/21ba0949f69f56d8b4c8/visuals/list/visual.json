@@ -38,12 +38,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Matters Dots"
+                  "Property": "Importance Dots"
                 }
               },
-              "queryRef": "_Measures.Matters Dots",
-              "nativeQueryRef": "Matters Dots",
-              "displayName": "Matters"
+              "queryRef": "_Measures.Importance Dots",
+              "nativeQueryRef": "Importance Dots",
+              "displayName": "Importance"
             },
             {
               "field": {
@@ -131,7 +131,7 @@
                     "Entity": "Machines"
                   }
                 },
-                "Property": "Matters"
+                "Property": "Importance"
               }
             },
             "direction": "Descending"
@@ -437,7 +437,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Matters Dots"
+            "metadata": "_Measures.Importance Dots"
           }
         },
         {
@@ -810,6 +810,19 @@
                       "Value": "'#b92b27'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every machine, by health'"
                 }
               }
             }

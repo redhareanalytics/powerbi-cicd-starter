@@ -23,12 +23,12 @@
                       "Entity": "Machines"
                     }
                   },
-                  "Property": "Matters"
+                  "Property": "Importance"
                 }
               },
-              "queryRef": "Machines.Matters",
-              "nativeQueryRef": "Matters",
-              "displayName": "Matters",
+              "queryRef": "Machines.Importance",
+              "nativeQueryRef": "Importance",
+              "displayName": "Importance",
               "active": true
             }
           ]
@@ -83,7 +83,7 @@
                     "Entity": "Machines"
                   }
                 },
-                "Property": "Matters"
+                "Property": "Importance"
               }
             },
             "direction": "Descending"
@@ -452,7 +452,7 @@
             }
           },
           "selector": {
-            "metadata": "Machines.Matters"
+            "metadata": "Machines.Importance"
           }
         },
         {
@@ -621,7 +621,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'How much it matters, by health'"
+                  "Value": "'Importance, by health'"
                 }
               }
             },
@@ -809,7 +809,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'5 matters the most'"
+                  "Value": "'5 is the most important'"
                 }
               }
             },
@@ -835,6 +835,19 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Importance, by health'"
                 }
               }
             }

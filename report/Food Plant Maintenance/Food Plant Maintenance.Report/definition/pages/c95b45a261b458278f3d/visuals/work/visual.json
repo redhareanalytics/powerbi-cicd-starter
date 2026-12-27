@@ -38,12 +38,12 @@
                       "Entity": "Jobs"
                     }
                   },
-                  "Property": "Kind"
+                  "Property": "Assigned to"
                 }
               },
-              "queryRef": "Jobs.Kind",
-              "nativeQueryRef": "Kind",
-              "displayName": "Kind"
+              "queryRef": "Jobs.Assigned to",
+              "nativeQueryRef": "Assigned to",
+              "displayName": "Assigned"
             },
             {
               "field": {
@@ -336,7 +336,7 @@
             }
           },
           "selector": {
-            "metadata": "Jobs.Kind"
+            "metadata": "Jobs.Assigned to"
           }
         },
         {
@@ -667,6 +667,19 @@
                       "Value": "'#b92b27'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Open work'"
                 }
               }
             }
