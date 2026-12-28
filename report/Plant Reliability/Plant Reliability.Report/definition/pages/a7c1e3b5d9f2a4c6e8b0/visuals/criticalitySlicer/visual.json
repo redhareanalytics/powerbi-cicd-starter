@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "criticalitySlicer",
   "position": {
-    "x": 1144,
+    "x": 1160,
     "y": 10,
     "z": 11000,
-    "width": 120,
+    "width": 104,
     "height": 66,
     "tabOrder": 11000
   },

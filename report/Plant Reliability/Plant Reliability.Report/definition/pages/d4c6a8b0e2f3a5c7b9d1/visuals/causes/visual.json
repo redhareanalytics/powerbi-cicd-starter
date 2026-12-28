@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "causes",
   "position": {
-    "x": 796,
+    "x": 824,
     "y": 156,
     "z": 17000,
-    "width": 468,
+    "width": 440,
     "height": 270,
     "tabOrder": 17000
   },
@@ -161,7 +161,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             }
@@ -281,7 +281,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -301,7 +301,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "175D"
+                  "Value": "210D"
                 }
               }
             }
@@ -315,7 +315,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "65D"
+                  "Value": "62D"
                 }
               }
             }
@@ -329,7 +329,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "80D"
+                  "Value": "70D"
                 }
               }
             }
@@ -343,7 +343,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "102D"
+                  "Value": "64D"
                 }
               }
             }

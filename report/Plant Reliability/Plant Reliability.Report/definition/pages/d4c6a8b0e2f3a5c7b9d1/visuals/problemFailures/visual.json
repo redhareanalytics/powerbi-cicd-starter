@@ -5,7 +5,7 @@
     "x": 100,
     "y": 156,
     "z": 16000,
-    "width": 684,
+    "width": 712,
     "height": 548,
     "tabOrder": 16000
   },
@@ -206,7 +206,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             }
@@ -326,7 +326,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -360,7 +360,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "193D"
+                  "Value": "210D"
                 }
               }
             }
@@ -374,7 +374,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "193D"
+                  "Value": "210D"
                 }
               }
             }
@@ -388,7 +388,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "79D"
+                  "Value": "87D"
                 }
               }
             }
@@ -402,7 +402,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "75D"
+                  "Value": "74D"
                 }
               }
             }

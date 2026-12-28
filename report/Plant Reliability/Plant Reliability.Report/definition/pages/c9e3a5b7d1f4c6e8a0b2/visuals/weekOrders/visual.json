@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "weekOrders",
   "position": {
-    "x": 912,
+    "x": 944,
     "y": 242,
     "z": 31000,
-    "width": 352,
+    "width": 320,
     "height": 226,
     "tabOrder": 31000
   },
@@ -301,7 +301,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "180D"
+                  "Value": "166D"
                 }
               }
             }
@@ -315,7 +315,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "64D"
+                  "Value": "60D"
                 }
               }
             }
@@ -329,7 +329,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "74D"
+                  "Value": "60D"
                 }
               }
             }

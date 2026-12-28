@@ -213,7 +213,7 @@
             "imageWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "172D"
+                  "Value": "152D"
                 }
               }
             },
@@ -540,7 +540,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "206D"
+                  "Value": "218D"
                 }
               }
             }
@@ -554,7 +554,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "186D"
+                  "Value": "166D"
                 }
               }
             }
@@ -568,7 +568,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "190D"
+                  "Value": "200D"
                 }
               }
             }
@@ -582,7 +582,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "66D"
+                  "Value": "72D"
                 }
               }
             }
@@ -596,7 +596,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "78D"
+                  "Value": "70D"
                 }
               }
             }

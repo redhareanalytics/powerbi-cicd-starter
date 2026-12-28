@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "equipmentSlicer",
   "position": {
-    "x": 1014,
+    "x": 934,
     "y": 10,
     "z": 12000,
-    "width": 242,
+    "width": 330,
     "height": 66,
     "tabOrder": 12000
   },

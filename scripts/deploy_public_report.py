@@ -31,9 +31,9 @@ from pathlib import Path
 
 from deploy_report import ITEM_TYPES, PLACEHOLDER, fail, items, report_folder, stage_copy, target_workspace
 
-RELEASE = 11  # raise by one to publish the public copy again
+RELEASE = 12  # raise by one to publish the public copy again
 # Publish to web can keep showing the pages of the release before for up to an hour, on the new model. So never drop
-# or rename a measure that those pages use: release 11 was checked against 10, and nothing they use is missing.
+# or rename a measure that those pages use: release 11 was checked against 10, and release 12 changes no measure.
 
 SOURCE = "Plant Reliability"
 PUBLIC = "Plant Reliability Public"
